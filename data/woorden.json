@@ -35213,6 +35213,94 @@
 "definitie": "ook (formeel)"
 },
 {
+"id": "k678",
+"bron": "woordstudie",
+"bronnen": [
+"woordstudie"
+],
+"nl": "beschrijven",
+"soort": "woord",
+"tr": "anlatmak, tarif etmek",
+"niveau": "A2",
+"groep": "5",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "ww",
+"voorbeeld": "Kun je beschrijven hoe de tas eruitziet?",
+"voorbeeld_tr": "Çantanın neye benzediğini tarif edebilir misin?",
+"uitleg": "Geçmiş: beschreef, heeft beschreven (ge- yok).",
+"meer": [],
+"in_nieuws": [],
+"definitie": "met woorden vertellen hoe iets of iemand is"
+},
+{
+"id": "k679",
+"bron": "woordstudie",
+"bronnen": [
+"woordstudie"
+],
+"nl": "ontwerpen",
+"soort": "woord",
+"tr": "tasarlamak",
+"niveau": "B1",
+"groep": "7",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "ww",
+"voorbeeld": "Wie heeft dit huis ontworpen?",
+"voorbeeld_tr": "Bu evi kim tasarladı?",
+"uitleg": "Geçmiş: ontwierp, heeft ontworpen (ge- yok). İsim: het ontwerp.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "een plan of tekening maken van iets dat nog gemaakt moet worden"
+},
+{
+"id": "k680",
+"bron": "woordstudie",
+"bronnen": [
+"woordstudie"
+],
+"nl": "definiëren",
+"soort": "woord",
+"tr": "tanımlamak",
+"niveau": "B2",
+"groep": "vo",
+"thema": "algemeen",
+"subthema": "",
+"register": "formeel",
+"tur": "ww",
+"voorbeeld": "Hoe zou jij 'thuis' definiëren?",
+"voorbeeld_tr": "Sen 'ev'i nasıl tanımlardın?",
+"uitleg": "Geçmiş: definieerde, heeft gedefinieerd. İsim: de definitie.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "precies zeggen wat een woord of begrip betekent"
+},
+{
+"id": "k681",
+"bron": "woordstudie",
+"bronnen": [
+"woordstudie"
+],
+"nl": "omschrijven",
+"soort": "woord",
+"tr": "kendi kelimeleriyle anlatmak, tarif etmek",
+"niveau": "B1",
+"groep": "7",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "ww",
+"voorbeeld": "Ik weet het woord niet meer, maar ik kan het omschrijven.",
+"voorbeeld_tr": "Kelimeyi hatırlamıyorum ama tarif edebilirim.",
+"uitleg": "om- ayrılmaz: omschreef, heeft omschreven (ge- yok). İsim: de omschrijving.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "met andere woorden vertellen wat iets is"
+},
+{
 "id": "b008",
 "bron": "basis",
 "bronnen": [

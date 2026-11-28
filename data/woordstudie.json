@@ -265,8 +265,362 @@
    ]
   },
   {
-   "id": "gerei",
+   "id": "beschrijven-ontwerpen",
    "datum": "2026-12-08",
+   "woord": "beschrijven / ontwerpen / definiëren",
+   "woorden": [
+    "k678",
+    "k679",
+    "k680",
+    "k681"
+   ],
+   "lidwoord": "",
+   "meervoud": "",
+   "niveau": "B1",
+   "thema": "taal",
+   "tr": "anlatmak / tasarlamak / tanımlamak",
+   "definitie": "Beschrijven: met woorden laten zien hoe iets is. Ontwerpen: een plan of tekening maken van iets dat nog gemaakt moet worden. Definiëren: precies zeggen wat een woord of begrip betekent.",
+   "kort": "Üç fiil, üç ayrı iş: bir şeyi kelimelerle resmetmek (beschrijven), henüz var olmayan bir şeyi önce kâğıtta kurmak (ontwerpen), bir kavramın sınırını çizmek (definiëren). Yanlarında bir de günlük dilin sevdiği omschrijven var. Her birinin içinde eski bir resim saklı: kazımak, atmak, sınır koymak.",
+   "keten": [
+    {
+     "nl": "*skribh-",
+     "tr": "kesmek, kazımak",
+     "uitleg": "Hint-Avrupa kökü. İlk yazı, taşa, tahtaya ya da kile işaret kazımaktı."
+    },
+    {
+     "nl": "scrībere",
+     "tr": "yazmak",
+     "uitleg": "Latince. Germen dillerine çok erken, Romalılarla temas sırasında geçti."
+    },
+    {
+     "nl": "schrijven",
+     "tr": "yazmak",
+     "uitleg": "Eski Hollandaca scrīvan, bugün schrijven."
+    },
+    {
+     "nl": "beschrijven",
+     "tr": "anlatmak, tarif etmek",
+     "uitleg": "be- + schrijven: bir şeyi yazıyla ya da sözle resmetmek."
+    }
+   ],
+   "opbouw": [
+    {
+     "deel": "be- + schrijven",
+     "uitleg": "schrijven = yazmak. be- fiili bir nesneye yöneltir (wonen → een huis bewonen). beschrijven: bir şeyi kelimelerle resmetmek."
+    },
+    {
+     "deel": "om- + schrijven",
+     "uitleg": "om = etrafında. Aklında tutmak için: omschrijven, adını bilmediğin bir şeyin etrafında dolaşıp kendi kelimelerinle anlatmak."
+    },
+    {
+     "deel": "ont- + werpen",
+     "uitleg": "werpen = atmak (wierp, geworpen; günlük dilde gooien). ont- ayrılmayan bir ön ek. Almancada aynı yapı: entwerfen."
+    },
+    {
+     "deel": "dē- + fīnīre",
+     "uitleg": "Latince dēfīnīre: dē (tamamen) + fīnīre (sınırlamak); fīnīre da fīnis'ten (sınır, son)."
+    }
+   ],
+   "geschiedenis": [
+    "Latince scrībere Germen dillerine ödünç geçti. Bir araştırmaya göre bu çok erken, MS 1. yüzyılda, Romalılarla ve özellikle Roma ordusuyla temas sırasında oldu. Almanca schreiben ve Danca skrive aynı ödünç kelimenin kardeşleri.",
+    "Latincede de aynı yapı vardı: dēscrībere (dē + scrībere) “yazıya geçirmek, kopyalamak; taslağını çizmek”. İngilizce describe buradan geliyor.",
+    "ontwerpen = ont- + werpen (atmak). “Atmak”tan “tasarlamak”a nasıl gelindiği kesin bilinmiyor; eski Weiland sözlüğü bunu bir soru olarak soruyor ve birkaç tahmin sıralıyor.",
+    "İngilizce project da bir “atma” kelimesi: Latince prōicere “ileri atmak”. Etymonline'a göre fikir, bir şeyi zihinde ileriye fırlatmak. Akraba değiller ama aynı resmi kullanıyorlar.",
+    "definiëren, Latince dēfīnīre'den geliyor: “sınırlamak, belirlemek, açıklamak”. fīnis önce “sınır”, sonra “son” demek; İngilizce finish, final ve infinity aynı aileden."
+   ],
+   "betekenissen": [
+    {
+     "titel": "beschrijven = anlatmak, tarif etmek",
+     "tekst": "Bir şeyin ya da birinin nasıl olduğunu kelimelerle gösterirsin. Okuma sınavında çok sık: “In de tekst wordt beschreven …”.",
+     "voorbeelden": [
+      {
+       "nl": "Kun je de man beschrijven?",
+       "tr": "Adamı tarif edebilir misin?"
+      },
+      {
+       "nl": "Beschrijf je ideale huis.",
+       "tr": "Hayalindeki evi anlat."
+      },
+      {
+       "nl": "In de tekst wordt beschreven hoe je je aanmeldt.",
+       "tr": "Metinde nasıl kaydolunacağı anlatılıyor."
+      }
+     ]
+    },
+    {
+     "titel": "omschrijven = kendi kelimelerinle anlatmak",
+     "tekst": "Tam kelimeyi bilmediğinde ya da bir şeyi kısaca, başka kelimelerle anlatırken. Günlük konuşmada definiëren'den çok daha sık.",
+     "voorbeelden": [
+      {
+       "nl": "Ik weet het woord niet meer, maar ik kan het omschrijven.",
+       "tr": "Kelimeyi hatırlamıyorum ama tarif edebilirim."
+      },
+      {
+       "nl": "Omschrijf in je eigen woorden wat er gebeurt.",
+       "tr": "Ne olduğunu kendi kelimelerinle anlat."
+      }
+     ]
+    },
+    {
+     "titel": "ontwerpen = tasarlamak",
+     "tekst": "Henüz yapılmamış bir şeyin planını ya da çizimini yaparsın: bir ev, bir poster, bir elbise, bir oyun alanı.",
+     "voorbeelden": [
+      {
+       "nl": "Wie heeft dit gebouw ontworpen?",
+       "tr": "Bu binayı kim tasarladı?"
+      },
+      {
+       "nl": "De kinderen ontwerpen een poster voor de klas.",
+       "tr": "Çocuklar sınıf için bir afiş tasarlıyor."
+      },
+      {
+       "nl": "Ze ontwerpt haar eigen kleding.",
+       "tr": "Kendi kıyafetlerini tasarlıyor."
+      }
+     ]
+    },
+    {
+     "titel": "definiëren = tanımlamak",
+     "tekst": "Bir kelimenin ya da kavramın ne demek olduğunu kesin, sözlük gibi söylersin. Daha resmî bir kelime; isim hali de definitie.",
+     "voorbeelden": [
+      {
+       "nl": "Hoe zou jij 'thuis' definiëren?",
+       "tr": "Sen “ev”i nasıl tanımlardın?"
+      },
+      {
+       "nl": "Wat is de definitie van dit woord?",
+       "tr": "Bu kelimenin tanımı ne?"
+      },
+      {
+       "nl": "In de regels is precies gedefinieerd wie mag meedoen.",
+       "tr": "Kimin katılabileceği kurallarda tam olarak tanımlanmış."
+      }
+     ]
+    }
+   ],
+   "anders": {
+    "titel": "Dikkat: İngilizce define her zaman definiëren değil",
+    "tekst": "İngilizcede “define the rules” ya da “the date is not defined yet” denir. Hollandacada bu “belirlemek” anlamı için çoğu zaman bepalen ya da vaststellen kullanılır. definiëren'i sözlük gibi kesin bir tanım için sakla; bir şeyi günlük konuşmada anlatırken omschrijven ya da uitleggen daha doğal.",
+    "voorbeelden": [
+     {
+      "nl": "Wie bepaalt de regels?",
+      "tr": "Kuralları kim belirliyor?"
+     },
+     {
+      "nl": "De datum is nog niet vastgesteld.",
+      "tr": "Tarih henüz belirlenmedi."
+     },
+     {
+      "nl": "Kun je dat nog een keer uitleggen?",
+      "tr": "Bunu bir kez daha açıklayabilir misin?"
+     }
+    ]
+   },
+   "verwant": [
+    {
+     "taal": "İngilizce",
+     "woord": "describe, script, scribble",
+     "uitleg": "Latince scribere ailesi: anlatmak; metin; karalamak"
+    },
+    {
+     "taal": "Almanca",
+     "woord": "beschreiben, entwerfen, der Entwurf",
+     "uitleg": "beschrijven, ontwerpen, het ontwerp: aynı yapı"
+    },
+    {
+     "taal": "İngilizce",
+     "woord": "project",
+     "uitleg": "Latince prōicere “ileri atmak”: akraba değil, aynı resim"
+    },
+    {
+     "taal": "Fransızca",
+     "woord": "définir",
+     "uitleg": "tanımlamak; Latince dēfīnīre'den"
+    },
+    {
+     "taal": "Hollandaca",
+     "woord": "het project, de definitie, de finale",
+     "uitleg": "Latince kardeşler Hollandacada da yaşıyor"
+    }
+   ],
+   "familie": [
+    {
+     "nl": "de beschrijving",
+     "tr": "tarif, açıklama"
+    },
+    {
+     "nl": "de omschrijving",
+     "tr": "tarif; banka havalesinde açıklama kutusu"
+    },
+    {
+     "nl": "het ontwerp",
+     "tr": "tasarım, taslak"
+    },
+    {
+     "nl": "de ontwerper",
+     "tr": "tasarımcı"
+    },
+    {
+     "nl": "de definitie",
+     "tr": "tanım"
+    },
+    {
+     "nl": "schrijven / de schrijver",
+     "tr": "yazmak / yazar"
+    },
+    {
+     "nl": "werpen",
+     "tr": "atmak (günlük dilde gooien)"
+    },
+    {
+     "nl": "het project",
+     "tr": "proje"
+    }
+   ],
+   "dialoog": [
+    {
+     "nl": "A: Ik ben mijn sjaal kwijt.",
+     "tr": "A: Atkımı kaybettim."
+    },
+    {
+     "nl": "B: Kun je hem beschrijven?",
+     "tr": "B: Tarif edebilir misin?"
+    },
+    {
+     "nl": "A: Hij is blauw, met kleine witte sterren. Mijn zus heeft hem zelf ontworpen.",
+     "tr": "A: Mavi, küçük beyaz yıldızlı. Kız kardeşim kendisi tasarladı."
+    },
+    {
+     "nl": "B: Eens kijken of hij bij de gevonden voorwerpen ligt.",
+     "tr": "B: Bakalım kayıp eşyalarda mı."
+    },
+    {
+     "nl": "A: En als hij er niet is?",
+     "tr": "A: Ya orada değilse?"
+    },
+    {
+     "nl": "B: Dan vul je dit formulier in en omschrijf je hem opnieuw, in je eigen woorden.",
+     "tr": "B: O zaman bu formu doldurursun ve onu bir daha, kendi kelimelerinle tarif edersin."
+    }
+   ],
+   "voorbeelden": [
+    {
+     "nl": "Kun je beschrijven hoe de tas eruitziet?",
+     "tr": "Çantanın neye benzediğini tarif edebilir misin?"
+    },
+    {
+     "nl": "Ik weet het woord niet meer, maar ik kan het omschrijven.",
+     "tr": "Kelimeyi hatırlamıyorum ama tarif edebilirim."
+    },
+    {
+     "nl": "Wie heeft dit huis ontworpen?",
+     "tr": "Bu evi kim tasarladı?"
+    },
+    {
+     "nl": "Hoe zou jij 'thuis' definiëren?",
+     "tr": "Sen “ev”i nasıl tanımlardın?"
+    },
+    {
+     "nl": "Zet je factuurnummer bij de omschrijving.",
+     "tr": "Açıklama kısmına fatura numaranı yaz."
+    }
+   ],
+   "gramer": {
+    "titel": "be-, ont-, om-: geçmişte ge- yok",
+    "tekst": "Ayrılmayan bir ön ekle (be-, ont-, ver-, her-, ge-, er-) başlayan fiiller voltooid deelwoord'da ge- almaz. omschrijven'de de om- ayrılmaz: omschreven. Ön eki olmayan definiëren ise ge- alır: gedefinieerd. ontworpen üç şekilde kullanılır: hebben ile (Ik heb het ontworpen), edilgen yapıda zijn/worden ile (Het huis is ontworpen door …) ve sıfat olarak (een goed ontworpen keuken). Okuma sınavında en sık edilgen kalıp: “In de tekst wordt beschreven …”.",
+    "voorbeelden": [
+     {
+      "nl": "schrijven → geschreven / beschrijven → beschreven",
+      "tr": "yazmak → ge- var / anlatmak → ge- yok"
+     },
+     {
+      "nl": "werpen → geworpen / ontwerpen → ontworpen",
+      "tr": "atmak → ge- var / tasarlamak → ge- yok"
+     },
+     {
+      "nl": "definiëren → gedefinieerd",
+      "tr": "ön ek yok, ge- var"
+     },
+     {
+      "nl": "Dit huis is ontworpen door een bekende architect.",
+      "tr": "Bu ev ünlü bir mimar tarafından tasarlandı."
+     },
+     {
+      "nl": "In alinea 2 wordt beschreven waarom de prijs stijgt.",
+      "tr": "2. paragrafta fiyatın neden arttığı anlatılıyor."
+     }
+    ]
+   },
+   "weetje": "Hollanda'da banka havalesi yaparken “Omschrijving” diye bir kutu görürsün: ödemenin açıklaması. Kira için “huur december”, bir fatura için fatura numarası yazarsın. Yani omschrijven her ay karşına çıkıyor, sadece kitaplarda değil.",
+   "vragen": [
+    {
+     "id": "ws-bo1",
+     "type": "mc",
+     "vraag": "“beschrijven” geçmiş zamanda hangisi doğru?",
+     "opties": [
+      "Ik heb het gebeschreven.",
+      "Ik heb het beschreven."
+     ],
+     "juist": 1,
+     "uitleg": "be- ayrılmayan bir ön ek: ge- gelmez."
+    },
+    {
+     "id": "ws-bo2",
+     "type": "mc",
+     "vraag": "ontwerpen'in içindeki werpen ne demek?",
+     "opties": [
+      "atmak",
+      "yazmak",
+      "çizmek"
+     ],
+     "juist": 0,
+     "uitleg": "werpen = atmak. İngilizce project da “ileri atmak”tan geliyor."
+    },
+    {
+     "id": "ws-bo3",
+     "type": "mc",
+     "vraag": "Bir kelimeyi unuttun ve onu başka kelimelerle anlatıyorsun. Hangi fiil?",
+     "opties": [
+      "definiëren",
+      "omschrijven",
+      "ontwerpen"
+     ],
+     "juist": 1,
+     "uitleg": "omschrijven: kendi kelimelerinle tarif etmek. Ik kan het omschrijven."
+    },
+    {
+     "id": "ws-bo4",
+     "type": "mc",
+     "vraag": "“The date is not defined yet.” Hollandacada en doğal hali?",
+     "opties": [
+      "De datum is nog niet gedefinieerd.",
+      "De datum is nog niet vastgesteld."
+     ],
+     "juist": 1,
+     "uitleg": "“Belirlemek” anlamında vaststellen ya da bepalen; definiëren kesin bir tanım için."
+    },
+    {
+     "id": "ws-bo5",
+     "type": "type",
+     "tr": "Bu evi kim tasarladı?",
+     "antwoorden": [
+      "Wie heeft dit huis ontworpen?",
+      "Wie heeft het huis ontworpen?"
+     ],
+     "uitleg": "ontwerpen → ontworpen, ge- yok; hebben ile."
+    }
+   ],
+   "bronnen": [
+    "Etymonline: describe, define, project",
+    "Wiktionary: ontwerpen, ontwerp, werpen, schriven",
+    "Tarsi (2019), Lat. scrībere in Germanic, NOWELE 72:1",
+    "DBNL, Weiland: Ontwerpen",
+    "Merriam-Webster: define"
+   ]
+  },
+  {
+   "id": "gerei",
+   "datum": "2026-12-15",
    "woord": "gerei",
    "woorden": [
     "k002"
@@ -459,7 +813,7 @@
   },
   {
    "id": "goedkoop",
-   "datum": "2026-12-15",
+   "datum": "2026-12-22",
    "woord": "goedkoop",
    "woorden": [
     "b221"
@@ -683,7 +1037,7 @@
   },
   {
    "id": "winkel",
-   "datum": "2026-12-22",
+   "datum": "2026-12-29",
    "woord": "winkel",
    "woorden": [
     "b215"
@@ -908,7 +1262,7 @@
   },
   {
    "id": "vrij",
-   "datum": "2026-12-29",
+   "datum": "2027-01-05",
    "woord": "vrij",
    "woorden": [
     "k003"
@@ -1134,7 +1488,7 @@
   },
   {
    "id": "tellen",
-   "datum": "2027-01-05",
+   "datum": "2027-01-12",
    "woord": "tellen / vertellen",
    "woorden": [
     "k004",
@@ -1358,7 +1712,7 @@
   },
   {
    "id": "zaak",
-   "datum": "2027-01-12",
+   "datum": "2027-01-19",
    "woord": "zaak",
    "woorden": [
     "k006"
@@ -3667,7 +4021,7 @@
   },
   {
    "id": "zetten",
-   "datum": "2027-01-19",
+   "datum": "2027-01-26",
    "woord": "zetten",
    "woorden": [
     "k007"
@@ -3936,7 +4290,7 @@
   },
   {
    "id": "vreemd",
-   "datum": "2027-01-26",
+   "datum": "2027-02-02",
    "woord": "vreemd / buitenlander",
    "woorden": [
     "n-ober-w11",
@@ -5831,7 +6185,7 @@
   },
   {
    "id": "gezin",
-   "datum": "2027-02-02",
+   "datum": "2027-02-09",
    "woord": "gezin / familie",
    "woorden": [
     "k009",
@@ -6057,7 +6411,7 @@
   },
   {
    "id": "serveren-dienen",
-   "datum": "2027-02-09",
+   "datum": "2027-02-16",
    "woord": "serveren / dienen",
    "woorden": [
     "k011",
