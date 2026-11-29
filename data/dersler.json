@@ -3937,6 +3937,650 @@
    }
   },
   {
+   "id": "te-yapilari",
+   "soort": "gramer",
+   "serie": "Gramer",
+   "titel": "“te” ile kurulan yapılar: moeilijk te vinden, zonder … te, om … te",
+   "intro": "Bir bilgi yarışmasında bir yarışmacı “Goed personeel is moeilijk te vinden” diyerek güldürdü. Bu derste “te + mastar” ile kurulan, günlük konuşmada ve okuma metinlerinde çok geçen yapıları bir arada görüyorsun. Hepsinde mastar sonda, hemen önünde te. “İki fiilli cümleler” dersinin devamı gibi düşün.",
+   "delen": [
+    {
+     "titel": "1. zijn + sıfat + te + mastar: “bulması zor”",
+     "uitleg": "Bir işin zor ya da kolay olduğunu söylerken. Cümlenin öznesi, o işin yapıldığı şey: iyi personeli bulmak zor → Goed personeel is moeilijk te vinden.",
+     "regels": [
+      "moeilijk / makkelijk / lastig / goed / slecht + te + mastar",
+      "Ayrılabilen fiilde te araya girer: invullen → in te vullen"
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Goed personeel is moeilijk te vinden.",
+       "tr": "İyi personel bulmak zor."
+      },
+      {
+       "nl": "Deze informatie is makkelijk te vinden.",
+       "tr": "Bu bilgiyi bulmak kolay."
+      },
+      {
+       "nl": "Zijn handschrift is slecht te lezen.",
+       "tr": "El yazısını okumak zor."
+      },
+      {
+       "nl": "Dit formulier is lastig in te vullen.",
+       "tr": "Bu formu doldurmak zahmetli."
+      },
+      {
+       "nl": "Het station is goed te bereiken met de bus; desnoods neem je een taxi.",
+       "tr": "İstasyona otobüsle kolayca gidilir; gerekirse taksiye binersin."
+      }
+     ]
+    },
+    {
+     "titel": "2. Kısa kalıplar: niet te doen, te hopen, valt te …",
+     "uitleg": "Günlük konuşmanın sevdiği hazır kalıplar. Tek tek ezberlemek en kolayı.",
+     "regels": [
+      "Dat is niet te doen = bu yapılacak gibi değil / dayanılmaz",
+      "Het is te hopen dat … = umarız ki …",
+      "Er valt … te + mastar: … -ecek bir şey var / yok"
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Die hitte is niet te doen!",
+       "tr": "Bu sıcak dayanılır gibi değil!"
+      },
+      {
+       "nl": "Het is niet te geloven.",
+       "tr": "İnanılmaz."
+      },
+      {
+       "nl": "Het is te hopen dat het morgen droog blijft.",
+       "tr": "Umarız yarın yağmur yağmaz."
+      },
+      {
+       "nl": "Er valt hier niets te zien.",
+       "tr": "Burada görülecek bir şey yok."
+      },
+      {
+       "nl": "Er valt iets te vieren!",
+       "tr": "Kutlanacak bir şey var!"
+      },
+      {
+       "nl": "Of het lukt? Dat valt nog te bezien.",
+       "tr": "Olacak mı? O henüz belli değil."
+      },
+      {
+       "nl": "In het museum is een oude kaart te zien.",
+       "tr": "Müzede eski bir harita görülebilir."
+      }
+     ]
+    },
+    {
+     "titel": "3. om … te: “-mek için”",
+     "uitleg": "Amaç söylerken. “Het is + sıfat + om … te” kalıbında ise om … te sadece “-mek” demek.",
+     "regels": [
+      "om + (nesne, zaman, yer) + te + mastar",
+      "Het is belangrijk / leuk / moeilijk om … te …"
+     ],
+     "fout": [
+      {
+       "fout": "Ik ga naar de winkel voor brood te kopen.",
+       "goed": "Ik ga naar de winkel om brood te kopen.",
+       "tr": "Ekmek almak için markete gidiyorum."
+      }
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Ik ga naar de winkel om brood te kopen.",
+       "tr": "Ekmek almak için markete gidiyorum."
+      },
+      {
+       "nl": "Ik bel om een afspraak te maken.",
+       "tr": "Randevu almak için arıyorum."
+      },
+      {
+       "nl": "Het is belangrijk om op tijd te komen.",
+       "tr": "Zamanında gelmek önemli."
+      }
+     ]
+    },
+    {
+     "titel": "4. zonder … te: “-meden”",
+     "uitleg": "Bir şeyi yapmadan başka bir şey yapmak. Videodaki soru tam bu yapıyla kurulmuştu.",
+     "regels": [
+      "zonder + (nesne) + te + mastar: zonder iets te zeggen"
+     ],
+     "fout": [
+      {
+       "fout": "Ze ging weg zonder zeggen iets.",
+       "goed": "Ze ging weg zonder iets te zeggen.",
+       "tr": "Bir şey söylemeden gitti."
+      }
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Gaan jullie soms op vakantie zonder de baas op de hoogte te brengen?",
+       "tr": "Bazen patrona haber vermeden tatile gidiyor musunuz?"
+      },
+      {
+       "nl": "Ze ging weg zonder iets te zeggen.",
+       "tr": "Bir şey söylemeden gitti."
+      },
+      {
+       "nl": "Je slaagt niet zonder te oefenen.",
+       "tr": "Pratik yapmadan geçemezsin."
+      }
+     ]
+    },
+    {
+     "titel": "5. in plaats van … te: “-mek yerine”",
+     "uitleg": "Birini değil diğerini seçtiğini söylerken.",
+     "regels": [
+      "in plaats van + (nesne) + te + mastar; yazıda kısaltması ipv"
+     ],
+     "voorbeelden": [
+      {
+       "nl": "In plaats van te klagen, kun je beter iets doen.",
+       "tr": "Şikâyet etmek yerine bir şey yapsan daha iyi."
+      },
+      {
+       "nl": "Ik ga fietsen in plaats van de auto te nemen.",
+       "tr": "Arabaya binmek yerine bisiklete biniyorum."
+      }
+     ]
+    },
+    {
+     "titel": "6. door … te: “-arak”",
+     "uitleg": "Bir şeyi nasıl yaptığını, yöntemini söylerken.",
+     "regels": [
+      "door + (nesne) + te + mastar: door elke dag te lezen"
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Door elke dag te lezen, leer je snel.",
+       "tr": "Her gün okuyarak hızlı öğrenirsin."
+      },
+      {
+       "nl": "Je kunt je aanmelden door dit formulier in te vullen.",
+       "tr": "Bu formu doldurarak kaydolabilirsin."
+      },
+      {
+       "nl": "Toen ik de tekst opnieuw las, begreep ik het.",
+       "tr": "Metni yeniden okuduğumda anladım. (karşılaştır: door de tekst opnieuw te lezen = metni yeniden okuyarak)"
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    {
+     "id": "te01",
+     "type": "mc",
+     "vraag": "“Dit adres is moeilijk te vinden.” ne demek?",
+     "opties": [
+      "Bu adresi bulmak zor.",
+      "Bu adresi bulmalısın.",
+      "Bu adres zor bir yerde değil."
+     ],
+     "juist": 0,
+     "uitleg": "zijn + moeilijk + te + mastar = -mesi zor."
+    },
+    {
+     "id": "te02",
+     "type": "mc",
+     "vraag": "“Bu formu doldurmak zor.” Hangisi doğru?",
+     "opties": [
+      "Dit formulier is moeilijk te invullen.",
+      "Dit formulier is moeilijk in te vullen."
+     ],
+     "juist": 1,
+     "uitleg": "Ayrılabilen fiilde te araya girer: in te vullen."
+    },
+    {
+     "id": "te03",
+     "type": "mc",
+     "vraag": "“Die hitte is niet te doen!” ne demek?",
+     "opties": [
+      "Sıcakta bir şey yapma!",
+      "Bu sıcak dayanılır gibi değil!",
+      "Sıcak için yapılacak bir şey yok."
+     ],
+     "juist": 1,
+     "uitleg": "niet te doen = çok zor, dayanılmaz."
+    },
+    {
+     "id": "te04",
+     "type": "mc",
+     "vraag": "“Dat valt nog te bezien.” ne demek?",
+     "opties": [
+      "O henüz belli değil.",
+      "Onu görmek lazım.",
+      "Ona bakılmaz."
+     ],
+     "juist": 0,
+     "uitleg": "Sonucu henüz bilinmeyen bir şey için."
+    },
+    {
+     "id": "te05",
+     "type": "mc",
+     "vraag": "“Ekmek almak için markete gidiyorum.”",
+     "opties": [
+      "Ik ga naar de winkel voor brood te kopen.",
+      "Ik ga naar de winkel om brood te kopen.",
+      "Ik ga naar de winkel om te brood kopen."
+     ],
+     "juist": 1,
+     "uitleg": "Amaç: om … te, mastar sonda."
+    },
+    {
+     "id": "te06",
+     "type": "mc",
+     "vraag": "“zonder iets te zeggen” ne demek?",
+     "opties": [
+      "bir şey söyleyerek",
+      "bir şey söylemeden",
+      "bir şey söylemek için"
+     ],
+     "juist": 1,
+     "uitleg": "zonder … te = -meden."
+    },
+    {
+     "id": "te07",
+     "type": "mc",
+     "vraag": "“Door elke dag te lezen, leer je snel.” Burada door … te ne demek?",
+     "opties": [
+      "-arak",
+      "-meden",
+      "-mek yerine"
+     ],
+     "juist": 0,
+     "uitleg": "door … te = yöntem: -arak."
+    },
+    {
+     "id": "te08",
+     "type": "mc",
+     "vraag": "“Şikâyet etmek yerine bir şey yap.”",
+     "opties": [
+      "In plaats van te klagen, doe iets.",
+      "Zonder te klagen, doe iets.",
+      "Om te klagen, doe iets."
+     ],
+     "juist": 0,
+     "uitleg": "in plaats van … te = -mek yerine."
+    },
+    {
+     "id": "te09",
+     "type": "order",
+     "tr": "İyi personel bulmak zor.",
+     "woorden": [
+      "Goed",
+      "personeel",
+      "is",
+      "moeilijk",
+      "te",
+      "vinden"
+     ],
+     "einde": ".",
+     "uitleg": "zijn + sıfat + te + mastar."
+    },
+    {
+     "id": "te10",
+     "type": "order",
+     "tr": "Patronuna haber vermeden tatile gitti.",
+     "woorden": [
+      "Hij",
+      "ging",
+      "op",
+      "vakantie",
+      "zonder",
+      "zijn",
+      "baas",
+      "op",
+      "de",
+      "hoogte",
+      "te",
+      "brengen"
+     ],
+     "einde": ".",
+     "uitleg": "zonder … te + mastar en sonda."
+    },
+    {
+     "id": "te11",
+     "type": "order",
+     "tr": "Zamanında gelmek önemli.",
+     "woorden": [
+      "Het",
+      "is",
+      "belangrijk",
+      "om",
+      "op",
+      "tijd",
+      "te",
+      "komen"
+     ],
+     "einde": ".",
+     "uitleg": "Het is + sıfat + om … te."
+    },
+    {
+     "id": "te12",
+     "type": "order",
+     "tr": "Formu doldurarak kaydolabilirsin.",
+     "woorden": [
+      "Je",
+      "kunt",
+      "je",
+      "aanmelden",
+      "door",
+      "het",
+      "formulier",
+      "in",
+      "te",
+      "vullen"
+     ],
+     "einde": ".",
+     "uitleg": "door … te; ayrılabilen fiil: in te vullen."
+    },
+    {
+     "id": "te13",
+     "type": "type",
+     "tr": "Bu bilgiyi bulmak kolay.",
+     "antwoorden": [
+      "Deze informatie is makkelijk te vinden",
+      "Die informatie is makkelijk te vinden",
+      "Deze informatie is gemakkelijk te vinden"
+     ],
+     "uitleg": "makkelijk te vinden."
+    },
+    {
+     "id": "te14",
+     "type": "type",
+     "tr": "İnanılmaz!",
+     "antwoorden": [
+      "Het is niet te geloven",
+      "Niet te geloven"
+     ],
+     "uitleg": "Het is niet te geloven."
+    },
+    {
+     "id": "te15",
+     "type": "type",
+     "tr": "Bir şey söylemeden gitti.",
+     "antwoorden": [
+      "Hij ging weg zonder iets te zeggen",
+      "Ze ging weg zonder iets te zeggen",
+      "Zonder iets te zeggen ging hij weg",
+      "Zonder iets te zeggen ging ze weg"
+     ],
+     "uitleg": "zonder iets te zeggen."
+    },
+    {
+     "id": "te16",
+     "type": "type",
+     "tr": "Umarız yarın yağmur yağmaz.",
+     "antwoorden": [
+      "Het is te hopen dat het morgen droog blijft",
+      "Het is te hopen dat het morgen niet regent"
+     ],
+     "uitleg": "Het is te hopen dat …"
+    }
+   ]
+  },
+  {
+   "id": "toen-als-wanneer",
+   "soort": "gramer",
+   "serie": "Gramer",
+   "titel": "toen, als, wanneer: “-dığında” için üç kelime",
+   "intro": "Türkçede tek ek var (-dığında), Hollandacada üç kelime. Kural basit: geçmişte bir kez ya da bir dönem → toen; şimdi, gelecek ya da her seferinde → als (resmî dilde wanneer); soru → wanneer. Üçü de yan cümle açar, yani fiil sonda.",
+   "delen": [
+    {
+     "titel": "1. toen: geçmişte bir kez ya da bir dönem",
+     "uitleg": "Geçmişte tek bir olay ya da bitmiş bir dönem (çocukluk, bir işte çalıştığın yıllar).",
+     "regels": [
+      "toen + geçmiş zaman: Toen ik daar werkte, …",
+      "Cümlenin başında tek başına “toen” = o zaman, sonra: Toen ging hij naar huis."
+     ],
+     "fout": [
+      {
+       "fout": "Als ik klein was, speelde ik elke dag buiten.",
+       "goed": "Toen ik klein was, speelde ik elke dag buiten.",
+       "tr": "Çocukken her gün dışarıda oynardım."
+      }
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Toen ik klein was, speelde ik elke dag buiten.",
+       "tr": "Çocukken her gün dışarıda oynardım."
+      },
+      {
+       "nl": "Toen ik nog in een supermarkt werkte, verstopte ik me wel eens.",
+       "tr": "Süpermarkette çalıştığım zamanlar arada bir saklanırdım."
+      },
+      {
+       "nl": "Toen we aankwamen, was de winkel al dicht.",
+       "tr": "Vardığımızda dükkân çoktan kapanmıştı."
+      },
+      {
+       "nl": "Toen ik het hoorde, belde ik je meteen.",
+       "tr": "Duyunca seni hemen aradım."
+      }
+     ]
+    },
+    {
+     "titel": "2. als: şimdi, gelecek, her seferinde (ve “eğer”)",
+     "uitleg": "Şimdiki ya da gelecek bir an, tekrar eden bir durum. Aynı als “eğer” de demek; hangisi olduğu cümleden anlaşılır.",
+     "regels": [
+      "Geçmişte her seferinde olan şey için de als (ya da wanneer): Als ik ziek was, bleef ik thuis.",
+      "Tek bir geçmiş olay için als değil, toen."
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Als ik thuiskom, ga ik eerst koken.",
+       "tr": "Eve gelince önce yemek yapacağım."
+      },
+      {
+       "nl": "Als het regent, neem ik de bus.",
+       "tr": "Yağmur yağınca / yağarsa otobüse binerim."
+      },
+      {
+       "nl": "Bel me als je er bent.",
+       "tr": "Varınca beni ara."
+      },
+      {
+       "nl": "Als ik ziek was, bleef ik thuis.",
+       "tr": "Hasta olduğumda evde kalırdım. (her seferinde)"
+      }
+     ]
+    },
+    {
+     "titel": "3. wanneer: soru ve resmî “als”",
+     "uitleg": "Soru sorarken her zaman wanneer. Mektuplarda ve kurallarda als yerine de sık geçer; anlamı aynı.",
+     "regels": [
+      "Ne zaman? = Wanneer …? (als ile soru sorulmaz)",
+      "Wanneer u vragen heeft, … = Sorunuz olursa, …"
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Wanneer kom je?",
+       "tr": "Ne zaman geliyorsun?"
+      },
+      {
+       "nl": "Ik weet niet wanneer de trein vertrekt.",
+       "tr": "Trenin ne zaman kalktığını bilmiyorum."
+      },
+      {
+       "nl": "Wanneer u vragen heeft, kunt u ons bellen.",
+       "tr": "Sorunuz olursa bizi arayabilirsiniz."
+      }
+     ]
+    },
+    {
+     "titel": "4. Fiil nerede?",
+     "uitleg": "toen, als ve wanneer yan cümle açar: o cümlede fiil sonda. Yan cümle öndeyse virgülden sonra ana cümle fiille başlar.",
+     "regels": [
+      "Toen ik het nieuws las, schrok ik. (schrok ik, ik schrok değil)",
+      "Ayrıntılar: “Fiil nerede durur?” dersi"
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Toen ik het nieuws las, schrok ik.",
+       "tr": "Haberi okuyunca korktum."
+      },
+      {
+       "nl": "Als je klaar bent, mag je naar huis.",
+       "tr": "Bitirince eve gidebilirsin."
+      },
+      {
+       "nl": "Ik ga naar huis als ik klaar ben.",
+       "tr": "Bitirince eve gidiyorum."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    {
+     "id": "ta01",
+     "type": "mc",
+     "vraag": "“Çocukken her gün dışarıda oynardım.”",
+     "opties": [
+      "Als ik klein was, speelde ik elke dag buiten.",
+      "Toen ik klein was, speelde ik elke dag buiten.",
+      "Wanneer ik klein was, speel ik elke dag buiten."
+     ],
+     "juist": 1,
+     "uitleg": "Geçmişte bitmiş bir dönem: toen."
+    },
+    {
+     "id": "ta02",
+     "type": "mc",
+     "vraag": "“Eve gelince önce yemek yapacağım.”",
+     "opties": [
+      "Toen ik thuiskom, ga ik eerst koken.",
+      "Als ik thuiskom, ga ik eerst koken."
+     ],
+     "juist": 1,
+     "uitleg": "Gelecek: als. toen sadece geçmiş için."
+    },
+    {
+     "id": "ta03",
+     "type": "mc",
+     "vraag": "“Ne zaman geliyorsun?”",
+     "opties": [
+      "Als kom je?",
+      "Wanneer kom je?",
+      "Toen kom je?"
+     ],
+     "juist": 1,
+     "uitleg": "Soru: wanneer."
+    },
+    {
+     "id": "ta04",
+     "type": "mc",
+     "vraag": "“Als het regent, neem ik de bus.” Burada als?",
+     "opties": [
+      "yağmur yağınca / yağarsa",
+      "yağmur yağdı diye",
+      "yağmur yağmadan"
+     ],
+     "juist": 0,
+     "uitleg": "Tekrar eden durum ya da koşul."
+    },
+    {
+     "id": "ta05",
+     "type": "mc",
+     "vraag": "“Hasta olduğumda evde kalırdım.” (her seferinde)",
+     "opties": [
+      "Als ik ziek was, bleef ik thuis.",
+      "Toen ik ziek ben, blijf ik thuis."
+     ],
+     "juist": 0,
+     "uitleg": "Geçmişte her seferinde: als. Tek bir sefer olsaydı: Toen ik vorige week ziek was, bleef ik thuis."
+    },
+    {
+     "id": "ta06",
+     "type": "mc",
+     "vraag": "Hangisi doğru kelime sırası?",
+     "opties": [
+      "Toen ik thuiskwam, iedereen sliep.",
+      "Toen ik thuiskwam, sliep iedereen."
+     ],
+     "juist": 1,
+     "uitleg": "Yan cümleden sonra ana cümle fiille başlar."
+    },
+    {
+     "id": "ta07",
+     "type": "mc",
+     "vraag": "Mektupta: “Wanneer u vragen heeft, …” Burada wanneer?",
+     "opties": [
+      "ne zaman? (soru)",
+      "… olursa / olduğunda (als ile aynı)"
+     ],
+     "juist": 1,
+     "uitleg": "Resmî dilde als yerine wanneer."
+    },
+    {
+     "id": "ta08",
+     "type": "order",
+     "tr": "Haberi duyunca seni hemen aradım.",
+     "woorden": [
+      "Toen",
+      "ik",
+      "het",
+      "hoorde",
+      "belde",
+      "ik",
+      "je",
+      "meteen"
+     ],
+     "einde": ".",
+     "uitleg": "toen-cümlesi önde, sonra fiil: belde ik."
+    },
+    {
+     "id": "ta09",
+     "type": "order",
+     "tr": "Varınca beni ara.",
+     "woorden": [
+      "Bel",
+      "me",
+      "als",
+      "je",
+      "er",
+      "bent"
+     ],
+     "einde": ".",
+     "uitleg": "als-cümlesinde fiil sonda: er bent."
+    },
+    {
+     "id": "ta10",
+     "type": "type",
+     "tr": "Vardığımızda dükkân çoktan kapanmıştı.",
+     "antwoorden": [
+      "Toen we aankwamen was de winkel al dicht",
+      "Toen wij aankwamen was de winkel al dicht",
+      "Toen we aankwamen was de winkel al gesloten"
+     ],
+     "uitleg": "Tek bir geçmiş olay: toen; sonra fiil: was de winkel."
+    },
+    {
+     "id": "ta11",
+     "type": "type",
+     "tr": "Ne zaman geliyorsun?",
+     "antwoorden": [
+      "Wanneer kom je",
+      "Wanneer kom jij"
+     ],
+     "uitleg": "Soru: wanneer."
+    },
+    {
+     "id": "ta12",
+     "type": "type",
+     "tr": "Bitirince eve gidebilirsin.",
+     "antwoorden": [
+      "Als je klaar bent mag je naar huis",
+      "Als je klaar bent kun je naar huis",
+      "Als je klaar bent mag je naar huis gaan",
+      "Als je klaar bent kun je naar huis gaan"
+     ],
+     "uitleg": "als + fiil sonda; sonra ana cümle fiille başlar."
+    }
+   ]
+  },
+  {
    "id": "randevu",
    "soort": "konusma",
    "titel": "Randevu ayarlamak ve ertelemek",
@@ -4390,6 +5034,51 @@
        "tr": "Onu bu konuda zaten bilgilendirmiştim ama bir kez daha onunla konuşacağım."
       }
      ]
+    },
+    {
+     "titel": "6. Bildirmek, iletmek, geri dönmek",
+     "uitleg": "Haber vermenin işte her gün kullanılan diğer yolları. Çoğu ayrılabilen fiil: çekimli fiil ikinci sırada, ön ek cümlenin sonunda (Ik geef het door).",
+     "regels": [
+      "laten weten = haber vermek (en sık, her yerde): Laat het me weten.",
+      "doorgeven = (bir bilgiyi) iletmek: Ik geef het door aan …",
+      "zich ziekmelden / zich afmelden = hastalık bildirmek / katılamayacağını bildirmek",
+      "terugkoppelen = geri dönüş yapmak, sonucu bildirmek · de terugkoppeling = geri bildirim",
+      "iemand bijpraten = birine son durumu anlatmak · afstemmen met = biriyle netleştirmek"
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Laat het me even weten als je klaar bent.",
+       "tr": "Bitirince bana bir haber ver."
+      },
+      {
+       "nl": "Ik geef het door aan mijn collega.",
+       "tr": "İş arkadaşıma iletirim."
+      },
+      {
+       "nl": "Ik meld me vandaag ziek.",
+       "tr": "Bugün hastalık bildiriyorum (işe gelemiyorum)."
+      },
+      {
+       "nl": "Ik moet me helaas afmelden voor de training.",
+       "tr": "Maalesef eğitime katılamayacağımı bildirmem gerekiyor."
+      },
+      {
+       "nl": "Ik koppel het morgen terug.",
+       "tr": "Yarın sana geri dönüş yaparım."
+      },
+      {
+       "nl": "Bedankt voor je terugkoppeling.",
+       "tr": "Geri bildirimin için teşekkürler."
+      },
+      {
+       "nl": "Kun je me even bijpraten over het project?",
+       "tr": "Projede son durumu bana kısaca anlatır mısın?"
+      },
+      {
+       "nl": "Ik stem het eerst af met de klant.",
+       "tr": "Önce müşteriyle netleştiriyorum."
+      }
+     ]
     }
    ],
    "vragen": [
@@ -4611,19 +5300,7 @@
      ],
      "einde": ".",
      "ook": [
-      [
-       "Ik",
-       "heb",
-       "het",
-       "team",
-       "van",
-       "de",
-       "wijziging",
-       "op",
-       "de",
-       "hoogte",
-       "gebracht"
-      ]
+      "Ik heb het team van de wijziging op de hoogte gebracht"
      ],
      "uitleg": "heb … gebracht: ortaç sonda; “van de wijziging” sondan önce de gelebilir."
     },
@@ -4637,6 +5314,57 @@
       "Ik heb mijn baas nog niet op de hoogte gebracht"
      ],
      "uitleg": "nog niet = henüz değil; brengen → gebracht."
+    },
+    {
+     "id": "t19",
+     "type": "mc",
+     "vraag": "Hastasın, bugün işe gidemeyeceksin. Ne dersin?",
+     "opties": [
+      "Ik meld me ziek.",
+      "Ik koppel ziek terug.",
+      "Ik geef ziek door."
+     ],
+     "juist": 0,
+     "uitleg": "zich ziekmelden: Ik meld me ziek, ik heb me ziekgemeld."
+    },
+    {
+     "id": "t20",
+     "type": "mc",
+     "vraag": "“Ik koppel het morgen terug.” ne demek?",
+     "opties": [
+      "Yarın geri getiririm.",
+      "Yarın sana geri dönüş yaparım.",
+      "Yarın iptal ederim."
+     ],
+     "juist": 1,
+     "uitleg": "terugkoppelen = sonucu bildirmek, geri dönmek."
+    },
+    {
+     "id": "t21",
+     "type": "order",
+     "tr": "İşin bitince bana söyle.",
+     "woorden": [
+      "Laat",
+      "het",
+      "me",
+      "weten",
+      "als",
+      "je",
+      "klaar",
+      "bent"
+     ],
+     "einde": ".",
+     "uitleg": "laten weten; als-cümlesinde fiil sonda: klaar bent."
+    },
+    {
+     "id": "t22",
+     "type": "type",
+     "tr": "Önce ekiple netleştiriyorum.",
+     "antwoorden": [
+      "Ik stem het eerst af met het team",
+      "Ik stem eerst af met het team"
+     ],
+     "uitleg": "afstemmen met: stem … af."
     }
    ]
   },
@@ -4932,6 +5660,274 @@
       "Ruim de ballen op"
      ],
      "uitleg": "opruimen ayrılabilir: ruim … op."
+    }
+   ]
+  },
+  {
+   "id": "espri",
+   "soort": "konusma",
+   "serie": "Günlük konuşma",
+   "titel": "Espri ve kelime oyunları (woordspeling)",
+   "intro": "Belçika'daki bilgi yarışması De Slimste Mens ter Wereld'de bir yarışmacı “Goed personeel is moeilijk te vinden” diyerek güldürdü: iş yerinde saklandığı için onu gerçekten bulmak zor. Hollandaca mizahın çoğu böyle: bir kalıbı ya da kelimeyi iki anlamda kullanmak. Bu derste esprileri nasıl yakalayacağını ve mizahla ilgili günlük cümleleri görüyorsun.",
+   "delen": [
+    {
+     "titel": "1. Videodaki espri",
+     "uitleg": "Sunucu, patrona haber vermeden tatile gidip gitmediklerini soruyor. Yarışmacı eski işinde saklandığını anlatıyor ve nedenini bir klişeyle açıklıyor.",
+     "regels": [
+      "Normal anlam: iyi çalışan bulmak zor (işverenlerin sık söylediği bir cümle).",
+      "Espri: o saklandığı için “iyi personeli” gerçekten bulmak zor.",
+      "Colruyt, Belçika'da bir süpermarket zinciri."
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Gaan jullie soms op vakantie zonder de baas op de hoogte te brengen?",
+       "tr": "Bazen patrona haber vermeden tatile gidiyor musunuz?"
+      },
+      {
+       "nl": "Toen ik nog in de Colruyt werkte, verstopte ik me wel vaak.",
+       "tr": "Colruyt'ta çalışırken sık sık saklanırdım."
+      },
+      {
+       "nl": "En waarom?",
+       "tr": "Peki neden?"
+      },
+      {
+       "nl": "Goed personeel is moeilijk te vinden.",
+       "tr": "İyi personel bulmak zor."
+      }
+     ]
+    },
+    {
+     "titel": "2. Kelime oyununu yakalamak",
+     "uitleg": "Bir cümle tuhaf geldiyse içinde iki anlamlı bir kelime ya da kalıp ara. Eens kijken of je deze snapt:",
+     "regels": [
+      "goed lopen = iyi satmak (ürün için) · lopen = yürümek",
+      "een vaste baan = kalıcı iş · vaststaan in de file = trafikte sıkışıp kalmak",
+      "de bijbaan = ek iş · de bij = arı"
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Verkoper: “Deze schoenen lopen heel goed.” Klant: “Mooi, dan hoef ik zelf niet meer te lopen.”",
+       "tr": "Satıcı: “Bu ayakkabılar çok satıyor (çok iyi yürüyor).” Müşteri: “Güzel, o zaman benim yürümeme gerek yok.”"
+      },
+      {
+       "nl": "Mijn buurman heeft eindelijk een vaste baan: hij staat elke ochtend twee uur vast in de file.",
+       "tr": "Komşum sonunda kalıcı bir iş buldu: her sabah iki saat trafikte sıkışıp kalıyor."
+      },
+      {
+       "nl": "Wat is je bijbaan? – Ik houd bijen.",
+       "tr": "Ek işin ne? – Arı besliyorum."
+      }
+     ]
+    },
+    {
+     "titel": "3. Mizah kelimeleri",
+     "uitleg": "Şaka yaparken, alınan birini yatıştırırken ya da bir espriyi yorumlarken.",
+     "regels": [
+      "flauw = bayat (espri için); yemek için “tatsız” da demek",
+      "Ik maak maar een grapje = sadece şaka yapıyorum (biri alındıysa)"
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Ik maak maar een grapje.",
+       "tr": "Sadece şaka yapıyorum."
+      },
+      {
+       "nl": "Hij heeft droge humor.",
+       "tr": "Kuru bir espri anlayışı var."
+      },
+      {
+       "nl": "Wat een flauwe grap!",
+       "tr": "Ne bayat espri!"
+      },
+      {
+       "nl": "Je neemt me in de maling!",
+       "tr": "Benimle dalga geçiyorsun / beni işletiyorsun!"
+      },
+      {
+       "nl": "Dat is een woordgrap.",
+       "tr": "Bu bir kelime şakası."
+      },
+      {
+       "nl": "Hij kan goed tegen een grapje.",
+       "tr": "Şakadan anlar, şakayı kaldırır."
+      },
+      {
+       "nl": "Ik lag dubbel.",
+       "tr": "Gülmekten kırıldım."
+      }
+     ]
+    },
+    {
+     "titel": "4. Espriyi anlamadığında",
+     "uitleg": "Anlamadığını söylemek normal; Hollandalılar esprisini açıklamayı sever.",
+     "regels": [],
+     "voorbeelden": [
+      {
+       "nl": "Sorry, die snap ik niet.",
+       "tr": "Pardon, bunu anlamadım."
+      },
+      {
+       "nl": "Wat is er grappig aan?",
+       "tr": "Bunun neresi komik?"
+      },
+      {
+       "nl": "O, nu valt het kwartje!",
+       "tr": "Haa, şimdi jeton düştü!"
+      },
+      {
+       "nl": "Haha, die is goed!",
+       "tr": "Haha, bu iyiymiş!"
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    {
+     "id": "e01",
+     "type": "mc",
+     "vraag": "“Goed personeel is moeilijk te vinden” videoda neden komik?",
+     "opties": [
+      "Yarışmacı iyi bir çalışan değil.",
+      "Yarışmacı saklandığı için onu bulmak gerçekten zor.",
+      "Colruyt'ta hiç çalışan yok."
+     ],
+     "juist": 1,
+     "uitleg": "Klişe cümle, saklanma hikâyesiyle ikinci bir anlam kazanıyor."
+    },
+    {
+     "id": "e02",
+     "type": "mc",
+     "vraag": "Dükkânda “Deze schoenen lopen heel goed.” ne demek?",
+     "opties": [
+      "Bu ayakkabılar çok satıyor.",
+      "Bu ayakkabılarla çok yürünür.",
+      "Bu ayakkabılar kendi kendine yürüyor."
+     ],
+     "juist": 0,
+     "uitleg": "goed lopen = iyi satmak. Esprideki müşteri bunu “yürümek” diye anlıyor."
+    },
+    {
+     "id": "e03",
+     "type": "mc",
+     "vraag": "“een vaste baan” ne demek?",
+     "opties": [
+      "kalıcı, kadrolu iş",
+      "sıkışıp kalınan iş",
+      "zor iş"
+     ],
+     "juist": 0,
+     "uitleg": "vast = kalıcı, sabit; vaststaan in de file = trafikte sıkışmak."
+    },
+    {
+     "id": "e04",
+     "type": "mc",
+     "vraag": "Arkadaşın alındı. “Sadece şaka yapıyorum” de.",
+     "opties": [
+      "Ik maak maar een grapje.",
+      "Ik neem je in de maling.",
+      "Wat een flauwe grap."
+     ],
+     "juist": 0,
+     "uitleg": "een grapje maken = şaka yapmak."
+    },
+    {
+     "id": "e05",
+     "type": "mc",
+     "vraag": "“Je neemt me in de maling!” ne demek?",
+     "opties": [
+      "Benimle dalga geçiyorsun!",
+      "Beni yanlış anladın!",
+      "Bana yardım ediyorsun!"
+     ],
+     "juist": 0,
+     "uitleg": "iemand in de maling nemen = biriyle dalga geçmek, işletmek."
+    },
+    {
+     "id": "e06",
+     "type": "mc",
+     "vraag": "“Wat een flauwe grap!” ne demek?",
+     "opties": [
+      "Ne komik espri!",
+      "Ne bayat espri!",
+      "Ne kaba espri!"
+     ],
+     "juist": 1,
+     "uitleg": "flauw = bayat, tatsız."
+    },
+    {
+     "id": "e07",
+     "type": "mc",
+     "vraag": "Espriyi sonunda anladın. Hangisini dersin?",
+     "opties": [
+      "Nu valt het kwartje!",
+      "Ik lig dubbel.",
+      "Hij kan tegen een grapje."
+     ],
+     "juist": 0,
+     "uitleg": "het kwartje valt = jeton düştü."
+    },
+    {
+     "id": "e08",
+     "type": "mc",
+     "vraag": "“Ik lag dubbel.” ne demek?",
+     "opties": [
+      "Gülmekten kırıldım.",
+      "İki kere düştüm.",
+      "Yatakta iki kişiydik."
+     ],
+     "juist": 0,
+     "uitleg": "dubbel liggen (van het lachen) = çok gülmek."
+    },
+    {
+     "id": "e09",
+     "type": "order",
+     "tr": "Espriyi anlamadım.",
+     "woorden": [
+      "Ik",
+      "snap",
+      "de",
+      "grap",
+      "niet"
+     ],
+     "einde": ".",
+     "uitleg": "snappen = anlamak (günlük dil)."
+    },
+    {
+     "id": "e10",
+     "type": "order",
+     "tr": "Sadece şaka yapıyorum.",
+     "woorden": [
+      "Ik",
+      "maak",
+      "maar",
+      "een",
+      "grapje"
+     ],
+     "einde": ".",
+     "uitleg": "maar = sadece, yalnızca (yumuşatır)."
+    },
+    {
+     "id": "e11",
+     "type": "type",
+     "tr": "Benimle dalga geçiyorsun!",
+     "antwoorden": [
+      "Je neemt me in de maling",
+      "Jij neemt me in de maling"
+     ],
+     "uitleg": "iemand in de maling nemen."
+    },
+    {
+     "id": "e12",
+     "type": "type",
+     "tr": "Bu bir kelime oyunu.",
+     "antwoorden": [
+      "Dat is een woordspeling",
+      "Dat is een woordgrap",
+      "Het is een woordspeling",
+      "Het is een woordgrap"
+     ],
+     "uitleg": "woordspeling / woordgrap."
     }
    ]
   }
