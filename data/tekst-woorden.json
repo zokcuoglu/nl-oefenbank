@@ -1459,6 +1459,12 @@
 ],
 "opendag": [
 {
+"id": "u095",
+"nl": "een beroep doen op",
+"tr": "-e başvurmak, -den destek istemek",
+"niveau": "C1"
+},
+{
 "id": "w397",
 "nl": "terecht",
 "tr": "haklı, yerinde",
@@ -1630,12 +1636,6 @@
 "id": "w068",
 "nl": "toch",
 "tr": "yine de; değil mi?; zaten",
-"niveau": "A2"
-},
-{
-"id": "k573",
-"nl": "uitleggen",
-"tr": "açıklamak",
 "niveau": "A2"
 }
 ],

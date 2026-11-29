@@ -83,6 +83,7 @@
     { "datum": "2026-11-29", "tekst": "Yeni gramer dersi: toen, als, wanneer farkı; Türkçedeki “-dığında” için hangisi, 12 soru.", "href": "dersler/?les=toen-als-wanneer" },
     { "datum": "2026-11-29", "tekst": "Yeni günlük konuşma dersi: espri ve kelime oyunları (woordspeling), mizah cümleleri, 12 soru.", "href": "dersler/?les=espri" },
     { "datum": "2026-11-29", "tekst": "Resmî sınavlar artık metin metin de çözülebiliyor: her metinden sonra konu, zor kelimeler ve şaşırtmacalar notu; sonuçların ve geçmiş denemelerin kayıtlı kalıyor; bütün denemelerini AI'ye yapıştırmak için hazır rapor. Ana sayfada kendi kutusu var.", "href": "lezen/officieel.html" },
-    { "datum": "2026-11-29", "tekst": "Kelime sayfaları NT2 sözlüğü gibi: önce Hollandaca açıklama ve kelime türü, sonra Türkçe; her anlamın Hollandaca tanımı, örnekleri, geçtiği resmî sınav metinleri ve Hollandaca sözlük linkleri. Resmî sınav notlarındaki bütün kelimelerin artık sayfası var.", "href": "kelime/?w=toeslag" }
+    { "datum": "2026-11-29", "tekst": "Kelime sayfaları NT2 sözlüğü gibi: önce Hollandaca açıklama ve kelime türü, sonra Türkçe; her anlamın Hollandaca tanımı, örnekleri, geçtiği resmî sınav metinleri ve Hollandaca sözlük linkleri. Resmî sınav notlarındaki bütün kelimelerin artık sayfası var.", "href": "kelime/?w=toeslag" },
+    { "datum": "2026-11-29", "tekst": "Resmî sınav notları yenilendi: her metin için harita, sinyal kelimeleri, soru soru şaşırtmacalar ve okuma taktiği. 2023 ve 2024 metinlerindeki bütün kelime ve yapıların da artık Hollandaca açıklamalı kendi sayfası var.", "href": "lezen/officieel.html" }
   ]
 }

@@ -1,0 +1,1769 @@
+{
+ "fabel": {
+  "niveau": "B2",
+  "kort": "masal (hayvan masalı); yanlış inanç",
+  "lid": "de",
+  "mv": "fabels",
+  "ety": "Latince fabula (hikâye) kelimesinden.",
+  "anlamlar": [
+   {
+    "nl": "iets wat veel mensen geloven, maar wat niet klopt",
+    "tr": "yanlış inanç, efsane",
+    "kalip": [
+     [
+      "fabels en feiten",
+      "efsaneler ve gerçekler"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Het is een fabel dat je van wortels beter gaat zien.",
+      "Havucun gözü güçlendirdiği bir efsane."
+     ]
+    ]
+   },
+   {
+    "nl": "een kort verhaal met dieren dat iets leert",
+    "tr": "fabl, hayvan masalı",
+    "voorbeelden": [
+     [
+      "De kinderen lezen een fabel over een vos en een raaf.",
+      "Çocuklar bir tilki ile bir karga hakkında bir fabl okuyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "erkend": {
+  "niveau": "B2",
+  "kort": "resmî olarak tanınmış",
+  "zie": [
+   "erkennen",
+   "de erkenning"
+  ],
+  "anlamlar": [
+   {
+    "nl": "officieel geldig verklaard",
+    "tr": "resmî olarak tanınmış",
+    "kalip": [
+     [
+      "een erkende opleiding",
+      "tanınmış bir eğitim"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Kies een erkende opleiding, dan is je diploma geldig.",
+      "Tanınmış bir eğitim seç, diploman geçerli olur."
+     ]
+    ]
+   }
+  ]
+ },
+ "opdoen": {
+  "niveau": "B2",
+  "kort": "(bilgi, deneyim) edinmek",
+  "vormen": "deed op / deden op · heeft opgedaan",
+  "anlamlar": [
+   {
+    "nl": "kennis of ervaring krijgen",
+    "tr": "edinmek, kazanmak",
+    "kalip": [
+     [
+      "ervaring opdoen",
+      "deneyim edinmek"
+     ],
+     [
+      "kennis opdoen",
+      "bilgi edinmek"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Tijdens de stage doe je veel ervaring op.",
+      "Stajda çok deneyim kazanırsın."
+     ],
+     [
+      "Deneyim, bilgi, izlenim: ervaring opdoen.",
+      "Deneyim, bilgi, izlenim: ervaring opdoen (deneyim edinmek)."
+     ]
+    ]
+   },
+   {
+    "nl": "(een ziekte) krijgen",
+    "tr": "(hastalık) kapmak",
+    "voorbeelden": [
+     [
+      "Hij heeft op reis een griep opgedaan.",
+      "Seyahatte grip kaptı."
+     ]
+    ]
+   }
+  ]
+ },
+ "voldoen aan": {
+  "niveau": "B2",
+  "kort": "(şartları) karşılamak",
+  "zie": [
+   "voldoende",
+   "de voorwaarde"
+  ],
+  "anlamlar": [
+   {
+    "nl": "de eisen of voorwaarden halen",
+    "tr": "(şartları) karşılamak",
+    "kalip": [
+     [
+      "voldoen aan de eisen",
+      "şartları karşılamak"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Je moet aan alle voorwaarden voldoen.",
+      "Bütün şartları karşılamalısın."
+     ]
+    ]
+   }
+  ]
+ },
+ "nakijken": {
+  "niveau": "B1",
+  "kort": "kontrol etmek, düzeltmek (ödev)",
+  "vormen": "keek na / keken na · heeft nagekeken",
+  "anlamlar": [
+   {
+    "nl": "werk controleren en fouten aanstrepen",
+    "tr": "(ödev) kontrol etmek",
+    "voorbeelden": [
+     [
+      "De docent kijkt het huiswerk binnen twee dagen na.",
+      "Öğretmen ödevi iki gün içinde kontrol ediyor."
+     ]
+    ]
+   },
+   {
+    "nl": "controleren of opzoeken",
+    "tr": "kontrol etmek, baktırmak; (bilgiye) bakmak",
+    "voorbeelden": [
+     [
+      "Laat je auto voor de vakantie nakijken.",
+      "Tatilden önce arabana baktır."
+     ],
+     [
+      "Ik moet mijn auto laten nakijken.",
+      "Arabama baktırmam lazım."
+     ],
+     [
+      "Waar kan ze dat nakijken?",
+      "Bunu nereden kontrol edebilir?"
+     ]
+    ]
+   },
+   {
+    "nl": "iemand nakijken: kijken naar iemand die weggaat",
+    "tr": "arkasından bakmak",
+    "voorbeelden": [
+     [
+      "Ze keek de trein na.",
+      "Trenin arkasından baktı."
+     ]
+    ]
+   }
+  ]
+ },
+ "doorgaans": {
+  "niveau": "B2",
+  "kort": "genellikle",
+  "zie": [
+   "meestal"
+  ],
+  "anlamlar": [
+   {
+    "nl": "in de meeste gevallen",
+    "tr": "genellikle",
+    "not": "Eş anlamlı: meestal, gewoonlijk.",
+    "voorbeelden": [
+     [
+      "De trein is doorgaans op tijd.",
+      "Tren genellikle zamanında."
+     ]
+    ]
+   }
+  ]
+ },
+ "van gedachten wisselen": {
+  "niveau": "C1",
+  "kort": "fikir alışverişi yapmak",
+  "zie": [
+   "de gedachte",
+   "wisselen"
+  ],
+  "anlamlar": [
+   {
+    "nl": "je mening delen en die van anderen horen",
+    "tr": "fikir alışverişi yapmak",
+    "voorbeelden": [
+     [
+      "Op het forum wisselen studenten van gedachten.",
+      "Öğrenciler forumda fikir alışverişi yapıyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "toezicht": {
+  "niveau": "C1",
+  "kort": "denetim, gözetim",
+  "lid": "het",
+  "zie": [
+   "de toezichthouder"
+  ],
+  "anlamlar": [
+   {
+    "nl": "controle door een organisatie of persoon",
+    "tr": "denetim, gözetim",
+    "kalip": [
+     [
+      "onder toezicht staan van",
+      "-in denetiminde olmak"
+     ],
+     [
+      "toezicht houden op",
+      "-i denetlemek"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "De school staat onder toezicht van de inspectie.",
+      "Okul müfettişliğin denetiminde."
+     ]
+    ]
+   }
+  ]
+ },
+ "toewijzen": {
+  "niveau": "C1",
+  "kort": "atamak, tahsis etmek",
+  "vormen": "wees toe / wezen toe · heeft toegewezen",
+  "zie": [
+   "wijzen"
+  ],
+  "anlamlar": [
+   {
+    "nl": "iets of iemand aan een persoon geven",
+    "tr": "atamak, vermek",
+    "voorbeelden": [
+     [
+      "Je krijgt een vaste begeleider toegewezen.",
+      "Sana sabit bir rehber atanıyor."
+     ],
+     [
+      "De gemeente heeft ons een woning toegewezen.",
+      "Belediye bize bir ev tahsis etti."
+     ]
+    ]
+   }
+  ]
+ },
+ "namens": {
+  "niveau": "B2",
+  "kort": "adına",
+  "anlamlar": [
+   {
+    "nl": "voor een ander, als vertegenwoordiger",
+    "tr": "adına",
+    "voorbeelden": [
+     [
+      "Ik bel namens mijn moeder.",
+      "Annem adına arıyorum."
+     ],
+     [
+      "Namens het team: bedankt!",
+      "Ekip adına: teşekkürler!"
+     ]
+    ]
+   }
+  ]
+ },
+ "belang": {
+  "niveau": "B1",
+  "kort": "çıkar; önem",
+  "lid": "het",
+  "mv": "belangen",
+  "zie": [
+   "belangrijk"
+  ],
+  "anlamlar": [
+   {
+    "nl": "wat voor iemand voordelig is",
+    "tr": "çıkar",
+    "kalip": [
+     [
+      "in het belang van",
+      "… yararına"
+     ],
+     [
+      "de belangen behartigen",
+      "çıkarlarını korumak"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "De ondernemingsraad komt op voor de belangen van het personeel.",
+      "Kurul personelin çıkarlarını savunuyor."
+     ]
+    ]
+   },
+   {
+    "nl": "hoe belangrijk iets is",
+    "tr": "önem",
+    "kalip": [
+     [
+      "van groot belang",
+      "çok önemli"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Een goede opleiding is van groot belang.",
+      "İyi bir eğitim çok önemli."
+     ]
+    ]
+   }
+  ]
+ },
+ "achterban": {
+  "niveau": "C1",
+  "kort": "taban, temsil edilenler",
+  "lid": "de",
+  "anlamlar": [
+   {
+    "nl": "de mensen voor wie een raad of partij spreekt",
+    "tr": "taban, destekçiler",
+    "kalip": [
+     [
+      "de achterban raadplegen",
+      "tabana danışmak"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "De vakbond vraagt eerst wat de achterban vindt.",
+      "Sendika önce tabanının ne düşündüğünü soruyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "instemming": {
+  "niveau": "C1",
+  "kort": "onay",
+  "lid": "de",
+  "zie": [
+   "instemmen"
+  ],
+  "anlamlar": [
+   {
+    "nl": "officieel ja zeggen tegen een plan",
+    "tr": "onay",
+    "kalip": [
+     [
+      "instemming geven / vragen",
+      "onay vermek / istemek"
+     ],
+     [
+      "het instemmingsrecht",
+      "onay hakkı"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Voor nieuwe werktijden is de instemming van de OR nodig.",
+      "Yeni çalışma saatleri için kurulun onayı gerekiyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "kantonrechter": {
+  "niveau": "C1",
+  "kort": "sulh hâkimi",
+  "lid": "de",
+  "mv": "kantonrechters",
+  "zie": [
+   "de rechter"
+  ],
+  "anlamlar": [
+   {
+    "nl": "rechter die beslist over werk, huur en kleine geldzaken",
+    "tr": "sulh hâkimi",
+    "voorbeelden": [
+     [
+      "De werkgever vraagt de kantonrechter om toestemming.",
+      "İşveren sulh hâkiminden izin istiyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "bemiddelen": {
+  "niveau": "C1",
+  "kort": "arabuluculuk yapmak",
+  "vormen": "bemiddelde / bemiddelden · heeft bemiddeld",
+  "zie": [
+   "midden"
+  ],
+  "anlamlar": [
+   {
+    "nl": "tussen twee partijen helpen een oplossing te vinden",
+    "tr": "arabuluculuk yapmak",
+    "kalip": [
+     [
+      "de bemiddeling",
+      "arabuluculuk"
+     ],
+     [
+      "buurtbemiddeling",
+      "komşu arabuluculuğu"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Een commissie bemiddelt tussen de werkgever en de OR.",
+      "Bir komisyon işverenle kurul arasında arabuluculuk yapıyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "gemotiveerd": {
+  "niveau": "B2",
+  "kort": "gerekçeli; istekli",
+  "zie": [
+   "de motivatie",
+   "motiveren"
+  ],
+  "anlamlar": [
+   {
+    "nl": "met uitleg waarom",
+    "tr": "gerekçeli",
+    "kalip": [
+     [
+      "een gemotiveerd besluit",
+      "gerekçeli karar"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "De werkgever moet schriftelijk en gemotiveerd antwoorden.",
+      "İşveren yazılı ve gerekçeli cevap vermeli."
+     ]
+    ]
+   },
+   {
+    "nl": "met veel zin en energie",
+    "tr": "istekli, motive",
+    "voorbeelden": [
+     [
+      "Ze is een gemotiveerde student.",
+      "İstekli bir öğrenci."
+     ]
+    ]
+   }
+  ]
+ },
+ "zwaarwegend": {
+  "niveau": "C1",
+  "kort": "ağır basan, önemli",
+  "zie": [
+   "zwaar",
+   "wegen"
+  ],
+  "anlamlar": [
+   {
+    "nl": "zo belangrijk dat het de beslissing bepaalt",
+    "tr": "ağır basan",
+    "kalip": [
+     [
+      "zwaarwegende redenen",
+      "önemli nedenler"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Alleen om zwaarwegende redenen mag de werkgever dit doen.",
+      "İşveren bunu sadece önemli nedenlerle yapabilir."
+     ]
+    ]
+   }
+  ]
+ },
+ "samenleving": {
+  "niveau": "B1",
+  "kort": "toplum",
+  "lid": "de",
+  "mv": "samenlevingen",
+  "zie": [
+   "samenleven",
+   "de maatschappij"
+  ],
+  "anlamlar": [
+   {
+    "nl": "de mensen van een land als groep",
+    "tr": "toplum",
+    "voorbeelden": [
+     [
+      "Vrijwilligers zijn belangrijk voor de samenleving.",
+      "Gönüllüler toplum için önemli."
+     ]
+    ]
+   }
+  ]
+ },
+ "nader": {
+  "niveau": "C1",
+  "kort": "daha yakın, daha ayrıntılı",
+  "anlamlar": [
+   {
+    "nl": "preciezer, uitgebreider",
+    "tr": "daha ayrıntılı",
+    "kalip": [
+     [
+      "nader verklaren / onderzoeken",
+      "ayrıntılı açıklamak / incelemek"
+     ],
+     [
+      "nadere informatie",
+      "ayrıntılı bilgi"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Voor nadere informatie kunt u bellen.",
+      "Ayrıntılı bilgi için arayabilirsiniz."
+     ]
+    ]
+   },
+   {
+    "nl": "dichterbij",
+    "tr": "yaklaşan, daha yakın",
+    "kalip": [
+     [
+      "nader komen",
+      "yaklaşmak"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "De datum komt steeds nader.",
+      "Tarih gittikçe yaklaşıyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "gewenning": {
+  "niveau": "C1",
+  "kort": "alışma",
+  "lid": "de",
+  "zie": [
+   "wennen",
+   "gewoon"
+  ],
+  "anlamlar": [
+   {
+    "nl": "het proces waarin iets normaal voor je wordt",
+    "tr": "alışma",
+    "voorbeelden": [
+     [
+      "Na een tijdje treedt gewenning op.",
+      "Bir süre sonra alışma oluyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "levensstandaard": {
+  "niveau": "B2",
+  "kort": "yaşam standardı",
+  "lid": "de",
+  "anlamlar": [
+   {
+    "nl": "de mate van welvaart",
+    "tr": "yaşam standardı",
+    "voorbeelden": [
+     [
+      "De levensstandaard in Nederland is hoog.",
+      "Hollanda'da yaşam standardı yüksek."
+     ]
+    ]
+   }
+  ]
+ },
+ "noodzaak": {
+  "niveau": "B2",
+  "kort": "gereklilik, zorunluluk",
+  "lid": "de",
+  "zie": [
+   "noodzakelijk",
+   "de nood"
+  ],
+  "anlamlar": [
+   {
+    "nl": "het nodig zijn",
+    "tr": "gereklilik",
+    "kalip": [
+     [
+      "uit noodzaak",
+      "mecburiyetten"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Een auto is voor hem geen luxe maar een noodzaak.",
+      "Onun için araba lüks değil, zorunluluk."
+     ]
+    ]
+   }
+  ]
+ },
+ "neiging": {
+  "niveau": "B2",
+  "kort": "eğilim",
+  "lid": "de",
+  "mv": "neigingen",
+  "anlamlar": [
+   {
+    "nl": "de zin of gewoonte om iets te doen",
+    "tr": "eğilim",
+    "kalip": [
+     [
+      "de neiging hebben om te",
+      "…-me eğiliminde olmak"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Ik heb de neiging om te snel te praten.",
+      "Çok hızlı konuşma eğilimindeyim."
+     ]
+    ]
+   }
+  ]
+ },
+ "voorkeur": {
+  "niveau": "B1",
+  "kort": "tercih",
+  "lid": "de",
+  "mv": "voorkeuren",
+  "zie": [
+   "mijn voorkeur gaat uit naar"
+  ],
+  "anlamlar": [
+   {
+    "nl": "wat je kiest als je mag kiezen",
+    "tr": "tercih",
+    "kalip": [
+     [
+      "de voorkeur geven aan",
+      "-i tercih etmek"
+     ],
+     [
+      "bij voorkeur",
+      "tercihen"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Ik geef de voorkeur aan een baan dichtbij huis.",
+      "Eve yakın bir işi tercih ederim."
+     ]
+    ]
+   }
+  ]
+ },
+ "feitelijk": {
+  "niveau": "C1",
+  "kort": "gerçek, fiilî; aslında",
+  "zie": [
+   "het feit"
+  ],
+  "anlamlar": [
+   {
+    "nl": "zoals het echt is",
+    "tr": "gerçek, fiilî",
+    "voorbeelden": [
+     [
+      "Het feitelijke inkomen is lager dan hij denkt.",
+      "Gerçek geliri sandığından düşük."
+     ]
+    ]
+   },
+   {
+    "nl": "eigenlijk",
+    "tr": "aslında",
+    "voorbeelden": [
+     [
+      "Feitelijk heb je gelijk.",
+      "Aslında haklısın."
+     ]
+    ]
+   }
+  ]
+ },
+ "tevredenheid": {
+  "niveau": "B1",
+  "kort": "memnuniyet",
+  "lid": "de",
+  "zie": [
+   "tevreden"
+  ],
+  "anlamlar": [
+   {
+    "nl": "een blij en rustig gevoel over iets",
+    "tr": "memnuniyet",
+    "voorbeelden": [
+     [
+      "We meten de tevredenheid van onze klanten.",
+      "Müşterilerimizin memnuniyetini ölçüyoruz."
+     ]
+    ]
+   }
+  ]
+ },
+ "wedijveren": {
+  "niveau": "C2",
+  "kort": "yarışmak, rekabet etmek",
+  "vormen": "wedijverde / wedijverden · heeft gewedijverd",
+  "zie": [
+   "de wedstrijd"
+  ],
+  "anlamlar": [
+   {
+    "nl": "met elkaar strijden om de beste te zijn",
+    "tr": "yarışmak",
+    "voorbeelden": [
+     [
+      "De twee bedrijven wedijveren om dezelfde klanten.",
+      "İki şirket aynı müşteriler için rekabet ediyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "veelvoorkomend": {
+  "niveau": "B2",
+  "kort": "sık rastlanan",
+  "zie": [
+   "voorkomen"
+  ],
+  "anlamlar": [
+   {
+    "nl": "vaak te zien of te horen",
+    "tr": "sık rastlanan",
+    "kalip": [
+     [
+      "niet veelvoorkomend",
+      "nadir"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Griep is een veelvoorkomende ziekte.",
+      "Grip sık görülen bir hastalık."
+     ]
+    ]
+   }
+  ]
+ },
+ "oproep": {
+  "niveau": "B2",
+  "kort": "çağrı, ilan",
+  "lid": "de",
+  "mv": "oproepen",
+  "zie": [
+   "oproepen"
+  ],
+  "anlamlar": [
+   {
+    "nl": "een bericht dat mensen vraagt mee te doen of te helpen",
+    "tr": "çağrı, ilan",
+    "kalip": [
+     [
+      "een oproep doen",
+      "çağrı yapmak"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Ik zag een oproep voor vrijwilligers.",
+      "Gönüllüler için bir ilan gördüm."
+     ]
+    ]
+   }
+  ]
+ },
+ "inrollen": {
+  "niveau": "C1",
+  "kort": "(bir işe) tesadüfen girmek",
+  "vormen": "rolde in / rolden in · is ingerold",
+  "zie": [
+   "rollen",
+   "terechtkomen"
+  ],
+  "anlamlar": [
+   {
+    "nl": "(ergens inrollen) zonder plan in een baan of situatie komen",
+    "tr": "tesadüfen girmek",
+    "kalip": [
+     [
+      "ergens inrollen",
+      "bir işe kendiliğinden girmek"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Ik ben er per toeval ingerold.",
+      "Bu işe tesadüfen girdim."
+     ]
+    ]
+   }
+  ]
+ },
+ "te spreken zijn over": {
+  "niveau": "C1",
+  "kort": "-den memnun olmak",
+  "zie": [
+   "spreken"
+  ],
+  "anlamlar": [
+   {
+    "nl": "blij en tevreden zijn met iets",
+    "tr": "memnun olmak",
+    "not": "Çoğu zaman olumsuz: niet te spreken zijn over = hiç memnun olmamak.",
+    "voorbeelden": [
+     [
+      "De klanten zijn goed te spreken over de service.",
+      "Müşteriler hizmetten çok memnun."
+     ],
+     [
+      "Ik ben niet te spreken over die rekening.",
+      "O faturadan hiç memnun değilim."
+     ]
+    ]
+   }
+  ]
+ },
+ "nauwlettend": {
+  "niveau": "C1",
+  "kort": "dikkatle, titizlikle",
+  "anlamlar": [
+   {
+    "nl": "met veel aandacht",
+    "tr": "dikkatle",
+    "kalip": [
+     [
+      "iets nauwlettend in de gaten houden",
+      "bir şeyi yakından izlemek"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "De dokter houdt de patiënt nauwlettend in de gaten.",
+      "Doktor hastayı yakından izliyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "veel in huis hebben": {
+  "niveau": "C1",
+  "kort": "birçok yeteneği olmak",
+  "anlamlar": [
+   {
+    "nl": "veel goede eigenschappen hebben",
+    "tr": "çok yetenekli olmak",
+    "voorbeelden": [
+     [
+      "Voor deze baan moet je veel in huis hebben.",
+      "Bu iş için birçok yeteneğin olmalı."
+     ]
+    ]
+   }
+  ]
+ },
+ "vereiste": {
+  "niveau": "C1",
+  "kort": "şart, gereklilik",
+  "lid": "de",
+  "mv": "vereisten",
+  "zie": [
+   "de eis",
+   "vereisen"
+  ],
+  "anlamlar": [
+   {
+    "nl": "wat iemand moet hebben of kunnen",
+    "tr": "şart",
+    "voorbeelden": [
+     [
+      "Een rijbewijs is een vereiste voor deze baan.",
+      "Ehliyet bu iş için şart."
+     ]
+    ]
+   }
+  ]
+ },
+ "gevangenschap": {
+  "niveau": "C1",
+  "kort": "esaret, tutsaklık",
+  "lid": "de",
+  "zie": [
+   "de gevangenis"
+  ],
+  "anlamlar": [
+   {
+    "nl": "(van dieren of mensen) opgesloten leven",
+    "tr": "esaret",
+    "kalip": [
+     [
+      "in gevangenschap",
+      "esaret altında, kafeste"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Deze vogels leven in gevangenschap.",
+      "Bu kuşlar esaret altında yaşıyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "goed in je vel zitten": {
+  "niveau": "B2",
+  "kort": "kendini iyi hissetmek",
+  "anlamlar": [
+   {
+    "nl": "tevreden en blij zijn met jezelf",
+    "tr": "kendini iyi hissetmek",
+    "not": "Zıttı: niet lekker in je vel zitten.",
+    "voorbeelden": [
+     [
+      "Sinds ze sport, zit ze goed in haar vel.",
+      "Spor yapmaya başladığından beri kendini iyi hissediyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "voorlopig": {
+  "niveau": "B1",
+  "kort": "şimdilik, geçici olarak",
+  "anlamlar": [
+   {
+    "nl": "voor de komende tijd, niet voor altijd",
+    "tr": "şimdilik",
+    "kalip": [
+     [
+      "een voorlopige uitslag",
+      "geçici sonuç"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Ik blijf voorlopig in deze baan.",
+      "Şimdilik bu işte kalıyorum."
+     ]
+    ]
+   }
+  ]
+ },
+ "zijn verhaal kwijt kunnen": {
+  "niveau": "C1",
+  "kort": "derdini anlatabilmek",
+  "zie": [
+   "kwijt",
+   "het verhaal"
+  ],
+  "anlamlar": [
+   {
+    "nl": "iemand hebben die naar je problemen luistert",
+    "tr": "derdini dökebilmek",
+    "kalip": [
+     [
+      "je verhaal kwijt willen",
+      "içini dökmek istemek"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Bij haar kan ik altijd mijn verhaal kwijt.",
+      "Ona her zaman derdimi anlatabilirim."
+     ]
+    ]
+   }
+  ]
+ },
+ "op pad gaan": {
+  "niveau": "B2",
+  "kort": "dışarı çıkmak, yola koyulmak",
+  "zie": [
+   "het pad"
+  ],
+  "anlamlar": [
+   {
+    "nl": "naar buiten gaan voor een uitje of een taak",
+    "tr": "yola çıkmak, gezmeye gitmek",
+    "voorbeelden": [
+     [
+      "Zaterdag gaan we samen op pad naar de markt.",
+      "Cumartesi birlikte pazara gidiyoruz."
+     ]
+    ]
+   }
+  ]
+ },
+ "koppelen": {
+  "niveau": "B2",
+  "kort": "eşleştirmek, bağlamak",
+  "vormen": "koppelde / koppelden · heeft gekoppeld",
+  "anlamlar": [
+   {
+    "nl": "twee mensen bij elkaar brengen",
+    "tr": "eşleştirmek",
+    "kalip": [
+     [
+      "koppelen aan",
+      "-e eşleştirmek, bağlamak"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Elke nieuwe collega wordt gekoppeld aan een buddy.",
+      "Her yeni çalışan bir rehberle eşleştiriliyor."
+     ]
+    ]
+   },
+   {
+    "nl": "apparaten met elkaar verbinden",
+    "tr": "bağlamak (cihaz)",
+    "voorbeelden": [
+     [
+      "Koppel je telefoon aan de speaker.",
+      "Telefonunu hoparlöre bağla."
+     ]
+    ]
+   }
+  ]
+ },
+ "beroep doen op": {
+  "niveau": "C1",
+  "kort": "-e başvurmak, -den destek istemek",
+  "zie": [
+   "het beroep"
+  ],
+  "anlamlar": [
+   {
+    "nl": "hulp of steun vragen aan",
+    "tr": "-den destek istemek, başvurmak",
+    "voorbeelden": [
+     [
+      "Je kunt altijd een beroep doen op je mentor.",
+      "Her zaman mentoruna başvurabilirsin."
+     ],
+     [
+      "Steeds meer mensen doen een beroep op de voedselbank.",
+      "Giderek daha çok insan gıda bankasına başvuruyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "dagdeel": {
+  "niveau": "B2",
+  "kort": "yarım gün (sabah / öğleden sonra / akşam)",
+  "lid": "het",
+  "mv": "dagdelen",
+  "zie": [
+   "de dag"
+  ],
+  "anlamlar": [
+   {
+    "nl": "een deel van de dag (ongeveer vier uur)",
+    "tr": "yarım gün",
+    "voorbeelden": [
+     [
+      "Ik werk drie dagdelen per week als vrijwilliger.",
+      "Haftada üç yarım gün gönüllü çalışıyorum."
+     ]
+    ]
+   }
+  ]
+ },
+ "onvermijdelijk": {
+  "niveau": "C1",
+  "kort": "kaçınılmaz",
+  "zie": [
+   "vermijden"
+  ],
+  "anlamlar": [
+   {
+    "nl": "wat zeker gebeurt",
+    "tr": "kaçınılmaz",
+    "voorbeelden": [
+     [
+      "Fouten maken is onvermijdelijk als je iets nieuws leert.",
+      "Yeni bir şey öğrenirken hata yapmak kaçınılmaz."
+     ]
+    ]
+   }
+  ]
+ },
+ "verliesverwerking": {
+  "niveau": "C1",
+  "kort": "kaybı sindirme, yas süreci",
+  "lid": "de",
+  "zie": [
+   "het verlies",
+   "verwerken"
+  ],
+  "anlamlar": [
+   {
+    "nl": "leren leven met verdriet na een verlies",
+    "tr": "yas süreci",
+    "voorbeelden": [
+     [
+      "De training gaat ook over verliesverwerking.",
+      "Eğitim yas sürecini de kapsıyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "zich inzetten voor": {
+  "niveau": "B2",
+  "kort": "-e kendini adamak, için çaba göstermek",
+  "zie": [
+   "inzetten"
+  ],
+  "anlamlar": [
+   {
+    "nl": "tijd en energie geven voor iets of iemand",
+    "tr": "için çaba göstermek",
+    "kalip": [
+     [
+      "de inzet",
+      "çaba, emek"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Zij zet zich in voor oudere buren.",
+      "Yaşlı komşular için çaba gösteriyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "toelating": {
+  "niveau": "B2",
+  "kort": "kabul, giriş hakkı",
+  "lid": "de",
+  "zie": [
+   "toelaten"
+  ],
+  "anlamlar": [
+   {
+    "nl": "toestemming om mee te doen of te beginnen",
+    "tr": "kabul, giriş hakkı",
+    "kalip": [
+     [
+      "de toelatingseisen",
+      "kabul şartları"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Voor de toelating moet je een diploma hebben.",
+      "Kabul için diploman olmalı."
+     ]
+    ]
+   }
+  ]
+ },
+ "examenleider": {
+  "niveau": "B2",
+  "kort": "sınav görevlisi",
+  "lid": "de",
+  "mv": "examenleiders",
+  "zie": [
+   "het examen"
+  ],
+  "anlamlar": [
+   {
+    "nl": "degene die tijdens een examen alles regelt en controleert",
+    "tr": "sınav görevlisi",
+    "voorbeelden": [
+     [
+      "De examenleider beslist of je nog mag beginnen.",
+      "Hâlâ başlayıp başlayamayacağına sınav görevlisi karar verir."
+     ]
+    ]
+   }
+  ]
+ },
+ "frauduleus": {
+  "niveau": "C1",
+  "kort": "hileli, sahtekâr",
+  "zie": [
+   "de fraude"
+  ],
+  "anlamlar": [
+   {
+    "nl": "oneerlijk om voordeel te krijgen",
+    "tr": "hileli",
+    "kalip": [
+     [
+      "frauduleus handelen",
+      "hile yapmak"
+     ],
+     [
+      "de fraude",
+      "dolandırıcılık, hile"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Wie frauduleus handelt, wordt van het examen uitgesloten.",
+      "Hile yapan sınavdan çıkarılır."
+     ]
+    ]
+   }
+  ]
+ },
+ "uitsluiten": {
+  "niveau": "B2",
+  "kort": "hariç tutmak, men etmek; ihtimal dışı bırakmak",
+  "vormen": "sloot uit / sloten uit · heeft uitgesloten",
+  "zie": [
+   "sluiten"
+  ],
+  "anlamlar": [
+   {
+    "nl": "niet laten meedoen",
+    "tr": "men etmek, dışarıda bırakmak",
+    "kalip": [
+     [
+      "uitsluiten van",
+      "-den men etmek"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Hij werd uitgesloten van verdere deelname.",
+      "Devam etmekten men edildi."
+     ]
+    ]
+   },
+   {
+    "nl": "zeggen dat iets niet kan of niet gebeurt",
+    "tr": "ihtimal dışı bırakmak",
+    "kalip": [
+     [
+      "dat is niet uitgesloten",
+      "bu ihtimal dışı değil"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Misbruik willen we uitsluiten.",
+      "Kötüye kullanımı önlemek istiyoruz."
+     ]
+    ]
+   }
+  ]
+ },
+ "met goed gevolg afleggen": {
+  "niveau": "C1",
+  "kort": "başarıyla tamamlamak (sınav)",
+  "zie": [
+   "het gevolg",
+   "afleggen"
+  ],
+  "anlamlar": [
+   {
+    "nl": "slagen voor een examen",
+    "tr": "başarıyla geçmek",
+    "kalip": [
+     [
+      "een examen afleggen",
+      "sınava girmek"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Na het met goed gevolg afleggen van het examen krijg je een diploma.",
+      "Sınavı başarıyla geçince diploma alırsın."
+     ]
+    ]
+   }
+  ]
+ },
+ "kosteloos": {
+  "niveau": "B2",
+  "kort": "ücretsiz",
+  "zie": [
+   "de kosten",
+   "gratis"
+  ],
+  "anlamlar": [
+   {
+    "nl": "zonder te betalen",
+    "tr": "ücretsiz",
+    "not": "Eş anlamlı: gratis.",
+    "voorbeelden": [
+     [
+      "Je mag één keer kosteloos herkansen.",
+      "Bir kez ücretsiz tekrar sınava girebilirsin."
+     ]
+    ]
+   }
+  ]
+ },
+ "bindend": {
+  "niveau": "C1",
+  "kort": "bağlayıcı",
+  "zie": [
+   "binden"
+  ],
+  "anlamlar": [
+   {
+    "nl": "wat je niet meer kunt veranderen of negeren",
+    "tr": "bağlayıcı",
+    "kalip": [
+     [
+      "een bindend advies",
+      "bağlayıcı karar"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "De uitslag na het bezwaar is bindend.",
+      "İtirazdan sonraki sonuç bağlayıcı."
+     ]
+    ]
+   }
+  ]
+ },
+ "handwoordenboek": {
+  "niveau": "C1",
+  "kort": "masa sözlüğü",
+  "lid": "het",
+  "mv": "handwoordenboeken",
+  "zie": [
+   "het woordenboek"
+  ],
+  "anlamlar": [
+   {
+    "nl": "een woordenboek dat je op tafel gebruikt",
+    "tr": "masa sözlüğü",
+    "voorbeelden": [
+     [
+      "Bij het examen mag je een handwoordenboek gebruiken.",
+      "Sınavda masa sözlüğü kullanabilirsin."
+     ]
+    ]
+   }
+  ]
+ },
+ "aansluiten op": {
+  "niveau": "B2",
+  "kort": "ile örtüşmek, uyum sağlamak",
+  "zie": [
+   "aansluitend"
+  ],
+  "anlamlar": [
+   {
+    "nl": "goed bij elkaar passen",
+    "tr": "-e uymak, bağlanmak",
+    "kalip": [
+     [
+      "aansluiten op / bij",
+      "-e uymak"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "De opleiding sluit goed aan op de praktijk.",
+      "Eğitim pratiğe iyi uyuyor."
+     ]
+    ]
+   },
+   {
+    "nl": "achteraan in een rij gaan staan",
+    "tr": "sıraya girmek",
+    "voorbeelden": [
+     [
+      "Wilt u even achteraan aansluiten?",
+      "Lütfen sıranın sonuna geçer misiniz?"
+     ]
+    ]
+   }
+  ]
+ },
+ "begeleiding": {
+  "niveau": "B1",
+  "kort": "rehberlik, refakat",
+  "lid": "de",
+  "zie": [
+   "begeleiden"
+  ],
+  "anlamlar": [
+   {
+    "nl": "hulp en advies tijdens een opleiding of werk",
+    "tr": "rehberlik, refakat",
+    "voorbeelden": [
+     [
+      "Tijdens je stage krijg je goede begeleiding.",
+      "Stajda iyi rehberlik alırsın."
+     ]
+    ]
+   }
+  ]
+ },
+ "ondernemingsraad": {
+  "niveau": "B1",
+  "kort": "işyeri temsilciler kurulu (OR)",
+  "lid": "de",
+  "anlamlar": [
+   {
+    "nl": "groep werknemers die namens het personeel met de werkgever praat",
+    "tr": "işyeri çalışan temsilciler kurulu",
+    "not": "Kısaltma: OR.",
+    "voorbeelden": [
+     [
+      "De ondernemingsraad heeft adviesrecht.",
+      "Kurulun tavsiye hakkı var."
+     ]
+    ]
+   }
+  ]
+ },
+ "raadplegen": {
+  "niveau": "B2",
+  "kort": "başvurmak, danışmak",
+  "vormen": "raadpleegde / raadpleegden · heeft geraadpleegd",
+  "anlamlar": [
+   {
+    "nl": "iemand of iets om informatie vragen",
+    "tr": "danışmak, başvurmak",
+    "kalip": [
+     [
+      "een arts raadplegen",
+      "doktora danışmak"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Raadpleeg bij twijfel je huisarts.",
+      "Şüphen varsa ev doktoruna danış."
+     ]
+    ]
+   }
+  ]
+ },
+ "intrekken": {
+  "niveau": "B2",
+  "kort": "geri çekmek, iptal etmek",
+  "vormen": "trok in / trokken in · heeft ingetrokken",
+  "anlamlar": [
+   {
+    "nl": "een besluit of regel ongeldig maken",
+    "tr": "geri çekmek, iptal etmek",
+    "voorbeelden": [
+     [
+      "De werkgever moet het besluit intrekken.",
+      "İşveren kararı geri çekmeli."
+     ]
+    ]
+   },
+   {
+    "nl": "bij iemand gaan wonen",
+    "tr": "(birinin yanına) taşınmak",
+    "kalip": [
+     [
+      "intrekken bij",
+      "-in yanına taşınmak"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Ze is bij haar vriend ingetrokken.",
+      "Erkek arkadaşının yanına taşındı."
+     ]
+    ]
+   }
+  ]
+ },
+ "verband": {
+  "niveau": "B1",
+  "kort": "bağlantı; sargı bezi",
+  "lid": "het",
+  "mv": "verbanden",
+  "anlamlar": [
+   {
+    "nl": "hoe twee dingen met elkaar te maken hebben",
+    "tr": "ilişki, bağlantı",
+    "kalip": [
+     [
+      "in verband met (i.v.m.)",
+      "… nedeniyle"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Er is een verband tussen slaap en concentratie.",
+      "Uyku ile konsantrasyon arasında bir ilişki var."
+     ],
+     [
+      "Er is een verband tussen geld en geluk.",
+      "Para ile mutluluk arasında bir ilişki var."
+     ]
+    ]
+   },
+   {
+    "nl": "stof om een wond",
+    "tr": "sargı",
+    "voorbeelden": [
+     [
+      "De verpleegkundige legt een verband om zijn arm.",
+      "Hemşire koluna sargı sarıyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "terechtkomen": {
+  "niveau": "B2",
+  "kort": "bir yere varmak / düşmek",
+  "vormen": "kwam terecht / kwamen terecht · is terechtgekomen",
+  "zie": [
+   "terecht",
+   "inrollen"
+  ],
+  "anlamlar": [
+   {
+    "nl": "op een plek of in een situatie komen",
+    "tr": "(bir yere) düşmek, kendini bir yerde bulmak",
+    "kalip": [
+     [
+      "terechtkomen in / bij",
+      "-e düşmek, -de bulmak"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Na school kwam ze in de zorg terecht.",
+      "Okuldan sonra kendini sağlık sektöründe buldu."
+     ]
+    ]
+   }
+  ]
+ },
+ "beperking": {
+  "niveau": "B1",
+  "kort": "engel, kısıtlama",
+  "lid": "de",
+  "mv": "beperkingen",
+  "anlamlar": [
+   {
+    "nl": "iets wat je lichaam of geest minder goed kan",
+    "tr": "engel, kısıtlılık",
+    "kalip": [
+     [
+      "mensen met een beperking",
+      "engelli insanlar"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Het bedrijf neemt ook mensen met een beperking aan.",
+      "Şirket engelli insanları da işe alıyor."
+     ],
+     [
+      "Zorgt u voor iemand in uw omgeving die ziek is, een beperking heeft of oud is?",
+      "Çevrenizde hasta, engelli ya da yaşlı birine bakıyor musunuz?"
+     ]
+    ]
+   },
+   {
+    "nl": "een grens",
+    "tr": "sınırlama",
+    "voorbeelden": [
+     [
+      "Er zijn beperkingen voor het gebruik van water.",
+      "Su kullanımına sınırlamalar var."
+     ]
+    ]
+   }
+  ]
+ },
+ "vrijwillig": {
+  "niveau": "B1",
+  "kort": "gönüllü",
+  "zie": [
+   "het vrijwilligerswerk"
+  ],
+  "anlamlar": [
+   {
+    "nl": "uit jezelf, zonder dat het moet",
+    "tr": "gönüllü",
+    "kalip": [
+     [
+      "op vrijwillige basis",
+      "gönüllü olarak"
+     ],
+     [
+      "de vrijwilliger",
+      "gönüllü (kişi)"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Buddy's helpen op vrijwillige basis.",
+      "Buddy'ler gönüllü olarak yardım ediyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "identiteitsbewijs": {
+  "niveau": "B1",
+  "kort": "kimlik belgesi",
+  "lid": "het",
+  "mv": "identiteitsbewijzen",
+  "zie": [
+   "zich legitimeren"
+  ],
+  "anlamlar": [
+   {
+    "nl": "paspoort, ID-kaart of rijbewijs",
+    "tr": "kimlik belgesi",
+    "voorbeelden": [
+     [
+      "Neem een geldig identiteitsbewijs mee naar het examen.",
+      "Sınava geçerli bir kimlik getir."
+     ]
+    ]
+   }
+  ]
+ },
+ "herkansing": {
+  "niveau": "B1",
+  "kort": "bütünleme sınavı",
+  "lid": "de",
+  "mv": "herkansingen",
+  "anlamlar": [
+   {
+    "nl": "een tweede kans om een examen te maken",
+    "tr": "tekrar sınavı",
+    "kalip": [
+     [
+      "het herexamen",
+      "tekrar sınavı"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Je hebt recht op één herkansing.",
+      "Bir tekrar sınavı hakkın var."
+     ]
+    ]
+   }
+  ]
+ },
+ "bezwaar": {
+  "niveau": "B1",
+  "kort": "itiraz",
+  "lid": "het",
+  "mv": "bezwaren",
+  "anlamlar": [
+   {
+    "nl": "officieel laten weten dat je het niet eens bent",
+    "tr": "itiraz",
+    "kalip": [
+     [
+      "bezwaar maken tegen",
+      "-e itiraz etmek"
+     ],
+     [
+      "het bezwaarschrift",
+      "itiraz dilekçesi"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Je kunt binnen twee weken bezwaar maken tegen de uitslag.",
+      "Sonuca iki hafta içinde itiraz edebilirsin."
+     ],
+     [
+      "Bezwaar maken betekent protesteren.",
+      "Bezwaar maken, itiraz etmek demektir."
+     ],
+     [
+      "Bezwaar maken bij die instantie.",
+      "O kuruma itiraz etmek."
+     ],
+     [
+      "Dan kunt u bezwaar maken.",
+      "O zaman itiraz edebilirsiniz."
+     ],
+     [
+      "U kunt bezwaar maken tegen het besluit.",
+      "Karara itiraz edebilirsiniz."
+     ]
+    ]
+   },
+   {
+    "nl": "een nadeel of probleem",
+    "tr": "sakınca",
+    "kalip": [
+     [
+      "geen bezwaar hebben",
+      "sakıncası olmamak"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Heb je er bezwaar tegen als ik het raam opendoe?",
+      "Pencereyi açmamın sakıncası var mı?"
+     ]
+    ]
+   }
+  ]
+ },
+ "zich ergens op voorbereiden": {
+  "niveau": "B1",
+  "kort": "bir şeye hazırlanmak",
+  "anlamlar": [
+   {
+    "nl": "klaar maken voor iets wat komt",
+    "tr": "-e hazırlanmak",
+    "kalip": [
+     [
+      "voorbereiden op",
+      "-e hazırlamak"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "De opleiding bereidt je goed voor op je beroep.",
+      "Eğitim seni mesleğine iyi hazırlıyor."
+     ]
+    ]
+   }
+  ]
+ }
+}
