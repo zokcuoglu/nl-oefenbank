@@ -78,6 +78,9 @@
     { "datum": "2026-11-24", "tekst": "Sınav kelimeleri: 18 resmî Lezen metninin konuları ve en sık çıkan B1+ kelimeler tek sayfada.", "href": "lezen/sinav-kelimeleri.html" },
     { "datum": "2026-11-24", "tekst": "Yeni Lezen metni: Mantelzorg (sınav uzunluğunda, 7 soru).", "href": "lezen/teksten.html?t=mantelzorg" },
     { "datum": "2026-11-24", "tekst": "Kelime sayfalarında birden çok anlamı olan kelimelerin her örnek cümlesi hangi anlamda kullanıldığını gösteriyor (ör. droog).", "href": "kelime/?w=droog" },
-    { "datum": "2026-11-29", "tekst": "Toplantı dersine yeni bölüm: “op de hoogte” ile haber vermek, haberdar tutmak ve haberi olmak; 4 yeni soru.", "href": "dersler/?les=toplanti" }
+    { "datum": "2026-11-29", "tekst": "Toplantı dersine iki yeni bölüm: “op de hoogte” ile haber vermek ve laten weten, doorgeven, ziekmelden, terugkoppelen gibi bildirme fiilleri; 8 yeni soru.", "href": "dersler/?les=toplanti" },
+    { "datum": "2026-11-29", "tekst": "Yeni gramer dersi: “te” ile kurulan yapılar (moeilijk te vinden, niet te doen, om/zonder/in plaats van/door … te), 16 soru.", "href": "dersler/?les=te-yapilari" },
+    { "datum": "2026-11-29", "tekst": "Yeni gramer dersi: toen, als, wanneer farkı; Türkçedeki “-dığında” için hangisi, 12 soru.", "href": "dersler/?les=toen-als-wanneer" },
+    { "datum": "2026-11-29", "tekst": "Yeni günlük konuşma dersi: espri ve kelime oyunları (woordspeling), mizah cümleleri, 12 soru.", "href": "dersler/?les=espri" }
   ]
 }
