@@ -26,7 +26,16 @@
 .yeartabs a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .why{border-left:4px solid var(--bad);padding:8px 0 8px 12px;margin:10px 0}
 .why .k{font-size:13px;color:var(--muted)}
-.typetable td,.typetable th{padding:5px 10px}
+.typetable td,.typetable th{padding:5px 10px} .typetable td.num{white-space:nowrap}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.tcard{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.tcard:hover{border-color:var(--accent)} .tcard .muted{font-size:13px}
+.hist{display:flex;flex-direction:column} .hist button{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:7px 2px;cursor:pointer}
+.hist button:hover{color:var(--accent)}
+.tnote{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0 4px}
+.tnote h4{margin:0 0 6px} .tnote ul{margin:4px 0 8px;padding-left:20px;line-height:1.55}
+.tnote .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
+textarea.report{width:100%;min-height:220px;font:13px/1.5 var(--mono);border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--sunk);color:inherit}
 </style>
 <script>
 // Watchdog: if the login module has not loaded after 10 s (network block, old cache), explain it on screen
@@ -52,8 +61,12 @@ setTimeout(function () {
 // Guide to the official Lezen I practice exams 2023, 2024 and 2025. The exam itself is made on the official site
 // (oefenexamensnt2.nl); here you type in the letters you chose and get the score, the official score table
 // result and OUR explanation per wrong answer (data/officieel.json, built by scripts/content/build_officieel.py).
-// The CvTE questions and texts are not on this site (copyright); only the answer key and our explanations.
-// A round is saved as an attempt (module "lezen-officieel", test = year); the morning Lezen mail shows its mistakes.
+// The CvTE questions and texts are not on this site (copyright); only the answer key, our explanations and our
+// own note per text (topic, hard words, traps), which is shown only AFTER that text was checked.
+// Views (URL ?jaar=…): year home (text cards, combined score, latest result, history, AI report),
+// &tekst=N (answer one text), &tam=1 (all 35 questions), &deneme=<attempt id> (result of a saved round).
+// A round is saved as an attempt (module "lezen-officieel", test = year, tekst = N for one text);
+// the morning Lezen mail shows its mistakes.
 import { gate, userBox, esc, saveAttempt, loadAttempts } from "../js/core.js";
 
 const app = document.getElementById("app");
@@ -63,91 +76,246 @@ let D;
 try { D = await (await fetch("../data/officieel.json", { cache: "no-cache" })).json(); }
 catch (e) { app.innerHTML = `<div class="notice">Veri yüklenemedi: ${esc(e.message)}</div>`; throw e; }
 let attempts = await loadAttempts(user.uid, "lezen-officieel").catch(() => []);
-const year = () => { const y = new URLSearchParams(location.search).get("jaar"); return D.examens.some(e => e.id === y) ? y : D.examens[D.examens.length - 1].id; };
-// Draft answers per year stay in this browser until "Kontrol et" (a closed tab loses nothing)
-const KEY = y => `officieel-${y}-${user.uid}`;
-const loadDraft = y => { try { return JSON.parse(localStorage.getItem(KEY(y)) || "{}"); } catch { return {}; } };
-const saveDraft = (y, a) => { try { localStorage.setItem(KEY(y), JSON.stringify(a)); } catch { /* private mode: keep in memory only */ } };
-let S = { y: year(), ans: loadDraft(year()), done: null };
+attempts = attempts.filter(a => a.total && Array.isArray(a.answers));
 
-// One text a day is fine: only texts with at least one letter typed in are checked ("partial" round)
-const activeQs = e => { const t = new Set(e.vragen.filter(v => S.ans[v.nr]).map(v => v.tekst)); return e.vragen.filter(v => t.has(v.tekst)); };
-const isPartial = e => activeQs(e).length < e.vragen.length;
-function scoreOf(e, ok) { return e.score[Math.max(0, Math.min(ok, e.score.length - 1))]; }
+const exam = y => D.examens.find(e => e.id === y);
+const scoreOf = (e, ok) => e.score[Math.max(0, Math.min(ok, e.score.length - 1))];
+const qOf = (e, nr) => e.vragen.find(v => v.nr === nr);
+const nrOf = a => +String(a.qid).split(":")[1];
+const fmt = iso => iso ? new Date(iso).toLocaleDateString("tr-TR", { day: "numeric", month: "short" }) + " " + new Date(iso).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : "";
 
-function render() {
-  const e = D.examens.find(x => x.id === S.y), done = S.done;
-  const prev = attempts.filter(a => a.test === S.y && a.total).sort((a, b) => (b.finished_at || "").localeCompare(a.finished_at || ""));
-  const rows = t => e.vragen.filter(v => v.tekst === t.nr).map(v => {
-    const a = S.ans[v.nr], cls = done ? (a === v.juist ? "ok" : "no") : "";
-    const btn = L => {
-      const c = done ? (L === v.juist ? "right" : (L === a ? "wrongpick" : "")) : (L === a ? "on" : "");
-      return `<button data-q="${v.nr}" data-l="${L}" class="${c}" ${done ? "disabled" : ""} aria-label="Vraag ${v.nr} ${L}">${L}</button>`;
-    };
-    return `<div class="qrow ${cls}"><span class="n">${v.nr}</span>${"ABCD".slice(0, v.opties).split("").map(btn).join("")}</div>`;
-  }).join("");
-  const answered = Object.keys(S.ans).length;
-  let result = "";
-  if (done) {
-    const Q = activeQs(e), partial = Q.length < e.vragen.length;
-    const ok = Q.filter(v => S.ans[v.nr] === v.juist).length, pass = !partial && ok >= e.geslaagd, sc = scoreOf(e, ok);
-    // per question type: correct / total
+// ---------- URL state ----------
+function view() {
+  const p = new URLSearchParams(location.search);
+  const y = D.examens.some(e => e.id === p.get("jaar")) ? p.get("jaar") : D.examens[D.examens.length - 1].id;
+  return { y, tekst: +p.get("tekst") || 0, tam: p.get("tam") === "1", deneme: p.get("deneme") || "" };
+}
+function go(params) {
+  const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v));
+  history.pushState(null, "", "?" + q.toString()); render(); window.scrollTo({ top: 0 });
+}
+addEventListener("popstate", render);
+
+// Draft letters per year and scope ("t3" = text 3, "tam" = whole exam) stay in this browser until "Kontrol et"
+const KEY = (y, sc) => `officieel-${y}-${sc}-${user.uid}`;
+const loadDraft = (y, sc) => { try { return JSON.parse(localStorage.getItem(KEY(y, sc)) || "{}"); } catch { return {}; } };
+const saveDraft = (y, sc, a) => { try { localStorage.setItem(KEY(y, sc), JSON.stringify(a)); } catch { /* private mode */ } };
+let ans = {}, ansKey = "";
+
+// ---------- results built from saved attempts ----------
+// Texts a round covered (old rounds have no "tekst" field: taken from their questions)
+const textsOf = (e, a) => [...new Set(a.answers.map(x => qOf(e, nrOf(x))?.tekst).filter(Boolean))].sort((m, n) => m - n);
+// Latest result per text of one year: {nr: {ok, n, at}}; combined score when all six texts have one
+function perText(y) {
+  const e = exam(y), out = {};
+  attempts.filter(a => a.test === y).forEach(a => {          // newest first, so the first hit per text wins
+    textsOf(e, a).forEach(t => {
+      if (out[t]) return;
+      const xs = a.answers.filter(x => qOf(e, nrOf(x))?.tekst === t);
+      out[t] = { ok: xs.filter(x => x.correct).length, n: xs.length, at: a.finished_at };
+    });
+  });
+  return out;
+}
+
+function resultHtml(e, a) {
+  const Q = a.answers.map(x => ({ x, v: qOf(e, nrOf(x)) })).filter(r => r.v);
+  const ok = Q.filter(r => r.x.correct).length, full = Q.length === e.vragen.length;
+  const pass = full && ok >= e.geslaagd, texts = textsOf(e, a);
+  const byType = {};
+  Q.forEach(({ x, v }) => { const b = byType[v.soort] = byType[v.soort] || [0, 0]; b[1]++; if (x.correct) b[0]++; });
+  const wrong = Q.filter(r => !r.x.correct);
+  const color = full ? (pass ? "ok" : "bad") : (ok / Q.length >= .7 ? "ok" : "bad");
+  return `<section class="panel">
+    <div class="muted" style="font-size:13px">${esc(e.titel)} · ${full ? "tam sınav" : texts.map(t => "Tekst " + t).join(", ")} · ${esc(fmt(a.finished_at))}</div>
+    <div class="row" style="gap:18px;align-items:flex-end;flex-wrap:wrap;margin-top:6px">
+      <div class="num" style="font-size:44px;font-weight:700;color:var(--${color})">${ok} / ${Q.length}</div>
+      ${full ? `<div><span class="chip ${pass ? "ok" : "bad"} num" style="font-size:15px">Puan ${scoreOf(e, ok)} · ${pass ? "geçer" : `geçmek için ${e.geslaagd - ok} doğru daha`}</span>
+        <div class="muted" style="font-size:13px;margin-top:4px">Resmî ${esc(e.id)} tablosu: ${e.geslaagd} doğru = 500 = geçer.</div></div>`
+      : `<div class="muted" style="font-size:14px">Bütün metinleri çözünce yıl sayfasında resmî puanın hesaplanır.</div>`}
+    </div>
+    <h3 style="margin:16px 0 6px">Soru türüne göre</h3>
+    <div class="tablewrap"><table class="typetable"><thead><tr><th>Tür</th><th>Doğru</th><th>İpucu</th></tr></thead><tbody>
+    ${Object.entries(byType).sort((p, q) => p[1][0] / p[1][1] - q[1][0] / q[1][1]).map(([k, [o, n]]) =>
+      `<tr><td><b>${esc(D.types[k].label)}</b></td><td class="num" style="color:var(--${o === n ? "ok" : o / n >= .6 ? "warn" : "bad"})">${o} / ${n}</td><td style="font-size:14px">${o < n ? esc(D.types[k].tip) : ""}</td></tr>`).join("")}
+    </tbody></table></div>
+    <h3 style="margin:16px 0 4px">Yanlışların ve açıklamaları (${wrong.length})</h3>
+    ${wrong.map(({ x, v }) => `<div class="why"><div class="k">Vraag ${v.nr} · Tekst ${v.tekst}: <span lang="nl">${esc(e.teksten[v.tekst - 1].titel)}</span> · ${esc(D.types[v.soort].label)}</div>
+      <div><b>Senin cevabın: ${esc(x.chosen || "boş")} · doğru: ${v.juist}</b></div><div>${esc(v.uitleg)}</div></div>`).join("") || "<p>Hepsi doğru!</p>"}
+    ${texts.map(t => noteHtml(e, t)).join("")}
+  </section>`;
+}
+
+// Our note on one text: topic, hard words and patterns, traps in its questions (shown only after checking)
+function noteHtml(e, nr) {
+  const t = e.teksten[nr - 1], n = t.not;
+  if (!n) return "";
+  const word = w => w.w ? `<a href="../kelime/?w=${encodeURIComponent(w.w)}" lang="nl"><b>${esc(w.nl)}</b></a>` : `<b lang="nl">${esc(w.nl)}</b>`;
+  return `<div class="tnote"><h4>Metin notu · Tekst ${nr}: <span lang="nl">${esc(t.titel)}</span></h4>
+    <div class="lbl">Ne hakkında</div><p style="margin:4px 0">${esc(n.konu)}</p>
+    ${n.woorden?.length ? `<div class="lbl">Zor kelimeler ve yapılar</div><ul>${n.woorden.map(w => `<li>${word(w)} = ${esc(w.tr)}</li>`).join("")}</ul>` : ""}
+    ${n.tuzaklar?.length ? `<div class="lbl">Şaşırtmacalar</div><ul>${n.tuzaklar.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+  </div>`;
+}
+
+// ---------- AI report: every round so far, with a prompt that works in a fresh chat ----------
+function reportText() {
+  const days = (() => {
+    const d = profile.exams?.lezen || profile.exam_date;
+    if (!d) return null;
+    return Math.ceil((new Date(d + "T00:00:00") - new Date()) / 864e5);
+  })();
+  const L = [];
+  L.push("Sen Staatsexamen NT2 Programma I (B1) Lezen sınavına hazırlanan bir öğrencinin öğretmenisin.",
+    "Aşağıda öğrencinin resmî alıştırma sınavlarındaki (oefenexamensnt2.nl, openbaar examen) bütün denemeleri var.",
+    "Önemli: sınav metinleri ve soruların kendisi sende yok. Elinde sadece soru numarası, soru türü, öğrencinin cevabı, doğru cevap ve bizim Türkçe açıklamamız var.",
+    "Metinlerin içeriği hakkında açıklamalarda yazmayan bir şey uydurma; bir yorum tahmine dayanıyorsa bunu söyle.",
+    "",
+    "Sınav: 6 metin, 35 çoktan seçmeli soru, 110 dakika. Geçme sınırı yıla göre değişir (aşağıda yazıyor).",
+    days !== null && days >= 0 ? `Sınava ${days} gün kaldı.` : "Sınav tarihi bilinmiyor.",
+    "",
+    "Türkçe, kısa ve maddeler halinde cevap ver:",
+    "1. Genel durum: ortalama başarı ve aynı metin ya da sınav tekrar çözüldüyse gelişme var mı.",
+    "2. En zayıf 2-3 soru türü ve açıklamalara dayanarak öğrencinin neden yanlış yaptığı.",
+    "3. Tekrar eden hata kalıbı (ör. hep aynı tür yanlış şıkka düşmek, kişiyle yazarı karıştırmak).",
+    "4. Her zayıf tür için sınavda uygulayacağı 1-2 somut taktik.",
+    "5. Kalan güne göre hangi metinleri ya da soru türlerini tekrar çalışmalı.",
+    "Uzun genel tavsiye yazma; sadece bu verilere dayan.",
+    "", "=== VERİ ===");
+  const rounds = [...attempts].reverse();                 // oldest first, so progress reads top to bottom
+  if (!rounds.length) L.push("(Henüz deneme yok.)");
+  rounds.forEach((a, i) => {
+    const e = exam(a.test); if (!e) return;
+    const Q = a.answers.map(x => ({ x, v: qOf(e, nrOf(x)) })).filter(r => r.v);
+    const ok = Q.filter(r => r.x.correct).length, full = Q.length === e.vragen.length;
+    L.push("", `Deneme ${i + 1} · ${fmt(a.finished_at)} · ${e.id} · ${full ? "tam sınav" : textsOf(e, a).map(t => `Tekst ${t} (${e.teksten[t - 1].titel}, ${e.teksten[t - 1].tekstsoort})`).join(", ")}`,
+      `Sonuç: ${ok}/${Q.length}` + (full ? ` · puan ${scoreOf(e, ok)} (geçme: ${e.geslaagd} doğru = 500)` : ""));
     const byType = {};
-    Q.forEach(v => { const b = byType[v.soort] = byType[v.soort] || [0, 0]; b[1]++; if (S.ans[v.nr] === v.juist) b[0]++; });
-    const wrong = Q.filter(v => S.ans[v.nr] !== v.juist);
-    result = `<section class="panel">
-      <div class="row" style="gap:18px;align-items:flex-end;flex-wrap:wrap">
-        <div class="num" style="font-size:44px;font-weight:700;color:var(--${partial ? (ok / Q.length >= .7 ? "ok" : "bad") : pass ? "ok" : "bad"})">${ok} / ${Q.length}</div>
-        ${partial ? `<div class="muted" style="font-size:14px">Sadece harf girdiğin metinler değerlendirildi (Tekst ${[...new Set(Q.map(v => v.tekst))].join(", ")}).<br>Puan, 35 sorunun hepsini girince resmî tabloyla hesaplanır.</div>`
-        : `<div><span class="chip ${pass ? "ok" : "bad"} num" style="font-size:15px">Puan ${sc} · ${pass ? "geçer" : `geçmek için ${e.geslaagd - ok} doğru daha`}</span>
-        <div class="muted" style="font-size:13px;margin-top:4px">Resmî ${esc(S.y)} tablosu: ${e.geslaagd} doğru = 500 = geçer.</div></div>`}
-        <div style="margin-left:auto" class="row"><button class="btn" data-act="again">Yeniden gir</button></div></div>
-      <h3 style="margin:16px 0 6px">Soru türüne göre</h3>
-      <div class="tablewrap"><table class="typetable"><thead><tr><th>Tür</th><th>Doğru</th><th>İpucu</th></tr></thead><tbody>
-      ${Object.entries(byType).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).map(([k, [o, n]]) =>
-        `<tr><td><b>${esc(D.types[k].label)}</b></td><td class="num" style="color:var(--${o === n ? "ok" : o / n >= .6 ? "warn" : "bad"})">${o} / ${n}</td><td style="font-size:14px">${o < n ? esc(D.types[k].tip) : ""}</td></tr>`).join("")}
-      </tbody></table></div>
-      <h3 style="margin:16px 0 4px">Yanlışların ve açıklamaları (${wrong.length})</h3>
-      ${wrong.map(v => `<div class="why"><div class="k">Vraag ${v.nr} · Tekst ${v.tekst}: <span lang="nl">${esc(e.teksten[v.tekst - 1].titel)}</span> · ${esc(D.types[v.soort].label)}</div>
-        <div><b>Senin cevabın: ${esc(S.ans[v.nr] || "boş")} · doğru: ${v.juist}</b></div><div>${esc(v.uitleg)}</div></div>`).join("") || "<p>Hepsi doğru!</p>"}
-    </section>`;
+    Q.forEach(({ x, v }) => { const b = byType[v.soort] = byType[v.soort] || [0, 0]; b[1]++; if (x.correct) b[0]++; });
+    L.push("Soru türleri: " + Object.entries(byType).map(([k, [o, n]]) => `${D.types[k].label} ${o}/${n}`).join(", "));
+    Q.filter(r => !r.x.correct).forEach(({ x, v }) =>
+      L.push(`- Yanlış: soru ${v.nr} (Tekst ${v.tekst}, ${D.types[v.soort].label}) · cevap ${x.chosen || "boş"}, doğru ${v.juist} · açıklama: ${v.uitleg}`));
+  });
+  // Combined per year: latest result per text
+  L.push("", "=== HER YIL, HER METNİN SON SONUCU ===");
+  D.examens.forEach(e => {
+    const pt = perText(e.id), done = Object.keys(pt).length;
+    if (!done) return;
+    const ok = Object.values(pt).reduce((s, r) => s + r.ok, 0);
+    L.push(`${e.id}: ` + e.teksten.map(t => pt[t.nr] ? `T${t.nr} ${pt[t.nr].ok}/${pt[t.nr].n}` : `T${t.nr} -`).join(", ")
+      + (done === 6 ? ` · toplam ${ok}/35, puan ${scoreOf(e, ok)}` : ""));
+  });
+  return L.join("\n");
+}
+
+// ---------- views ----------
+function render() {
+  const V = view(), e = exam(V.y);
+  const tabs = `<div class="yeartabs">${D.examens.map(x => `<a href="?jaar=${x.id}" data-nav="${x.id}" class="${x.id === V.y ? "on" : ""}">${esc(x.id)}</a>`).join("")}</div>`;
+  const back = `<p style="margin:0 0 10px"><a href="?jaar=${V.y}" data-nav="${V.y}">← ${esc(V.y)} metinleri</a></p>`;
+
+  // A saved round
+  if (V.deneme) {
+    const a = attempts.find(x => x.id === V.deneme);
+    app.innerHTML = back + (a ? resultHtml(exam(a.test) || e, a) : `<div class="notice">Bu deneme bulunamadı.</div>`);
+    return;
   }
+
+  // Answer sheet: one text or the whole exam
+  if (V.tekst || V.tam) {
+    const sc = V.tam ? "tam" : "t" + V.tekst;
+    if (ansKey !== V.y + sc) { ans = loadDraft(V.y, sc); ansKey = V.y + sc; }
+    const ts = V.tam ? e.teksten : e.teksten.filter(t => t.nr === V.tekst);
+    const Qs = e.vragen.filter(v => ts.some(t => t.nr === v.tekst));
+    const rows = t => e.vragen.filter(v => v.tekst === t.nr).map(v =>
+      `<div class="qrow"><span class="n">${v.nr}</span>${"ABCD".slice(0, v.opties).split("").map(L =>
+        `<button data-q="${v.nr}" data-l="${L}" class="${ans[v.nr] === L ? "on" : ""}" aria-label="Vraag ${v.nr} ${L}">${L}</button>`).join("")}</div>`).join("");
+    app.innerHTML = back + `<section class="panel">
+      <p style="margin:0 0 10px">Resmî sitede ${V.tam ? "bütün sınavı" : `<b>Tekst ${V.tekst}</b>'i`} çöz: <a href="${D.site}" target="_blank" rel="noopener">oefenexamensnt2.nl</a> → Programma I → Lezen → openbaar examen ${esc(V.y)}. Seçtiğin harfleri buraya gir (A = ilk şık). Tekrar dokununca harf silinir.</p>
+      ${ts.map(t => `<div class="tgroup"><h3><span lang="nl">Tekst ${t.nr}: ${esc(t.titel)}</span> <span class="muted">vraag ${t.van}–${t.tot} · ${esc(t.tekstsoort)}</span></h3><div class="sheet">${rows(t)}</div></div>`).join("")}
+      <div class="row" style="margin-top:12px;gap:12px"><button class="btn primary" data-act="check" data-sc="${sc}">Kontrol et</button>
+        <span class="muted num">${Qs.filter(v => ans[v.nr]).length} / ${Qs.length} girildi</span><button class="btn ghost" data-act="clear" data-sc="${sc}">Temizle</button></div>
+    </section>`;
+    return;
+  }
+
+  // Year home: text cards, combined score, latest result, history, AI report
+  const pt = perText(V.y), doneN = Object.keys(pt).length;
+  const okAll = Object.values(pt).reduce((s, r) => s + r.ok, 0);
+  const mine = attempts.filter(a => a.test === V.y);
+  const latest = mine[0];
   app.innerHTML = `
-    <section class="panel">
-      <div class="yeartabs">${D.examens.map(x => `<a href="?jaar=${x.id}" class="${x.id === S.y ? "on" : ""}">${esc(x.id)}</a>`).join("")}</div>
+    <section class="panel">${tabs}
       <ol style="margin:12px 0 0;padding-left:20px;line-height:1.6">
-        <li>Sınavı resmî alıştırma sitesinde çöz: <a href="${D.site}" target="_blank" rel="noopener">oefenexamensnt2.nl</a> → Programma I → Lezen → openbaar examen ${esc(S.y)}. Gerçek sınavdaki gibi 110 dakika tut.</li>
-        <li>Seçtiğin harfleri buraya gir (A = ilk şık, B = ikinci…). Boş bıraktığın soruyu boş bırak. Günde bir metin çözüyorsan sadece o metnin harflerini gir: sadece o metin değerlendirilir.</li>
-        <li>"Kontrol et": puan, soru türlerin ve her yanlışın için açıklama. Sonuç kaydedilir; ertesi sabahki Lezen mailinde de gelir.</li>
+        <li>Metni resmî alıştırma sitesinde çöz: <a href="${D.site}" target="_blank" rel="noopener">oefenexamensnt2.nl</a> → Programma I → Lezen → openbaar examen ${esc(V.y)}. Tam sınav için gerçekteki gibi 110 dakika tut.</li>
+        <li>Aşağıdan çözdüğün metni (ya da tam sınavı) seç ve seçtiğin harfleri gir.</li>
+        <li>"Kontrol et": doğru/yanlış, her yanlış için açıklama ve metin notu (konu, zor kelimeler, şaşırtmacalar). Sonuç kaydedilir; buraya döndüğünde görürsün.</li>
       </ol>
-      <p class="muted" style="font-size:13px;margin:8px 0 0">Resmî sorular ve metinler telif nedeniyle burada yok; açıklamalar bizim. ${prev.length ? `Önceki denemelerin: ${prev.slice(0, 5).map(a => `${a.score}/${a.total}`).join(", ")}.` : ""}</p>
+      <p class="muted" style="font-size:13px;margin:8px 0 0">Resmî sorular ve metinler telif nedeniyle burada yok; açıklamalar ve notlar bizim.</p>
     </section>
-    ${result}
     <section class="panel">
-      ${e.teksten.map(t => `<div class="tgroup"><h3><span lang="nl">Tekst ${t.nr}: ${esc(t.titel)}</span> <span class="muted">vraag ${t.van}–${t.tot} · ${esc(t.tekstsoort)}</span></h3><div class="sheet">${rows(t)}</div></div>`).join("")}
-      ${done ? "" : `<div class="row" style="margin-top:12px;gap:12px"><button class="btn primary" data-act="check">Kontrol et</button><span class="muted num">${answered} / 35 girildi</span><button class="btn ghost" data-act="clear">Temizle</button></div>`}
+      <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <h3 style="margin:0">${esc(V.y)} metinleri</h3>
+        ${doneN === 6 ? `<span class="chip ${okAll >= e.geslaagd ? "ok" : "bad"} num" style="font-size:14px">6 metin: ${okAll}/35 · puan ${scoreOf(e, okAll)} · ${okAll >= e.geslaagd ? "geçer" : "geçmez"}</span>`
+          : `<span class="muted" style="font-size:13px">${doneN}/6 metin çözüldü; hepsi bitince resmî puan çıkar</span>`}
+      </div>
+      <div class="tcards" style="margin-top:10px">${e.teksten.map(t => {
+        const r = pt[t.nr];
+        return `<button class="tcard" data-go-tekst="${t.nr}"><b lang="nl">Tekst ${t.nr}: ${esc(t.titel)}</b>
+          <span class="muted">vraag ${t.van}–${t.tot} · ${esc(t.tekstsoort)}</span>
+          ${r ? `<span class="chip ${r.ok === r.n ? "ok" : r.ok / r.n >= .6 ? "warn" : "bad"} num" style="align-self:flex-start">son: ${r.ok}/${r.n}</span>` : `<span class="chip" style="align-self:flex-start">çözülmedi</span>`}</button>`;
+      }).join("")}</div>
+      <div class="row" style="margin-top:12px"><button class="btn" data-go-tam="1">Tam sınav (35 soru)</button></div>
+    </section>
+    ${latest ? `<h3 style="margin:18px 0 8px">Son denemen</h3>${resultHtml(e, latest)}` : ""}
+    ${mine.length > 1 ? `<section class="panel"><h3 style="margin:0 0 6px">Geçmiş denemeler (${esc(V.y)})</h3><div class="hist">${mine.map(a => {
+        const ok = a.answers.filter(x => x.correct).length;
+        return `<button data-go-deneme="${esc(a.id)}"><span class="num">${esc(fmt(a.finished_at))}</span><span>${a.answers.length === 35 ? "Tam sınav" : textsOf(e, a).map(t => "Tekst " + t).join(", ")}</span><span class="num" style="margin-left:auto">${ok}/${a.answers.length}</span></button>`;
+      }).join("")}</div></section>` : ""}
+    <section class="panel">
+      <h3 style="margin:0 0 4px">AI için rapor</h3>
+      <p class="muted" style="margin:0 0 8px;font-size:14px">Bütün yıllardaki bütün denemelerin, başında hazır bir soruyla. Kopyala, yeni bir AI sohbetine yapıştır.</p>
+      <button class="btn primary" data-act="report">Raporu kopyala</button> <button class="btn ghost" data-act="showreport">Göster</button>
+      <div id="rep"></div>
     </section>`;
 }
 
 app.addEventListener("click", async ev => {
+  const nav = ev.target.closest("[data-nav]");
+  if (nav) { ev.preventDefault(); go({ jaar: nav.dataset.nav }); return; }
   const b = ev.target.closest("button"); if (!b) return;
+  const V = view(), e = exam(V.y);
+  if (b.dataset.goTekst) return go({ jaar: V.y, tekst: b.dataset.goTekst });
+  if (b.dataset.goTam) return go({ jaar: V.y, tam: "1" });
+  if (b.dataset.goDeneme) return go({ jaar: V.y, deneme: b.dataset.goDeneme });
   if (b.dataset.q) {
-    const n = +b.dataset.q;
-    if (S.ans[n] === b.dataset.l) delete S.ans[n]; else S.ans[n] = b.dataset.l;   // tap again = empty
-    saveDraft(S.y, S.ans); render(); return;
+    const n = +b.dataset.q, sc = V.tam ? "tam" : "t" + V.tekst;
+    if (ans[n] === b.dataset.l) delete ans[n]; else ans[n] = b.dataset.l;   // tap again = empty
+    saveDraft(V.y, sc, ans); render(); return;
   }
-  if (b.dataset.act === "clear") { if (!confirm("Girdiğin bütün harfler silinsin mi?")) return; S.ans = {}; saveDraft(S.y, S.ans); render(); }
-  if (b.dataset.act === "again") { S.done = null; S.ans = {}; saveDraft(S.y, S.ans); render(); }
+  if (b.dataset.act === "clear") { if (!confirm("Girdiğin bütün harfler silinsin mi?")) return; ans = {}; saveDraft(V.y, b.dataset.sc, ans); render(); return; }
   if (b.dataset.act === "check") {
-    const e = D.examens.find(x => x.id === S.y);
-    if (!Object.keys(S.ans).length) return;
-    const Q = activeQs(e), open = Q.filter(v => !S.ans[v.nr]).length;
-    if (open && !confirm(`Girdiğin metinlerde ${open} soru boş; boşlar yanlış sayılır. Kontrol edilsin mi?`)) return;
-    S.done = true; render(); window.scrollTo({ top: 0, behavior: "smooth" });
-    const answers = Q.map(v => ({ qid: `${S.y}:${v.nr}`, chosen: S.ans[v.nr] || "", correct: S.ans[v.nr] === v.juist, soort: v.soort }));
-    const att = { kind: "officieel", test: S.y, title: e.titel, finished_at: new Date().toISOString(),
-                  score: answers.filter(a => a.correct).length, total: answers.length, answers };
-    try { await saveAttempt(user.uid, "lezen-officieel", att); attempts.unshift(att); saveDraft(S.y, {}); } catch (err) { console.warn(err); }
+    const Qs = e.vragen.filter(v => V.tam || v.tekst === V.tekst);
+    if (!Qs.some(v => ans[v.nr])) return;
+    const open = Qs.filter(v => !ans[v.nr]).length;
+    if (open && !confirm(`${open} soru boş; boşlar yanlış sayılır. Kontrol edilsin mi?`)) return;
+    const answers = Qs.map(v => ({ qid: `${V.y}:${v.nr}`, chosen: ans[v.nr] || "", correct: ans[v.nr] === v.juist, soort: v.soort }));
+    const att = { kind: "officieel", test: V.y, title: e.titel, finished_at: new Date().toISOString(),
+                  score: answers.filter(a => a.correct).length, total: answers.length, answers, ...(V.tekst ? { tekst: V.tekst } : {}) };
+    let id = "local-" + Date.now();
+    try { id = (await saveAttempt(user.uid, "lezen-officieel", att))?.id || id; }
+    catch (err) { console.warn(err); alert("Sonuç kaydedilemedi (bağlantı?). Bu sayfada görebilirsin ama kayıtlı değil."); }
+    attempts.unshift({ id, ...att });
+    saveDraft(V.y, b.dataset.sc, {}); ans = {};
+    return go({ jaar: V.y, deneme: id });
+  }
+  if (b.dataset.act === "report" || b.dataset.act === "showreport") {
+    const txt = reportText();
+    document.getElementById("rep").innerHTML = `<textarea class="report" readonly style="margin-top:10px">${esc(txt)}</textarea>`;
+    if (b.dataset.act === "report") {
+      try { await navigator.clipboard.writeText(txt); b.textContent = "Kopyalandı ✓"; }
+      catch { document.querySelector("#rep textarea").select(); b.textContent = "Seçildi, Ctrl+C ile kopyala"; }
+    }
   }
 });
 render();
