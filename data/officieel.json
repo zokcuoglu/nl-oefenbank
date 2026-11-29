@@ -110,31 +110,36 @@
      "van": 1,
      "tot": 6,
      "not": {
-      "konu": "Bir uzaktan eğitim kurumu, mbo eğitimleri hakkındaki beş yanlış inancı tek tek çürütüyor: eğitimlerin kapsamı, okul ile iş dünyasının bağı, kişisel rehberlik, diplomanın resmî olması ve staj.",
+      "konu": "İkna eden metin (bir eğitim kurumunun sitesi): mbo eğitimleri hakkındaki beş yanlış inanç tek tek çürütülüyor: eğitimlerin kapsamı, okul ile iş dünyasının bağı, kişisel rehberlik, diplomanın resmî olması ve staj.",
       "woorden": [
        {
         "nl": "de fabel",
-        "tr": "yanlış inanç, efsane"
+        "tr": "yanlış inanç",
+        "w": "fabel"
        },
        {
         "nl": "erkend",
-        "tr": "resmî olarak tanınmış"
+        "tr": "resmî olarak tanınmış",
+        "w": "erkend"
        },
        {
-        "nl": "voorbereiden op",
-        "tr": "-e hazırlamak"
+        "nl": "zich ergens op voorbereiden",
+        "tr": "-e hazırlanmak (voorbereiden op)",
+        "w": "zich ergens op voorbereiden"
        },
        {
-        "nl": "vaardigheden opdoen",
-        "tr": "beceri kazanmak"
+        "nl": "opdoen",
+        "tr": "(beceri) edinmek",
+        "w": "opdoen"
        },
        {
         "nl": "voldoen aan",
-        "tr": "(şartları) karşılamak"
+        "tr": "(şartları) karşılamak",
+        "w": "voldoen aan"
        },
        {
         "nl": "aansluiten op",
-        "tr": "-e uymak, bağlanmak",
+        "tr": "-e uymak (eğitim–pratik)",
         "w": "aansluiten op"
        },
        {
@@ -144,30 +149,79 @@
        },
        {
         "nl": "nakijken",
-        "tr": "kontrol etmek (ödev)"
+        "tr": "(ödev) kontrol etmek",
+        "w": "nakijken"
        },
        {
         "nl": "doorgaans",
-        "tr": "genellikle"
+        "tr": "genellikle",
+        "w": "doorgaans"
        },
        {
         "nl": "van gedachten wisselen",
-        "tr": "fikir alışverişi yapmak"
+        "tr": "fikir alışverişi yapmak",
+        "w": "van gedachten wisselen"
        },
        {
         "nl": "het toezicht",
-        "tr": "denetim"
+        "tr": "denetim",
+        "w": "toezicht"
        },
        {
         "nl": "toewijzen",
-        "tr": "atamak, vermek"
+        "tr": "atamak",
+        "w": "toewijzen"
        }
       ],
-      "tuzaklar": [
-       "Her bölüm bir yanlış inançla başlıyor ve 'Niet waar!' ile çürütülüyor: kalın cümleyi doğru sanma.",
-       "Örnek sorusu: dierenartsassistent örneği bir mesleğin bütün yönlerini gösteriyor; paragrafın son cümlesi bunu söylüyor.",
-       "Rehberlik iki yerde anlatılıyor (öğretmenler ve staj); 'nerede' sorusunda ikisini de bul."
-      ]
+      "harita": [
+       [
+        "I",
+        "Yanlış inanç: mbo'da sadece el gerekir. Cevap: 29 tanınmış eğitim; dierenartsassistent örneği mesleğin bütün yönleri."
+       ],
+       [
+        "II",
+        "Yanlış: eğitim ile pratik çok farklı. Cevap: şartları iş dünyasıyla birlikte belirliyorlar; iş bulma şansı yüksek."
+       ],
+       [
+        "III",
+        "Yanlış: öğrenciler bir numara. Cevap: kişisel rehberlik, ödev genelde 48 saatte kontrol, dijital ortamda öğrenciler arası fikir alışverişi."
+       ],
+       [
+        "IV",
+        "Yanlış: diploma tanınmıyor. Cevap: resmî denetim ve kayıt; diplomanın değeri ROC ile aynı; en büyüklerden biri."
+       ],
+       [
+        "V",
+        "Yanlış: staj yok. Cevap: staj önemli; teori pratikte; işyerinde ve okuldan iki rehber."
+       ]
+      ],
+      "sinyal": [
+       [
+        "Niet waar! / Onjuist! / Zeker niet!",
+        "her bölümde kalın cümle yanlış; cevap bu kelimelerden sonra."
+       ],
+       [
+        "dus",
+        "paragrafın sonucu: 'bütün yönlere hazırlar', 'değeri aynı'."
+       ],
+       [
+        "bovendien",
+        "ikinci rehber de var (iki kişi)."
+       ],
+       [
+        "doorgaans",
+        "genellikle: 'her zaman' değil."
+       ]
+      ],
+      "vragen": {
+       "1": "Örneğin amacı: dierenartsassistent, bir mesleğin bütün yönlerini gösteriyor; paragrafın son cümlesi bunu söylüyor.",
+       "2": "Rehberlik: ödevler genelde hızlı kontrol ediliyor. Dijital ortam öğrenciler arası; 'sabit öğretmen' metinde yok.",
+       "3": "Stajın önemi: teoriyi pratikte uygulamak. Geri bildirim veren rehber, sorunun cevabı değil.",
+       "4": "'Nerede' sorusu: rehberlik iki bölümde (III ve V). İkisini de bul.",
+       "5": "Diploma: değeri ROC ile aynı. 'Sadece bu kurumda…' gibi kesin şık tuzak.",
+       "6": "Metnin amacı: okuru bu kurumun iyi olduğuna ikna etmek."
+      },
+      "taktik": "Mit–cevap düzeni: her bölümde kalın cümleyi 'YANLIŞ' diye işaretle, cevabı ondan sonraki ilk cümlede ara."
      }
     },
     {
@@ -177,23 +231,27 @@
      "van": 7,
      "tot": 11,
      "not": {
-      "konu": "Bir ders kitabından işyeri temsilciler kurulunun (ondernemingsraad, OR) görevleri ve dört hakkı: tavsiye, onay, öneri ve bilgi hakkı. Her hakta işverenin ne yapması gerektiği ve anlaşmazlıkta kime gidileceği anlatılıyor.",
+      "konu": "Bilgilendiren metin (ders kitabı): işyeri çalışan temsilciler kurulu (OR). Görevleri, işverenle toplantı, yazılı anlaşmalar, çalışanlara danışmak ve dört hakkı: tavsiye, onay, öneri ve bilgi. Her hakta işverenin ne yapması gerektiği ve anlaşmazlıkta kime gidileceği anlatılıyor.",
       "woorden": [
        {
-        "nl": "de ondernemingsraad (OR)",
-        "tr": "işyeri çalışan temsilciler kurulu"
+        "nl": "de ondernemingsraad",
+        "tr": "çalışan temsilciler kurulu (OR)",
+        "w": "ondernemingsraad"
        },
        {
         "nl": "namens",
-        "tr": "adına"
+        "tr": "adına",
+        "w": "namens"
        },
        {
         "nl": "het belang",
-        "tr": "çıkar"
+        "tr": "çıkar (personeelsbelangen)",
+        "w": "belang"
        },
        {
         "nl": "de achterban",
-        "tr": "temsil edilenler, taban"
+        "tr": "temsil edilen çalışanlar",
+        "w": "achterban"
        },
        {
         "nl": "raadplegen",
@@ -201,40 +259,88 @@
         "w": "raadplegen"
        },
        {
-        "nl": "de bevoegdheid",
-        "tr": "yetki"
-       },
-       {
         "nl": "de instemming",
-        "tr": "onay"
+        "tr": "onay",
+        "w": "instemming"
        },
        {
         "nl": "intrekken",
-        "tr": "geri çekmek, iptal etmek",
+        "tr": "(kararı) geri çekmek",
         "w": "intrekken"
        },
        {
         "nl": "de kantonrechter",
-        "tr": "sulh hâkimi"
+        "tr": "sulh hâkimi",
+        "w": "kantonrechter"
        },
        {
         "nl": "bemiddelen",
-        "tr": "arabuluculuk yapmak"
+        "tr": "arabuluculuk yapmak",
+        "w": "bemiddelen"
        },
        {
         "nl": "gemotiveerd",
-        "tr": "gerekçeli"
+        "tr": "gerekçeli",
+        "w": "gemotiveerd"
        },
        {
         "nl": "zwaarwegend",
-        "tr": "ağır basan, önemli"
+        "tr": "önemli, ağır basan",
+        "w": "zwaarwegend"
        }
       ],
-      "tuzaklar": [
-       "Rol değiştirme tuzağı: bilgiyi veren işveren, alan OR. Kim kime gidiyor, cümlenin öznesini bul.",
-       "Her hakkın kendi 'üst mercii' var: tavsiye hakkında Ondernemingskamer, onay hakkında bedrijfscommissie sonra kantonrechter.",
-       "Sıra sorusu: önce görüşme, sonra karar, sonra yazılı bildirim."
-      ]
+      "harita": [
+       [
+        "Taken",
+        "OR, çalışanların isteklerini işverene iletir (iş ortamı, kurallar, eşit muamele…)."
+       ],
+       [
+        "Overlegvergadering, Schriftelijke afspraken, Achterban",
+        "Yılda en az iki toplantı; anlaşmalar yazılı; OR çalışanlara danışabilir."
+       ],
+       [
+        "Adviesrecht",
+        "Büyük kararlarda işveren yazılı tavsiye ister; OR karşıysa bir ay içinde Amsterdam'daki Ondernemingskamer'e gider."
+       ],
+       [
+        "Instemmingsrecht",
+        "Çalışma saatleri, işe alma/çıkarma kuralları gibi konularda onay gerekir; OR onaylamazsa işveren önce bedrijfscommissie, sonra kantonrechter."
+       ],
+       [
+        "Initiatiefrecht",
+        "OR öneri yapar; işveren önce en az bir kez görüşür, sonra yazılı ve gerekçeli bildirir."
+       ],
+       [
+        "Informatierecht",
+        "İşveren bilgi vermek zorunda; vermezse OR bedrijfscommissie'den arabuluculuk ister."
+       ]
+      ],
+      "sinyal": [
+       [
+        "namens",
+        "OR personel adına konuşur (rol)."
+       ],
+       [
+        "als … niet instemt … kan de werkgever",
+        "anlaşmazlıkta adım atan işveren (onay hakkı)."
+       ],
+       [
+        "voordat … na dit overleg",
+        "sıra: önce görüşme, sonra karar ve bildirim."
+       ],
+       [
+        "dan kan de OR",
+        "bilgi hakkında adım atan OR."
+       ]
+      ],
+      "vragen": {
+       "7": "OR'un görevi: çalışanların isteklerini işverene anlatmak. Karar almak işverenin işi.",
+       "8": "Son kararı kim veriyor? Onay hakkı → bedrijfscommissie, sonra kantonrechter. Ondernemingskamer tavsiye hakkına ait.",
+       "9": "Sıra: görüşme → karar → yazılı bildirim.",
+       "10": "Bilgi hakkı: veren işveren, alan OR. Rolleri ters çeviren şıklar tuzak.",
+       "11": "Bilgi verilmezse kim ne yapar? OR bedrijfscommissie'den arabuluculuk ister."
+      },
+      "taktik": "Haklar metni: her hak için küçük bir tablo yap: kim başlatır, ne yapılır, anlaşmazlıkta kime gidilir. Sorudaki hakkın adını bul, sadece o bölüme bak."
      }
     },
     {
@@ -244,59 +350,109 @@
      "van": 12,
      "tot": 17,
      "not": {
-      "konu": "Bir dergi makalesi: toplumlar zenginleşince mutlu olmuyor. Bir profesöre göre iki sebep var: yeni yaşam standardına çabuk alışıyoruz ve kendimizi başkalarıyla kıyaslıyoruz. Gelirde yarışıyoruz ama boş zamanda yarışmıyoruz.",
+      "konu": "Dergi makalesi (tartışan): toplum zenginleşince mutlu olmuyor. Bir profesöre göre iki sebep var: yeni yaşam standardına çabuk alışıyoruz ve (daha önemlisi) kendimizi başkalarıyla kıyaslıyoruz. Gelirde yarışıyoruz ama boş zamanda yarışmıyoruz.",
       "woorden": [
        {
         "nl": "de samenleving",
-        "tr": "toplum"
+        "tr": "toplum",
+        "w": "samenleving"
        },
        {
         "nl": "het verband",
-        "tr": "ilişki, bağlantı",
+        "tr": "ilişki",
         "w": "verband"
        },
        {
-        "nl": "nader verklaren",
-        "tr": "daha ayrıntılı açıklamak"
+        "nl": "nader",
+        "tr": "ayrıntılı (nader verklaren)",
+        "w": "nader"
        },
        {
         "nl": "de gewenning",
-        "tr": "alışma"
+        "tr": "alışma",
+        "w": "gewenning"
        },
        {
         "nl": "de levensstandaard",
-        "tr": "yaşam standardı"
+        "tr": "yaşam standardı",
+        "w": "levensstandaard"
        },
        {
         "nl": "de noodzaak",
-        "tr": "gereklilik, ihtiyaç"
+        "tr": "gereklilik",
+        "w": "noodzaak"
        },
        {
         "nl": "de neiging",
-        "tr": "eğilim"
+        "tr": "eğilim",
+        "w": "neiging"
        },
        {
-        "nl": "de voorkeur geven aan",
-        "tr": "tercih etmek"
+        "nl": "de voorkeur",
+        "tr": "tercih (de voorkeur geven aan)",
+        "w": "voorkeur"
        },
        {
         "nl": "feitelijk",
-        "tr": "gerçek, fiilî"
+        "tr": "gerçek (inkomen)",
+        "w": "feitelijk"
        },
        {
         "nl": "de tevredenheid",
-        "tr": "memnuniyet"
+        "tr": "memnuniyet",
+        "w": "tevredenheid"
        },
        {
         "nl": "wedijveren",
-        "tr": "yarışmak, rekabet etmek"
+        "tr": "yarışmak",
+        "w": "wedijveren"
        }
       ],
-      "tuzaklar": [
-       "Özet sorusunda sadece o başlığın altını oku: 'başkalarından zengin olmak' bir sonraki bölümün fikri.",
-       "Fazla genel şık tuzağı: 'para mutlu etmez' yanlış; metin 'zenginleşen kişi mutlu olur ama herkes birlikte zenginleşince olmaz' diyor.",
-       "Benzer kelime tuzağı: 'daha mutsuz' metinde var ama başka bir konu için (hep birlikte daha çok çalışmak)."
-      ]
+      "harita": [
+       [
+        "Rijker, dus gelukkiger?",
+        "Kişi zenginleşince mutlu olur, ama bütün toplum zenginleşince olmaz."
+       ],
+       [
+        "Gewenning",
+        "Birinci açıklama: iyi yaşama çabuk alışıyoruz (kalorifer örneği)."
+       ],
+       [
+        "Vergelijken met buren",
+        "İkinci ve daha önemli açıklama: başkalarıyla kıyaslama. Öğrenci deneyi: daha az ama başkalarından fazla. İş arkadaşının zammı memnuniyeti bitirir. Herkesin daha çok çalışması mutsuz edebilir."
+       ],
+       [
+        "Vrije tijd",
+        "Boş zamanda kıyaslama yok: çoğunluk mümkün olan en çok tatili seçiyor."
+       ]
+      ],
+      "sinyal": [
+       [
+        "maar",
+        "ilk cümlelerde: kişi mutlu olur, maar toplum olmaz."
+       ],
+       [
+        "een tweede en veel belangrijkere",
+        "en önemli açıklama: kıyaslama."
+       ],
+       [
+        "erger nog",
+        "daha da kötüsü: mutsuz bile edebilir (başka bir konu)."
+       ],
+       [
+        "ditmaal",
+        "bu sefer tersi: boş zamanda çoğunluk en çok tatili seçiyor."
+       ]
+      ],
+      "vragen": {
+       "12": "İlk bölüm: toplumlar zenginleşti ama mutlu olmadı. 'Daha mutsuz' başka bir yerde ve başka konuda.",
+       "13": "Bölüm özeti: sadece 'Gewenning' başlığının altı. 'Başkalarından zengin olmak' sonraki bölümün fikri.",
+       "14": "Uygulama: kıyaslamaya göre en memnun olan, başkasından fazla kazanan.",
+       "15": "Memnuniyet ne zaman kaybolur? Bir iş arkadaşı daha çok zam alınca.",
+       "16": "Boş zaman: başkalarına bakmadan en çok tatil.",
+       "17": "Sonuç: para ancak başkalarından fazlaysa mutlu eder. 'Para mutlu etmez' fazla genel."
+      },
+      "taktik": "Tartışan metin: ana iddiayı (ilk paragraf) ve açıklamaları (birinci, ikinci) ayrı işaretle. Özet sorusunda başka bölümün fikrini içeren şıkka dikkat."
      }
     },
     {
@@ -306,62 +462,122 @@
      "van": 18,
      "tot": 23,
      "not": {
-      "konu": "Bir dergi köşesinde 28 yaşındaki bir yunus eğitmeninin portresi: işe nasıl başladığı, günlük işi, iyi bir eğitmenin özellikleri, hayvanların esareti hakkındaki görüşü ve geleceği.",
+      "konu": "Bir dergi köşesinde meslek portresi: 28 yaşındaki bir yunus eğitmeni. İşe nasıl tesadüfen başladığı, günlük işi, iyi bir eğitmenin özellikleri, hayvanların esareti hakkındaki görüşü ve geleceği.",
       "woorden": [
        {
         "nl": "veelvoorkomend",
-        "tr": "sık rastlanan"
+        "tr": "sık rastlanan",
+        "w": "veelvoorkomend"
        },
        {
-        "nl": "terechtkomen in",
-        "tr": "-e düşmek, kendini bir yerde bulmak"
+        "nl": "terechtkomen",
+        "tr": "(bir işe) düşmek",
+        "w": "terechtkomen"
        },
        {
         "nl": "de oproep",
-        "tr": "çağrı, ilan"
+        "tr": "ilan, çağrı",
+        "w": "oproep"
        },
        {
-        "nl": "met beide handen aanpakken",
-        "tr": "fırsatı iki eliyle yakalamak"
+        "nl": "aanpakken",
+        "tr": "yakalamak (met beide handen aanpakken = iki eliyle yakalamak)",
+        "w": "aanpakken"
        },
        {
-        "nl": "ergens in rollen",
-        "tr": "bir işe tesadüfen girmek"
+        "nl": "inrollen",
+        "tr": "tesadüfen girmek (ergens inrollen)",
+        "w": "inrollen"
        },
        {
         "nl": "te spreken zijn over",
-        "tr": "-den memnun olmak"
+        "tr": "memnun olmak",
+        "w": "te spreken zijn over"
        },
        {
         "nl": "nauwlettend",
-        "tr": "dikkatle"
+        "tr": "dikkatle",
+        "w": "nauwlettend"
        },
        {
         "nl": "veel in huis hebben",
-        "tr": "birçok yeteneği olmak"
+        "tr": "çok yetenekli olmak",
+        "w": "veel in huis hebben"
        },
        {
         "nl": "de vereiste",
-        "tr": "şart, gereklilik"
+        "tr": "şart",
+        "w": "vereiste"
        },
        {
-        "nl": "in gevangenschap",
-        "tr": "esaret altında"
+        "nl": "de gevangenschap",
+        "tr": "esaret",
+        "w": "gevangenschap"
        },
        {
         "nl": "goed in je vel zitten",
-        "tr": "kendini iyi hissetmek"
+        "tr": "kendini iyi hissetmek",
+        "w": "goed in je vel zitten"
        },
        {
         "nl": "voorlopig",
-        "tr": "şimdilik"
+        "tr": "şimdilik",
+        "w": "voorlopig"
        }
       ],
-      "tuzaklar": [
-       "Başkası ile kişinin kendisini ayır: 'çoğu eğitmen 35 yaşında bırakır' Emma'nın planı değil.",
-       "Sayı karşılaştırması: hangi rakam doğaya, hangisi parka ait, dikkatle eşleştir.",
-       "Sebep sorusu: misafirlerin şaşırmasının sebebi mesleğin nadir olması; zorluğu da metinde var ama sebep değil."
-      ]
+      "harita": [
+       [
+        "Giriş",
+        "4 yıldır yunus eğitmeni; bir yarışma ilanıyla başladı ve kazandı."
+       ],
+       [
+        "Bijzondere baan",
+        "Hayvanlarla ilgili olmayan farklı eğitimler almış; bu meslek için özel bir eğitim yok; az kişi yapıyor, insanlar şaşırıyor."
+       ],
+       [
+        "Werken als dolfijnentrainer",
+        "Gün hazırlıkla başlar; sadece suda değil, çevresinde çok iş var; sağlık kontrolleri."
+       ],
+       [
+        "Een leuke show",
+        "Ekip çalışması, kondisyon, eğlendirici olmak; balık kokusu bir eksi; fiziksel olarak ağır."
+       ],
+       [
+        "Wel of niet zielig?",
+        "Ona göre hayvanlar için kötü değil: istemediklerini yapmıyorlar, yavruluyorlar, parkta daha uzun yaşıyorlar (25'e karşı 17)."
+       ],
+       [
+        "Van bevalling tot blooper",
+        "Çok gülüyor; şimdilik kalmak istiyor; çoğu eğitmen 35 civarında bırakıyor."
+       ]
+      ],
+      "sinyal": [
+       [
+        "behalve",
+        "'hayvanlarla ilgili olan hariç' → hayvan eğitimi almamış."
+       ],
+       [
+        "omdat",
+        "misafirlerin şaşırmasının sebebi."
+       ],
+       [
+        "terwijl",
+        "karşılaştırma: parkta 25, doğada 17."
+       ],
+       [
+        "zolang",
+        "koşul: hoşuna gittiği sürece kalacak."
+       ]
+      ],
+      "vragen": {
+       "18": "Eğitim: hayvanla ilgili olmayan farklı eğitimler. Dierenverzorging 'en iyi yol' diye anılıyor ama Emma onu yapmamış.",
+       "19": "Şaşkınlığın sebebi: meslek nadir ('omdat'). Fiziksel zorluk başka bölümde.",
+       "20": "Az bilinen taraf: suyun dışındaki işler, sağlık kontrolleri.",
+       "21": "Rakamları eşleştir: parkta 25, doğada 17 → doğadakiler daha kısa yaşıyor.",
+       "22": "Gelecek: hoşuna gittiği sürece şimdilik kalıyor. 35 yaş başkalarının durduğu yaş.",
+       "23": "Metnin amacı: meslek hakkında bilgi vermek; nasıl olunacağını anlatmıyor, başvuruya çağırmıyor."
+      },
+      "taktik": "Röportaj: Emma'nın kendi sözü ile 'çoğu eğitmen' gibi genel bilgileri ayır. Rakamları neye ait olduklarıyla birlikte not al."
      }
     },
     {
@@ -371,36 +587,37 @@
      "van": 24,
      "tot": 30,
      "not": {
-      "konu": "Gönüllü 'buddy'lik broşürü: ağır hasta ya da engelli kişilere kim, nasıl destek oluyor, bu iş nasıl başladı, buddy olmanın koşulları, ödenen para, eğitim ve rehberlik. Amacı yeni buddy bulmak.",
+      "konu": "İkna eden broşür: ağır hasta ya da engelli kişilere gönüllü destek veren 'buddy'ler. Buddy ne yapar, bu iş nasıl başladı, nasıl organize ediliyor, koşullar, ödenen para, eğitim ve rehberlik. Amacı yeni buddy bulmak.",
       "woorden": [
        {
         "nl": "de beperking",
-        "tr": "engel, kısıtlılık",
+        "tr": "engel",
         "w": "beperking"
        },
        {
-        "nl": "op vrijwillige basis",
-        "tr": "gönüllü olarak"
+        "nl": "vrijwillig",
+        "tr": "gönüllü (op vrijwillige basis)",
+        "w": "vrijwillig"
        },
        {
-        "nl": "zijn verhaal kwijt willen",
-        "tr": "derdini anlatmak istemek"
+        "nl": "zijn verhaal kwijt kunnen",
+        "tr": "derdini anlatabilmek",
+        "w": "zijn verhaal kwijt kunnen"
        },
        {
         "nl": "op pad gaan",
-        "tr": "dışarı çıkmak, gezmek"
+        "tr": "dışarı çıkmak",
+        "w": "op pad gaan"
        },
        {
-        "nl": "het maatje",
-        "tr": "arkadaş, dost"
-       },
-       {
-        "nl": "koppelen aan",
-        "tr": "eşleştirmek"
+        "nl": "koppelen",
+        "tr": "eşleştirmek (koppelen aan)",
+        "w": "koppelen"
        },
        {
         "nl": "een beroep doen op",
-        "tr": "-e başvurmak, -den destek istemek"
+        "tr": "-e başvurmak",
+        "w": "beroep doen op"
        },
        {
         "nl": "de voorwaarde",
@@ -409,26 +626,79 @@
        },
        {
         "nl": "het dagdeel",
-        "tr": "yarım gün (sabah / öğleden sonra / akşam)"
+        "tr": "yarım gün",
+        "w": "dagdeel"
        },
        {
         "nl": "onvermijdelijk",
-        "tr": "kaçınılmaz"
+        "tr": "kaçınılmaz",
+        "w": "onvermijdelijk"
        },
        {
         "nl": "de verliesverwerking",
-        "tr": "kaybın yasını tutmak, kaybı sindirmek"
+        "tr": "yas süreci",
+        "w": "verliesverwerking"
        },
        {
         "nl": "zich inzetten voor",
-        "tr": "-e kendini adamak, çaba göstermek"
+        "tr": "için çaba göstermek",
+        "w": "zich inzetten voor"
        }
       ],
-      "tuzaklar": [
-       "Kim karar veriyor: hedefi danışan (cliënt) belirliyor, buddy ya da koordinatör değil.",
-       "Eskiden / şimdi tuzağı: eski görev (ölüme refakat) yanlış şık; şimdi yaşamaya devam etmeye yardım.",
-       "'Daarnaast' ve 'ook' = iki parça: masraflar ödeniyor ve ayrıca aylık para; haftada bir dagdeel ve ayrıca eğitim."
-      ]
+      "harita": [
+       [
+        "Giriş + Margot",
+        "Kronik hasta bir kadın: buddy hayat kalitesini çok değiştiriyor."
+       ],
+       [
+        "Wat doet een buddy?",
+        "Hedefi danışan belirler, buddy destekler; önce bir yıllık eşleşme."
+       ],
+       [
+        "Ontstaan",
+        "1980'lerde hiv/aids için; eskiden ölüme refakat, şimdi yaşamaya devam etmeye yardım."
+       ],
+       [
+        "Organisatie, Profiel",
+        "Koordinatör buddy'leri destekler ve yeni danışanlarla tanışma görüşmesi yapar; buddy en az 21 yaşında."
+       ],
+       [
+        "Praktisch, Training",
+        "Haftada en az bir dagdeel; zorunlu eğitim ve toplantılar; masraflar ödenir, ayrıca ayda 25 euro; birkaç günlük eğitim."
+       ],
+       [
+        "Begeleiding",
+        "Buddy'ler her zaman koordinatöre başvurabilir; grup toplantılarında birbirlerini destekler."
+       ]
+      ],
+      "sinyal": [
+       [
+        "tegenwoordig",
+        "eskiden/şimdi karşılaştırması: şimdiki görev."
+       ],
+       [
+        "daarnaast",
+        "ikinci parça: masraflar + aylık para."
+       ],
+       [
+        "immers",
+        "sebep: danışanlar çok şey yaşamış, bu yüzden 21 yaş."
+       ],
+       [
+        "daarom",
+        "etkilendikleri için her zaman destek alabilirler."
+       ]
+      ],
+      "vragen": {
+       "24": "Hedefi kim belirliyor? Danışan. Buddy ve koordinatör tuzak.",
+       "25": "Eskiden/şimdi: eski görev (ölüme refakat) yanlış şık; şimdi yaşamaya devam etmeye yardım.",
+       "26": "Zaman: haftada en az bir dagdeel VE eğitim, toplantılar. İki parçayı da içeren şık.",
+       "27": "Para: masraflar ödeniyor VE ayrıca ayda 25 euro.",
+       "28": "Ne yapmalı: zorunlu temel eğitim. Tanışma görüşmesini koordinatör danışanla yapıyor; 21 yaş tek başına yetmez.",
+       "29": "Kime başvurulur: koordinatör ve grup toplantıları.",
+       "30": "Amaç: yeni buddy bulmak (başlık 'word buddy!'). Rolleri ters çeviren şık (danışan bulmak) tuzak."
+      },
+      "taktik": "Broşür: her başlığı bir soruya cevap olarak düşün (ne, nasıl başladı, kim, ne kadar). 'ook, daarnaast, bovendien' gördüğünde iki parçalı cevap ara."
      }
     },
     {
@@ -438,11 +708,12 @@
      "van": 31,
      "tot": 35,
      "not": {
-      "konu": "Bir kurs kurumunun sınav yönetmeliği: sınava giriş, kimlik, sınav görevlisi ve kopya, geç kalma, notlandırma, diplomaların koşulları, tekrar sınavı, itiraz ve özel durumlar (ek süre, sözlü sınav). Arama metni.",
+      "konu": "Arama metni: bir kurs kurumunun sınav yönetmeliği. Sınava giriş, kimlik, gerekli malzeme, sınav görevlisi ve hile, geç kalma, notlandırma, diplomaların koşulları, tekrar sınavı, itiraz ve özel durumlar (ek süre, sözlü sınav).",
       "woorden": [
        {
         "nl": "de toelating",
-        "tr": "kabul, giriş hakkı"
+        "tr": "kabul",
+        "w": "toelating"
        },
        {
         "nl": "het identiteitsbewijs",
@@ -451,46 +722,102 @@
        },
        {
         "nl": "de examenleider",
-        "tr": "sınav görevlisi"
+        "tr": "sınav görevlisi",
+        "w": "examenleider"
        },
        {
-        "nl": "frauduleus handelen",
-        "tr": "kopya çekmek, hile yapmak"
+        "nl": "frauduleus",
+        "tr": "hileli (frauduleus handelen)",
+        "w": "frauduleus"
        },
        {
-        "nl": "uitsluiten van",
-        "tr": "-den men etmek, dışarıda bırakmak"
+        "nl": "uitsluiten",
+        "tr": "men etmek",
+        "w": "uitsluiten"
        },
        {
         "nl": "met goed gevolg afleggen",
-        "tr": "başarıyla tamamlamak"
+        "tr": "başarıyla tamamlamak",
+        "w": "met goed gevolg afleggen"
        },
        {
-        "nl": "het herexamen / de herkansing",
-        "tr": "tekrar sınavı"
+        "nl": "de herkansing",
+        "tr": "tekrar sınavı",
+        "w": "herkansing"
        },
        {
         "nl": "kosteloos",
-        "tr": "ücretsiz"
+        "tr": "ücretsiz",
+        "w": "kosteloos"
        },
        {
-        "nl": "bezwaar maken",
-        "tr": "itiraz etmek"
+        "nl": "het bezwaar",
+        "tr": "itiraz (bezwaar maken)",
+        "w": "bezwaar"
        },
        {
         "nl": "bindend",
-        "tr": "bağlayıcı"
+        "tr": "bağlayıcı",
+        "w": "bindend"
        },
        {
         "nl": "het handwoordenboek",
-        "tr": "masa sözlüğü"
+        "tr": "masa sözlüğü",
+        "w": "handwoordenboek"
        }
       ],
-      "tuzaklar": [
-       "Önce soruyu oku, sonra numaralı başlıklardan doğru bölümü bul (2.2 geç kalma, 6 itiraz, 7 özel durumlar).",
-       "Başka bölümden alınmış sayı: '50 dakika' salondan çıkma kuralı, geç kalma kuralı değil.",
-       "Koşul ile içerik: derslerin listesi sınavın içeriği; giriş koşulu önceki bölümü bitirmiş olmak."
-      ]
+      "harita": [
+       [
+        "1 Algemeen",
+        "Sadece kendi kursiyerleri; başta kimlik kopyası, sınavda asıl kimlik; kalem, kâğıt, hesap makinesi."
+       ],
+       [
+        "2 Procedures",
+        "Sınav görevlisinin görevleri ve hileye karşı yetkisi; erken gel, geç kalırsan görevli karar verir; ilk 50 dakika salondan çıkılmaz."
+       ],
+       [
+        "3 Beoordeling",
+        "Notlandırma ve yuvarlama."
+       ],
+       [
+        "4 Diploma's",
+        "Her diplomanın koşulları; sekreterlik için önce idari çalışan bölümünü bitirmek gerekir."
+       ],
+       [
+        "5–6 Herkansing, Bezwaar",
+        "Bir bölüm için ücretsiz tekrar (3 ay içinde); itiraz iki hafta içinde yazılı olarak yönetime, ücretli; sonuç bağlayıcı."
+       ],
+       [
+        "7 Bijzondere gevallen",
+        "Tıbbi durumda sözlü sınav; disleksi ve 5 yıldan kısa süredir burada olanlar için 30 dakika ek süre ve sözlük; başvuru merkez ofise."
+       ]
+      ],
+      "sinyal": [
+       [
+        "eerst",
+        "sekreterlik için önce başka bölümü bitirmek → koşul."
+       ],
+       [
+        "bij te laat komen",
+        "geç kalma kuralı (2.2); 50 dakika başka kural."
+       ],
+       [
+        "ongeacht",
+        "nottan bağımsız: herkes bir bölümü tekrar edebilir."
+       ],
+       [
+        "wanneer … korter dan vijf jaar",
+        "ek süre koşulu."
+       ]
+      ],
+      "vragen": {
+       "31": "Sekreterlik sınavı koşulu: önce idari çalışan bölümünü başarmak. Sayılan dersler sınavın içeriği.",
+       "32": "Özel durum: Hollandaca ana dil değil ve 5 yıldan kısa → 30 dakika ek süre ve sözlük. Sözlü sınav tıbbi durum için.",
+       "33": "İtiraz kime? Yazılı olarak yönetime. Merkez ofis başka işler için.",
+       "34": "Geç kalınca: görevli karar verir. 50 dakika salondan çıkma kuralı, tuzak.",
+       "35": "Metnin amacı: kurallar hakkında bilgilendirmek."
+      },
+      "taktik": "Numaralı yönetmelik: soruda anahtar kelimeyi (geç kalma, itiraz, ek süre) bul, numaralı başlıklardan doğru maddeye git. Başka maddeden alınmış sayılara dikkat."
      }
     }
    ],
@@ -827,11 +1154,17 @@
      "van": 1,
      "tot": 6,
      "not": {
-      "konu": "Bir mağaza zincirinin fırın bölümü personel arıyor. Metin, merkez fırını, bölge fırınlarını, ofis bölümlerini ve şoförlerin işini tanıtıyor; sonunda başvurmaya ve staja davet ediyor.",
+      "konu": "İkna eden metin (işe alım sayfası): bir mağaza zincirinin fırın bölümü personel arıyor. Merkez fırını, bölge fırınlarını, ofis bölümlerini ve şoförlerin işini tanıtıyor; sonunda başvurmaya ve BBL stajına davet ediyor.",
       "woorden": [
        {
-        "nl": "de vestiging / het filiaal",
-        "tr": "şube"
+        "nl": "de vestiging",
+        "tr": "şube",
+        "w": "vestiging"
+       },
+       {
+        "nl": "het filiaal",
+        "tr": "şube (mağaza)",
+        "w": "filiaal"
        },
        {
         "nl": "leveren",
@@ -840,55 +1173,105 @@
        },
        {
         "nl": "voor elkaar krijgen",
-        "tr": "başarmak, halletmek"
+        "tr": "başarmak",
+        "w": "voor elkaar krijgen"
        },
        {
         "nl": "aansturen",
-        "tr": "yönetmek, yönlendirmek"
+        "tr": "yönetmek",
+        "w": "aansturen"
        },
        {
         "nl": "de inkoop",
-        "tr": "satın alma (bölümü)"
+        "tr": "satın alma bölümü",
+        "w": "inkoop"
        },
        {
         "nl": "zich druk maken om",
-        "tr": "-i dert etmek"
+        "tr": "dert etmek",
+        "w": "zich druk maken om"
        },
        {
         "nl": "bewaken",
-        "tr": "gözetmek, korumak",
+        "tr": "denetlemek (hijyen, kalite)",
         "w": "bewaken"
        },
        {
         "nl": "bijsturen",
-        "tr": "düzeltmek, yönünü ayarlamak"
+        "tr": "düzeltmek, ayarlamak",
+        "w": "bijsturen"
        },
        {
         "nl": "je hoofd erbij houden",
-        "tr": "dikkatini toplamak"
+        "tr": "dikkatini toplamak",
+        "w": "je hoofd erbij houden"
        },
        {
         "nl": "bevoorraden",
-        "tr": "stok sağlamak, mal getirmek"
+        "tr": "mal getirmek",
+        "w": "bevoorraden"
        },
        {
         "nl": "van pas komen",
-        "tr": "işe yaramak"
+        "tr": "işe yaramak",
+        "w": "van pas komen"
        },
        {
         "nl": "stressbestendig",
-        "tr": "strese dayanıklı"
+        "tr": "strese dayanıklı",
+        "w": "stressbestendig"
        },
        {
         "nl": "doorgroeien",
-        "tr": "kariyerde ilerlemek"
+        "tr": "kariyerde ilerlemek",
+        "w": "doorgroeien"
        }
       ],
-      "tuzaklar": [
-       "Her işin kendi bölümü var: planlama ofiste, süsleme bölge fırınında, makineler merkez fırında. Kişiye uygulama sorusunda doğru bölümü bul.",
-       "Saat tuzağı: metinde birkaç saat var (başlama, bitiş, şoförlerin saati). Sorunun kimi sorduğuna bak.",
-       "Bir özellik sadece tek bir iş için söylenmiş olabilir ('zelfstandig' sadece şoförler için); şart sanma."
-      ]
+      "harita": [
+       [
+        "Bakkerij",
+        "Kaç kişi, kaç fırın; ürünler kendi fırınlarında geleneksel yolla yapılıyor."
+       ],
+       [
+        "Kantoor",
+        "Utrecht'teki ofisin bölümleri: deneme fırını (yeni ürün), satın alma, işletme bürosu (planlama), kalite, idari işler, personel."
+       ],
+       [
+        "Centrale bakkerij",
+        "Makinelerle seri üretim; teknik ve makine seven için; iş 5.00–23.00."
+       ],
+       [
+        "Decentrale bakkerij",
+        "Siparişler 7.00'de başlıyor, 17.00 civarı bitiyor; basit işle başlayıp süslemeyi öğreniyorsun. Şoförler 2.00–4.00'te başlıyor."
+       ],
+       [
+        "Uitdagende werkomgeving + Stage",
+        "Fırın geçmişi ya da gıda deneyimi olanlar aranıyor, ilerleme imkânı var; BBL öğrencileri için staj."
+       ]
+      ],
+      "sinyal": [
+       [
+        "dan is dit de plek voor jou",
+        "ikna dili: okura hitap ediyor → metnin amacı."
+       ],
+       [
+        "vooral",
+        "'vooral op vrijdag' → en yoğun gün."
+       ],
+       [
+        "ten slotte",
+        "son halka: şoförler; onlara ait özellikler sadece onlar için."
+       ]
+      ],
+      "vragen": {
+       "1": "Planlama isteyen kişi → planlamayı yapan bölüm (bedrijfsbureau). İdari işler ve personel benzer görünen bölümler.",
+       "2": "Süslemeyi öğrenmek → bölge fırını. Deneme fırını yeni ürün, merkez fırın makine işi.",
+       "3": "Saat sorusu: hangi grubun başlama saati soruluyor? Metinde birçok saat var (bitiş, şoförler).",
+       "4": "'Teknik ve makine' cümlesi merkez fırının bölümünde.",
+       "5": "Aranan kişi: fırın geçmişi ya da gıda deneyimi. BBL bir seçenek, şart değil; 'stressbestendig' sadece şoförler için.",
+       "6": "Metnin amacı: okuru başvurmaya ikna etmek."
+      },
+      "taktik": "Tanıtım metni: her bölümü bir iş/yer olarak etiketle (ofis, merkez, bölge, şoför). Soru bir kişiyi anlatıyorsa onun istediğini doğru etiketle eşleştir."
      }
     },
     {
@@ -898,15 +1281,17 @@
      "van": 7,
      "tot": 11,
      "not": {
-      "konu": "Bir ders kitabından fuar standı hakkında: stand türleri, büyüklük ve yer seçimi, giriş, oturma yeri, ışık, ziyaretçinin yürüyüş yönü ve fuardan önce müşterileri haberdar etmek.",
+      "konu": "Talimat veren metin (ders kitabı): fuar standı. Stand türleri, büyüklük ve yer seçimi, dışarıya yaptırma, giriş, oturma yeri, ışık, ziyaretçinin yürüyüş yönü ve fuardan önce müşterileri haberdar etmek.",
       "woorden": [
        {
         "nl": "de beurs",
-        "tr": "fuar"
+        "tr": "fuar",
+        "w": "beurs"
        },
        {
         "nl": "de aanbieder",
-        "tr": "sunan, katılımcı firma"
+        "tr": "katılımcı firma",
+        "w": "aanbieder"
        },
        {
         "nl": "inrichten",
@@ -915,46 +1300,102 @@
        },
        {
         "nl": "het visitekaartje",
-        "tr": "kartvizit; burada: bir firmanın vitrini"
+        "tr": "(mecaz) vitrin",
+        "w": "visitekaartje"
        },
        {
         "nl": "in het oog springen",
-        "tr": "göze çarpmak"
+        "tr": "göze çarpmak",
+        "w": "in het oog springen"
        },
        {
         "nl": "afgescheiden",
-        "tr": "ayrılmış"
+        "tr": "ayrılmış",
+        "w": "afgescheiden"
        },
        {
         "nl": "de afmeting",
-        "tr": "boyut, ölçü"
+        "tr": "boyut",
+        "w": "afmeting"
        },
        {
-        "nl": "uitbesteden aan",
-        "tr": "-e (dışarıya) yaptırmak"
+        "nl": "uitbesteden",
+        "tr": "dışarıya yaptırmak",
+        "w": "uitbesteden"
        },
        {
         "nl": "onbewust",
-        "tr": "farkında olmadan"
+        "tr": "farkında olmadan",
+        "w": "onbewust"
        },
        {
         "nl": "de investering",
-        "tr": "yatırım"
+        "tr": "yatırım",
+        "w": "investering"
        },
        {
         "nl": "de opbrengst",
-        "tr": "kazanç, getiri"
+        "tr": "getiri",
+        "w": "opbrengst"
        },
        {
         "nl": "iemand ergens op wijzen",
-        "tr": "birinin dikkatini bir şeye çekmek"
+        "tr": "dikkatini çekmek",
+        "w": "iemand ergens op wijzen"
        }
       ],
-      "tuzaklar": [
-       "Karşılaştırma: en çok imkân 'eilandstand', en az 'tussenstand'. Derece kelimesini (de meeste) bul.",
-       "Örneği kategoriye bağla: küpe = takı → sıcak ışık.",
-       "Uyarı ile tavsiyeyi ayır: 'flinke investering' bir uyarı; tavsiye 'iş bağlantılarına haber ver'."
-      ]
+      "harita": [
+       [
+        "Giriş",
+        "Stand firmanın vitrini; davetkâr ve göze çarpan olmalı."
+       ],
+       [
+        "Stand türleri",
+        "Ara stand en az, ada stand en çok imkân verir (ve daha pahalı)."
+       ],
+       [
+        "Büyüklük ve yer",
+        "Bütçe, beklenen ziyaretçi, ürün ve ikram; tuvalet, giriş gibi yerlere yakınlık."
+       ],
+       [
+        "Uitbesteden",
+        "Düzenlemeyi uzman firmaya yaptırabilirsin; kötü stand para kaybı."
+       ],
+       [
+        "Entree, Zitruimte, Verlichting, Routing",
+        "Giriş açık; oturma ve çocuk köşesi; girişte az, içeride çok ışık; ürüne göre ışık; mantıklı yürüyüş yönü."
+       ],
+       [
+        "Son paragraf",
+        "Fuar pahalı bir yatırım; iş bağlantılarına haber ver, bülten gönder, giriş kartı hediye et."
+       ]
+      ],
+      "sinyal": [
+       [
+        "de meeste",
+        "en çok imkân: eilandstand."
+       ],
+       [
+        "dus",
+        "ada stand daha geniş, dus daha pahalı."
+       ],
+       [
+        "ook al",
+        "'ook al … wanden': duvar olsa bile giriş açık kalmalı."
+       ],
+       [
+        "alleen … als",
+        "yatırım ancak çok ziyaretçi gelirse değer."
+       ]
+      ],
+      "vragen": {
+       "7": "Karşılaştırma: en çok çeşitlilik ada standta. 'de meeste' kelimesini bul.",
+       "8": "Örneği kategoriye bağla: küpe = takı → sıcak ışık. Girişte çok ışık sevilmiyor.",
+       "9": "'Bilgi nerede' sorusu: ürünlerin yeri ve ziyaretçinin yolu 'Routing' başlığında.",
+       "10": "Tavsiye ile uyarıyı ayır: 'pahalı yatırım' uyarı; tavsiye 'iş bağlantılarına haber ver'.",
+       "11": "Metnin amacı: fuara katılımı hazırlamak için tavsiye vermek. Kira ve standbouwer ayrıntı."
+      },
+      "taktik": "Kenarda başlıklar var (Entree, Zitruimte…): soruyu okuyunca doğrudan ilgili başlığa git."
      }
     },
     {
@@ -964,7 +1405,7 @@
      "van": 12,
      "tot": 17,
      "not": {
-      "konu": "Kendi işini yapanlar için devamsızlık türleri: kısa ve sık hastalık, uzun hastalık (altı hafta ve üstü, yasal süreç), izinsiz devamsızlık, 'beyaz / siyah / gri' devamsızlık ve spor kazası. İşverene maliyet ve sigorta hakkında tavsiye veriyor.",
+      "konu": "Bilgilendiren ve tavsiye veren metin (iş sahipleri için): devamsızlık türleri. Kısa hastalık, sık kısa hastalık, uzun hastalık (altı hafta ve üstü, yasal süreç), izinsiz devamsızlık, renklerle devamsızlık ve spor kazası. İşverene maliyet ve sigorta hakkında yol gösteriyor.",
       "woorden": [
        {
         "nl": "het verzuim",
@@ -973,39 +1414,48 @@
        },
        {
         "nl": "de loondoorbetaling",
-        "tr": "hastalıkta maaşın ödenmeye devam etmesi"
+        "tr": "hastalıkta maaş ödemesi",
+        "w": "loondoorbetaling"
        },
        {
         "nl": "de wachtdag",
-        "tr": "bekleme günü (ödenmeyen ilk hastalık günü)"
+        "tr": "bekleme günü",
+        "w": "wachtdag"
        },
        {
         "nl": "zich ziek melden",
-        "tr": "hasta olduğunu bildirmek"
+        "tr": "hastalık bildirmek",
+        "w": "zich ziek melden"
        },
        {
         "nl": "opsporen",
-        "tr": "bulup ortaya çıkarmak"
+        "tr": "(sebebi) bulmak",
+        "w": "opsporen"
        },
        {
-        "nl": "maatregelen nemen",
-        "tr": "önlem almak"
+        "nl": "de maatregel",
+        "tr": "önlem (maatregelen nemen)",
+        "w": "maatregel"
        },
        {
-        "nl": "duiden op",
-        "tr": "-e işaret etmek"
+        "nl": "duiden",
+        "tr": "işaret etmek (duiden op)",
+        "w": "duiden"
        },
        {
         "nl": "het re-integratietraject",
-        "tr": "işe geri dönüş süreci"
+        "tr": "işe dönüş süreci",
+        "w": "re-integratietraject"
        },
        {
         "nl": "afdekken",
-        "tr": "(riski) karşılamak, sigortalamak"
+        "tr": "(riski) sigortalamak",
+        "w": "afdekken"
        },
        {
         "nl": "nakomen",
-        "tr": "(sözleşmeye) uymak, yerine getirmek"
+        "tr": "(sözleşmeye) uymak",
+        "w": "nakomen"
        },
        {
         "nl": "ongeoorloofd",
@@ -1013,19 +1463,69 @@
         "w": "ongeoorloofd"
        },
        {
-        "nl": "geblesseerd raken",
-        "tr": "sakatlanmak"
+        "nl": "geblesseerd",
+        "tr": "sakatlanmış",
+        "w": "geblesseerd"
        },
        {
         "nl": "herhaaldelijk",
-        "tr": "tekrar tekrar"
+        "tr": "tekrar tekrar",
+        "w": "herhaaldelijk"
        }
       ],
-      "tuzaklar": [
-       "Her devamsızlık türünün kendi kuralı var: soruda kaç gün / hangi sebep geçiyorsa önce türü belirle.",
-       "Maliyet ile hizmeti karıştırma: sigortanın 'hizmeti' devamsızlığı önlemeye yardım; WIA ve yerine eleman maliyet olarak geçiyor.",
-       "Genel etki ve istisna: spor genelde devamsızlığı azaltır; sakatlanma sadece bir istisna."
-      ]
+      "harita": [
+       [
+        "Giriş",
+        "Devamsızlık pahalı: türleri, önleme yolları ve finansal riskleri sigortalamak."
+       ],
+       [
+        "1. Kortdurend",
+        "Grip gibi: birkaç gün maaş + belki yerine biri; bazı toplu sözleşmelerde 2 bekleme günü."
+       ],
+       [
+        "2. Frequent kortdurend",
+        "Sık kısa devamsızlık; sebep stres, çatışma olabilir; sebebi bul ve önlem al; sonunda işten çıkarma da mümkün."
+       ],
+       [
+        "3. Langdurend",
+        "6 hafta ve üstü: yasa, işe dönüş planı, en az %70 maaş, iki yıla kadar; sigorta yardım edebilir."
+       ],
+       [
+        "4. Ongeoorloofd",
+        "İzinsiz gelmemek: maaş yok; önce iletişim, uyarı yoksa işten çıkarmak zor."
+       ],
+       [
+        "Kleuren + sportongeval",
+        "Beyaz = gerçekten hasta, siyah = sahte, gri = hafif hasta ama gelmiyor. Spor genelde devamsızlığı azaltır; spor kazası normal hastalıktır."
+       ]
+      ],
+      "sinyal": [
+       [
+        "echter",
+        "'kısa devamsızlığın başka sebepleri de olabilir' → yeni tür."
+       ],
+       [
+        "daarom",
+        "sık devamsızlık uzun devamsızlığa yol açıyor, daarom erken fark et."
+       ],
+       [
+        "anders dan bij ziekte",
+        "izinsiz devamsızlıkta kural ters: iş yok, maaş yok."
+       ],
+       [
+        "over het algemeen",
+        "genel etki: spor devamsızlığı azaltır; sakatlanma istisna."
+       ]
+      ],
+      "vragen": {
+       "12": "Sık devamsızlıkta öneri: sebebi bul ve önlem al. Bekleme günü toplu sözleşme kuralı, öneri değil.",
+       "13": "Kaç hafta? 6 hafta ve üstü → yasa ve işe dönüş planı. Önce süreyi bul, sonra türü.",
+       "14": "Sigortanın 'hizmeti': devamsızlığı önlemeye ve azaltmaya yardım. WIA ve yerine eleman maliyet olarak geçiyor.",
+       "15": "Renk: kırık kolla çalışamayan → gerçekten hasta = beyaz. Spor kazası da normal hastalık.",
+       "16": "Genel etki: spor devamsızlığı azaltır. Sakatlanma bir istisna, ana fikir değil.",
+       "17": "Metnin amacı: işverene tavsiye. Sigorta ve uzun hastalık sadece bölümler."
+      },
+      "taktik": "Numaralı türler: soruda geçen süreyi ve sebebi not al, önce hangi tür olduğunu belirle, sonra sadece o bölümü oku."
      }
     },
     {
@@ -1035,62 +1535,123 @@
      "van": 18,
      "tot": 24,
      "not": {
-      "konu": "Bir mbo okulunda en iyi otomotiv öğrencileri için ek bir yarış sınıfı: arabaları kim veriyor, öğrenciler nasıl seçiliyor, para sorunu, öğrencilerin hevesi, programı büyütme ve uluslararası yapma planları.",
+      "konu": "Bir dergiden: bir mbo okulunda en iyi otomotiv öğrencileri için bir yıllık ek yarış sınıfı. Arabaları kim veriyor, öğrenciler nasıl seçiliyor, para sorunu, öğrencilerin hevesi, programı büyütme ve uluslararası yapma planları.",
       "woorden": [
        {
         "nl": "in aanmerking komen",
-        "tr": "uygun olmak, aday olabilmek"
+        "tr": "uygun olmak, seçilebilmek",
+        "w": "in aanmerking komen"
        },
        {
         "nl": "beschikbaar stellen",
-        "tr": "kullanıma vermek"
+        "tr": "kullanıma vermek",
+        "w": "beschikbaar stellen"
        },
        {
         "nl": "iemand warm maken voor",
-        "tr": "birini bir şeye heveslendirmek"
+        "tr": "heveslendirmek",
+        "w": "iemand warm maken voor"
        },
        {
-        "nl": "sleutelen aan",
-        "tr": "(araba) tamir etmek, kurcalamak"
+        "nl": "sleutelen",
+        "tr": "(araba) tamir etmek",
+        "w": "sleutelen"
        },
        {
         "nl": "het doorzettingsvermogen",
-        "tr": "azim, sebat"
+        "tr": "azim",
+        "w": "doorzettingsvermogen"
        },
        {
         "nl": "inschatten",
-        "tr": "tahmin etmek, değerlendirmek"
+        "tr": "değerlendirmek",
+        "w": "inschatten"
        },
        {
         "nl": "de uitdaging",
-        "tr": "zorluk, meydan okuma"
+        "tr": "zorluk",
+        "w": "uitdaging"
        },
        {
         "nl": "aanvankelijk",
-        "tr": "başlangıçta"
+        "tr": "başlangıçta",
+        "w": "aanvankelijk"
        },
        {
         "nl": "de voorsprong",
-        "tr": "avantaj, öndelik"
+        "tr": "avantaj",
+        "w": "voorsprong"
        },
        {
         "nl": "noodgedwongen",
-        "tr": "mecburen"
+        "tr": "mecburen",
+        "w": "noodgedwongen"
        },
        {
         "nl": "in de knel komen",
-        "tr": "sıkışmak, zor durumda kalmak"
+        "tr": "sıkışmak",
+        "w": "in de knel komen"
        },
        {
         "nl": "de voertaal",
-        "tr": "ortak çalışma dili"
+        "tr": "çalışma dili",
+        "w": "voertaal"
        }
       ],
-      "tuzaklar": [
-       "'Ama' cümlelerine dikkat: 'Maar het is niet zo dat…' bir yanlış düşünceyi düzeltir; şık genelde o yanlış düşünce.",
-       "'Allebei' sorusu: iki kişiye de uyan tek bilgiyi seç; her birinin kendi hikâyesi tuzak.",
-       "Sayılan şeylerden sonra 'maar het meest…' gelince cevap o son kısım."
-      ]
+      "harita": [
+       [
+        "Giriş",
+        "Sadece niveau 4'ün en iyileri; bir yarış sezonu boyunca bakım ve hafta sonu yarışları."
+       ],
+       [
+        "Defensie",
+        "Arabaları Savunma Bakanlığı veriyor; amaç teknik eğitimi sevdirmek, asker yetiştirmek değil. Seçim: not + azim, disiplin, motivasyon, ekip çalışması; mentorların görüşü."
+       ],
+       [
+        "Zorluk",
+        "En büyük zorluk programı sürdürmek, para; sponsorlar ve okul."
+       ],
+       [
+        "Enthousiasme",
+        "İki öğrenci: biri bunun için niveau 4'e geçti, diğeri yarış sektöründe devam etmek istiyor; ikisi de hevesli."
+       ],
+       [
+        "Uitbreiding",
+        "Sezon takvim yılı, okul yılı farklı; ayrı bir program yapmak ve üç sezona yaymak isteniyor."
+       ],
+       [
+        "Internationalisering",
+        "İki dilli olmalı (yarış dili İngilizce); geziler, misafir dersler; ama en çok yarışta öğreniyorlar."
+       ]
+      ],
+      "sinyal": [
+       [
+        "maar het is niet zo dat",
+        "yanlış bir düşünceyi düzeltir: Defensie için eleman yetiştirmiyorlar."
+       ],
+       [
+        "niet de grootste … de grootste",
+        "karşılaştırma: geliştirmek değil, sürdürmek en zor."
+       ],
+       [
+        "maar het meest",
+        "sayılanlardan sonra asıl cevap: pratik, yarışlar."
+       ],
+       [
+        "in plaats van",
+        "ek sınıf yerine ayrı program."
+       ]
+      ],
+      "vragen": {
+       "18": "Bakanlığın rolü: arabaları veriyor. 'Maar het is niet zo dat…' asker yetiştirme fikrini çürütüyor.",
+       "19": "Seçim kriterleri: not tek başına yetmez; azim, disiplin, motivasyon ve ekip çalışması birlikte. Mentor görüşmesi öğretmenler ile mentor arasında.",
+       "20": "En büyük zorluk: sürdürmek (para). 'Geliştirmek zordu' diyen şık ters.",
+       "21": "'Allebei': iki öğrenciye de uyan tek şey hevesli olmaları. Her birinin kendi hikâyesi tuzak.",
+       "22": "Ramos'un isteği: tek sezon yerine üç sezon. Bu isteği dile getirenler (öğrenciler, şirketler) cevap değil.",
+       "23": "'maar het meest' → pratikte, yarışta öğrenmek.",
+       "24": "Sonuç: sadece en iyilerin girdiği zorlu ve heyecanlı ek program. Genişleme ve uluslararası kısım bölümler."
+      },
+      "taktik": "Çok konuşmacılı metin: her alıntının kime ait olduğunu (Marelis, Bitar, Abel, Hussam, Ramos) yanına yaz; soru kimi soruyorsa sadece onun sözlerine bak."
      }
     },
     {
@@ -1100,59 +1661,108 @@
      "van": 25,
      "tot": 30,
      "not": {
-      "konu": "Bir araştırmaya göre genç iş arayanlar en çok güvence ve istikrar istiyor, yaşlılar ise yaratıcı ve zorlayıcı iş istiyor. Uzmanlar bunun sebeplerini (maddi temel, işini kaybetme korkusu) yorumluyor.",
+      "konu": "Gazete makalesi: araştırmaya göre genç iş arayanlar en çok güvence ve istikrar istiyor, 45 yaş üstü ise yaratıcı ve zorlayıcı iş. Uzmanlar sebeplerini yorumluyor (maddi temel, işten çıkarılma korkusu) ve işverenlere tavsiye veriliyor.",
       "woorden": [
        {
         "nl": "de sollicitant",
-        "tr": "iş başvurusu yapan"
+        "tr": "aday",
+        "w": "sollicitant"
        },
        {
         "nl": "de arbeidsvoorwaarden",
-        "tr": "çalışma koşulları (maaş, izin vb.)",
+        "tr": "çalışma koşulları",
         "w": "arbeidsvoorwaarden"
        },
        {
         "nl": "de werkzoekende",
-        "tr": "iş arayan"
+        "tr": "iş arayan",
+        "w": "werkzoekende"
        },
        {
         "nl": "verrassend",
-        "tr": "şaşırtıcı"
+        "tr": "şaşırtıcı",
+        "w": "verrassend"
        },
        {
-        "nl": "bijdragen aan",
-        "tr": "-e katkıda bulunmak"
+        "nl": "bijdragen",
+        "tr": "katkıda bulunmak",
+        "w": "bijdragen"
        },
        {
         "nl": "het tegenovergestelde",
-        "tr": "tam tersi"
-       },
-       {
-        "nl": "de financiële basis",
-        "tr": "maddi temel, güvence"
+        "tr": "tam tersi",
+        "w": "tegenovergestelde"
        },
        {
         "nl": "de vakbond",
-        "tr": "sendika"
+        "tr": "sendika",
+        "w": "vakbond"
        },
        {
         "nl": "zich zorgen maken",
-        "tr": "endişelenmek"
+        "tr": "endişelenmek",
+        "w": "zich zorgen maken"
        },
        {
         "nl": "van iemand af kunnen",
-        "tr": "birinden kurtulabilmek (işten çıkarmak)"
+        "tr": "(birini) işten çıkarabilmek",
+        "w": "van iemand af kunnen"
        },
        {
         "nl": "benadrukken",
-        "tr": "vurgulamak"
+        "tr": "vurgulamak",
+        "w": "benadrukken"
        }
       ],
-      "tuzaklar": [
-       "Beklenenin tersi: metin 'gençler risk sever' düşüncesini çürütüyor. 'Verrassend' kelimesinden sonra gelen cümleye bak.",
-       "Kişi grubunu tam oku: 'işsiz yaşlılar' ile sadece 'yaşlılar' ya da sadece 'işsizler' aynı değil.",
-       "Sebep ile durum: ev ve çocuk güvenceyi önemli kılıyor ama gençlerin korktuğu şey işten çıkarılmak."
-      ]
+      "harita": [
+       [
+        "Giriş",
+        "Gençler çalışma koşullarını işin içeriğinden önemli buluyor; yaşlılar zorlayıcı iş arıyor. Araştırma: 1200 iş arayan, 19 konu; sonuçlar şaşırtıcı."
+       ],
+       [
+        "Interesse in werk",
+        "Gençlerin %26'sı, yaşlıların %59'u yaratıcı düşünmeyi önemli buluyor; gençlerin %70'i için en büyük istek güvence. Gençlerin risk sevdiği düşüncesi yanlış."
+       ],
+       [
+        "Financiële basis",
+        "Uzman: yaşlılar daha hırslı değil; maddi temelleri olduğu için yaratıcı olmak istemeleri kolay."
+       ],
+       [
+        "Bang voor toekomst",
+        "Sendika: gençler geleceğinden korkuyor; işverenler kolayca işten çıkarabiliyor."
+       ],
+       [
+        "Avontuurlijke karakter + Top 5",
+        "Genç personel arayan işverene tavsiye: sadece maceralı işi vurgulama. İki yaş grubunun ilk 5 isteği."
+       ]
+      ],
+      "sinyal": [
+       [
+        "echter / maar het tegenovergestelde is waar",
+        "beklenenin tersi: gençler risk sevmiyor."
+       ],
+       [
+        "toch … juist zij",
+        "işsiz yaşlılar iş bulmakta zorlanıyor ama yine de gelişmek istiyorlar."
+       ],
+       [
+        "dat maakt het eenvoudiger",
+        "sebep: maddi temel."
+       ],
+       [
+        "niet zomaar",
+        "kalıcı sözleşme kolay değil."
+       ]
+      ],
+      "vragen": {
+       "25": "Şaşırtıcı sonuç: gençler risk almak istemiyor ('het tegenovergestelde is waar'). Fazla genel şıklar tuzak.",
+       "26": "Yaratıcı düşünme: yaşlıların 1 numarası, gençlerin de %26'sı önemli buluyor. Diğer maddeleri gençlerle eşleştirme.",
+       "27": "Uzmanın açıklaması: maddi temel. Bahçe ve boya bir yıl işsiz kaldıktan sonrası, sebep değil.",
+       "28": "'zij' kim? İşsiz yaşlılar. Grubu tam oku; sadece 'yaşlılar' ya da sadece 'işsizler' eksik.",
+       "29": "Gençlerin korktuğu: işten çıkarılmak. Ev ve çocuk, güvenceyi önemli kılan sebep.",
+       "30": "Sonuçları kullanabilecek olan: genç personel arayan işverenler (son bölüm)."
+      },
+      "taktik": "Araştırma metni: rakamları yaş gruplarıyla birlikte yaz (gençler %26, yaşlılar %59 …). 'zij', 'die' gibi zamirlerin kimi gösterdiğini bul."
      }
     },
     {
@@ -1162,7 +1772,7 @@
      "van": 31,
      "tot": 35,
      "not": {
-      "konu": "Bir eğlence parkının yıllık abonelik koşulları: kartla giriş, kişisel olması, çocuklar ve 60 yaş üstü için indirim, park aboneliği, süre ve iptal, kayıp kart, fiyat değişikliği. Arama metni.",
+      "konu": "Arama metni: bir eğlence parkının yıllık abonelik koşulları. Kartla giriş ve fotoğraf, kişisel olması, çocuklar ve 60 yaş üstü için indirim, park aboneliği, süre ve iptal, kayıp kart, fiyat değişikliği ve bilgi.",
       "woorden": [
        {
         "nl": "het abonnement",
@@ -1171,55 +1781,117 @@
        },
        {
         "nl": "overhandigen",
-        "tr": "teslim etmek, uzatmak"
+        "tr": "teslim etmek",
+        "w": "overhandigen"
        },
        {
         "nl": "daadwerkelijk",
-        "tr": "gerçekten"
+        "tr": "gerçekten",
+        "w": "daadwerkelijk"
        },
        {
         "nl": "de bevoegdheid",
-        "tr": "yetki"
+        "tr": "yetki",
+        "w": "bevoegdheid"
        },
        {
         "nl": "overdraagbaar",
-        "tr": "devredilebilir"
+        "tr": "devredilebilir",
+        "w": "overdraagbaar"
        },
        {
         "nl": "in beslag nemen",
-        "tr": "el koymak"
+        "tr": "el koymak",
+        "w": "in beslag nemen"
        },
        {
         "nl": "zich legitimeren",
-        "tr": "kimliğini göstermek"
+        "tr": "kimlik göstermek",
+        "w": "zich legitimeren"
        },
        {
         "nl": "de looptijd",
-        "tr": "süre (sözleşme)",
+        "tr": "süre",
         "w": "looptijd"
        },
        {
         "nl": "voor onbepaalde tijd",
-        "tr": "süresiz"
+        "tr": "süresiz",
+        "w": "voor onbepaalde tijd"
        },
        {
-        "nl": "opzeggen / de opzegtermijn",
-        "tr": "iptal etmek / iptal bildirim süresi"
+        "nl": "opzeggen",
+        "tr": "iptal etmek",
+        "w": "opzeggen"
+       },
+       {
+        "nl": "de opzegtermijn",
+        "tr": "iptal bildirim süresi",
+        "w": "opzegtermijn"
        },
        {
         "nl": "de voorrang",
-        "tr": "öncelik"
+        "tr": "öncelik",
+        "w": "voorrang"
        },
        {
         "nl": "verstrijken",
-        "tr": "(süre) dolmak"
+        "tr": "(süre) dolmak",
+        "w": "verstrijken"
        }
       ],
-      "tuzaklar": [
-       "Tek seferde ödenen ile aylık ödenen abonelik farklı: biri yıl sonunda biter, diğeri süresiz devam eder.",
-       "Metinden alınmış kelime tuzağı: şıkta metindeki bir kelime ('geregistreerd') geçiyor ama anlam ters.",
-       "'Alleen' ve 'op ieder moment' gibi kesin kelimeler çoğu zaman yanlış; metin 'veya' (kayıp, hırsızlık veya hasar) diyor."
-      ]
+      "harita": [
+       [
+        "Giriş",
+        "Yılda 6 ziyaretten sonra abonelik kârlı; 3 yaşa kadar ücretsiz; en az 12 ay geçerli."
+       ],
+       [
+        "1. Algemeen",
+        "Kartı her seferinde göster; fotoğraf; kişisel ve devredilemez; kötüye kullanımda el konur; kimlik göster."
+       ],
+       [
+        "2. Lager tarief",
+        "3 yaşa kadar ücretsiz, 4 yaşına girenlere indirimli, 18 yaş altı için veli imzası, 60+ indirim."
+       ],
+       [
+        "3. Parkeerabonnement",
+        "Park yeri garanti değil; ödünç verilmez; sadece park ziyaretiyle; kapanıştan bir saat önce giriş yok."
+       ],
+       [
+        "4–5. Geldigheid, Opzegging",
+        "Tek ödemede yıl sonunda biter; aylıkta süresiz devam eder, bir ay önceden iptal; bazı günler geçerli değil; kayıpta kopya 7 euro."
+       ],
+       [
+        "6–8. Prijs, privacy, meer weten",
+        "Fiyat 12 aydan sonra değişebilir, bir ay önceden haber verilir."
+       ]
+      ],
+      "sinyal": [
+       [
+        "hoewel",
+        "kayıtlı olsan bile kartı göstermezsen girişin reddedilir."
+       ],
+       [
+        "indien",
+        "koşul: veli abone ise / 18 yaşın altındaysa."
+       ],
+       [
+        "uitsluitend / enkel",
+        "park aboneliği sadece park ziyaretiyle ve açılış saatlerinde."
+       ],
+       [
+        "of",
+        "kayıp, hırsızlık veya hasar → üçü de sayılır."
+       ]
+      ],
+      "vragen": {
+       "31": "Tek seferde ödenen yıl sonunda biter; aylık ödenen ilk yıldan sonra süresiz devam eder.",
+       "32": "'hoewel … geregistreerd': kayıtlı olmak yetmez, kartı göstermezsen giremezsin. Şıktaki 'geregistreerd' kelimesi tuzak.",
+       "33": "Park aboneliği yer garantisi vermez; yer yoksa para iade edilmez.",
+       "34": "Kopya: kayıp, hırsızlık veya hasar durumunda; ücret abonelik başına. 'Sadece kayıpta' tuzak.",
+       "35": "Fiyat değişikliği: ancak bir ay önceden haber verilerek. 'Her an' fazla kesin."
+      },
+      "taktik": "Numaralı kurallar: soru kimi anlatıyor (çocuk, 60+, aylık ödeyen) not al ve numaralı başlıklardan doğru maddeye git. Kesin kelimeler (alleen, altijd, op ieder moment) olan şıklara şüpheyle bak."
      }
     }
    ],
