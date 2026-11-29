@@ -82,6 +82,15 @@
       "niveau": "B1"
     },
     {
+      "id": "lezen-officieel",
+      "area": "nt2",
+      "title": "Lezen I · Resmî sınavlar",
+      "desc": "2023, 2024 ve 2025 resmî alıştırma sınavları: metin metin ya da tam sınav, puan, açıklamalar ve metin notları.",
+      "href": "lezen/officieel.html",
+      "status": "ready",
+      "niveau": "B1"
+    },
+    {
       "id": "nieuws",
       "area": "media",
       "title": "Nieuws in niveaus",
