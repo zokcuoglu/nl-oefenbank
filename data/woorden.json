@@ -18996,7 +18996,7 @@
 ],
 "nl": "verstoppen",
 "soort": "woord",
-"tr": "saklamak",
+"tr": "saklamak; zich verstoppen = saklanmak",
 "niveau": "A2",
 "groep": "3",
 "thema": "maatschappij",
@@ -19005,7 +19005,7 @@
 "tur": "ww",
 "voorbeeld": "De kinderen verstoppen zich achter de boom.",
 "voorbeeld_tr": "",
-"uitleg": "",
+"uitleg": "verstoppen → verstopte → verstopt. Ik verstop me = saklanıyorum. Fark: verbergen daha çok duygu, gerçek, bilgi gizlemek için.",
 "meer": [],
 "in_nieuws": [
 "station"
@@ -35301,6 +35301,50 @@
 "definitie": "met andere woorden vertellen wat iets is"
 },
 {
+"id": "k682",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "verbergen",
+"soort": "woord",
+"tr": "gizlemek, saklamak (görülmesin, bilinmesin diye)",
+"niveau": "B1",
+"groep": "6",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "ww",
+"voorbeeld": "Ze probeerde haar teleurstelling te verbergen.",
+"voorbeeld_tr": "Hayal kırıklığını gizlemeye çalıştı.",
+"uitleg": "verbergen → verborg → verborgen. Fiziksel saklanma için günlük dilde verstoppen daha doğal; duygu, gerçek, bilgi için verbergen.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "zorgen dat anderen iets niet zien of niet weten"
+},
+{
+"id": "k683",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "de woordspeling",
+"soort": "woord",
+"tr": "kelime oyunu",
+"niveau": "B1",
+"groep": "7",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Die grap is een woordspeling.",
+"voorbeeld_tr": "O espri bir kelime oyunu.",
+"uitleg": "woord + speling: bir kelimenin iki anlamıyla oynamak.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "een grap met twee betekenissen van een woord"
+},
+{
 "id": "b008",
 "bron": "basis",
 "bronnen": [
@@ -43676,6 +43720,151 @@
 "meer": [],
 "in_nieuws": [],
 "definitie": "humor waarbij iemand grappige dingen heel serieus zegt"
+},
+{
+"id": "u045",
+"bron": "werk",
+"bronnen": [
+"werk",
+"bekleme"
+],
+"nl": "iemand op de hoogte brengen (van iets)",
+"soort": "uitdrukking",
+"tr": "birini (bir şey hakkında) bilgilendirmek, haberdar etmek",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werk",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Ik heb het team op de hoogte gebracht van de wijziging.",
+"voorbeeld_tr": "Ekibi değişiklik hakkında bilgilendirdim.",
+"uitleg": "brengen → bracht → heeft gebracht.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "iemand vertellen wat er gebeurd is of wat er gaat gebeuren"
+},
+{
+"id": "u046",
+"bron": "werk",
+"bronnen": [
+"werk",
+"bekleme"
+],
+"nl": "iemand op de hoogte houden",
+"soort": "uitdrukking",
+"tr": "birini gelişmelerden haberdar tutmak",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werk",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Ik houd je op de hoogte.",
+"voorbeeld_tr": "Seni gelişmelerden haberdar ederim.",
+"uitleg": "Mail ve mesaj sonunda çok sık: Ik houd je op de hoogte!",
+"meer": [],
+"in_nieuws": [
+"ober"
+],
+"definitie": "iemand steeds vertellen hoe iets verder gaat",
+"item": "ober",
+"nr": 13
+},
+{
+"id": "u047",
+"bron": "werk",
+"bronnen": [
+"werk",
+"bekleme"
+],
+"nl": "op de hoogte zijn (van iets)",
+"soort": "uitdrukking",
+"tr": "(bir şeyden) haberi olmak",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werk",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Ben je hiervan op de hoogte?",
+"voorbeeld_tr": "Bundan haberin var mı?",
+"uitleg": "Ja, ik ben ervan op de hoogte. = Evet, haberim var.",
+"meer": [],
+"in_nieuws": [
+"gluten",
+"pensioen",
+"ober"
+],
+"definitie": "iets weten, het nieuws al gehoord hebben",
+"item": "gluten",
+"nr": 3
+},
+{
+"id": "u048",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "… is moeilijk / makkelijk te + infinitief",
+"soort": "structuur",
+"tr": "… -mesi zor / kolay",
+"niveau": "A2",
+"groep": "6",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "structuur",
+"voorbeeld": "Goed personeel is moeilijk te vinden.",
+"voorbeeld_tr": "İyi personel bulmak zor.",
+"uitleg": "zijn + sıfat + te + mastar: Dit is makkelijk te doen. Dat is niet te doen = yapılacak gibi değil.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "iets kost veel of weinig moeite"
+},
+{
+"id": "u049",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "zonder … te + infinitief",
+"soort": "structuur",
+"tr": "… -meden, … yapmadan",
+"niveau": "A2",
+"groep": "6",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "structuur",
+"voorbeeld": "Hij ging op vakantie zonder zijn baas op de hoogte te brengen.",
+"voorbeeld_tr": "Patronuna haber vermeden tatile gitti.",
+"uitleg": "zonder + (nesne) + te + mastar: zonder iets te zeggen = bir şey söylemeden.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "iets doen terwijl je iets anders niet doet"
+},
+{
+"id": "u050",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "toen + verleden tijd",
+"soort": "structuur",
+"tr": "… -dığı zaman, … -dığında (geçmişte)",
+"niveau": "A2",
+"groep": "5",
+"thema": "tijd",
+"subthema": "",
+"register": "neutraal",
+"tur": "structuur",
+"voorbeeld": "Toen ik nog in een supermarkt werkte, verstopte ik me wel eens.",
+"voorbeeld_tr": "Süpermarkette çalıştığım zamanlar arada bir saklanırdım.",
+"uitleg": "toen geçmişte bir kez ya da bir dönem için; als şimdi, gelecek ya da “her seferinde” için. Yan cümle: fiil sonda (toen ik daar werkte).",
+"meer": [],
+"in_nieuws": [],
+"definitie": "over een moment of periode in het verleden"
 }
 ]
 }

@@ -4342,6 +4342,54 @@
        "tr": "Bunu hesaba katmamız lazım."
       }
      ]
+    },
+    {
+     "titel": "5. Haber vermek: “op de hoogte”",
+     "uitleg": "Birini bilgilendirmek, haberdar tutmak ve bir şeyden haberi olmak: aynı kelimeyle üç kalıp. Toplantıda, mailde ve Teams'te her gün duyarsın.",
+     "regels": [
+      "iemand op de hoogte brengen (van iets) = birini (bir şey hakkında) bilgilendirmek",
+      "iemand op de hoogte houden = birini gelişmelerden haberdar tutmak",
+      "op de hoogte zijn (van iets) = (bir şeyden) haberi olmak",
+      "brengen → bracht → heeft gebracht · houden → hield → heeft gehouden"
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Ik had mijn teamleider al op de hoogte gebracht.",
+       "tr": "Takım liderime zaten haber vermiştim."
+      },
+      {
+       "nl": "Ik heb het team op de hoogte gebracht van de wijziging.",
+       "tr": "Ekibi değişiklik hakkında bilgilendirdim."
+      },
+      {
+       "nl": "Heb je iedereen op de hoogte gebracht van de vergadering?",
+       "tr": "Herkese toplantıdan haber verdin mi?"
+      },
+      {
+       "nl": "Ik zal mijn collega's op de hoogte brengen van de vertraging.",
+       "tr": "İş arkadaşlarıma gecikmeden haber vereceğim."
+      },
+      {
+       "nl": "Ik heb hem nog niet op de hoogte gebracht.",
+       "tr": "Ona henüz haber vermedim."
+      },
+      {
+       "nl": "Ik houd je op de hoogte.",
+       "tr": "Seni gelişmelerden haberdar ederim."
+      },
+      {
+       "nl": "Ben je hiervan op de hoogte?",
+       "tr": "Bundan haberin var mı?"
+      },
+      {
+       "nl": "Ja, ik ben ervan op de hoogte.",
+       "tr": "Evet, haberim var."
+      },
+      {
+       "nl": "Ik had hem hierover al op de hoogte gebracht, maar ik bespreek het nog een keer met hem.",
+       "tr": "Onu bu konuda zaten bilgilendirmiştim ama bir kez daha onunla konuşacağım."
+      }
+     ]
     }
    ],
    "vragen": [
@@ -4519,6 +4567,76 @@
       "Ik ben het er niet mee eens"
      ],
      "uitleg": "Daar ben ik het niet mee eens."
+    },
+    {
+     "id": "t15",
+     "type": "mc",
+     "vraag": "İş arkadaşına “Seni gelişmelerden haberdar ederim” demek istiyorsun.",
+     "opties": [
+      "Ik houd je op de hoogte.",
+      "Ik ben op de hoogte.",
+      "Ik breng je hoogte."
+     ],
+     "juist": 0,
+     "uitleg": "iemand op de hoogte houden = haberdar tutmak."
+    },
+    {
+     "id": "t16",
+     "type": "mc",
+     "vraag": "“Ben je hiervan op de hoogte?” ne demek?",
+     "opties": [
+      "Bunu sen mi yaptın?",
+      "Bundan haberin var mı?",
+      "Bana haber verir misin?"
+     ],
+     "juist": 1,
+     "uitleg": "op de hoogte zijn = haberi olmak."
+    },
+    {
+     "id": "t17",
+     "type": "order",
+     "tr": "Ekibi değişiklik hakkında bilgilendirdim.",
+     "woorden": [
+      "Ik",
+      "heb",
+      "het",
+      "team",
+      "op",
+      "de",
+      "hoogte",
+      "gebracht",
+      "van",
+      "de",
+      "wijziging"
+     ],
+     "einde": ".",
+     "ook": [
+      [
+       "Ik",
+       "heb",
+       "het",
+       "team",
+       "van",
+       "de",
+       "wijziging",
+       "op",
+       "de",
+       "hoogte",
+       "gebracht"
+      ]
+     ],
+     "uitleg": "heb … gebracht: ortaç sonda; “van de wijziging” sondan önce de gelebilir."
+    },
+    {
+     "id": "t18",
+     "type": "type",
+     "tr": "Müdürüme henüz haber vermedim.",
+     "antwoorden": [
+      "Ik heb mijn manager nog niet op de hoogte gebracht",
+      "Ik heb mijn leidinggevende nog niet op de hoogte gebracht",
+      "Ik heb mijn baas nog niet op de hoogte gebracht"
+     ],
+     "uitleg": "nog niet = henüz değil; brengen → gebracht."
     }
    ]
   },
