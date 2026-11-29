@@ -77,6 +77,7 @@
     { "datum": "2026-11-24", "tekst": "Hollandaca-Hollandaca sözlük: Lezen metinlerinde bir kelimeye tıkla, sınavdaki gibi Hollandaca açıklamasını gör.", "href": "lezen/teksten.html" },
     { "datum": "2026-11-24", "tekst": "Sınav kelimeleri: 18 resmî Lezen metninin konuları ve en sık çıkan B1+ kelimeler tek sayfada.", "href": "lezen/sinav-kelimeleri.html" },
     { "datum": "2026-11-24", "tekst": "Yeni Lezen metni: Mantelzorg (sınav uzunluğunda, 7 soru).", "href": "lezen/teksten.html?t=mantelzorg" },
-    { "datum": "2026-11-24", "tekst": "Kelime sayfalarında birden çok anlamı olan kelimelerin her örnek cümlesi hangi anlamda kullanıldığını gösteriyor (ör. droog).", "href": "kelime/?w=droog" }
+    { "datum": "2026-11-24", "tekst": "Kelime sayfalarında birden çok anlamı olan kelimelerin her örnek cümlesi hangi anlamda kullanıldığını gösteriyor (ör. droog).", "href": "kelime/?w=droog" },
+    { "datum": "2026-11-29", "tekst": "Toplantı dersine yeni bölüm: “op de hoogte” ile haber vermek, haberdar tutmak ve haberi olmak; 4 yeni soru.", "href": "dersler/?les=toplanti" }
   ]
 }
