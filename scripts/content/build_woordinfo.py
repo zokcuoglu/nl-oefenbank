@@ -72,6 +72,16 @@ for x in load("data/woordstudie.json")["woorden"]:
     for wid in x.get("woorden", []):
         STUDIE.setdefault(ID_KEY[wid], []).append({"t": "Kelime incelemesi", "href": href, "z": x.get("kort", ""), "datum": x["datum"]})
 NEWS = {it["id"]: it["titel"] for it in load("data/nieuws.json")["items"]}
+# Official exam texts whose note (scripts/content/officieel_notlar.py) lists a word: shown first under the places,
+# without a sentence (the CvTE texts are not on the site); the link opens that year of the exam guide
+EXAM = {}
+for ex in load("data/officieel.json")["examens"]:
+    for t in ex["teksten"]:
+        for w in [x for x in (t.get("not") or {}).get("woorden", []) if x.get("w")]:
+            EXAM.setdefault(key(w["w"]), []).append({"t": f"Resmî sınav {ex['id']} · Tekst {t['nr']}: {t['titel']}",
+                                                    "href": f"lezen/officieel.html?jaar={ex['id']}", "z": "", "exam": 1})
+from woordbron import TUREN
+SOORT_NL = {k: v.split(" · ")[0].lower() for k, v in TUREN.items()}   # "zn" -> "zelfstandig naamwoord"
 COMMON = 12    # a word in more places than this is too common for "used in" tags
 
 # Past forms that are also another common word: searching them finds the wrong word
@@ -145,7 +155,7 @@ for k, src in sorted(words.items()):
     # Tags: 1) places that explain this very word (KNM critical word, word study), 2) the news items the pool
     # links it to, 3) items with a sentence containing the word. Every tag keeps that sentence (z) so the
     # player sees why it is there.
-    tags = [{"t": pl["t"], "href": pl["href"], "z": ""} for pl in TAUGHT.get(k, [])]
+    tags = list(EXAM.get(k, [])) + [{"t": pl["t"], "href": pl["href"], "z": ""} for pl in TAUGHT.get(k, [])]
     for nid in p.get("in_nieuws") or []:
         if nid in NEWS: tags.append({"t": f"Nieuws · {NEWS[nid]}", "href": f"nieuws/?id={nid}", "z": ""})
     phrase = " " in k.strip() or "…" in k
@@ -166,8 +176,11 @@ for k, src in sorted(words.items()):
         if t["href"] not in seen: seen.add(t["href"]); out.append(t)
     for t in out:
         if t["z"] and zin_tr(t["z"]): t["zt"] = zin_tr(t["z"])
+    exam_n = sum(1 for t in out if t.get("exam"))
     info[k] = {"tr": p.get("tr") or src["tr"], "niveau": p.get("niveau") or (kw or {}).get("n", ""),
-               "uitleg": uitleg, "voorbeelden": ex + real, "tags": out[:6]}
+               "uitleg": uitleg, "voorbeelden": ex + real, "tags": out[:6 + exam_n]}
+    if p.get("definitie"): info[k]["def"] = p["definitie"]          # Dutch definition, shown first on the page
+    if p.get("tur") or v: info[k]["soort"] = SOORT_NL.get(p.get("tur") or "ww", "")
     if k in STUDIE: info[k]["studie"] = STUDIE[k]
 
 # Hand-written meanings win: short meaning, level, forms, numbered meanings; the general examples keep only
@@ -177,10 +190,10 @@ for k, h in HAND.items():
     i = info[k]
     used = {nl.lower() for a in h["anlamlar"] for nl, _ in a.get("voorbeelden", [])}
     i.update({"tr": h["kort"], "niveau": h.get("niveau") or i["niveau"], "uitleg": "",
-              "anlamlar": [{"tr": a["tr"], "not": a.get("not", ""), "kalip": a.get("kalip", []),
+              "anlamlar": [{"nl": a.get("nl", ""), "tr": a["tr"], "not": a.get("not", ""), "kalip": a.get("kalip", []),
                             "voorbeelden": [{"nl": nl, "tr": tr} for nl, tr in a.get("voorbeelden", [])]} for a in h["anlamlar"]],
               "voorbeelden": [e for e in i["voorbeelden"] if e["nl"].lower() not in used]})
-    for f in ("lid", "mv", "vormen", "not", "kaliplar"):
+    for f in ("lid", "mv", "vormen", "not", "kaliplar", "ety", "def", "zie"):
         if h.get(f): i[f] = h[f]
     # A sentence on the site that is an example of one meaning gets that meaning, so a word with more meanings
     # never shows a sentence without saying which meaning it is ("droog" = dry weather or said with a straight face)
@@ -189,6 +202,10 @@ for k, h in HAND.items():
         for t in i["tags"]:
             m = which.get((t.get("z") or "").lower())
             if m: t["anl"], t["anlt"] = m
+for k, i in info.items():
+    if i.get("zie"):
+        i["zie"] = [z for z in (key(x) for x in i["zie"]) if z in info and z != k]
+        if not i["zie"]: del i["zie"]
 missing = sorted(set(HAND) - set(info))
 if missing: print("in anlamlar/ but not in any game:", ", ".join(missing))
 
