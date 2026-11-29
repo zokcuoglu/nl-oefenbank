@@ -32,6 +32,12 @@ ol.anl>li::marker{font-family:var(--display);font-weight:700;color:var(--accent)
 .places .ex b{font-weight:600}
 h3{font-family:var(--display);margin:0 0 8px}
 .note{color:var(--muted);font-size:14px}
+.nlbox{margin:12px 0 0;padding:10px 14px;border-left:4px solid var(--accent);background:var(--sunk);border-radius:0 8px 8px 0}
+.nlbox .soort{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.nlbox .def{font-size:17px;margin:2px 0 0}
+.anl .d{font-size:16px;margin:0 0 2px}
+.anl .d+.t{font-size:15.5px;font-weight:500;color:var(--muted)}
+.links a{margin-right:14px}
 </style>
 <script>
 // Watchdog: explain on screen when the login module cannot load (network block)
@@ -79,11 +85,12 @@ function page(w, info) {
   const head = `<div class="hero">${info.lid ? `<span class="lid">${esc(info.lid)}</span>` : ""}<h2 lang="nl">${esc(w)}</h2>${info.niveau ? `<span class="lv">${esc(info.niveau)}</span>` : ""}</div>
     ${info.mv ? `<p class="forms">çoğul: <b lang="nl">${esc(info.mv)}</b></p>` : ""}
     ${info.vormen ? `<p class="forms" lang="nl">${esc(info.vormen)}</p>` : ""}
-    <p class="kort">${esc(info.tr || "")}</p>
+    ${info.def || info.soort ? `<div class="nlbox">${info.soort ? `<div class="soort" lang="nl">${esc(info.soort)}</div>` : ""}${info.def ? `<p class="def" lang="nl">${esc(info.def)}</p>` : ""}</div>` : ""}
+    <p class="kort"><span class="muted" style="font-size:13px">Türkçe:</span> ${esc(info.tr || "")}</p>
     ${info.not ? `<p class="note">${esc(info.not)}</p>` : ""}`;
   // Meanings written by hand: numbered, each with its own patterns and examples
   const meanings = anl.length ? `<section class="panel"><h3>Anlamları</h3><ol class="anl">${anl.map(a => `<li>
-      <span class="t">${esc(a.tr)}</span>${a.not ? ` <span class="n">(${esc(a.not)})</span>` : ""}
+      ${a.nl ? `<div class="d" lang="nl">${esc(a.nl)}</div>` : ""}<span class="t">${esc(a.tr)}</span>${a.not ? ` <span class="n">(${esc(a.not)})</span>` : ""}
       ${kalHtml(a.kalip)}${(a.voorbeelden || []).map(exHtml).join("")}</li>`).join("")}</ol></section>` : "";
   const explain = !anl.length && info.uitleg ? `<section class="panel"><h3>Açıklama</h3><p style="margin:0">${esc(info.uitleg)}</p></section>` : "";
   const patterns = info.kaliplar?.length ? `<section class="panel"><h3>Kalıplar</h3>${kalHtml(info.kaliplar)}</section>` : "";
@@ -97,11 +104,20 @@ function page(w, info) {
   info.tags = (info.tags || []).filter(t => !t.extra);
   const more = extras.length ? `<section class="panel"><h3>Ayrıntılı anlatım</h3>${extras.map(t => `<div class="ex">${t.z ? `<span lang="tr">${esc(t.z)}</span>` : ""}
       <div class="src"><a href="${esc(site(t.href))}">${esc(t.t)} →</a></div></div>`).join("")}</section>` : "";
-  const places = info.tags?.length ? `<section class="panel places"><h3>Sitede geçtiği yerler</h3>${info.tags.map(t => `<div class="ex">
+  const places = info.tags?.length ? `<section class="panel places"><h3>Geçtiği yerler (sınavlar ve site)</h3>${info.tags.map(t => `<div class="ex">
       ${t.anl ? `<div class="src" style="margin-bottom:2px"><b>Anlam ${t.anl}:</b> ${esc(t.anlt)}</div>` : ""}
       ${t.z ? `<span lang="nl">${esc(t.z)}</span>${t.zt ? `<i lang="tr">${esc(t.zt)}</i>` : ""}` : ""}
       <div class="src"><a href="${esc(site(t.href))}">${esc(t.t)} →</a></div></div>`).join("")}</section>` : "";
-  return `<section class="panel">${head}</section>` + more + meanings + explain + patterns + examples + places;
+  // Related entries (an idiom and its base word, two words that are easily mixed up): one page each, linked both ways
+  const zie = info.zie?.length ? `<section class="panel"><h3>Bak ook</h3><p class="links" style="margin:0">${info.zie.map(z =>
+      `<a href="./?w=${encodeURIComponent(z)}" lang="nl">${esc(z)}</a>`).join("")}</p></section>` : "";
+  const ety = info.ety ? `<section class="panel"><h3>Köken</h3><p style="margin:0">${esc(info.ety)}</p></section>` : "";
+  // Dutch dictionaries: the definitions there are Dutch only, like the dictionary allowed in the exam
+  const q = encodeURIComponent(w);
+  const ext = `<section class="panel"><h3>Sözlüklerde</h3><p class="links" style="margin:0">
+      <a href="https://woorden.org/woord/${q}" target="_blank" rel="noopener">woorden.org (Hollandaca sözlük) ↗</a>
+      <a href="https://etymologiebank.nl/trefwoord/${q}" target="_blank" rel="noopener">etymologiebank.nl (köken) ↗</a></p></section>`;
+  return `<section class="panel">${head}</section>` + more + meanings + explain + patterns + examples + zie + ety + places + ext;
 }
 
 async function count(id) {

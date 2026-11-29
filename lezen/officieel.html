@@ -151,10 +151,15 @@ function noteHtml(e, nr) {
   const t = e.teksten[nr - 1], n = t.not;
   if (!n) return "";
   const word = w => w.w ? `<a href="../kelime/?w=${encodeURIComponent(w.w)}" lang="nl"><b>${esc(w.nl)}</b></a>` : `<b lang="nl">${esc(w.nl)}</b>`;
+  const qs = Object.entries(n.vragen || {});
   return `<div class="tnote"><h4>Metin notu · Tekst ${nr}: <span lang="nl">${esc(t.titel)}</span></h4>
     <div class="lbl">Ne hakkında</div><p style="margin:4px 0">${esc(n.konu)}</p>
-    ${n.woorden?.length ? `<div class="lbl">Zor kelimeler ve yapılar</div><ul>${n.woorden.map(w => `<li>${word(w)} = ${esc(w.tr)}</li>`).join("")}</ul>` : ""}
+    ${n.harita?.length ? `<div class="lbl">Metnin haritası</div><ul>${n.harita.map(([b, x]) => `<li><b lang="nl">${esc(b)}</b>: ${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${n.sinyal?.length ? `<div class="lbl">Sinyal kelimeleri</div><ul>${n.sinyal.map(([w, x]) => `<li><b lang="nl">${esc(w)}</b>: ${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${n.woorden?.length ? `<div class="lbl">Zor kelimeler ve yapılar <span style="text-transform:none;letter-spacing:0">(metindeki anlamı; tıkla: bütün anlamlar ve örnekler)</span></div><ul>${n.woorden.map(w => `<li>${word(w)} = ${esc(w.tr)}</li>`).join("")}</ul>` : ""}
+    ${qs.length ? `<div class="lbl">Soru soru şaşırtmacalar</div><ul>${qs.map(([q, x]) => `<li><b>Vraag ${esc(q)}</b>: ${esc(x)}</li>`).join("")}</ul>` : ""}
     ${n.tuzaklar?.length ? `<div class="lbl">Şaşırtmacalar</div><ul>${n.tuzaklar.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${n.taktik ? `<div class="lbl">Bu metne nasıl yaklaşılır</div><p style="margin:4px 0">${esc(n.taktik)}</p>` : ""}
   </div>`;
 }
 
