@@ -22,3 +22,9 @@ small fixes nobody notices, and single news items / word study words (those have
 - `href`: relative link to the exact page (empty only if there is no page).
 - Several commits about one feature → one line. Do not change lines of weeks that were already mailed,
   except typos.
+
+## Yapılacaklar (`docs/yapilacaklar.md`)
+
+The single list of open work, with an importance label (Yüksek / Orta / Düşük). When a session leaves something
+open (a decision Zana still has to make, a step she must do in Firebase or GitHub, work postponed), add a row.
+When an item is done, move it to "Bitenler" with the date and PR. Update "Son güncelleme".

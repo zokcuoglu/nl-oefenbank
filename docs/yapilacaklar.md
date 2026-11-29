@@ -1,0 +1,48 @@
+# Yapılacaklar
+
+Açık işlerin tek listesi. Yeni bir iş çıkınca buraya eklenir, bitince "Bitenler" bölümüne taşınır (tarih ve PR ile).
+Önem: **Yüksek** = yakında bir şeyi bozuyor ya da sınavdan / bir tarihten önce lazım · **Orta** = sitenin tutarlılığı veya kullanışlılığı için gerekli · **Düşük** = olsa iyi olur.
+
+Son güncelleme: 2026-11-29
+
+## Senin yapacakların (sitede ya da Firebase'de elle)
+
+| Önem | İş | Not |
+|---|---|---|
+| Yüksek | `firestore.rules` dosyasının son hâlini Firebase Console → Firestore → Rules'a yapıştırıp **Publish** | Birçok sohbette "bekliyor" kaldı (veli bölümü, oyun sonuçları, kelime sayacı, istek kutusu). Yapıldıysa bu satırı sil. |
+| Yüksek | Resmî sınav rehberini gerçek hesapla bir kez dene: metin metin çöz, not görünüyor mu, "Raporu kopyala" çalışıyor mu | Sınav 1 Aralık. Sayfa sadece sahte girişle denendi. |
+| Düşük | GitHub'daki eski dalları sil (şu an 63 dal) | Zararsız; Claude buradan silemiyor. |
+
+## E-posta
+
+| Önem | İş | Not |
+|---|---|---|
+| Yüksek | Perşembe mailinde "Sitede yeni" en fazla 3 satır gösteriyor (en yeni 3). Karar: sınırı kaldırmak mı, haftanın satırlarını 3 özete indirmek mi? | 3 Aralık mailine 29 Kasım'dan 7 satır giriyor; 4'ü dışarıda kalır. `scripts/mailer.py` (brief). |
+| Orta | "Haftanın Hollandacası" içeriği 7 Ocak 2027'de bitiyor (8 hafta) | Yeni haftalar `data/weekbrief.json` → `weken`. Liste bitince sadece admine uyarı gidiyor. |
+| Orta | Lezen mailleri sınav günü duruyor: sınavdan sonra ne olsun? | Sonuç beklerken tekrar, ya da diğer sınavlara (Luisteren, Schrijven, Spreken) geçiş. Diğer sınavların tarihi henüz yok. |
+| Düşük | Mail cevaplarının takibi (IMAP) | Ertelendi. |
+| Düşük | "Kelime incelemesi" listesi 9 Mart 2027'de bitiyor | `data/woordstudie.json`. |
+
+## Kelimeler ve tutarlılık
+
+| Önem | İş | Not |
+|---|---|---|
+| Orta | 967 kelime sayfasında Hollandaca açıklama (NT2 sözlüğü kutusu) yok | Kaynak: `woorden.csv` / `uitdrukkingen.csv` → `definitie`. Partiler hâlinde, sınavdan sonra. |
+| Orta | Haber metinlerinin altındaki sözlük satırları (gloss) kelime sayfalarına bağlı değil | Bir kısmı kelime kaynağında yok; önce kaynağa eklenmeli. `nieuws/index.html` (gloss). |
+| Düşük | Kelime sayfasına Van Dale linki | Ücretsiz sayfanın adresi doğrulanamadı; doğrulanmadan eklenmeyecek. |
+
+## Site özellikleri
+
+| Önem | İş | Not |
+|---|---|---|
+| Orta | Öğrenci hesabı başka bir groep'un sayfasını doğrudan linkle açabiliyor mu? Gerekirse kilitle | Ana sayfada sadece kendi groep'u görünüyor; doğrudan adres kontrolü sohbette cevapsız kaldı. Önce kontrol edilecek. |
+| Orta | Sınıflar: öğretmen sınıf açar, sınıftakiler birbirinin özetini görür | Profilde ve yönetimde "yakında" yazıyor. |
+| Düşük | Spreken konu anlatımı (dil eylemleri, kalıp cümleler, tuzaklar) | Spreken şimdilik duraklatıldı; ne kadarının yapıldığı kontrol edilecek. |
+
+## Bitenler
+
+| Tarih | İş | PR |
+|---|---|---|
+| 2026-11-29 | Kelime sayfaları NT2 sözlüğü düzeninde; resmî sınav notlarındaki 222 kelimenin hepsinin sayfası; notlar haritalı ve soru soru | #58, #59 |
+| 2026-11-29 | Resmî sınav rehberi: metin metin çözme, kayıtlı sonuçlar, AI raporu, ana sayfa kartı | #57 |
+| 2026-11-24 | "Sitede yeni" güncelleme kuralı (`CLAUDE.md`) | #52 |
