@@ -3937,6 +3937,711 @@
    }
   },
   {
+   "id": "bitmek",
+   "soort": "gramer",
+   "serie": "Gramer",
+   "titel": "Hollandacada “bitmek”: op, leeg, om, klaar, voorbij, verlopen …",
+   "intro": "Türkçede tek fiil var: bitmek. Hollandacada neyin bittiğine göre kelime değişir ve çoğu zaman fiil bile değil, zijn ile kullanılan küçük bir kelimedir: Het is op. “almak” dersindeki gibi önce soruyu sor: Tükendi mi (op)? Boşaldı mı (leeg)? Süre mi doldu (om)? İşi mi bitirdim (klaar)? Bir dönem mi geçti (voorbij)? Bir belgenin süresi mi doldu (verlopen)?",
+   "boom": {
+    "stappen": [
+     {
+      "vraag": "🍞 Kullanılan bir şey mi tükendi? (süt, para, sabır)",
+      "fiil": "op",
+      "not": "Het is op."
+     },
+     {
+      "vraag": "🔋 Bir kap ya da pil mi boşaldı?",
+      "fiil": "leeg",
+      "not": "telefoon, fles, accu"
+     },
+     {
+      "vraag": "⏱️ Belli bir süre mi doldu?",
+      "fiil": "om",
+      "not": "de tijd, de pauze"
+     },
+     {
+      "vraag": "✅ Sen bir işi mi bitirdin?",
+      "fiil": "klaar",
+      "not": "iş tamamsa: het is af"
+     },
+     {
+      "vraag": "📄 Bir belgenin geçerliliği mi bitti?",
+      "fiil": "verlopen",
+      "not": "paspoort, garantie"
+     }
+    ],
+    "anders": {
+     "fiil": "voorbij / afgelopen / uit",
+     "not": "🏁 bir dönem ya da etkinlik sona erdi: tatil, ders, film"
+    }
+   },
+   "delen": [
+    {
+     "titel": "1. Tükendi: op",
+     "uitleg": "Yenen, içilen, harcanan bir şey kalmadıysa op. Türkçedeki “bitti”nin en sık karşılığı. Tükenmeye doğru gidiyorsa opraken, birisi bitirdiyse opmaken.",
+     "regels": [
+      "… is op = … bitti (hiç kalmadı)",
+      "opraken = azalıp bitmek: De melk raakt op.",
+      "opmaken = tüketmek, bitirmek: Wie heeft de koekjes opgemaakt?",
+      "Op is op = bitti mi bitti (dükkânda: stok bitince yok)"
+     ],
+     "kaarten": [
+      {
+       "icon": "🥛",
+       "fiil": "op",
+       "vormen": "is op",
+       "anlam": "Tükendi, kalmadı.",
+       "nl": "De suiker is op.",
+       "tr": "Şeker bitti."
+      },
+      {
+       "icon": "💶",
+       "fiil": "op",
+       "vormen": "is op",
+       "anlam": "Para, kontör, sabır da tükenir.",
+       "nl": "Mijn geld is op.",
+       "tr": "Param bitti."
+      },
+      {
+       "icon": "📉",
+       "fiil": "opraken",
+       "vormen": "raakte op · is opgeraakt",
+       "anlam": "Yavaş yavaş tükenmek.",
+       "nl": "Het brood raakt op.",
+       "tr": "Ekmek bitmek üzere."
+      },
+      {
+       "icon": "🍪",
+       "fiil": "opmaken",
+       "vormen": "maakte op · opgemaakt",
+       "anlam": "Birinin bir şeyi bitirmesi.",
+       "nl": "Wie heeft de koekjes opgemaakt?",
+       "tr": "Kurabiyeleri kim bitirdi?"
+      }
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Mijn geduld is op.",
+       "tr": "Sabrım bitti."
+      },
+      {
+       "nl": "Mijn beltegoed is op.",
+       "tr": "Kontörüm bitti."
+      },
+      {
+       "nl": "We moeten boodschappen doen, de melk raakt op.",
+       "tr": "Alışveriş yapmalıyız, süt bitmek üzere."
+      },
+      {
+       "nl": "Sorry, op is op.",
+       "tr": "Kusura bakmayın, bitti mi bitti."
+      }
+     ]
+    },
+    {
+     "titel": "2. Boşaldı: leeg",
+     "uitleg": "Bir kap, şişe, kutu ya da pil boşaldıysa leeg. Dikkat: süt op, süt kutusu leeg.",
+     "regels": [
+      "Mijn telefoon is leeg = şarjım bitti",
+      "De melk is op ama het pak is leeg",
+      "opladen = şarj etmek: Ik moet mijn telefoon opladen."
+     ],
+     "kaarten": [
+      {
+       "icon": "🔋",
+       "fiil": "leeg",
+       "vormen": "is leeg",
+       "anlam": "Pil, telefon, akü.",
+       "nl": "Mijn telefoon is leeg.",
+       "tr": "Şarjım bitti."
+      },
+      {
+       "icon": "🍾",
+       "fiil": "leeg",
+       "vormen": "is leeg",
+       "anlam": "Kap boşaldı.",
+       "nl": "De fles is leeg.",
+       "tr": "Şişe boş / bitti."
+      }
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Mijn telefoon is bijna leeg, ik moet hem even opladen.",
+       "tr": "Şarjım bitmek üzere, biraz şarj etmem lazım."
+      },
+      {
+       "nl": "Het pak melk is leeg.",
+       "tr": "Süt kutusu boş."
+      },
+      {
+       "nl": "Eet je bord leeg!",
+       "tr": "Tabağını bitir!"
+      }
+     ]
+    },
+    {
+     "titel": "3. Süre doldu: om",
+     "uitleg": "Önceden belli olan bir süre dolduysa om. Sınavda, molada, deneme süresinde duyarsın.",
+     "regels": [
+      "De tijd is om = süre doldu",
+      "omvliegen = uçup gitmek (zaman): De week is omgevlogen."
+     ],
+     "kaarten": [
+      {
+       "icon": "⏱️",
+       "fiil": "om",
+       "vormen": "is om",
+       "anlam": "Belli bir süre doldu.",
+       "nl": "De tijd is om.",
+       "tr": "Süre bitti."
+      }
+     ],
+     "voorbeelden": [
+      {
+       "nl": "De tijd is om, leg je pen neer.",
+       "tr": "Süre bitti, kalemini bırak."
+      },
+      {
+       "nl": "De pauze is om, we gaan weer verder.",
+       "tr": "Mola bitti, devam ediyoruz."
+      },
+      {
+       "nl": "Mijn proeftijd is bijna om.",
+       "tr": "Deneme sürem bitmek üzere."
+      },
+      {
+       "nl": "De week is omgevlogen.",
+       "tr": "Hafta uçup gitti."
+      }
+     ]
+    },
+    {
+     "titel": "4. İş bitti: klaar, af, afmaken",
+     "uitleg": "Kişi bitirdiyse klaar, iş ya da ürün tamamlandıysa af. Yarım bir işi bitirmek afmaken.",
+     "regels": [
+      "Ik ben klaar (met …) = (… ile) işim bitti",
+      "Het is af = tamamlandı (çizim, ev, rapor)",
+      "afmaken = yarım işi bitirmek: Ik maak het eerst af.",
+      "Ik ben er klaar mee = bıktım, yeter!"
+     ],
+     "kaarten": [
+      {
+       "icon": "🙋",
+       "fiil": "klaar",
+       "vormen": "is klaar",
+       "anlam": "Kişi işini bitirdi.",
+       "nl": "We zijn klaar.",
+       "tr": "İşimiz bitti."
+      },
+      {
+       "icon": "🖼️",
+       "fiil": "af",
+       "vormen": "is af",
+       "anlam": "Şey tamamlandı.",
+       "nl": "De tekening is af.",
+       "tr": "Çizim bitti."
+      },
+      {
+       "icon": "🛠️",
+       "fiil": "afmaken",
+       "vormen": "maakte af · afgemaakt",
+       "anlam": "Yarım işi bitirmek.",
+       "nl": "Ik maak mijn huiswerk af.",
+       "tr": "Ödevimi bitiriyorum."
+      }
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Ben je klaar? – Ja, de tekening is af.",
+       "tr": "Bitirdin mi? – Evet, çizim bitti."
+      },
+      {
+       "nl": "Ik ben klaar met mijn huiswerk.",
+       "tr": "Ödevimi bitirdim."
+      },
+      {
+       "nl": "Is het verslag al af?",
+       "tr": "Rapor bitti mi?"
+      },
+      {
+       "nl": "Ik maak dit eerst af, dan kom ik.",
+       "tr": "Önce bunu bitireyim, sonra geliyorum."
+      },
+      {
+       "nl": "Ik ben er klaar mee!",
+       "tr": "Bıktım artık, yeter!"
+      }
+     ]
+    },
+    {
+     "titel": "5. Bir dönem bitti: voorbij, afgelopen, uit",
+     "uitleg": "Tatil, ders, maç, film gibi bir dönem ya da etkinlik sona erdiyse. voorbij “geçti, geride kaldı”; afgelopen “sona erdi”; uit günlük dilde film, okul, kitap ve ilişki için.",
+     "regels": [
+      "De vakantie is voorbij = tatil bitti",
+      "De les / de wedstrijd is afgelopen = ders / maç bitti",
+      "De film is uit · School is om drie uur uit",
+      "Ik heb het boek uit = kitabı bitirdim (okudum)",
+      "Het is uit tussen hen = ayrıldılar",
+      "Dikkat: afgelopen week = geçen hafta"
+     ],
+     "kaarten": [
+      {
+       "icon": "🏖️",
+       "fiil": "voorbij",
+       "vormen": "is voorbij",
+       "anlam": "Bir dönem geride kaldı.",
+       "nl": "De vakantie is voorbij.",
+       "tr": "Tatil bitti."
+      },
+      {
+       "icon": "🏁",
+       "fiil": "afgelopen",
+       "vormen": "is afgelopen",
+       "anlam": "Etkinlik sona erdi.",
+       "nl": "De wedstrijd is afgelopen.",
+       "tr": "Maç bitti."
+      },
+      {
+       "icon": "🎬",
+       "fiil": "uit",
+       "vormen": "is uit",
+       "anlam": "Film, okul, kitap, ilişki.",
+       "nl": "De film is uit.",
+       "tr": "Film bitti."
+      }
+     ],
+     "voorbeelden": [
+      {
+       "nl": "De zomer is voorbij.",
+       "tr": "Yaz bitti."
+      },
+      {
+       "nl": "De les is afgelopen, jullie mogen naar huis.",
+       "tr": "Ders bitti, eve gidebilirsiniz."
+      },
+      {
+       "nl": "School is vandaag om twaalf uur uit.",
+       "tr": "Okul bugün saat on ikide bitiyor."
+      },
+      {
+       "nl": "Ik heb het boek in twee dagen uit gehad.",
+       "tr": "Kitabı iki günde bitirdim."
+      },
+      {
+       "nl": "Afgelopen week was ik ziek.",
+       "tr": "Geçen hafta hastaydım."
+      }
+     ]
+    },
+    {
+     "titel": "6. Süresi doldu: verlopen, aflopen, over de datum",
+     "uitleg": "Bir belgenin, sözleşmenin ya da ürünün geçerlilik süresi bittiyse.",
+     "regels": [
+      "verlopen = süresi dolmak (pasaport, garanti, abonelik): Mijn paspoort is verlopen.",
+      "aflopen = (sözleşme) sona ermek: Het contract loopt af op 1 januari.",
+      "over de datum = son kullanma tarihi geçmiş (yiyecek)"
+     ],
+     "kaarten": [
+      {
+       "icon": "🛂",
+       "fiil": "verlopen",
+       "vormen": "verliep · is verlopen",
+       "anlam": "Belgenin süresi doldu.",
+       "nl": "Mijn paspoort is verlopen.",
+       "tr": "Pasaportumun süresi doldu."
+      },
+      {
+       "icon": "📑",
+       "fiil": "aflopen",
+       "vormen": "liep af · is afgelopen",
+       "anlam": "Sözleşme sona eriyor.",
+       "nl": "Mijn abonnement loopt af.",
+       "tr": "Aboneliğim bitiyor."
+      },
+      {
+       "icon": "🥫",
+       "fiil": "over de datum",
+       "vormen": "is over de datum",
+       "anlam": "Son kullanma tarihi geçti.",
+       "nl": "De yoghurt is over de datum.",
+       "tr": "Yoğurdun tarihi geçmiş."
+      }
+     ],
+     "voorbeelden": [
+      {
+       "nl": "De garantie is verlopen.",
+       "tr": "Garanti bitti."
+      },
+      {
+       "nl": "Je rijbewijs verloopt volgend jaar.",
+       "tr": "Ehliyetinin süresi seneye doluyor."
+      },
+      {
+       "nl": "Mijn contract loopt eind december af.",
+       "tr": "Sözleşmem aralık sonunda bitiyor."
+      },
+      {
+       "nl": "Gooi die melk weg, die is over de datum.",
+       "tr": "O sütü at, tarihi geçmiş."
+      }
+     ]
+    },
+    {
+     "titel": "7. Bitirmek ve sona ermek: fiiller",
+     "uitleg": "Türkçe “bitirmek” (birinin bir şeyi bitirmesi) ve resmî “sona ermek” için fiiller.",
+     "regels": [
+      "afmaken = yarım işi bitirmek · opmaken = tüketmek",
+      "eindigen = sona ermek: De vergadering eindigt om vijf uur.",
+      "beëindigen = sona erdirmek (resmî): het contract beëindigen",
+      "stoppen met = bırakmak: Hij stopt met roken."
+     ],
+     "voorbeelden": [
+      {
+       "nl": "Ik wil eerst mijn opleiding afmaken.",
+       "tr": "Önce eğitimimi bitirmek istiyorum."
+      },
+      {
+       "nl": "De vergadering eindigt om vijf uur.",
+       "tr": "Toplantı saat beşte bitiyor."
+      },
+      {
+       "nl": "Het verhaal eindigt goed.",
+       "tr": "Hikâye iyi bitiyor."
+      },
+      {
+       "nl": "De werkgever heeft het contract beëindigd.",
+       "tr": "İşveren sözleşmeyi sona erdirdi."
+      },
+      {
+       "nl": "Hij is gestopt met roken.",
+       "tr": "Sigarayı bıraktı."
+      }
+     ]
+    },
+    {
+     "titel": "8. Aynı Türkçe, farklı kelime",
+     "uitleg": "Türkçede hepsi “bitti”. Hollandacada önce sor: Ne bitti? Nasıl bitti?",
+     "regels": [],
+     "sahneler": [
+      {
+       "merkez": "🥛 süt bitti",
+       "kutular": [
+        {
+         "fiil": "op",
+         "fark": "hiç kalmadı",
+         "nl": "De melk is op."
+        },
+        {
+         "fiil": "leeg",
+         "fark": "kutu boş",
+         "nl": "Het pak is leeg."
+        },
+        {
+         "fiil": "opraken",
+         "fark": "bitmek üzere",
+         "nl": "De melk raakt op."
+        },
+        {
+         "fiil": "opmaken",
+         "fark": "biri bitirdi",
+         "nl": "Wie heeft de melk opgemaakt?"
+        },
+        {
+         "fiil": "over de datum",
+         "fark": "tarihi geçti",
+         "nl": "De melk is over de datum."
+        }
+       ]
+      },
+      {
+       "merkez": "📱 telefon",
+       "kutular": [
+        {
+         "fiil": "leeg",
+         "fark": "şarj bitti",
+         "nl": "Mijn telefoon is leeg."
+        },
+        {
+         "fiil": "op",
+         "fark": "kontör bitti",
+         "nl": "Mijn beltegoed is op."
+        },
+        {
+         "fiil": "aflopen",
+         "fark": "abonelik bitiyor",
+         "nl": "Mijn abonnement loopt af."
+        },
+        {
+         "fiil": "verlopen",
+         "fark": "garanti bitti",
+         "nl": "De garantie is verlopen."
+        }
+       ]
+      },
+      {
+       "merkez": "📚 okul ve iş",
+       "kutular": [
+        {
+         "fiil": "klaar",
+         "fark": "ben bitirdim",
+         "nl": "Ik ben klaar met mijn huiswerk."
+        },
+        {
+         "fiil": "af",
+         "fark": "iş tamam",
+         "nl": "Het werkstuk is af."
+        },
+        {
+         "fiil": "afgelopen",
+         "fark": "ders bitti",
+         "nl": "De les is afgelopen."
+        },
+        {
+         "fiil": "uit",
+         "fark": "okul bitti",
+         "nl": "School is uit."
+        },
+        {
+         "fiil": "om",
+         "fark": "süre doldu",
+         "nl": "De tijd is om."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titel": "9. Tuzaklar: Türkçede “bitti”, Hollandacada başka kelime",
+     "uitleg": "Bu hatalar Türkçeden kelime kelime çevirince olur. Kalıp olarak öğren.",
+     "regels": [],
+     "fout": [
+      {
+       "fout": "Mijn telefoon is op.",
+       "goed": "Mijn telefoon is leeg.",
+       "tr": "Şarjım bitti."
+      },
+      {
+       "fout": "Mijn geld is klaar.",
+       "goed": "Mijn geld is op.",
+       "tr": "Param bitti."
+      },
+      {
+       "fout": "Ik ben af.",
+       "goed": "Ik ben klaar.",
+       "tr": "Bitirdim. (kişi klaar, şey af)"
+      },
+      {
+       "fout": "De vakantie is op.",
+       "goed": "De vakantie is voorbij.",
+       "tr": "Tatil bitti."
+      },
+      {
+       "fout": "Mijn paspoort is voorbij.",
+       "goed": "Mijn paspoort is verlopen.",
+       "tr": "Pasaportumun süresi doldu."
+      },
+      {
+       "fout": "De les is klaar.",
+       "goed": "De les is afgelopen.",
+       "tr": "Ders bitti."
+      }
+     ],
+     "voorbeelden": []
+    }
+   ],
+   "vragen": [
+    {
+     "id": "bt01",
+     "type": "mc",
+     "vraag": "“Şarjım bitti.”",
+     "opties": [
+      "Mijn telefoon is op.",
+      "Mijn telefoon is leeg.",
+      "Mijn telefoon is klaar."
+     ],
+     "juist": 1,
+     "uitleg": "Pil, telefon: leeg."
+    },
+    {
+     "id": "bt02",
+     "type": "mc",
+     "vraag": "“Param bitti.”",
+     "opties": [
+      "Mijn geld is op.",
+      "Mijn geld is leeg.",
+      "Mijn geld is om."
+     ],
+     "juist": 0,
+     "uitleg": "Tükenen şey: op."
+    },
+    {
+     "id": "bt03",
+     "type": "mc",
+     "vraag": "Sınavda öğretmen: “Süre bitti.”",
+     "opties": [
+      "De tijd is op.",
+      "De tijd is om.",
+      "De tijd is af."
+     ],
+     "juist": 1,
+     "uitleg": "Belli bir süre doldu: om."
+    },
+    {
+     "id": "bt04",
+     "type": "mc",
+     "vraag": "“İşimiz bitti.” (biz bitirdik)",
+     "opties": [
+      "We zijn klaar.",
+      "We zijn af.",
+      "We zijn op."
+     ],
+     "juist": 0,
+     "uitleg": "Kişi bitirdi: klaar."
+    },
+    {
+     "id": "bt05",
+     "type": "mc",
+     "vraag": "“Çizim bitti.” (tamamlandı)",
+     "opties": [
+      "De tekening is af.",
+      "De tekening is op.",
+      "De tekening is voorbij."
+     ],
+     "juist": 0,
+     "uitleg": "Şey tamamlandı: af."
+    },
+    {
+     "id": "bt06",
+     "type": "mc",
+     "vraag": "“Tatil bitti.”",
+     "opties": [
+      "De vakantie is op.",
+      "De vakantie is voorbij.",
+      "De vakantie is leeg."
+     ],
+     "juist": 1,
+     "uitleg": "Bir dönem geride kaldı: voorbij."
+    },
+    {
+     "id": "bt07",
+     "type": "mc",
+     "vraag": "“Garanti bitti.”",
+     "opties": [
+      "De garantie is verlopen.",
+      "De garantie is klaar.",
+      "De garantie is leeg."
+     ],
+     "juist": 0,
+     "uitleg": "Belgenin süresi doldu: verlopen."
+    },
+    {
+     "id": "bt08",
+     "type": "mc",
+     "vraag": "“Sabrım bitti.”",
+     "opties": [
+      "Mijn geduld is om.",
+      "Mijn geduld is op.",
+      "Mijn geduld is af."
+     ],
+     "juist": 1,
+     "uitleg": "Sabır da tükenir: op."
+    },
+    {
+     "id": "bt09",
+     "type": "mc",
+     "vraag": "“De melk raakt op.” ne demek?",
+     "opties": [
+      "Süt bitti.",
+      "Süt bitmek üzere.",
+      "Sütü biri bitirdi."
+     ],
+     "juist": 1,
+     "uitleg": "opraken = azalıp tükenmek."
+    },
+    {
+     "id": "bt10",
+     "type": "mc",
+     "vraag": "“Afgelopen week was ik ziek.” Burada afgelopen?",
+     "opties": [
+      "bitmiş",
+      "geçen (hafta)"
+     ],
+     "juist": 1,
+     "uitleg": "afgelopen week = geçen hafta."
+    },
+    {
+     "id": "bt11",
+     "type": "mc",
+     "vraag": "Biri sürekli aynı şeyi yapıyor ve sen bıktın.",
+     "opties": [
+      "Ik ben er klaar mee!",
+      "Ik ben af!",
+      "Het is om!"
+     ],
+     "juist": 0,
+     "uitleg": "Ik ben er klaar mee = bıktım, yeter."
+    },
+    {
+     "id": "bt12",
+     "type": "order",
+     "tr": "Kurabiyeleri kim bitirdi?",
+     "woorden": [
+      "Wie",
+      "heeft",
+      "de",
+      "koekjes",
+      "opgemaakt"
+     ],
+     "einde": ".",
+     "uitleg": "opmaken: biri bir şeyi tüketti."
+    },
+    {
+     "id": "bt13",
+     "type": "order",
+     "tr": "Önce bunu bitireyim.",
+     "woorden": [
+      "Ik",
+      "maak",
+      "dit",
+      "eerst",
+      "af"
+     ],
+     "einde": ".",
+     "uitleg": "afmaken: maak … af."
+    },
+    {
+     "id": "bt14",
+     "type": "type",
+     "tr": "Ders bitti.",
+     "antwoorden": [
+      "De les is afgelopen",
+      "De les is voorbij",
+      "De les is uit"
+     ],
+     "uitleg": "Etkinlik sona erdi: afgelopen."
+    },
+    {
+     "id": "bt15",
+     "type": "type",
+     "tr": "Pasaportumun süresi doldu.",
+     "antwoorden": [
+      "Mijn paspoort is verlopen"
+     ],
+     "uitleg": "verlopen; zijn ile: is verlopen."
+    },
+    {
+     "id": "bt16",
+     "type": "type",
+     "tr": "Şeker bitti.",
+     "antwoorden": [
+      "De suiker is op",
+      "Suiker is op"
+     ],
+     "uitleg": "Tükendi: op."
+    }
+   ]
+  },
+  {
    "id": "te-yapilari",
    "soort": "gramer",
    "serie": "Gramer",

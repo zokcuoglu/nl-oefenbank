@@ -2287,6 +2287,12 @@
      "zt": "11 yaşındayken futbolu bıraktı."
     },
     {
+     "t": "Ders · Hollandacada “bitmek”: op, leeg, om, klaar, voorbij, verlopen …",
+     "href": "dersler/?les=bitmek",
+     "z": "Hij is gestopt met roken.",
+     "zt": "Sigarayı bıraktı."
+    },
+    {
      "t": "KNM soru · İş",
      "href": "knm/?q=k005-11",
      "z": "Timothy gaat stoppen met werken.",
@@ -2315,12 +2321,6 @@
      "href": "lezen/teksten.html?t=studiegids",
      "z": "Wil je stoppen met je cursus?",
      "zt": "Kursunu bırakmak mı istiyorsun?"
-    },
-    {
-     "t": "Spreken B1 · Keuze opleiding of baan",
-     "href": "spreken/?v=120",
-     "z": "Hij moet dan wel stoppen met de opleiding.",
-     "zt": "O zaman eğitimini bırakmak zorunda kalır."
     }
    ]
   },
@@ -4071,6 +4071,12 @@
      "href": "knm/?q=k025-27",
      "z": "De zoon van Jan is klaar met de basisschool.",
      "zt": "Jan'ın oğlu ilkokulu bitirdi."
+    },
+    {
+     "t": "Ders · Hollandacada “bitmek”: op, leeg, om, klaar, voorbij, verlopen …",
+     "href": "dersler/?les=bitmek",
+     "z": "Ik ben klaar met mijn huiswerk.",
+     "zt": "Ödevimi bitirdim."
     },
     {
      "t": "KNM soru · Çocuk ve eğitim",
