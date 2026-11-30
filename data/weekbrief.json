@@ -56,6 +56,13 @@
       "woord": { "id": "w180" },
       "cultuur": { "titel": "Hollanda usulü açık sözlülük", "tekst": "Hollandalılar fikrini çoğu zaman doğrudan söyler; bunu kabalık değil dürüstlük sayar. Toplantıda “Daar ben ik het niet mee eens.” (Buna katılmıyorum.) demek normaldir. Sen de bir şeyi anlamadığında ya da katılmadığında açıkça söyleyebilirsin; lafı dolandırmak bazen daha tuhaf karşılanır." },
       "probeer": { "tekst": "Kelime çalışması: “werk” konusunu seçip iş yerinde kullanılan kalıpları çalış.", "href": "woorden/" }
+    },
+    {
+      "id": "w09", "datum": "2027-01-14",
+      "deyim": { "id": "u106" },
+      "woord": { "id": "u098", "voorbeeld": "Mijn telefoon is leeg, maar mijn geld is op.", "voorbeeld_tr": "Şarjım bitti, param da bitti." },
+      "cultuur": { "titel": "Dükkânda “OP=OP”", "tekst": "Hollanda'da dükkânlarda ve indirim ilanlarında sık sık “OP=OP” yazısını görürsün: “bitti mi bitti”, yani stok bitince o ürün bir daha gelmez. İndirimli ürünü beğendiysen beklemeden almak gerekir. Aynı “op” günlük konuşmada da her yerde: De melk is op, mijn geld is op, mijn geduld is op." },
+      "probeer": { "tekst": "“Bitmek” dersi: Türkçedeki tek “bitti” için op, leeg, om, klaar, voorbij, verlopen; hangisi ne zaman, soru ağacıyla.", "href": "dersler/?les=bitmek" }
     }
   ],
   "nieuw": [

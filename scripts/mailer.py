@@ -783,6 +783,27 @@ def run_woord(db, sender, now, dry_run=False, force=False):
                                                  "sent_at": iso(now), "mails": len(subs)})
 
 
+NIEUW_MAX = 3   # "Sitede yeni" lines per brief; lines that do not fit move on to the next briefs
+
+
+def nieuw_key(n):
+    """Stable id of a "Sitede yeni" line (a typo fix later in the text keeps the key)."""
+    return f"{n['datum']}|{n.get('href', '')}|{n['tekst'][:30]}"
+
+
+def nieuw_queue(data, logs, now):
+    """The "Sitede yeni" lines for the next brief: oldest first, not shown in an earlier brief, at most NIEUW_MAX.
+    Briefs log the keys they showed ("nieuw_keys"). Older briefs did not: everything dated up to the last such
+    brief counts as done. With no brief at all, only the last 14 days count."""
+    today = now.astimezone(AMS).date().isoformat()
+    briefs = [x for x in logs if x.get("week_id")]
+    shown = {k for x in briefs for k in x.get("nieuw_keys", [])}
+    start = max((x.get("date", "") for x in briefs if "nieuw_keys" not in x),
+                default="" if briefs else (now.astimezone(AMS).date() - dt.timedelta(days=14)).isoformat())
+    todo = [n for n in data.get("nieuw", []) if start < n["datum"] <= today and nieuw_key(n) not in shown]
+    return sorted(todo, key=lambda n: n["datum"])[:NIEUW_MAX]
+
+
 def run_brief(db, sender, now, dry_run=False, force=False):
     today = now.astimezone(AMS).date().isoformat()
     log_col = db.collection("mail_log")
@@ -808,9 +829,8 @@ def run_brief(db, sender, now, dry_run=False, force=False):
         if not dry_run:
             log_col.document(f"brief-{today}").set({"job": "brief", "date": today, "week_id": None, "sent_at": iso(now), "mails": 0})
         return
-    # "Sitede yeni": what went live since the previous brief (or in the last 14 days, the first time)
-    since = max((x.get("date", "") for x in logs if x.get("week_id")), default=(now.astimezone(AMS).date() - dt.timedelta(days=14)).isoformat())
-    nieuw = sorted((n for n in data.get("nieuw", []) if since < n["datum"] <= today), key=lambda n: n["datum"], reverse=True)[:3]
+    # "Sitede yeni": the oldest lines not shown yet, at most 3; the rest waits for the next briefs
+    nieuw = nieuw_queue(data, logs, now)
     subs = {u["email"]: u for u in users if is_approved(u) and u.get("email") and wants_brief(u)}
     tanitim = pick_tanitim([x.get("tanitim") for x in logs])
     for email in sorted(subs):
@@ -820,7 +840,8 @@ def run_brief(db, sender, now, dry_run=False, force=False):
     print(f"brief: {week['id']} -> {len(subs)} recipients, {len(nieuw)} new-on-site lines")
     if not dry_run:
         log_col.document(f"brief-{today}").set({"job": "brief", "date": today, "week_id": week["id"], "sent_at": iso(now), "mails": len(subs),
-                                                 "tanitim": tanitim["id"] if tanitim else None})
+                                                 "tanitim": tanitim["id"] if tanitim else None,
+                                                 "nieuw_keys": [nieuw_key(n) for n in nieuw]})
 
 
 # ---------- daily reminder: who did what today (adults, 16:00) ----------
@@ -978,7 +999,7 @@ def run_test(db, sender, now, to):
     week = pick_week(data["weken"], sent_ids, now.astimezone(AMS).date().isoformat()) \
         or min((w for w in data["weken"] if w["id"] not in sent_ids), key=lambda w: w["datum"], default=None)
     if week:
-        plain, inner = brief_mail(week, data.get("nieuw", [])[-3:][::-1], f"Merhaba {first_name(u)},")
+        plain, inner = brief_mail(week, nieuw_queue(data, logs, now), f"Merhaba {first_name(u)},")
         sender.send(to, f"[TEST] 🇳🇱 Haftanın Hollandacası: {word_entry(week['deyim'])['nl']}", plain, html_body=html_wrap("Haftanın Hollandacası", inner, NOTE_BRIEF))
     # "Kelime incelemesi": the word that would go out next (even if its date is still ahead)
     wl = [x for x in (d.to_dict() for d in db.collection("mail_log").stream()) if x.get("job") == "woord"]
