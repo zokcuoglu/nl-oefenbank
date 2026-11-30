@@ -3,7 +3,7 @@
 Açık işlerin tek listesi. Yeni bir iş çıkınca buraya eklenir, bitince "Bitenler" bölümüne taşınır (tarih ve PR ile).
 Önem: **Yüksek** = yakında bir şeyi bozuyor ya da sınavdan / bir tarihten önce lazım · **Orta** = sitenin tutarlılığı veya kullanışlılığı için gerekli · **Düşük** = olsa iyi olur.
 
-Son güncelleme: 2026-11-29
+Son güncelleme: 2026-11-30
 
 ## Senin yapacakların (sitede ya da Firebase'de elle)
 
@@ -17,7 +17,7 @@ Son güncelleme: 2026-11-29
 
 | Önem | İş | Not |
 |---|---|---|
-| Yüksek | Perşembe mailinde "Sitede yeni" en fazla 3 satır gösteriyor (en yeni 3). Karar: sınırı kaldırmak mı, haftanın satırlarını 3 özete indirmek mi? | 3 Aralık mailine 29 Kasım'dan 7 satır giriyor; 4'ü dışarıda kalır. `scripts/mailer.py` (brief). |
+| Yüksek | Perşembe mailinde "Sitede yeni" en fazla 3 satır gösteriyor (en yeni 3). Karar: sınırı kaldırmak mı, haftanın satırlarını 3 özete indirmek mi? | 3 Aralık mailine 29–30 Kasım'dan 8 satır giriyor; 5'i dışarıda kalır. `scripts/mailer.py` (brief). |
 | Orta | "Haftanın Hollandacası" içeriği 7 Ocak 2027'de bitiyor (8 hafta) | Yeni haftalar `data/weekbrief.json` → `weken`. Liste bitince sadece admine uyarı gidiyor. |
 | Orta | Lezen mailleri sınav günü duruyor: sınavdan sonra ne olsun? | Sonuç beklerken tekrar, ya da diğer sınavlara (Luisteren, Schrijven, Spreken) geçiş. Diğer sınavların tarihi henüz yok. |
 | Düşük | Mail cevaplarının takibi (IMAP) | Ertelendi. |
