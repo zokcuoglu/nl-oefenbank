@@ -17,8 +17,7 @@ Son güncelleme: 2026-11-30
 
 | Önem | İş | Not |
 |---|---|---|
-| Yüksek | Perşembe mailinde "Sitede yeni" en fazla 3 satır gösteriyor (en yeni 3). Karar: sınırı kaldırmak mı, haftanın satırlarını 3 özete indirmek mi? | 3 Aralık mailine 29–30 Kasım'dan 8 satır giriyor; 5'i dışarıda kalır. `scripts/mailer.py` (brief). |
-| Orta | "Haftanın Hollandacası" içeriği 7 Ocak 2027'de bitiyor (8 hafta) | Yeni haftalar `data/weekbrief.json` → `weken`. Liste bitince sadece admine uyarı gidiyor. |
+| Orta | "Haftanın Hollandacası" içeriği 14 Ocak 2027'de bitiyor (9 hafta) | Yeni haftalar `data/weekbrief.json` → `weken`. Liste bitince sadece admine uyarı gidiyor. |
 | Orta | Lezen mailleri sınav günü duruyor: sınavdan sonra ne olsun? | Sonuç beklerken tekrar, ya da diğer sınavlara (Luisteren, Schrijven, Spreken) geçiş. Diğer sınavların tarihi henüz yok. |
 | Düşük | Mail cevaplarının takibi (IMAP) | Ertelendi. |
 | Düşük | "Kelime incelemesi" listesi 9 Mart 2027'de bitiyor | `data/woordstudie.json`. |
@@ -43,6 +42,7 @@ Son güncelleme: 2026-11-30
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-11-30 | Perşembe mailinde "Sitede yeni" sırayla: her mailde en eski 3 satır, sığmayanlar sonraki maillere kalıyor; 14 Ocak haftası "bitmek" dersiyle eklendi | #62 |
 | 2026-11-29 | Kelime sayfaları NT2 sözlüğü düzeninde; resmî sınav notlarındaki 222 kelimenin hepsinin sayfası; notlar haritalı ve soru soru | #58, #59 |
 | 2026-11-29 | Resmî sınav rehberi: metin metin çözme, kayıtlı sonuçlar, AI raporu, ana sayfa kartı | #57 |
 | 2026-11-24 | "Sitede yeni" güncelleme kuralı (`CLAUDE.md`) | #52 |
