@@ -39516,6 +39516,42 @@
 "voorbeeld_door": "claude"
 },
 {
+"id": "k872",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "balen (van)",
+"soort": "woord",
+"tr": "canı sıkılmak, bozulmak, hayal kırıklığına uğramak (samimi)",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werk",
+"subthema": "",
+"register": "informeel",
+"tur": "ww",
+"voorbeeld": "Ik baal ervan dat de release weer is uitgesteld.",
+"voorbeeld_tr": "Sürümün yine ertelenmesine çok bozuldum.",
+"uitleg": "Samimi ama iş yerinde de çok yaygın (stand-up, Slack, kahve molası). Kızgınlık değil, hayal kırıklığı. Tek kelimelik tepki: Balen! / Wat balen! = Hay aksi! Ne yazık! Resmî mailde yerine: Dat is jammer / helaas.",
+"meer": [
+{
+"nl": "Wat balen dat je ziek bent!",
+"tr": "Hasta olman ne kötü!"
+},
+{
+"nl": "Ik baal als een stekker.",
+"tr": "Fena bozuldum (şakacı)."
+},
+{
+"nl": "Daar baal ik echt van.",
+"tr": "Buna gerçekten canım sıktı."
+}
+],
+"in_nieuws": [],
+"definitie": "teleurgesteld of chagrijnig zijn over iets",
+"voorbeeld_door": "claude"
+},
+{
 "id": "b008",
 "bron": "basis",
 "bronnen": [
