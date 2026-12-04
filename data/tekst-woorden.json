@@ -1477,6 +1477,12 @@
 "niveau": "B1"
 },
 {
+"id": "k870",
+"nl": "beperkt",
+"tr": "sınırlı",
+"niveau": "B1"
+},
+{
 "id": "k536",
 "nl": "binnenlopen",
 "tr": "uğramak",
@@ -1630,12 +1636,6 @@
 "id": "k065",
 "nl": "tijdens",
 "tr": "sırasında, esnasında",
-"niveau": "A2"
-},
-{
-"id": "w068",
-"nl": "toch",
-"tr": "yine de; değil mi?; zaten",
 "niveau": "A2"
 }
 ],
