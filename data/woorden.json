@@ -39532,23 +39532,142 @@
 "tur": "ww",
 "voorbeeld": "Ik baal ervan dat de release weer is uitgesteld.",
 "voorbeeld_tr": "Sürümün yine ertelenmesine çok bozuldum.",
-"uitleg": "Samimi ama iş yerinde de çok yaygın (stand-up, Slack, kahve molası). Kızgınlık değil, hayal kırıklığı. Tek kelimelik tepki: Balen! / Wat balen! = Hay aksi! Ne yazık! Resmî mailde yerine: Dat is jammer / helaas.",
+"uitleg": "Samimi ama iş yerinde de çok yaygın (stand-up, Slack, kahve molası). Kızgınlık değil, hayal kırıklığı. Tek kelimelik tepki: Balen! / Wat balen! = Hay aksi! Resmî mailde yerine: Dat is jammer / helaas. Köken: 20. yüzyılda asker argosundan yayıldığı düşünülüyor ('Balen, balen, dat is het lied van Jan Soldaat'); baal (balya, çuval) kelimesiyle bağlantısı tartışmalı.",
 "meer": [
+{
+"nl": "Ik heb er (de) balen van.",
+"tr": "Ondan bıktım / canım sıkıldı."
+},
+{
+"nl": "Zulke balen!",
+"tr": "Ne büyük hayal kırıklığı!"
+},
+{
+"nl": "Ik baal als een stekker / als een stier.",
+"tr": "Fena bozuldum (abartılı, şakacı)."
+},
 {
 "nl": "Wat balen dat je ziek bent!",
 "tr": "Hasta olman ne kötü!"
-},
-{
-"nl": "Ik baal als een stekker.",
-"tr": "Fena bozuldum (şakacı)."
-},
-{
-"nl": "Daar baal ik echt van.",
-"tr": "Buna gerçekten canım sıktı."
 }
 ],
 "in_nieuws": [],
 "definitie": "teleurgesteld of chagrijnig zijn over iets",
+"voorbeeld_door": "claude"
+},
+{
+"id": "k873",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "verrassen",
+"soort": "woord",
+"tr": "sürpriz yapmak, şaşırtmak",
+"niveau": "A2",
+"groep": "vo",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "ww",
+"voorbeeld": "We willen haar verrassen met een taart.",
+"voorbeeld_tr": "Ona bir pastayla sürpriz yapmak istiyoruz.",
+"uitleg": "Ayrılamaz: verraste, verrast. İsim: de verrassing.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "iemand iets onverwachts geven of laten zien",
+"voorbeeld_door": "claude"
+},
+{
+"id": "k874",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "bladeren (in)",
+"soort": "woord",
+"tr": "(kitap/dergi) sayfalarını karıştırmak",
+"niveau": "B1",
+"groep": "vo",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "ww",
+"voorbeeld": "Hij bladert graag in oude fotoboeken.",
+"voorbeeld_tr": "Eski fotoğraf albümlerini karıştırmayı seviyor.",
+"uitleg": "het blad = yaprak, sayfa. Internette: browsen.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "snel de bladzijden van een boek omslaan en kijken",
+"voorbeeld_door": "claude"
+},
+{
+"id": "k875",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "aanvullend",
+"soort": "woord",
+"tr": "ek, tamamlayıcı",
+"niveau": "B2",
+"groep": "vo",
+"thema": "werk",
+"subthema": "",
+"register": "formeel",
+"tur": "bn",
+"voorbeeld": "Je krijgt een aanvullend cadeau.",
+"voorbeeld_tr": "Ek bir hediye alıyorsun.",
+"uitleg": "aanvullen = tamamlamak, eklemek. aanvullende verzekering = ek sigorta (KNM'de çok).",
+"meer": [],
+"in_nieuws": [],
+"definitie": "extra, bovenop wat er al is",
+"voorbeeld_door": "claude"
+},
+{
+"id": "k876",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "binnenkomen",
+"soort": "woord",
+"tr": "gelmek, ulaşmak (mail, para, başvuru); içeri girmek",
+"niveau": "A2",
+"groep": "vo",
+"thema": "werk",
+"subthema": "e-mail",
+"register": "neutraal",
+"tur": "sch_ww",
+"voorbeeld": "Reacties die later binnenkomen, tellen niet mee.",
+"voorbeeld_tr": "Daha sonra gelen cevaplar sayılmıyor.",
+"uitleg": "Ayrılabilen: kom ... binnen, binnengekomen. Mail/para için de: Het geld is binnen = Para geldi.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "naar binnen gaan; ontvangen worden",
+"voorbeeld_door": "claude"
+},
+{
+"id": "k877",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "onvoldoende",
+"soort": "woord",
+"tr": "yetersiz; (okulda) zayıf not",
+"niveau": "B1",
+"groep": "vo",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "bn",
+"voorbeeld": "Ik heb onvoldoende tijd om alles af te maken.",
+"voorbeeld_tr": "Her şeyi bitirmek için yeterince vaktim yok.",
+"uitleg": "on- + voldoende. Okulda: een onvoldoende halen = zayıf almak.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "niet genoeg",
 "voorbeeld_door": "claude"
 },
 {
@@ -49562,6 +49681,29 @@
 "meer": [],
 "in_nieuws": [],
 "definitie": "goed controleren of iets klopt of nodig is",
+"voorbeeld_door": "claude"
+},
+{
+"id": "u118",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "dat verdient hij / zij",
+"soort": "zin",
+"tr": "bunu hak ediyor",
+"niveau": "B1",
+"groep": "vo",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "zin",
+"voorbeeld": "Ze heeft zo hard gewerkt. Dat verdient ze!",
+"voorbeeld_tr": "O kadar çok çalıştı ki. Bunu hak ediyor!",
+"uitleg": "verdienen = kazanmak (para) ve hak etmek. Övgü ve teşekkür maillerinde sık: 'Dat heb je verdiend!' = Bunu hak ettin!",
+"meer": [],
+"in_nieuws": [],
+"definitie": "hij of zij heeft dit door iets goeds gekregen",
 "voorbeeld_door": "claude"
 }
 ]
