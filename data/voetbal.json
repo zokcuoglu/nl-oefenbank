@@ -1,0 +1,23 @@
+{
+  "_about": "Football word page (voetbal/). Sections point at word ids of scripts/content/woorden.csv / uitdrukkingen.csv; meanings live only there. kids: false = child accounts do not see the section (they never see 'vo' words anyway). check_baglantilar.py checks every id.",
+  "secties": [
+    {"id": "jeugd", "icon": "🧒", "nl": "Jeugdvoetbal 6 tegen 6", "tr": "Çocuk futbolu (O8-O10, 6'ya 6)", "kids": true,
+     "intro": "KNVB'nin O8-O10 kurallarındaki kelimeler: taç, kale vuruşu, oyuna sokma, oyun yöneticisi.",
+     "ids": ["v016", "n-ober-w2", "v017", "k412", "v001", "v002", "v003", "v004", "v005", "v009", "v007", "v008", "v012", "v014", "v015", "v013"]},
+    {"id": "regels", "icon": "📋", "nl": "De taal van de regels", "tr": "Kural metni dili", "kids": false,
+     "intro": "Kural kâğıtlarındaki resmî ifadeler. Belediye ve okul mektuplarında da çok çıkar.",
+     "ids": ["k112", "v019", "k550", "v020", "v021", "n-kroket-w22", "k053", "k069", "v022", "k705", "v018"]},
+    {"id": "veld", "icon": "🏟️", "nl": "Spelers en het veld", "tr": "Oyuncular, mevkiler ve saha", "kids": true,
+     "intro": "Kim nerede oynar, sahada ne var, tribünde kim var.",
+     "ids": ["k524", "v030", "k140", "v086", "v031", "v032", "v033", "v034", "v035", "v036", "v038", "v037", "v039", "v040", "v041", "v042", "k642", "v044", "v043", "v087", "v045", "v046"]},
+    {"id": "wedstrijd", "icon": "⏱️", "nl": "De wedstrijd", "tr": "Maç boyunca", "kids": true,
+     "intro": "Skor, devre, kartlar, şut ve kafa: maç izlerken en çok duyacakların.",
+     "ids": ["v060", "v061", "v062", "v063", "v097", "v079", "v080", "k162", "v064", "v065", "v066", "v067", "v068", "v069", "v070", "v006", "v010", "v011", "v071", "v072", "v073", "v074", "v075", "v077", "n-ober-w9", "v078", "v047", "v048", "v049", "v050", "v051"]},
+    {"id": "commentaar", "icon": "🎙️", "nl": "De commentator", "tr": "Spiker dili", "kids": true,
+     "intro": "Televizyonda ve radyoda maç anlatan spikerin kalıpları.",
+     "ids": ["v090", "v091", "v092", "v093", "v082", "v094", "v095", "v096", "v076", "v081", "v083", "v084", "v085"]},
+    {"id": "uitdrukkingen", "icon": "💬", "nl": "Voetbal in het dagelijks leven", "tr": "Futboldan günlük dile geçen deyimler", "kids": false,
+     "intro": "İş yerinde, haberlerde ve sohbette futbolla hiç ilgisi olmayan konularda kullanılan deyimler.",
+     "ids": ["v110", "v111", "v112", "v113", "v114", "v115", "v116", "v117", "v119", "v120", "v088", "v118", "v121"]}
+  ]
+}

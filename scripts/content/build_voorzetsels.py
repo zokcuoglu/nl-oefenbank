@@ -172,7 +172,7 @@ from site_places import all_places
 PLACES = all_places()
 for pl in PLACES: pl["n"] = norm(pl["text"])
 # Where does a game sentence come from? Texts first, the word lists last (a sentence in both is from the text).
-SOURCE_ORDER = ["nieuws", "lezen", "luisteren", "knm-soru", "spreken", "schrijven", "ders", "woordstudie", "knm-woord", "knm-oud"]
+SOURCE_ORDER = ["nieuws", "lezen", "luisteren", "knm-soru", "spreken", "schrijven", "ders", "voetbal", "woordstudie", "knm-woord", "knm-oud"]
 SOURCES = sorted(PLACES, key=lambda pl: SOURCE_ORDER.index(pl["kind"]))
 WOORDEN = json.loads((ROOT / "data/woorden.json").read_text())["woorden"]
 def woord_href(w):

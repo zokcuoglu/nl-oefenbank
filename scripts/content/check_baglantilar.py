@@ -6,7 +6,7 @@ show "no page" to a user. This check stops the build instead (scripts/build_all.
 
 Checks:
   1. every word / expression of the pool has a word page (oyunlar/woordinfo.json)
-  2. weekly mail (data/weekbrief.json) and word study (data/woordstudie.json) ids exist in the pool
+  2. weekly mail (data/weekbrief.json), word study (data/woordstudie.json) and football page (data/voetbal.json) ids exist in the pool
   3. every link inside the site data and the waiting list opens an existing item:
      kelime/?w=, nieuws/?id=, woordstudie/?w=, dersler/?les=, lezen/teksten.html?t=, knm/?q= / ?w=
 Run: python3 scripts/content/check_baglantilar.py
@@ -43,6 +43,10 @@ for x in load("data/woordstudie.json")["woorden"]:
     for i in x.get("woorden", []):
         known(i, f"woordstudie {x['id']}")
 
+for sec in load("data/voetbal.json")["secties"]:
+    for i in sec["ids"]:
+        known(i, f"voetbal {sec['id']}")
+
 # 3. links inside the data files and the waiting list
 knm = load("data/knm.json")
 targets = {
@@ -55,6 +59,7 @@ targets = {
     "lezen/teksten.html?set=a2&t=": {t["id"] for t in load("data/lezen-a2.json")["teksten"]},
     "knm/?q=": {q["id"] for c in knm["qbank"].values() for q in c.get("items", [])},
     "knm/?w=": {w["id"] for c in knm["vocab"].values() for w in c.get("words", [])},
+    "voetbal/?s=": {s["id"] for s in load("data/voetbal.json")["secties"]},
 }
 LINK = re.compile(r"(" + "|".join(re.escape(t).replace("\\?", "\\?") for t in sorted(targets, key=len, reverse=True)) + r")([^\"&)\s#\\]+)")
 for f in sorted(glob.glob(str(ROOT / "data/*.json")) + glob.glob(str(ROOT / "oyunlar/*.json")) + [str(ROOT / "docs/bekleme_listesi.md")]):

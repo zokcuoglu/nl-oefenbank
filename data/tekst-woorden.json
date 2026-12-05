@@ -1597,6 +1597,12 @@
 "niveau": "A2"
 },
 {
+"id": "v079",
+"nl": "de stand",
+"tr": "skor, durum; (pazarda) tezgâh",
+"niveau": "A2"
+},
+{
 "id": "k290",
 "nl": "eruitzien",
 "tr": "görünmek",
@@ -1630,12 +1636,6 @@
 "id": "k406",
 "nl": "tegelijk",
 "tr": "aynı anda",
-"niveau": "A2"
-},
-{
-"id": "k065",
-"nl": "tijdens",
-"tr": "sırasında, esnasında",
 "niveau": "A2"
 }
 ],
@@ -3402,6 +3402,12 @@
 "id": "k134",
 "nl": "het rooster",
 "tr": "çizelge, ders/iş programı",
+"niveau": "A2"
+},
+{
+"id": "v097",
+"nl": "het staat 2-1",
+"tr": "skor 2-1",
 "niveau": "A2"
 },
 {
