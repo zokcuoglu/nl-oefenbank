@@ -62,6 +62,12 @@ def all_places():
             P.append(place(f"KNM kelime · {w['nl']}", f"knm/?w={w['id']}", "knm-woord", w) | {"woord": w["nl"]})
     for w in load("data/woordstudie.json")["woorden"]:
         P.append(place(f"Kelime incelemesi · {w['woord']}", f"woordstudie/?w={w['id']}", "woordstudie", w) | {"woord": w["woord"]})
+    # Football page: one place per section, with the words it teaches (meanings + examples from the word pool)
+    pool = {w["id"]: w for w in load("data/woorden.json")["woorden"]}
+    for sec in load("data/voetbal.json")["secties"]:
+        ws = [pool[i] for i in sec["ids"] if i in pool]
+        P.append(place(f"Voetbalwoorden · {sec['nl']}", f"voetbal/?s={sec['id']}", "voetbal",
+                       [{"nl": w["nl"], "voorbeeld": w.get("voorbeeld", "")} for w in ws]))
     for l in load("data/dersler.json")["lessen"]:
         P.append(place(f"Ders · {l['titel']}", f"dersler/?les={l['id']}", "ders", l))
     # KNM exam questions: one place per question

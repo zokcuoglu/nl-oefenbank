@@ -115,6 +115,14 @@
       "status": "ready"
     },
     {
+      "id": "voetbal",
+      "area": "media",
+      "title": "Voetbalwoorden",
+      "desc": "Futbol kelimeleri: çocuk futbolu (6 tegen 6) kuralları, mevkiler, maç anları, spiker dili ve futboldan günlük dile geçen deyimler. Kart çevirme ve eşleştirme.",
+      "href": "voetbal/",
+      "status": "ready"
+    },
+    {
       "id": "knm",
       "area": "nt2",
       "title": "KNM",
@@ -209,6 +217,15 @@
       "title": "Thema Weer (Staal)",
       "desc": "Okul listesi, 30 hava durumu kelimesi: hafıza kartları, eşleştirme ve test. Arka yüz Hollandaca tanım ya da Türkçe.",
       "href": "kids/woordkaarten.html?lijst=weer",
+      "status": "ready"
+    },
+    {
+      "id": "voetbal-kids",
+      "area": "kids",
+      "group": ["groep5", "groep6", "groep7", "groep8"],
+      "title": "Voetbalwoorden",
+      "desc": "Voetbal in het Nederlands: de regels van 6 tegen 6, de spelers en de wedstrijd. Kaartjes en koppelen.",
+      "href": "voetbal/",
       "status": "ready"
     },
     {

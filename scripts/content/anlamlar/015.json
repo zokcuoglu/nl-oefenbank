@@ -248,7 +248,7 @@
   ]},
  "spits": {"lid": "de", "mv": "spitsen", "niveau": "A2", "kort": "forvet (futbol); yoğun saat; sivri uç",
   "anlamlar": [
-   {"tr": "(futbol) forvet, santrafor", "voorbeelden": [["Hij speelt in de spits.", "Forvette oynuyor."]]},
+   {"tr": "(futbol) forvet, santrafor", "voorbeelden": [["Hij speelt in de spits.", "Forvette oynuyor."], ["De spits staat vooraan, vlak bij het doel.", "Santrfor en önde, kaleye çok yakın duruyor."], ["Na een voorzet van links kopt de spits raak.", "Soldan bir ortadan sonra santrfor kafayla golü buluyor."], ["Een prachtige treffer van de spits!", "Santrfordan muhteşem bir gol!"]]},
    {"tr": "yoğun saat (trafik)", "kalip": [["in de spits", "yoğun saatte"], ["de ochtendspits", "sabah trafiği"]]},
    {"tr": "(sıfat) sivri"}
   ]},
@@ -332,7 +332,7 @@
   ]},
  "veld": {"lid": "het", "mv": "velden", "niveau": "A1", "kort": "saha; tarla; alan (formda)",
   "anlamlar": [
-   {"tr": "(spor) saha", "voorbeelden": [["Voetballen is beter, want we kunnen buiten op het veld spelen.", "Futbol daha iyi, çünkü dışarıda sahada oynayabiliyoruz."]]},
+   {"tr": "(spor) saha", "voorbeelden": [["Voetballen is beter, want we kunnen buiten op het veld spelen.", "Futbol daha iyi, çünkü dışarıda sahada oynayabiliyoruz."], ["De spelers lopen het veld op.", "Oyuncular sahaya çıkıyor."], ["Het veld dient na de wedstrijd opgeruimd te worden.", "Saha maçtan sonra toplanmalı."], ["Met een rode kaart moet je van het veld.", "Kırmızı kartla sahadan çıkmak zorundasın."]]},
    {"tr": "tarla, kır", "kalip": [["het open veld", "açık arazi"]]},
    {"tr": "(formda, tabloda) alan", "kalip": [["een verplicht veld", "zorunlu alan"]]}
   ]},

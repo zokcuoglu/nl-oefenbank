@@ -64,7 +64,8 @@
  "toepassing": {"lid": "de", "mv": "toepassingen", "niveau": "B2", "kort": "uygulama, kullanım",
   "anlamlar": [
    {"tr": "uygulama, kullanım", "kalip": [["van toepassing zijn", "geçerli olmak, uygulanmak"], ["niet van toepassing (n.v.t.)", "geçerli değil (formlarda)"]], "voorbeelden": [["Dit is een slimme toepassing van AI.", "Bu, yapay zekânın akıllıca bir kullanımı."]]},
-   {"tr": "yazılım uygulaması", "voorbeelden": [["De toepassing draait in de cloud.", "Uygulama bulutta çalışıyor."]]}
+   {"tr": "yazılım uygulaması", "voorbeelden": [["De toepassing draait in de cloud.", "Uygulama bulutta çalışıyor."]]},
+   {"tr": "(van toepassing zijn) geçerli olmak, uygulanmak", "kalip": [["niet van toepassing", "geçerli değil"]], "voorbeelden": [["Deze regel is niet van toepassing op 6 tegen 6.", "Bu kural 6'ya 6'da geçerli değil."]]}
   ]},
  "vertrekpunt": {"lid": "het", "mv": "vertrekpunten", "niveau": "B2", "kort": "çıkış / başlangıç noktası",
   "anlamlar": [

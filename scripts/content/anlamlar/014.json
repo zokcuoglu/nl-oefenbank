@@ -34,7 +34,7 @@
  "beker": {"lid": "de", "mv": "bekers", "niveau": "A1", "kort": "bardak (kulpsuz), kupa (ödül)",
   "anlamlar": [
    {"tr": "bardak (genelde plastik, kulpsuz)", "voorbeelden": [["Een beker melk.", "Bir bardak süt."]]},
-   {"tr": "kupa (spor ödülü)", "kalip": [["de beker winnen", "kupayı kazanmak"]]}
+   {"tr": "kupa (spor ödülü)", "kalip": [["de beker winnen", "kupayı kazanmak"]], "voorbeelden": [["Feyenoord heeft de beker gewonnen.", "Feyenoord kupayı kazandı."]]}
   ]},
  "belgië": {"niveau": "A1", "kort": "Belçika",
   "anlamlar": [
@@ -160,7 +160,7 @@
  "doel": {"lid": "het", "mv": "doelen", "niveau": "A2", "kort": "amaç, hedef; kale (futbol)",
   "anlamlar": [
    {"tr": "amaç, hedef", "kalip": [["het goede doel", "hayır kurumu, iyi amaç"]], "voorbeelden": [["Wat is het belangrijkste doel van deze tekst?", "Bu metnin en önemli amacı nedir?"], ["Met Kerstmis wordt altijd geld opgehaald voor een goed doel.", "Noel'de her zaman iyi bir amaç için para toplanır."], ["De school haalt geld op voor een goed doel.", "Okul iyi bir amaç için para topluyor."], ["Wat is het belangrijkste doel van deze e-mail?", "Bu e-postanın en önemli amacı nedir?"]]},
-   {"tr": "kale (futbol)", "kalip": [["op doel schieten", "kaleye şut atmak"], ["het doelpunt", "gol"]]}
+   {"tr": "kale (futbol)", "kalip": [["op doel schieten", "kaleye şut atmak"], ["het doelpunt", "gol"]], "voorbeelden": [["De keeper staat in het doel.", "Kaleci kalede duruyor."]]}
   ]},
  "donder": {"lid": "de", "niveau": "A2", "kort": "gök gürültüsü",
   "anlamlar": [
@@ -328,7 +328,8 @@
    {"tr": "kart (plastik kart, bilet)", "voorbeelden": [["Met deze kaart mag u in het centrum gratis parkeren.", "Bu kartla merkezde ücretsiz park edebilirsiniz."], ["Alleen de kaart laten zien aan de conducteur.", "Kartı sadece kondüktöre göstermek."], ["Een plastic kaart met ziekenhuisafspraken.", "Hastane randevularının olduğu plastik bir kart."]]},
    {"tr": "tebrik / taziye kartı", "voorbeelden": [["Gecondoleerd zeggen of een kaart sturen.", "Başsağlığı dilemek ya da kart göndermek."], ["Wat schrijf je op een kaart aan een vriendin die ziek is?", "Hasta olan bir arkadaşına gönderdiğin karta ne yazarsın?"]]},
    {"tr": "harita; oyun kâğıdı", "kalip": [["zich niet in de kaart laten kijken", "planını belli etmemek"]]},
-   {"tr": "(deyim) zich niet in de kaart laten kijken: planını/sırrını belli etmemek", "kalip": [["zich niet in de kaart laten kijken", "kartlarını göstermemek"]], "voorbeelden": [["In het museum is een oude kaart te zien.", "Müzede eski bir harita görülebilir."], ["De kruidenmelange waarmee de bouillon wordt getrokken, blijft strikt vertrouwelijk – de fabrikant laat zich niet in de kaart kijken.", "Et suyunun yapıldığı baharat karışımı kesinlikle gizli kalıyor – üretici sırrını vermiyor."]]}
+   {"tr": "(deyim) zich niet in de kaart laten kijken: planını/sırrını belli etmemek", "kalip": [["zich niet in de kaart laten kijken", "kartlarını göstermemek"]], "voorbeelden": [["In het museum is een oude kaart te zien.", "Müzede eski bir harita görülebilir."], ["De kruidenmelange waarmee de bouillon wordt getrokken, blijft strikt vertrouwelijk – de fabrikant laat zich niet in de kaart kijken.", "Et suyunun yapıldığı baharat karışımı kesinlikle gizli kalıyor – üretici sırrını vermiyor."]]},
+   {"tr": "(futbol) sarı / kırmızı kart; (mecazi) uyarı", "kalip": [["een gele kaart krijgen", "sarı kart görmek; uyarı almak"]], "voorbeelden": [["Na die overtreding krijgt hij een gele kaart.", "O fauldan sonra sarı kart görüyor."], ["De minister kreeg een gele kaart van de Kamer.", "Bakan meclisten uyarı aldı."]]}
   ]},
  "kapper": {"lid": "de", "mv": "kappers", "niveau": "A1", "kort": "kuaför, berber",
   "anlamlar": [
