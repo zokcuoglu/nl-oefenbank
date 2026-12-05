@@ -45,7 +45,7 @@ TUREN = {
 THEMAS = {
     "werk": "Werk · iş yeri", "winkel": "Winkel & boodschappen · alışveriş", "eten": "Eten & drinken · yeme içme",
     "gezondheid": "Gezondheid · sağlık", "wonen": "Wonen · ev", "familie": "Familie · aile", "onderweg": "Onderweg · yolda, ulaşım",
-    "school": "School · okul", "weer": "Weer · hava", "tijd": "Tijd & getallen · zaman, sayılar", "kleding": "Kleding · giyim",
+    "school": "School · okul", "weer": "Weer · hava", "nacht": "Nacht · gece", "tijd": "Tijd & getallen · zaman, sayılar", "kleding": "Kleding · giyim",
     "lichaam": "Lichaam · vücut", "natuur": "Natuur & dieren · doğa, hayvanlar", "overheid": "Overheid & brieven · resmi kurumlar",
     "kennismaken": "Kennismaken · tanışma, selamlaşma", "maatschappij": "Nieuws & maatschappij · haber, toplum",
     "voetbal": "Voetbal · futbol", "algemeen": "Algemeen · genel",

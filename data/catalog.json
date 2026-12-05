@@ -115,6 +115,14 @@
       "status": "ready"
     },
     {
+      "id": "okul-temalari",
+      "area": "media",
+      "title": "Okul temaları (Staal groep 5)",
+      "desc": "Çocukların okulda çalıştığı kelime listeleri: Thema Nacht (gece) ve Thema Weer (hava). Kartlar, eşleştirme, test ve cümle testi; biz de aynı kelimelerle çalışalım.",
+      "href": "kids/woordkaarten.html?lijst=nacht",
+      "status": "ready"
+    },
+    {
       "id": "voetbal",
       "area": "media",
       "title": "Voetbalwoorden",
@@ -217,6 +225,25 @@
       "title": "Thema Weer (Staal)",
       "desc": "Okul listesi, 30 hava durumu kelimesi: hafıza kartları, eşleştirme ve test. Arka yüz Hollandaca tanım ya da Türkçe.",
       "href": "kids/woordkaarten.html?lijst=weer",
+      "status": "ready"
+    },
+    {
+      "id": "school-nacht",
+      "area": "kids",
+      "group": "groep5",
+      "title": "Thema Nacht (Staal)",
+      "desc": "Okul listesi, 30 gece kelimesi: hafıza kartları, eşleştirme, test ve üç seviyeli cümle testi (ipuçlarıyla).",
+      "href": "kids/woordkaarten.html?lijst=nacht",
+      "status": "ready"
+    },
+    {
+      "id": "g5-nacht",
+      "area": "kids",
+      "group": "groep5",
+      "title": "Nacht · Zinnentest",
+      "desc": "Thema Nacht kelimeleriyle cümle testi.",
+      "href": "kids/g5/nacht.html",
+      "home": false,
       "status": "ready"
     },
     {
