@@ -36,7 +36,6 @@ Son güncelleme: 2026-12-05
 |---|---|---|
 | Orta | Öğrenci hesabı başka bir groep'un sayfasını doğrudan linkle açabiliyor mu? Gerekirse kilitle | Ana sayfada sadece kendi groep'u görünüyor; doğrudan adres kontrolü sohbette cevapsız kaldı. Önce kontrol edilecek. |
 | Orta | Sınıflar: öğretmen sınıf açar, sınıftakiler birbirinin özetini görür | Profilde ve yönetimde "yakında" yazıyor. |
-| Orta | "Nacht Woordtest" (Staal groep 5, Thema Nacht, yıldızlı gökyüzü) siteye taşınsın mı? | Şimdilik ayrı bir Claude sayfası; sitede Nacht kelimeleri yok. Taşınırsa kelimeler `woorden.csv`'ye (bron school, thema nacht) girer, Weer listesi gibi `kids/woordkaarten.html?lijst=nacht` ile açılır. Zana'nın kararı bekleniyor. |
 | Düşük | Voetbalwoorden: futbol deyimleri için sitede örnek metin (haber/lezen) | Deyimlerin çoğu şimdilik sadece kendi sayfasında geçiyor. |
 | Düşük | Spreken konu anlatımı (dil eylemleri, kalıp cümleler, tuzaklar) | Spreken şimdilik duraklatıldı; ne kadarının yapıldığı kontrol edilecek. |
 
@@ -44,6 +43,7 @@ Son güncelleme: 2026-12-05
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-12-05 | Thema Nacht siteye taşındı (30 kelime havuzda, kartlar + cümle testi `kids/g5/nacht.html`); Weer sayfasına gökyüzü ve şimşek; Voetbalwoorden futbol sahası temasıyla, 10 deyim daha | #67 |
 | 2026-12-05 | Voetbalwoorden sayfası: 6 bölüm, 106 kelime ve deyim (93 yeni), her kelimenin kendi sayfası, kart çevirme ve eşleştirme | #66 |
 | 2026-11-30 | Perşembe mailinde "Sitede yeni" sırayla: her mailde en eski 3 satır, sığmayanlar sonraki maillere kalıyor; 14 Ocak haftası "bitmek" dersiyle eklendi | #62 |
 | 2026-11-29 | Kelime sayfaları NT2 sözlüğü düzeninde; resmî sınav notlarındaki 222 kelimenin hepsinin sayfası; notlar haritalı ve soru soru | #58, #59 |

@@ -39,6 +39,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
 .mode{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
 .mode:hover{border-color:var(--ink);transform:translateY(-2px)}
+.mode[hidden]{display:none}
 .mode h3{font-size:21px}.mode p{margin:0;color:var(--muted);font-size:15px}
 .best{font-size:14px;font-variant-numeric:tabular-nums}
 .btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:12px;padding:12px 22px;font-family:var(--f-display);font-weight:600;font-size:18px}
@@ -50,6 +51,30 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .progress span{display:block;height:100%;background:var(--ink);width:0;transition:width .25s}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;justify-content:center}
 
+
+/* Theme band at the top of the menu, one per school list (?lijst=...).
+   weer: blue sky, drifting clouds, rain and a lightning flash every few seconds.
+   nacht: dusk sky (plum to coral), a moon and twinkling stars, as on the first Nacht word test. */
+.band{position:relative;border-radius:18px;padding:26px 22px;overflow:hidden;isolation:isolate;color:#fff;margin-bottom:6px}
+.band h1{position:relative}
+.band h1 mark{background:linear-gradient(transparent 55%,rgba(255,216,77,.75) 55%);color:inherit}
+.band .sub{color:rgba(255,255,255,.9);position:relative}
+.band.weer{background:linear-gradient(180deg,#2f5f9e 0%,#5d8fd0 60%,#9cc3ef 100%)}
+.band.weer .cloud{position:absolute;z-index:-1;background:#fff;border-radius:999px;opacity:.85;animation:drift 18s linear infinite}
+.band.weer .cloud::before,.band.weer .cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.band.weer .cloud::before{width:55%;height:160%;left:15%;top:-70%}.band.weer .cloud::after{width:40%;height:130%;right:12%;top:-50%}
+@keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+.band.weer .drop{position:absolute;z-index:-1;width:2px;height:12px;border-radius:2px;background:rgba(255,255,255,.7);animation:fall 1.1s linear infinite}
+@keyframes fall{from{transform:translateY(-20px);opacity:0}30%{opacity:1}to{transform:translateY(140px);opacity:0}}
+.band.weer .bolt{position:absolute;right:18%;top:8px;z-index:-1;width:46px;height:80px;opacity:0;animation:bolt 6s infinite}
+@keyframes bolt{0%,88%,100%{opacity:0}89%,91%{opacity:1}90%{opacity:.3}}
+.band.weer::after{content:"";position:absolute;inset:0;z-index:-1;background:#fff;opacity:0;animation:flashsky 6s infinite}
+@keyframes flashsky{0%,88%,100%{opacity:0}89%{opacity:.35}91%{opacity:.15}}
+.band.nacht{background:linear-gradient(180deg,#15102b 0%,#3a2a63 60%,#c9708a 100%)}
+.band.nacht .moon{position:absolute;right:22px;top:18px;width:54px;height:54px;border-radius:50%;background:#ffe58a;box-shadow:-12px 0 0 0 #15102b inset,0 0 30px rgba(255,229,138,.4)}
+.band.nacht .star{position:absolute;z-index:-1;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2.4s infinite ease-in-out}
+@keyframes tw{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.band *,.band::after{animation:none!important}}
 /* Results */
 .summary{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
 .stat{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;flex:1 1 140px}
@@ -79,8 +104,10 @@ setTimeout(function () {
 
   <!-- MENU: choose what the back of a card / the matching tile shows, then a mode -->
   <section id="menu">
-    <h1 id="mTitle">Woord<mark>kaarten</mark></h1>
-    <p class="sub" id="mSub"></p>
+    <div class="band" id="band">
+      <h1 id="mTitle">Woord<mark>kaarten</mark></h1>
+      <p class="sub" id="mSub"></p>
+    </div>
     <p class="sub" id="mStatus"></p>
     <div class="label">Wat staat er op de achterkant?</div>
     <div class="seg" id="sideSeg">
@@ -92,6 +119,7 @@ setTimeout(function () {
       <button class="mode" id="goCards"><h3>🃏 Kaartjes</h3><p>Draai de kaart om. Weet je het? Of nog oefenen? Moeilijke kaarten komen terug.</p><span class="best" id="bestCards"></span></button>
       <button class="mode" id="goMatch"><h3>🧩 Koppelen</h3><p>Zoek de paren: woord en betekenis. Zo snel mogelijk, met weinig fouten.</p><span class="best" id="bestMatch"></span></button>
       <a class="mode" id="goToets"><h3>✏️ Toets</h3><p>De gewone woordentest, alleen met deze woorden.</p></a>
+      <a class="mode" id="goZinnen" hidden><h3>📝 Zinnentest</h3><p>Welk woord past in de zin? Drie niveaus, met tips bij woorden die op elkaar lijken.</p></a>
     </div>
   </section>
 
@@ -114,8 +142,12 @@ setTimeout(function () {
 import { gate, userBox, saveAttempt, loadAllAttempts, esc } from "../js/core.js";
 import { mountCards, mountMatch, wordStatus, statusOf, STATUS, STATUS_ORDER, shuffle, fmtTime as fmt, setAlias, hasBron } from "../js/oefen.js";
 
-// Which school list: ?lijst=weer -> the school words (bron "school") with thema "weer" from data/woorden.json
+// Which school list: ?lijst=weer -> the school words of "Staal groep 5 · Weer" from data/woorden.json.
+// A word belongs to a list by its 'lijst' column (last part, after "·"); older rows without lijst by their thema.
 const LIJST = new URLSearchParams(location.search).get("lijst") || "weer";
+const inList = (w, l) => hasBron(w, "school") && (w.lijst ? w.lijst.split("·").pop().trim().toLowerCase() === l : w.thema === l);
+// Lists with their own sentence test page (made from the school sheet)
+const ZINNEN = { nacht: "g5/nacht.html" };
 const MODULE = "school-" + LIJST;        // same id as the card in data/catalog.json (titles in mail/admin)
 const $ = id => document.getElementById(id);
 const show = s => ["menu", "play", "result"].forEach(x => $(x).hidden = x !== s);
@@ -140,6 +172,8 @@ function renderMenu() {
   const st = wordStatus(ALL), count = k => WORDS.filter(w => statusOf(st, w.id) === k).length;
   $("mStatus").textContent = ["kent", "bezig", "zwak", "nieuw"].map(k => `${STATUS[k].icon} ${STATUS[k].label} ${count(k)}`).join(" · ");
   $("goToets").href = `../woorden/?lijst=${encodeURIComponent(LIJST)}`;
+  $("goZinnen").hidden = !ZINNEN[LIJST]; if (ZINNEN[LIJST]) $("goZinnen").href = ZINNEN[LIJST];
+  drawBand();
   const cards = mine().filter(a => a.test === "kaarten"), match = mine().filter(a => a.test === "koppelen");
   $("bestCards").textContent = cards.length ? `Beste: ${Math.max(...cards.map(a => a.score))}/${cards[0].total} meteen goed` : "";
   const fastest = match.filter(a => a.score === a.total).map(a => a.duration_ms);
@@ -148,6 +182,22 @@ function renderMenu() {
   show("menu");
 }
 document.querySelectorAll("[data-quit]").forEach(b => b.onclick = renderMenu);
+
+// Picture band for the theme: built once (clouds, raindrops and a lightning bolt for weer; moon and stars for nacht)
+function drawBand() {
+  const b = $("band"); if (b.dataset.done) return; b.dataset.done = 1;
+  b.classList.add(LIJST);
+  const add = (cls, css, html = "") => { const e = document.createElement("span"); e.className = cls; Object.assign(e.style, css); e.innerHTML = html; b.appendChild(e); };
+  if (LIJST === "weer") {
+    [[8, 14, 90, 26], [42, 6, 120, 30], [70, 22, 80, 22]].forEach(([l, t, w, h], i) =>
+      add("cloud", { left: l + "%", top: t + "%", width: w + "px", height: h + "px", animationDelay: -i * 5 + "s" }));
+    for (let i = 0; i < 26; i++) add("drop", { left: Math.random() * 100 + "%", top: 30 + Math.random() * 30 + "%", animationDelay: Math.random() * 1.1 + "s" });
+    add("bolt", {}, '<svg viewBox="0 0 46 80" width="46" height="80"><path d="M26 0 L6 44 H22 L14 80 L42 30 H26 L34 0 Z" fill="#ffe14d"/></svg>');
+  } else if (LIJST === "nacht") {
+    add("moon", {});
+    for (let i = 0; i < 26; i++) add("star", { left: Math.random() * 100 + "%", top: Math.random() * 70 + "%", animationDelay: Math.random() * 2.4 + "s" });
+  }
+}
 
 // ---------- Flashcards ----------
 function startCards(list = WORDS) {
@@ -206,7 +256,7 @@ $("ub").innerHTML = userBox(user, profile);
 try {
   const data = await (await fetch("../data/woorden.json", { cache: "no-cache" })).json();
   setAlias(data.alias);
-  WORDS = data.woorden.filter(w => hasBron(w, "school") && w.thema === LIJST);
+  WORDS = data.woorden.filter(w => inList(w, LIJST));
 } catch (e) { $("mSub").textContent = "Kelimeler yüklenemedi: " + e.message; throw e; }
 if (!WORDS.length) { $("mSub").textContent = `Bu liste bulunamadı: ${LIJST}`; throw new Error("empty list"); }
 ALL = await loadAllAttempts(user.uid).catch(() => []);   // all modules: the word test also counts for the status

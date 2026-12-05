@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../../manifest.json">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<meta name="theme-color" content="#241b3d">
+<title>Nacht · Zinnentest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+/* The Nacht word test (Staal groep 5, Thema Nacht), moved onto the site from its first own page.
+   Same dusk look: plum night, coral sunset, moon yellow, twinkling stars.
+   Meanings and examples come from the word pool (data/woorden.json, list "Staal groep 5 · Nacht");
+   only the sentence questions live here. Results are saved like every other kids exercise. */
+:root{
+  color-scheme:dark;
+  --sky:#241b3d; --card:#30264f; --ink:#f3effc; --muted:#b9b0d4; --line:#4a3d72;
+  --sun:#ff9f87; --moon:#ffe58a;
+  --good:#7be0a8; --good-bg:#1f4436; --bad:#ff8a80; --bad-bg:#4d2333;
+  --f-display:"Fredoka","Trebuchet MS",system-ui,sans-serif; --f-body:"Andika","Verdana",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:14px 48px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+a{color:var(--moon)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--moon);outline-offset:2px}
+.sitebar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;margin-bottom:12px}
+.sitebar a{color:var(--muted)}
+.sky{position:relative;border-radius:18px;padding:28px 22px;overflow:hidden;background:linear-gradient(180deg,#15102b 0%,#3a2a63 60%,#c9708a 100%)}
+.sky h1{font-size:clamp(30px,6vw,46px);position:relative}
+.sky p{margin:.4rem 0 0;color:#efe6ff;position:relative;max-width:52ch}
+.sky .moon{position:absolute;right:22px;top:18px;width:54px;height:54px;border-radius:50%;background:var(--moon);box-shadow:-12px 0 0 0 #15102b inset,0 0 30px rgba(255,229,138,.4)}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2.4s infinite ease-in-out}
+@keyframes tw{50%{opacity:.2}}
+.opts-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0 4px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{background:var(--card);border:none;padding:8px 16px;font-size:15px;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--moon);color:#241b3d;font-weight:700}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:16px}
+.tcard{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
+.tcard:hover{border-color:var(--moon);transform:translateY(-2px)}
+.tcard h3{font-size:22px}
+.level{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--moon)}
+.tcard p{margin:0;color:var(--muted);font-size:15px}
+.best{font-size:14px;font-variant-numeric:tabular-nums}
+.more{margin-top:16px;color:var(--muted);font-size:15px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--f-display);font-weight:600;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-variant-numeric:tabular-nums}
+.link{background:none;border:none;color:var(--muted);text-decoration:underline;padding:8px 0}
+.progress{height:8px;background:var(--line);border-radius:99px;margin:14px 0 20px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--moon);width:0;transition:width .25s}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:28px 20px}
+.ask{text-align:center;color:var(--muted);margin:0 0 6px}
+.big{font-family:var(--f-display);font-size:clamp(30px,7vw,44px);text-align:center;margin:0 0 24px;color:var(--moon)}
+.sentence{font-size:clamp(21px,4.6vw,28px);line-height:1.6;margin:0 0 24px;text-align:center}
+.blank{display:inline-block;min-width:4.5em;border-bottom:3px dashed var(--muted);padding:0 .2em;font-weight:700}
+.blank.ok{color:var(--good);border-color:var(--good)}.blank.no{color:var(--bad);border-color:var(--bad)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts.long{grid-template-columns:1fr}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{background:var(--sky);border:2px solid var(--line);border-radius:12px;padding:14px 10px 14px 30px;font-size:20px;font-weight:700;position:relative;min-height:56px;text-align:center}
+.opts.long .opt{font-size:18px;text-align:left;font-weight:400}
+.opt:hover:not(:disabled){border-color:var(--moon)}
+.opt .k{position:absolute;top:6px;left:10px;font-size:12px;color:var(--muted);font-weight:400}
+.opt.ok{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.after{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;min-height:52px;flex-wrap:wrap}
+.fb{font-family:var(--f-display);font-weight:600;font-size:20px}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.btn{background:var(--sun);color:#241b3d;border:none;border-radius:12px;padding:12px 22px;font-family:var(--f-display);font-weight:600;font-size:18px;min-height:48px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+#result h1{font-size:clamp(28px,5vw,40px)}
+.summary{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;flex:1 1 140px}
+.stat b{display:block;font-family:var(--f-display);font-size:30px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:14px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+.rbox{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.rbox.no{border-color:var(--bad)}
+.rtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.word{font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--moon);text-decoration:none}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.tag.ok{background:var(--good-bg);color:var(--good)}.tag.no{background:var(--bad-bg);color:var(--bad)}
+.rs{margin:0}.rs u{text-decoration:none;font-weight:700;color:var(--moon)}
+.chosen{font-size:14px;color:var(--bad)}
+.tr{margin:0}.tr strong{font-family:var(--f-display)}
+.ex{margin:0;padding-left:10px;border-left:3px solid var(--line);font-size:15px}
+.ex em{color:var(--muted)}
+.tip{margin:0;font-size:14px;background:var(--sky);border-radius:8px;padding:6px 10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.empty{color:var(--muted)}
+.saveerr{color:var(--bad);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+// Watchdog: if the login module has not loaded after 10 s (network block, old cache), explain it on screen
+setTimeout(function () {
+  if (window.__coreReady) return;
+  var d = document.createElement("div");
+  d.setAttribute("style", "position:fixed;left:16px;right:16px;bottom:16px;z-index:200;background:#F7ECD6;color:#7a4e0c;border-radius:10px;padding:14px 16px;font:15px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto");
+  d.innerHTML = "<b>Sayfa yüklenemedi.</b> Giriş sistemi (Google/Firebase) indirilemedi. Ctrl+Shift+R ile yenile. Reklam engelleyici varsa bu site için kapat.";
+  document.body.appendChild(d);
+}, 10000);
+</script>
+</head>
+<body>
+<div class="wrap">
+<div class="sitebar"><a href="../woordkaarten.html?lijst=nacht">← Thema Nacht</a><span id="ub"></span></div>
+
+<section id="menu">
+  <div class="sky" id="sky">
+    <span class="moon"></span>
+    <h1>Woorden van de nacht</h1>
+    <p>Thema Nacht · Staal groep 5. Kies steeds het goede antwoord uit 3. De klok loopt mee.</p>
+  </div>
+  <div class="opts-row">
+    <span>Aantal vragen:</span>
+    <div class="seg" role="group" aria-label="Aantal vragen">
+      <button id="n15" aria-pressed="true">15</button>
+      <button id="n30" aria-pressed="false">Alle 30</button>
+    </div>
+  </div>
+  <div class="tests" id="testList"></div>
+  <p class="more">Kaartjes, koppelen en de woordentest met dezelfde woorden: <a href="../woordkaarten.html?lijst=nacht">Thema Nacht</a>.</p>
+</section>
+
+<section id="quiz" hidden>
+  <div class="bar">
+    <button class="link" id="quitBtn">← Stoppen</button>
+    <span class="chip" id="qName"></span>
+    <span class="chip" id="qCount"></span>
+    <span class="chip" id="qTime">⏱ 0:00</span>
+  </div>
+  <div class="progress"><span id="qProg"></span></div>
+  <div class="qcard">
+    <div id="qBody"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="after">
+      <span class="fb" id="qFb"></span>
+      <button class="btn" id="nextBtn" hidden>Volgende →</button>
+    </div>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <h1 id="rTitle"></h1>
+  <div class="summary">
+    <div class="stat"><b id="rScore"></b><span>Doğru / Goed</span></div>
+    <div class="stat"><b id="rTime"></b><span>Toplam süre / Tijd</span></div>
+    <div class="stat"><b id="rAvg"></b><span>Soru başına / Per vraag</span></div>
+  </div>
+  <div class="seg" role="group" aria-label="Filtre">
+    <button id="fAll" aria-pressed="true">Hepsi</button>
+    <button id="fWrong" aria-pressed="false">Sadece yanlışlar</button>
+  </div>
+  <div class="rgrid" id="rGrid"></div>
+  <div class="actions">
+    <button class="btn" id="retryWrong">Yanlışları tekrar çöz</button>
+    <button class="btn ghost" id="retryAll">Testi baştan</button>
+    <button class="btn ghost" id="toMenu">Menüye dön</button>
+  </div>
+</section>
+</div>
+
+<script type="module">
+import { gate, userBox, saveAttempt, loadAttempts, esc } from "../../js/core.js";
+const MODULE = "g5-nacht";           // card in data/catalog.json (title in mail / admin)
+const LIJST = "Staal groep 5 · Nacht";
+
+// TESTS. "def": word shown, pick its Dutch definition (2 wrong ones from other words of the list).
+// "zin": [sentence with ___, right answer, wrong 1, wrong 2, word id in the pool, optional tip in Turkish]
+const TESTS = [
+{
+"id": "m",
+"name": "Makkelijk",
+"level": 1,
+"type": "def",
+"desc": "Wat betekent het woord? Kies de goede uitleg."
+},
+{
+"id": "g",
+"name": "Gemiddeld",
+"level": 2,
+"type": "zin",
+"desc": "Welk woord past in de zin?",
+"items": [
+[
+"Sanne schrijft een gedicht voor Moederdag. Ze kan goed ___.",
+"dichten",
+"dimmen",
+"waken",
+"s101"
+],
+[
+"___ wint ons team morgen de wedstrijd!",
+"Hopelijk",
+"Zelden",
+"Amper",
+"s102"
+],
+[
+"Het was ___ en iedereen in huis sliep.",
+"in het holst van de nacht",
+"volledig",
+"hopelijk",
+"s103"
+],
+[
+"De postbode komt een pakje ___.",
+"leveren",
+"dichten",
+"dimmen",
+"k495"
+],
+[
+"Papa werkt vannacht in de fabriek, hij heeft ___.",
+"nachtdienst",
+"sterrenhemel",
+"poëzie",
+"s105"
+],
+[
+"De ___ let op dat er 's nachts niemand inbreekt.",
+"nachtwaker",
+"wegwerker",
+"vroege vogel",
+"s106"
+],
+[
+"Gedichten lezen en schrijven heet ook wel ___.",
+"poëzie",
+"duisternis",
+"schemer",
+"s107"
+],
+[
+"Grote lampen ___ het podium.",
+"verlichten",
+"doven",
+"beseffen",
+"s108"
+],
+[
+"Om vijf uur zit Daan al te ontbijten. Hij is een echte ___.",
+"vroege vogel",
+"nachtwaker",
+"wegwerker",
+"s109"
+],
+[
+"De hond blijft de hele nacht bij het huis ___.",
+"waken",
+"dichten",
+"leveren",
+"s110"
+],
+[
+"De ___ maken een nieuw fietspad.",
+"wegwerkers",
+"nachtwakers",
+"vroege vogels",
+"s111"
+],
+[
+"Mijn oom is ___ als buschauffeur.",
+"werkzaam",
+"volledig",
+"nachtelijk",
+"s112"
+],
+[
+"Ik eet ___ spruitjes, want ik vind ze vies.",
+"zelden",
+"hopelijk",
+"volledig",
+"s113"
+],
+[
+"Als de zon 's avonds achter de zee verdwijnt, zie je de ___.",
+"zonsondergang",
+"zonsopkomst",
+"sterrenhemel",
+"s114"
+],
+[
+"'s Ochtends vroeg zie je de ___ boven de huizen.",
+"zonsopkomst",
+"zonsondergang",
+"duisternis",
+"s115"
+],
+[
+"Het was zo donker dat ik ___ iets kon zien.",
+"amper",
+"zelden",
+"volledig",
+"s116"
+],
+[
+"Pas thuis ___ ik dat ik mijn jas vergeten was.",
+"besefte",
+"dimde",
+"doofde",
+"s117"
+],
+[
+"Deze film maakt kinderen ___ van het belang van slaap.",
+"bewust",
+"verlicht",
+"nachtelijk",
+"s118"
+],
+[
+"Mama ___ de lamp, zodat de baby rustig kan slapen.",
+"dimt",
+"levert",
+"waakt",
+"s119"
+],
+[
+"Na het kampvuur ___ we het vuur met water.",
+"doven",
+"dichten",
+"verlichten",
+"s120"
+],
+[
+"In de ___ van de grot zag ik niets.",
+"duisternis",
+"zonsopkomst",
+"poëzie",
+"s121"
+],
+[
+"Een zaklamp geeft ___.",
+"kunstlicht",
+"duisternis",
+"schemer",
+"s122"
+],
+[
+"Door ___ raken vogels 's nachts de weg kwijt.",
+"lichtvervuiling",
+"poëzie",
+"nachtdienst",
+"s123"
+],
+[
+"Uilen en vleermuizen zijn ___ dieren.",
+"nachtelijke",
+"volledige",
+"verlichte",
+"s124"
+],
+[
+"In de ___ is het niet meer licht, maar ook nog niet donker.",
+"schemer",
+"duisternis",
+"sterrenhemel",
+"s125"
+],
+[
+"De zon ___ fel, doe je zonnebril op!",
+"schijnt",
+"dooft",
+"waakt",
+"s126"
+],
+[
+"'s Nachts, ver weg van de stad, zie je een prachtige ___.",
+"sterrenhemel",
+"nachtdienst",
+"lichtvervuiling",
+"s127"
+],
+[
+"De sterren ___ aan de hemel.",
+"twinkelen",
+"dimmen",
+"leveren",
+"s128"
+],
+[
+"De straat is 's nachts goed ___, dus je kunt veilig fietsen.",
+"verlicht",
+"bewust",
+"werkzaam",
+"s129"
+],
+[
+"De taart is ___ op, er is niets meer over.",
+"volledig",
+"amper",
+"zelden",
+"k438"
+]
+]
+},
+{
+"id": "z",
+"name": "Moeilijk",
+"level": 3,
+"type": "zin",
+"desc": "Woorden die op elkaar lijken. Let goed op!",
+"items": [
+[
+"Doe het licht niet helemaal uit, ___ het alleen een beetje.",
+"dim",
+"doof",
+"verlicht",
+"s119",
+"dimmen = ışığı kısmak (biraz azaltmak), doven = tamamen söndürmek."
+],
+[
+"De kaars is ___, nu is het helemaal donker.",
+"gedoofd",
+"gedimd",
+"verlicht",
+"s120",
+"Tamamen karanlık → ışık sönmüş: doven."
+],
+[
+"Om zes uur 's ochtends komt de zon op: dat is de ___.",
+"zonsopkomst",
+"zonsondergang",
+"schemer",
+"s115",
+"op-komst = yukarı çıkış (doğuş), onder-gang = aşağı iniş (batış)."
+],
+[
+"Om negen uur 's avonds zakt de zon weg: dat is de ___.",
+"zonsondergang",
+"zonsopkomst",
+"duisternis",
+"s114",
+"onder = aşağı. Güneş aşağı iniyor → zonsondergang."
+],
+[
+"Lantaarns ___ het pad naar de schuur.",
+"verlichten",
+"verlicht",
+"verlichting",
+"s108",
+"verlichten bir eylem (aydınlatmak); verlicht bir durum (aydınlatılmış)."
+],
+[
+"Het pad naar de schuur is goed ___.",
+"verlicht",
+"verlichten",
+"dimmen",
+"s129",
+"'is ... verlicht' → yolun durumu anlatılıyor: aydınlatılmış."
+],
+[
+"Ik kom ___ in de bioscoop, maar één keer per jaar.",
+"zelden",
+"amper",
+"hopelijk",
+"s113",
+"zelden = ne sıklıkta (nadiren), amper = ne kadar (zar zor)."
+],
+[
+"De tas is zo zwaar, ik kan hem ___ optillen.",
+"amper",
+"zelden",
+"volledig",
+"s116",
+"Kaç kez değil, ne kadar zor olduğu soruluyor → amper."
+],
+[
+"Ik ___ pas later hoe gevaarlijk het was.",
+"besefte",
+"maakte bewust",
+"waakte",
+"s117",
+"beseffen = kendin fark edersin; bewust maken = başkasına fark ettirirsin."
+],
+[
+"Met deze poster ___ wij mensen bewust van lichtvervuiling.",
+"maken",
+"beseffen",
+"dimmen",
+"s118",
+"Başkalarına fark ettiriyoruz → bewust maken."
+],
+[
+"De nachtwaker werkt als iedereen slaapt. De ___ is juist al wakker als de zon opkomt.",
+"vroege vogel",
+"nachtdienst",
+"wegwerker",
+"s109",
+""
+],
+[
+"De nachtwaker heeft een ___ van tien uur 's avonds tot zes uur 's ochtends.",
+"nachtdienst",
+"nachtwaker",
+"nachtelijk",
+"s105",
+"nachtdienst = çalışma saati (vardiya), nachtwaker = kişi (bekçi)."
+],
+[
+"Een ___ bewaakt 's nachts een gebouw.",
+"nachtwaker",
+"wegwerker",
+"vroege vogel",
+"s106",
+""
+],
+[
+"Het licht van de maan is geen ___, want mensen maken het niet.",
+"kunstlicht",
+"lichtvervuiling",
+"schemer",
+"s122",
+"kunst-licht = insan yapımı ışık. Güneş, ay ve yıldız ışığı doğal."
+],
+[
+"Te veel lampen in de nacht is slecht voor dieren. Dat heet ___.",
+"lichtvervuiling",
+"kunstlicht",
+"duisternis",
+"s123",
+"vervuiling = kirlilik. Fazla yapay ışık doğayı rahatsız ediyor."
+],
+[
+"Het is net na zonsondergang en nog niet helemaal donker: het is ___.",
+"schemer",
+"duisternis",
+"in het holst van de nacht",
+"s125",
+"schemer = aydınlık ile karanlık arası; duisternis = tamamen karanlık."
+],
+[
+"Om drie uur, ___, belde de buurman aan.",
+"in het holst van de nacht",
+"in de schemer",
+"bij zonsopkomst",
+"s103",
+""
+],
+[
+"Een mooie sterrenhemel zie je ___ in een grote stad, door al het licht.",
+"zelden",
+"volledig",
+"hopelijk",
+"s113",
+""
+],
+[
+"Sterren lijken te knipperen: ze ___.",
+"twinkelen",
+"schijnen",
+"dimmen",
+"s128",
+"twinkelen = yanıp söner gibi parlamak; schijnen = sadece ışık vermek."
+],
+[
+"De zon ___ de hele dag op het strand.",
+"schijnt",
+"twinkelt",
+"dimt",
+"s126",
+"Güneş yanıp sönmez, sürekli ışık verir → schijnen."
+],
+[
+"Ik hoop dat het niet gaat regenen. ___ blijft het droog.",
+"Hopelijk",
+"Volledig",
+"Amper",
+"s102",
+""
+],
+[
+"Een dichter schrijft gedichten. Hij houdt van ___.",
+"poëzie",
+"duisternis",
+"lichtvervuiling",
+"s107",
+"dichten = şiir yazmak (eylem), poëzie = şiirler (isim)."
+],
+[
+"Wat doe je als je een gedicht maakt? Je ___.",
+"dicht",
+"dimt",
+"dooft",
+"s101",
+"'je' ile şimdiki zaman: kök → dicht."
+],
+[
+"Mijn buurvrouw is al twintig jaar ___ als nachtwaker.",
+"werkzaam",
+"nachtelijk",
+"volledig",
+"s112",
+""
+],
+[
+"Een ___ wandeling met een zaklamp is spannend.",
+"nachtelijke",
+"nachtelijk",
+"nachtdienst",
+"s124",
+"'een wandeling' (de-woord) önünde sıfat -e alır: nachtelijke."
+],
+[
+"De winkel laat de nieuwe koelkast thuis ___.",
+"leveren",
+"waken",
+"dichten",
+"k495",
+""
+],
+[
+"De soldaat moet de hele nacht ___ bij de poort.",
+"waken",
+"leveren",
+"beseffen",
+"s110",
+""
+],
+[
+"De klas is ___ leeg, er is niemand meer.",
+"volledig",
+"amper",
+"zelden",
+"k438",
+"Hiç kimse kalmadı → tamamen: volledig."
+],
+[
+"In de ___ van het bos hoorde ik een uil roepen.",
+"duisternis",
+"zonsopkomst",
+"poëzie",
+"s121",
+""
+],
+[
+"Kijk omhoog! De ___ is vannacht heel helder.",
+"sterrenhemel",
+"schemer",
+"zonsondergang",
+"s127",
+""
+]
+]
+}
+];
+
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const show = id => { ["menu", "quiz", "result"].forEach(x => $(x).hidden = x !== id); scrollTo(0, 0); };
+const wordLink = w => `../../kelime/?w=${encodeURIComponent(w.nl)}`;
+
+// Stars in the sky band (decoration only)
+for (let i = 0; i < 26; i++) { const s = document.createElement("i"); s.className = "star";
+  s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 70 + "%"; s.style.animationDelay = (Math.random() * 2.4) + "s"; $("sky").appendChild(s); }
+
+let W = {}, IDS = [], USER, ATTEMPTS = [], S = null, tick = null, count = 15;
+const label = w => w.nl.replace(/\s*\(.*?\)\s*/g, "");   // "bewust maken (van)" -> "bewust maken"
+
+function buildItems(test) {
+  if (test.type === "def") return IDS.map(id => {
+    const others = shuffle(IDS.filter(x => x !== id)).slice(0, 2).map(x => W[x].definitie);
+    return { kind: "def", word: label(W[id]), a: W[id].definitie, opts: [W[id].definitie, ...others], id, tip: "" };
+  });
+  return test.items.map(r => ({ kind: "zin", s: r[0], a: r[1], opts: [r[1], r[2], r[3]], id: r[4], tip: r[5] || "" }));
+}
+function setCount(n) { count = n; $("n15").setAttribute("aria-pressed", n === 15); $("n30").setAttribute("aria-pressed", n === 30); }
+$("n15").onclick = () => setCount(15); $("n30").onclick = () => setCount(30);
+
+function renderMenu() {
+  $("testList").innerHTML = TESTS.map(t => {
+    const mine = ATTEMPTS.filter(a => a.test === t.id && a.kind === "full");
+    const best = mine.sort((a, b) => b.score / b.total - a.score / a.total || a.duration_ms - b.duration_ms)[0];
+    const dots = [1, 2, 3].map(n => `<i class="${n <= t.level ? "on" : ""}"></i>`).join("");
+    return `<button class="tcard" data-id="${t.id}"><span class="level"><span class="dots">${dots}</span>${IDS.length} woorden</span>
+      <h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><span class="best">${best ? `Beste: ${best.score}/${best.total} in ${fmt(best.duration_ms)}` : "Nog niet gedaan"}</span></button>`;
+  }).join("");
+  document.querySelectorAll(".tcard").forEach(b => b.onclick = () => { const t = TESTS.find(x => x.id === b.dataset.id); startTest(t, shuffle(buildItems(t)).slice(0, count), true); });
+  show("menu");
+}
+
+function startTest(test, items, full) {
+  S = { test, full, items: shuffle(items), idx: 0, log: [], t0: Date.now() };
+  $("qName").textContent = test.name;
+  clearInterval(tick); $("qTime").textContent = "⏱ 0:00";
+  tick = setInterval(() => $("qTime").textContent = "⏱ " + fmt(Date.now() - S.t0), 500);
+  show("quiz"); renderQ();
+}
+function renderQ() {
+  const q = S.items[S.idx];
+  $("qCount").textContent = (S.idx + 1) + " / " + S.items.length;
+  $("qProg").style.width = (S.idx / S.items.length * 100) + "%";
+  if (q.kind === "def") $("qBody").innerHTML = `<p class="ask">Wat betekent:</p><p class="big" lang="nl">${esc(q.word)}</p>`;
+  else { const [pre, post] = q.s.split("___"); $("qBody").innerHTML = `<p class="sentence" lang="nl">${esc(pre)}<span class="blank" id="blank">&nbsp;</span>${esc(post)}</p>`; }
+  $("qOpts").className = "opts" + (q.kind === "def" ? " long" : "");
+  q.shown = shuffle(q.opts);
+  $("qOpts").innerHTML = q.shown.map((o, i) => `<button class="opt" data-i="${i}" lang="nl"><span class="k">${i + 1}</span>${esc(o)}</button>`).join("");
+  document.querySelectorAll(".opt").forEach(b => b.onclick = () => pick(+b.dataset.i));
+  $("qFb").textContent = ""; $("qFb").className = "fb"; $("nextBtn").hidden = true;
+}
+function pick(i) {
+  if (S.log[S.idx]) return;
+  const q = S.items[S.idx], choice = q.shown[i], ok = choice === q.a;
+  S.log[S.idx] = { q, choice, ok };
+  document.querySelectorAll(".opt").forEach(b => { b.disabled = true; const o = q.shown[+b.dataset.i];
+    if (o === q.a) b.classList.add("ok"); else if (o === choice) b.classList.add("no"); });
+  const bl = $("blank"); if (bl) { bl.textContent = q.a; bl.classList.add(ok ? "ok" : "no"); }
+  $("qFb").textContent = ok ? "Goed zo! ✓" : "Helaas, kijk naar het groene antwoord.";
+  $("qFb").className = "fb " + (ok ? "ok" : "no");
+  $("nextBtn").textContent = S.idx === S.items.length - 1 ? "Klaar! Bekijk uitslag" : "Volgende →";
+  $("nextBtn").hidden = false; $("nextBtn").focus();
+}
+function next() { if (!S.log[S.idx]) return; if (S.idx < S.items.length - 1) { S.idx++; renderQ(); } else finish(); }
+document.addEventListener("keydown", e => {
+  if ($("quiz").hidden || !S) return;
+  if (["1", "2", "3"].includes(e.key) && !S.log[S.idx]) pick(+e.key - 1);
+  if (e.key === "Enter" && S.log[S.idx] && document.activeElement !== $("nextBtn")) next();
+});
+$("nextBtn").onclick = next;
+$("quitBtn").onclick = () => { clearInterval(tick); renderMenu(); };
+
+function finish() {
+  clearInterval(tick);
+  const ms = Date.now() - S.t0, score = S.log.filter(l => l.ok).length, total = S.log.length, now = new Date();
+  // Saved like the other kids exercises: every answer carries the word id, so the word status counts it too
+  const attempt = { kind: S.full ? "full" : "retry", test: S.test.id, title: `Nacht · ${S.test.name}`, module: MODULE,
+    started_at: new Date(now - ms).toISOString(), finished_at: now.toISOString(), duration_s: Math.round(ms / 1000), duration_ms: ms,
+    score, total, answers: S.log.map((l, i) => ({ qid: `${S.test.id}-${i}`, w: l.q.id, chosen: l.choice, correct: l.ok })) };
+  ATTEMPTS.unshift(attempt);
+  saveAttempt(USER.uid, MODULE, attempt).catch(e => $("rTitle").insertAdjacentHTML("afterend", `<p class="saveerr">Sonuç kaydedilemedi (${esc(e.code || "hata")}).</p>`));
+  $("rTitle").textContent = S.test.name + (S.full ? "" : " · tekrar") + (score === total ? " · Alles goed!" : "");
+  $("rScore").textContent = score + "/" + total; $("rTime").textContent = fmt(ms); $("rAvg").textContent = (ms / total / 1000).toFixed(1) + " sn";
+  $("retryWrong").hidden = score === total;
+  setFilter("all"); show("result");
+}
+function setFilter(f) {
+  $("fAll").setAttribute("aria-pressed", f === "all"); $("fWrong").setAttribute("aria-pressed", f === "wrong");
+  const rows = S.log.filter(l => f === "all" || !l.ok);
+  $("rGrid").innerHTML = rows.length ? rows.map(l => {
+    const w = W[l.q.id];
+    let line;
+    if (l.q.kind === "def") line = `<p class="rs" lang="nl"><u>${esc(l.q.word)}</u> = ${esc(w.definitie)}</p>`;
+    else { const [pre, post] = l.q.s.split("___"); line = `<p class="rs" lang="nl">${esc(pre)}<u>${esc(l.q.a)}</u>${esc(post)}</p>`; }
+    return `<article class="rbox ${l.ok ? "" : "no"}">
+      <div class="rtop"><a class="word" lang="nl" href="${wordLink(w)}">${esc(label(w))}</a><span class="tag ${l.ok ? "ok" : "no"}">${l.ok ? "Doğru" : "Yanlış"}</span></div>
+      ${line}${l.ok ? "" : `<span class="chosen">Seçilen: ${esc(l.choice)}</span>`}
+      <p class="tr"><strong>Anlamı:</strong> ${esc(w.tr)}</p>
+      ${w.voorbeeld ? `<p class="ex" lang="nl">${esc(w.voorbeeld)}<br><em lang="tr">${esc(w.voorbeeld_tr || "")}</em></p>` : ""}
+      ${l.q.tip ? `<p class="tip">💡 ${esc(l.q.tip)}</p>` : ""}</article>`;
+  }).join("") : `<p class="empty">Hiç yanlış yok. Harika!</p>`;
+}
+$("fAll").onclick = () => setFilter("all"); $("fWrong").onclick = () => setFilter("wrong");
+$("retryWrong").onclick = () => startTest(S.test, S.log.filter(l => !l.ok).map(l => l.q), false);
+$("retryAll").onclick = () => startTest(S.test, shuffle(buildItems(S.test)).slice(0, count), true);
+$("toMenu").onclick = renderMenu;
+
+// Start: login, then the list words from the pool
+const { user, profile } = await gate({ area: "kids", title: "Nacht · Zinnentest", seen: MODULE });
+USER = user; $("ub").innerHTML = userBox(user, profile);
+const pool = await (await fetch("../../data/woorden.json", { cache: "no-cache" })).json();
+pool.woorden.filter(w => w.lijst === LIJST).forEach(w => W[w.id] = w);
+const alias = pool.alias || {};
+TESTS.forEach(t => (t.items || []).forEach(r => { r[4] = alias[r[4]] || r[4]; if (!W[r[4]]) console.warn("Nacht: unknown word id", r[4]); }));
+IDS = Object.keys(W);
+ATTEMPTS = await loadAttempts(USER.uid, MODULE).catch(() => []);
+renderMenu();
+</script>
+</body>
+</html>

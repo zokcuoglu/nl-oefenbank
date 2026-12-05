@@ -163,7 +163,8 @@ if (!S.cfg.groepen.length) S.cfg.groepen = ["3"];
 if (isChild) { S.pool = S.pool.filter(w => w.groep !== "vo"); S.byId = Object.fromEntries(S.pool.map(w => [w.id, w])); if (S.cfg.bron === "werk") S.cfg.bron = "alle"; }
 if (LIJST) {
   // School list mode: pool = that list only, all its levels and groepen selected
-  S.pool = S.pool.filter(w => hasBron(w, "school") && w.thema === LIJST); S.byId = Object.fromEntries(S.pool.map(w => [w.id, w]));
+  // A word belongs to a school list by its 'lijst' column (last part after "·"); older rows without lijst by thema
+  S.pool = S.pool.filter(w => hasBron(w, "school") && (w.lijst ? w.lijst.split("·").pop().trim().toLowerCase() === LIJST : w.thema === LIJST)); S.byId = Object.fromEntries(S.pool.map(w => [w.id, w]));
   Object.assign(S.cfg, { bron: "school", levels: [...new Set(S.pool.map(w => w.niveau))], groepen: [...new Set(S.pool.map(w => w.groep))],
     themas: [], subthema: "", turen: [], register: "alle", status: [] });
 }
