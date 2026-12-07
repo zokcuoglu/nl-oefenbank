@@ -42,7 +42,7 @@ Son güncelleme: 2026-12-07
 
 | Tarih | İş | PR |
 |---|---|---|
-| 2026-12-07 | E-postalar sadeleşti: herkese pazartesi haber ve perşembe tek mail (kelime incelemesi içinde); günlük hatırlatma ve haftalık özet isteğe bağlı (herkeste bir kez kapatıldı); Lezen ve salı mailleri kaldırıldı | — |
+| 2026-12-07 | E-postalar sadeleşti: herkese pazartesi haber ve perşembe tek mail (kelime incelemesi içinde); günlük hatırlatma ve haftalık özet isteğe bağlı (herkeste bir kez kapatıldı); Lezen ve salı mailleri kaldırıldı | #68 |
 | 2026-12-05 | Thema Nacht siteye taşındı (30 kelime havuzda, kartlar + cümle testi `kids/g5/nacht.html`); Weer sayfasına gökyüzü ve şimşek; Voetbalwoorden futbol sahası temasıyla, 10 deyim daha | #67 |
 | 2026-12-05 | Voetbalwoorden sayfası: 6 bölüm, 106 kelime ve deyim (93 yeni), her kelimenin kendi sayfası, kart çevirme ve eşleştirme | #66 |
 | 2026-11-30 | Perşembe mailinde "Sitede yeni" sırayla: her mailde en eski 3 satır, sığmayanlar sonraki maillere kalıyor; 14 Ocak haftası "bitmek" dersiyle eklendi | #62 |
