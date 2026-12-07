@@ -113,11 +113,11 @@ if (asked && onGunluk(asked) !== GUNLUK) location.replace((onGunluk(asked) ? "?b
 const word = asked && open(asked) ? asked : undefined;
 
 // ---------- List ----------
-// Three kinds share this page and the Tuesday mail: a word ("woord", the main part), a daily-speech
+// Three kinds share this page and the word study part of the Thursday mail: a word ("woord", the main part), a daily-speech
 // pattern ("kalip", e.g. "het gaat om") and an idiom ("deyim"). Entries without "soort" are words.
 const SOORT = {
   woord: { tab: "Kelimeler", deze: "Bu haftanın kelimesi", btn: "Kelimeyi incele", eyebrow: "Kelime incelemesi",
-           intro: "Her salı yeni bir kelime: nasıl kurulduğu, nereden geldiği, başka dillerdeki akrabaları, ailesi ve 5 soru. Yenisi e-postayla da gelir." },
+           intro: "Her salı yeni bir kelime: nasıl kurulduğu, nereden geldiği, başka dillerdeki akrabaları, ailesi ve 5 soru. Perşembe e-postasında da yer alır." },
   kalip: { tab: "Günlük kalıplar", deze: "Bu haftanın kalıbı", btn: "Kalıbı incele", eyebrow: "Kalıp incelemesi",
            intro: "Konuşmada çok geçen ama kulakla yakalaması zor kalıplar: anlamları, sık karıştırılanlar, sitedeki gerçek cümleler ve 5 soru." },
   deyim: { tab: "Deyimler", deze: "Bu haftanın deyimi", btn: "Deyimi incele", eyebrow: "Deyim incelemesi",
