@@ -95,7 +95,7 @@ let filter = "all", search = "", openUid = null;
 const WHO = { all: "Herkes", adult: "Yetişkinler", child: "Öğrenciler" };
 let who = "all";
 // Mail schedule (Firestore settings/mail, read by scripts/mailer.py). weekday: 1 = Monday ... 7 = Sunday
-const DEFAULT_SCHED = { news: { enabled: true, weekday: 1, hour: 8 }, weekly: { enabled: true, weekday: 7, hour: 18 }, brief: { enabled: true, weekday: 4, hour: 19 }, woord: { enabled: true, weekday: 2, hour: 19 }, talep: { enabled: true, weekday: 1, hour: 9 }, daily: { enabled: true, weekday: 0, hour: 16 }, lezen_ochtend: { enabled: true, weekday: 0, hour: 7 }, lezen_aksam: { enabled: true, weekday: 0, hour: 19 } };
+const DEFAULT_SCHED = { news: { enabled: true, weekday: 1, hour: 8 }, weekly: { enabled: true, weekday: 7, hour: 18 }, brief: { enabled: true, weekday: 4, hour: 19 }, talep: { enabled: true, weekday: 1, hour: 9 }, daily: { enabled: true, weekday: 0, hour: 16 } };
 // Wishes from the "istek kutusu" (js/talep.js), newest first
 let talepler = [], talepErr = "";
 const WEEKDAYS = { 0: "Her gün", 1: "Pazartesi", 2: "Salı", 3: "Çarşamba", 4: "Perşembe", 5: "Cuma", 6: "Cumartesi", 7: "Pazar" };
@@ -435,7 +435,7 @@ function schedHtml() {
   return `<section class="panel"><div class="sectionhead"><h3>E-posta zamanlaması</h3><span class="muted">Amsterdam saati</span></div>
     ${schedErr ? `<div class="notice" style="margin-bottom:10px">Ayarlar okunamadı (${esc(schedErr)}). Güvenlik kurallarını güncelle. Şimdilik varsayılanlar gösteriliyor.</div>` : ""}
     <div class="tablewrap"><table><thead><tr><th>E-posta</th><th>Durum</th><th>Gün</th><th>Saat</th></tr></thead><tbody>
-      ${schedRow("news", "Haber (Nieuws in niveaus)")}${schedRow("weekly", "Haftalık özet")}${schedRow("brief", "Haftanın Hollandacası (yetişkinler)")}${schedRow("woord", "Kelime incelemesi (yetişkinler)")}${schedRow("daily", "Günlük hatırlatma (yetişkinler, ≤3 etkinlik)")}${schedRow("lezen_ochtend", "Lezen sabah: dünkü yanlışlar (sınava kadar)")}${schedRow("lezen_aksam", "Lezen akşam: günün özeti (sınava kadar)")}${schedRow("talep", "İstek özeti (sadece adminler)")}</tbody></table></div>
+      ${schedRow("news", "Haber (herkes)")}${schedRow("brief", "Haftanın Hollandacası + kelime incelemesi (yetişkinler)")}${schedRow("weekly", "Haftalık özet (sadece açanlar)")}${schedRow("daily", "Günlük hatırlatma (sadece açanlar, ≤3 etkinlik)")}${schedRow("talep", "İstek özeti (sadece adminler)")}</tbody></table></div>
     <div class="row" style="margin-top:10px"><button class="btn primary" id="sc-save">Zamanlamayı kaydet</button><span id="sc-msg"></span></div>
     <p class="muted" style="font-size:13px;margin:10px 0 0">Gönderim seçilen saatten sonraki ilk çalışmada olur. GitHub bir çalışmayı atlarsa 48 saat içindeki bir sonraki çalışmada gider; iki kez gitmez.
       ${lastNews ? `Son haber: <b>${esc(lastNews.titel || lastNews.item_id)}</b> · ${esc(lastNews.date)} · ${lastNews.recipients || 0} kişi.` : "Henüz haber gönderilmedi."}</p></section>`;
@@ -496,7 +496,7 @@ function todayHtml() {
   const quiet = approved.filter(u => !u.last_active || Date.now() - new Date(u.last_active) > 14 * 864e5);
   const noParent = users.filter(u => u.type === "child" && !u.parent_uid && statusOf(u) !== "blocked");
   const time = iso => new Date(iso).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
-  const jobs = [["news", "Haber"], ["weekly", "Haftalık özet"], ["brief", "Haftanın Hollandacası"], ["woord", "Kelime incelemesi"], ["talep", "İstek özeti (sana)"], ["daily", "Günlük hatırlatma"], ["lezen_ochtend", "Lezen sabah"], ["lezen_aksam", "Lezen akşam"]].filter(([j]) => sched[j]?.enabled)
+  const jobs = [["news", "Haber"], ["weekly", "Haftalık özet"], ["brief", "Haftanın Hollandacası"], ["talep", "İstek özeti (sana)"], ["daily", "Günlük hatırlatma"]].filter(([j]) => sched[j]?.enabled)
     .map(([j, label]) => ({ label, at: nextSlot(sched[j]) })).sort((a, b) => a.at - b.at);
   const tile = (n, label) => `<div class="panel" style="padding:14px 16px"><div class="scorebig num" style="font-size:28px">${n}</div><span class="muted" style="font-size:13px">${label}</span></div>`;
   return `
@@ -578,7 +578,7 @@ function cardHtml(u) {
       ${u.type === "child" ? `
       <div class="field"><label for="${id("p")}">Veli</label>${sel(id("p"), parentOpts, u.parent_uid || "")}</div>
       <div class="field"><label for="${id("g")}">Groep</label>${sel(id("g"), groepOpts, u.groep || "")}</div>` : ""}
-      <div class="field"><label>E-posta</label><label class="switch" style="color:var(--ink)"><input type="checkbox" id="${id("w")}" ${u.email_weekly === false ? "" : "checked"}> Haftalık özet</label></div>
+      <div class="field"><label>E-posta</label><label class="switch" style="color:var(--ink)"><input type="checkbox" id="${id("w")}" ${u.email_weekly === true ? "checked" : ""}> Haftalık özet</label></div>
     </div>
     ${act ? `<p class="muted" style="font-size:13px;margin:10px 0 0">${esc(act)}</p>` : ""}
     <div class="row" style="margin-top:12px"><button class="btn primary" data-save="${esc(u.uid)}">Kaydet</button>
