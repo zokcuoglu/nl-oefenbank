@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#2e8b4b">
 <title>Voetbalwoorden</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* IDEA: football's own look: a sunny grass pitch with mown stripes, white field lines and a ball;
    page in clean white and grass green, orange like a corner flag for the buttons.
@@ -29,6 +29,8 @@
   /* names js/oefen.js falls back to */
   --paper:var(--page); --accent:#ffd84d; --accent-ink:#13321f;
 }
+/* Adult accounts: same page, the fonts of the rest of the adult site. Children keep Fredoka / Andika. */
+body.adult{--f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-size:16px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--page);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;overflow-x:clip}
 .wrap{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:14px 48px}
@@ -63,6 +65,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--flag);outline-offse
 .sec .tr{color:var(--muted);font-size:15px}
 .sec .n{font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}
 .sec.mix{border-style:dashed}
+.sec.toets{border-color:var(--flag)}
 
 /* ---------- One section: buttons + word list ---------- */
 .back{background:none;border:none;color:var(--muted);text-decoration:underline;padding:8px 0}
@@ -161,6 +164,9 @@ setTimeout(function () {
     <div class="list" id="sList"></div>
   </section>
 
+  <!-- QUIZ: drawn by js/themaquiz.js -->
+  <section id="toets" hidden><div id="quizHost"></div></section>
+
   <!-- PLAY: drawn by js/oefen.js -->
   <section id="play" hidden></section>
 
@@ -178,10 +184,11 @@ setTimeout(function () {
 
 <script type="module">
 import { gate, userBox, saveAttempt, loadAllAttempts, esc } from "../js/core.js";
+import { mountQuiz, quizAvailable } from "../js/themaquiz.js";
 import { mountCards, mountMatch, wordStatus, statusOf, STATUS, STATUS_ORDER, shuffle, fmtTime as fmt, setAlias } from "../js/oefen.js";
 
 const $ = id => document.getElementById(id);
-const show = s => ["menu", "sectie", "play", "result"].forEach(x => $(x).hidden = x !== s);
+const show = s => ["menu", "sectie", "toets", "play", "result"].forEach(x => $(x).hidden = x !== s);
 const wordLink = w => `../kelime/?w=${encodeURIComponent(w.nl)}`;
 
 // Back side of a card: Turkish or Dutch explanation, remembered in this browser
@@ -189,7 +196,8 @@ let side = localStorage.getItem("voetbal:side") || "tr";
 function drawSide() { document.querySelectorAll("#sideSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.side === side)); }
 document.querySelectorAll("#sideSeg button").forEach(b => b.onclick = () => { side = b.dataset.side; localStorage.setItem("voetbal:side", side); drawSide(); });
 
-let SECS = [], BYID = {}, ALL = [], USER, MODULE = "voetbal", game = null, cur = null, isChild = false;
+let SECS = [], BYID = {}, ALL = [], USER, MODULE = "voetbal", game = null, cur = null, isChild = false, TOETSEN = [], quiz = null;
+const themeWords = () => [...new Set(SECS.flatMap(s => s.ids))].map(i => BYID[i]).filter(Boolean);
 const words = s => s.ids.map(i => BYID[i]).filter(Boolean);
 const statusLine = list => { const st = wordStatus(ALL); return ["kent", "bezig", "zwak", "nieuw"].map(k => `${STATUS[k].icon} ${list.filter(w => statusOf(st, w.id) === k).length}`).join(" · "); };
 // Weak words first, so a round starts where it matters
@@ -197,18 +205,32 @@ const byStatus = list => { const st = wordStatus(ALL); return shuffle(list).sort
 
 // ---------- Menu ----------
 function renderMenu() {
-  game?.stop(); game = null; cur = null;
+  game?.stop(); game = null; cur = null; quiz?.stop(); quiz = null;
   history.replaceState(null, "", location.pathname);
   const all = [...new Set(SECS.flatMap(s => s.ids))].map(i => BYID[i]).filter(Boolean);
   $("mStatus").textContent = `${all.length} kelime · ${statusLine(all)}`;
   $("secs").innerHTML = SECS.map(s => `<button class="sec" data-s="${s.id}"><span class="ic">${s.icon}</span><h3 lang="nl">${esc(s.nl)}</h3>
       <span class="tr">${esc(s.tr)}</span><span class="n">${words(s).length} kelime · ${statusLine(words(s))}</span></button>`).join("")
+    + (quizAvailable(TOETSEN, themeWords()) ? `<button class="sec toets" data-s="toets"><span class="ic">🏆</span><h3 lang="nl">De toets</h3><span class="tr">Cümle testi: 3 seviye, kayıtlı sonuçlar</span><span class="n">anlam · cümle · zor kalıplar</span></button>` : "")
     + `<button class="sec mix" data-s="alles"><span class="ic">🔀</span><h3 lang="nl">Alles door elkaar</h3><span class="tr">Bütün bölümlerden karışık 20 kelime</span><span class="n">${all.length} kelime</span></button>`;
-  $("secs").querySelectorAll("[data-s]").forEach(b => b.onclick = () => b.dataset.s === "alles" ? startCards(byStatus(all).slice(0, 20), null) : openSection(b.dataset.s));
+  $("secs").querySelectorAll("[data-s]").forEach(b => b.onclick = () => b.dataset.s === "alles" ? startCards(byStatus(all).slice(0, 20), null) : b.dataset.s === "toets" ? openQuiz() : openSection(b.dataset.s));
   drawSide();
   show("menu");
 }
 document.querySelectorAll("[data-menu]").forEach(b => b.onclick = renderMenu);
+
+// ---------- The quiz (js/themaquiz.js): levels, timer, results saved like the other exercises ----------
+function openQuiz() {
+  game?.stop(); game = null; quiz?.stop();
+  history.replaceState(null, "", "?s=toets");
+  quiz = mountQuiz($("quizHost"), {
+    title: "Voetbal", tests: TOETSEN, words: themeWords(), count: 15, wordLink,
+    attempts: ALL.filter(a => a.module === MODULE),
+    onSave: a => { const attempt = { ...a, module: MODULE, sectie: "toets", side }; ALL.unshift(attempt); return saveAttempt(USER.uid, MODULE, attempt); },
+    onQuit: renderMenu
+  });
+  show("toets"); scrollTo(0, 0);
+}
 
 // ---------- One section ----------
 function openSection(id) {
@@ -286,6 +308,7 @@ function save(sec, { test, title, ms, score, total, answers }) {
 let TUREN = {};
 const { user, profile } = await gate({ area: "kids", title: "Voetbalwoorden", seen: "voetbal" });
 USER = user; isChild = profile.type === "child";
+document.body.classList.toggle("adult", !isChild);   // adult look: the site's normal fonts
 MODULE = isChild ? "voetbal-kids" : "voetbal";   // same ids as the cards in data/catalog.json
 $("ub").innerHTML = userBox(user, profile);
 try {
@@ -294,10 +317,11 @@ try {
   // Children never get office/formal ("vo") words; sections that would be empty are left out
   BYID = Object.fromEntries(pool.woorden.filter(w => !isChild || w.groep !== "vo").map(w => [w.id, w]));
   SECS = conf.secties.filter(s => !isChild || s.kids).filter(s => words(s).length);
+  TOETSEN = conf.toetsen || [];
 } catch (e) { $("mStatus").textContent = "Kelimeler yüklenemedi: " + e.message; throw e; }
 ALL = await loadAllAttempts(user.uid).catch(() => []);   // every module counts for the word status
 const want = new URLSearchParams(location.search).get("s");
-want && SECS.some(s => s.id === want) ? openSection(want) : renderMenu();
+want === "toets" && quizAvailable(TOETSEN, themeWords()) ? openQuiz() : want && SECS.some(s => s.id === want) ? openSection(want) : renderMenu();
 </script>
 </body>
 </html>

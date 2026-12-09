@@ -36,12 +36,16 @@ Son güncelleme: 2026-12-09
 | Orta | Öğrenci hesabı başka bir groep'un sayfasını doğrudan linkle açabiliyor mu? Gerekirse kilitle | Ana sayfada sadece kendi groep'u görünüyor; doğrudan adres kontrolü sohbette cevapsız kaldı. Önce kontrol edilecek. |
 | Orta | Sınıflar: öğretmen sınıf açar, sınıftakiler birbirinin özetini görür | Profilde ve yönetimde "yakında" yazıyor. |
 | Düşük | Voetbalwoorden: futbol deyimleri için sitede örnek metin (haber/lezen) | Deyimlerin çoğu şimdilik sadece kendi sayfasında geçiyor. |
+| Orta | Tema yapısı: Weer, Nacht ve Werk'i Voetbal gibi tek tema sayfasına taşı (çocuk/yetişkin görünümü, sınav içinde) | Voetbal örnek tema oldu; sınav motoru `js/themaquiz.js` hazır. Eski adresler çalışmaya devam etmeli. |
+| Orta | Voetbal: çapraz bulmaca ve kelime avı (motorlar `slimspel/` içinde hazır) | Zana'ya sorulacak: bulmaca ipucu Hollandaca açıklama mı, Türkçe anlam mı? |
+| Düşük | Voetbal: Aston Villa–PSG maçından kelimeler | uitbraak, afleggen, ingreep / tussenkomst, kappen, appelleren, inzet, het blok, de routinier, raakelings, de marges. |
 | Düşük | Spreken konu anlatımı (dil eylemleri, kalıp cümleler, tuzaklar) | Spreken şimdilik duraklatıldı; ne kadarının yapıldığı kontrol edilecek. |
 
 ## Bitenler
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-12-09 | Voetbalwoorden temanın içinde sınav: üç seviye (anlam, cümle, zor kalıplar), ortak sınav motoru `js/themaquiz.js`; yetişkin hesabında sitenin yazı tipleri, çocukta Fredoka/Andika | PR_NUM |
 | 2026-12-09 | Voetbalwoorden: maç yorumundan 17 yeni kelime ve deyim (aflossen, invallen, uithalen …), çok anlamlı kelimelerde diğer anlamlar, sayfanın sonunda üç kısa maç yorumu metni | #71 |
 | 2026-12-07 | E-postalar sadeleşti: herkese pazartesi haber ve perşembe tek mail (kelime incelemesi içinde); günlük hatırlatma ve haftalık özet isteğe bağlı (herkeste bir kez kapatıldı); Lezen ve salı mailleri kaldırıldı | #68 |
 | 2026-12-05 | Thema Nacht siteye taşındı (30 kelime havuzda, kartlar + cümle testi `kids/g5/nacht.html`); Weer sayfasına gökyüzü ve şimşek; Voetbalwoorden futbol sahası temasıyla, 10 deyim daha | #67 |
