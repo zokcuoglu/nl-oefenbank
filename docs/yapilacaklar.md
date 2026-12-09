@@ -45,7 +45,7 @@ Son güncelleme: 2026-12-09
 
 | Tarih | İş | PR |
 |---|---|---|
-| 2026-12-09 | Voetbalwoorden temanın içinde sınav: üç seviye (anlam, cümle, zor kalıplar), ortak sınav motoru `js/themaquiz.js`; yetişkin hesabında sitenin yazı tipleri, çocukta Fredoka/Andika | PR_NUM |
+| 2026-12-09 | Voetbalwoorden temanın içinde sınav: üç seviye (anlam, cümle, zor kalıplar), ortak sınav motoru `js/themaquiz.js`; yetişkin hesabında sitenin yazı tipleri, çocukta Fredoka/Andika | #72 |
 | 2026-12-09 | Voetbalwoorden: maç yorumundan 17 yeni kelime ve deyim (aflossen, invallen, uithalen …), çok anlamlı kelimelerde diğer anlamlar, sayfanın sonunda üç kısa maç yorumu metni | #71 |
 | 2026-12-07 | E-postalar sadeleşti: herkese pazartesi haber ve perşembe tek mail (kelime incelemesi içinde); günlük hatırlatma ve haftalık özet isteğe bağlı (herkeste bir kez kapatıldı); Lezen ve salı mailleri kaldırıldı | #68 |
 | 2026-12-05 | Thema Nacht siteye taşındı (30 kelime havuzda, kartlar + cümle testi `kids/g5/nacht.html`); Weer sayfasına gökyüzü ve şimşek; Voetbalwoorden futbol sahası temasıyla, 10 deyim daha | #67 |
