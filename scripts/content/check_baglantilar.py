@@ -46,6 +46,18 @@ for x in load("data/woordstudie.json")["woorden"]:
 for sec in load("data/voetbal.json")["secties"]:
     for i in sec["ids"]:
         known(i, f"voetbal {sec['id']}")
+    for tx in sec.get("teksten", []):
+        for i in tx["ids"]:
+            known(i, f"voetbal text {tx['titel']}")
+
+# Football quiz (data/voetbal.json "toetsen"): word ids exist, right answer is not repeated as a wrong one
+for tst in load("data/voetbal.json").get("toetsen", []):
+    for r in tst.get("items", []):
+        known(r[4], f"voetbal toets {tst['id']}")
+        if len(set(r[1:4])) != 3:
+            errors.append(f"voetbal toets {tst['id']}: answers must differ: {r[0][:50]}")
+        if "___" not in r[0]:
+            errors.append(f"voetbal toets {tst['id']}: sentence has no ___: {r[0][:50]}")
 
 # 3. links inside the data files and the waiting list
 knm = load("data/knm.json")
@@ -59,7 +71,7 @@ targets = {
     "lezen/teksten.html?set=a2&t=": {t["id"] for t in load("data/lezen-a2.json")["teksten"]},
     "knm/?q=": {q["id"] for c in knm["qbank"].values() for q in c.get("items", [])},
     "knm/?w=": {w["id"] for c in knm["vocab"].values() for w in c.get("words", [])},
-    "voetbal/?s=": {s["id"] for s in load("data/voetbal.json")["secties"]},
+    "voetbal/?s=": {s["id"] for s in load("data/voetbal.json")["secties"]} | {"toets"},   # "toets" = the quiz screen
 }
 LINK = re.compile(r"(" + "|".join(re.escape(t).replace("\\?", "\\?") for t in sorted(targets, key=len, reverse=True)) + r")([^\"&)\s#\\]+)")
 for f in sorted(glob.glob(str(ROOT / "data/*.json")) + glob.glob(str(ROOT / "oyunlar/*.json")) + [str(ROOT / "docs/bekleme_listesi.md")]):
