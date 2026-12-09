@@ -1,0 +1,343 @@
+{
+ "aflossen": {
+  "niveau": "B2",
+  "kort": "yerine geçmek; nöbeti devralmak; borç ödemek",
+  "vormen": "loste af / losten af · heeft afgelost",
+  "not": "Ayrılabilir fiil: lost af.",
+  "anlamlar": [
+   {
+    "tr": "(oyuncu) yerine geçmek, değiştirmek",
+    "not": "futbol",
+    "voorbeelden": [
+     [
+      "Na een uur wordt de spits afgelost door een jonge speler.",
+      "Bir saat sonra santrforun yerine genç bir oyuncu giriyor."
+     ]
+    ]
+   },
+   {
+    "tr": "nöbeti, vardiyayı devralmak",
+    "voorbeelden": [
+     [
+      "Om zes uur lost de nachtploeg de dagploeg af.",
+      "Saat altıda gece ekibi gündüz ekibinin yerini alıyor."
+     ]
+    ]
+   },
+   {
+    "tr": "(borcu) taksit taksit ödemek",
+    "kalip": [
+     [
+      "de hypotheek aflossen",
+      "ipotek borcunu ödemek"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Wij lossen elke maand een stuk van de hypotheek af.",
+      "Her ay ipotek borcunun bir kısmını ödüyoruz."
+     ]
+    ]
+   }
+  ]
+ },
+ "invallen": {
+  "niveau": "B2",
+  "kort": "yedekten oyuna girmek; birinin yerine bakmak; (karanlık) basmak",
+  "vormen": "viel in / vielen in · is ingevallen",
+  "not": "Ayrılabilir fiil: valt in.",
+  "anlamlar": [
+   {
+    "tr": "(yedek) oyuna girmek",
+    "not": "futbol",
+    "voorbeelden": [
+     [
+      "De spits is geblesseerd, dus een jonge speler valt in.",
+      "Santrfor sakat, bu yüzden genç bir oyuncu oyuna giriyor."
+     ]
+    ]
+   },
+   {
+    "tr": "birinin yerine bakmak",
+    "kalip": [
+     [
+      "invallen voor een collega",
+      "bir iş arkadaşının yerine bakmak"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Ik val vandaag in voor mijn collega.",
+      "Bugün iş arkadaşımın yerine bakıyorum."
+     ],
+     [
+      "Een collega komt een uurtje voor u invallen.",
+      "Bir iş arkadaşı bir saatliğine sizin yerinize bakmaya gelecek."
+     ]
+    ]
+   },
+   {
+    "tr": "(karanlık, gece) basmak",
+    "voorbeelden": [
+     [
+      "Rond vijf uur valt de duisternis in.",
+      "Saat beş civarında hava kararıyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "opstelling": {
+  "lid": "de",
+  "mv": "opstellingen",
+  "niveau": "B2",
+  "kort": "ilk 11, diziliş; kurulum, düzen; tutum",
+  "anlamlar": [
+   {
+    "tr": "(takımın) ilk 11'i, diziliş",
+    "not": "futbol",
+    "voorbeelden": [
+     [
+      "De trainer maakt de opstelling bekend: vier verdedigers en twee aanvallers.",
+      "Teknik direktör ilk 11'i açıklıyor: dört savunmacı ve iki forvet."
+     ]
+    ]
+   },
+   {
+    "tr": "kurulum, düzen",
+    "voorbeelden": [
+     [
+      "De opstelling van de tafels in de zaal is veranderd.",
+      "Salondaki masaların düzeni değişti."
+     ]
+    ]
+   },
+   {
+    "tr": "tutum, duruş",
+    "voorbeelden": [
+     [
+      "Zijn opstelling in het gesprek was erg kritisch.",
+      "Görüşmedeki tutumu çok eleştireldi."
+     ]
+    ]
+   }
+  ]
+ },
+ "middenveld": {
+  "lid": "het",
+  "niveau": "B1",
+  "kort": "orta saha; sivil toplum",
+  "anlamlar": [
+   {
+    "tr": "orta saha",
+    "not": "futbol",
+    "voorbeelden": [
+     [
+      "Hij speelt op het middenveld en geeft veel passes.",
+      "Orta sahada oynuyor ve çok pas veriyor."
+     ]
+    ]
+   },
+   {
+    "tr": "sivil toplum (het maatschappelijk middenveld)",
+    "kalip": [
+     [
+      "het maatschappelijk middenveld",
+      "sivil toplum kuruluşları"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Het maatschappelijk middenveld bestaat uit verenigingen en stichtingen.",
+      "Sivil toplum, dernekler ve vakıflardan oluşur."
+     ]
+    ]
+   }
+  ]
+ },
+ "verdediging": {
+  "lid": "de",
+  "niveau": "B1",
+  "kort": "savunma; savunmaya geçmek",
+  "anlamlar": [
+   {
+    "tr": "savunma (oyuncular)",
+    "not": "futbol",
+    "voorbeelden": [
+     [
+      "Onze verdediging staat dit seizoen heel sterk.",
+      "Savunmamız bu sezon çok güçlü."
+     ]
+    ]
+   },
+   {
+    "tr": "(mahkemede) savunma",
+    "voorbeelden": [
+     [
+      "De verdediging vraagt om vrijspraak.",
+      "Savunma beraat talep ediyor."
+     ]
+    ]
+   },
+   {
+    "tr": "(mecazi) savunmaya geçmek",
+    "kalip": [
+     [
+      "in de verdediging schieten",
+      "hemen savunmaya geçmek"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Als iemand kritiek geeft, schiet hij meteen in de verdediging.",
+      "Biri eleştirince hemen savunmaya geçiyor."
+     ]
+    ]
+   }
+  ]
+ },
+ "aanval": {
+  "lid": "de",
+  "mv": "aanvallen",
+  "niveau": "B1",
+  "kort": "hücum; saldırı; nöbet, kriz",
+  "anlamlar": [
+   {
+    "tr": "hücum",
+    "not": "futbol",
+    "voorbeelden": [
+     [
+      "Met drie spitsen is onze aanval gevaarlijk.",
+      "Üç santrforla hücum hattımız tehlikeli."
+     ]
+    ]
+   },
+   {
+    "tr": "saldırı",
+    "voorbeelden": [
+     [
+      "De aanval op het dorp begon in de nacht.",
+      "Köye saldırı gece başladı."
+     ]
+    ]
+   },
+   {
+    "tr": "(sağlık) nöbet, kriz",
+    "kalip": [
+     [
+      "de hartaanval",
+      "kalp krizi"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Hij kreeg een hartaanval.",
+      "Kalp krizi geçirdi."
+     ]
+    ]
+   }
+  ]
+ },
+ "flank": {
+  "lid": "de",
+  "mv": "flanken",
+  "niveau": "B2",
+  "kort": "kanat (futbol); yan taraf",
+  "anlamlar": [
+   {
+    "tr": "kanat",
+    "not": "futbol",
+    "voorbeelden": [
+     [
+      "Hij rent langs de flank en geeft een voorzet.",
+      "Kanattan koşuyor ve orta yapıyor."
+     ]
+    ]
+   },
+   {
+    "tr": "yan taraf (askerî)",
+    "voorbeelden": [
+     [
+      "De flank van het leger werd aangevallen.",
+      "Ordunun yan kanadı saldırıya uğradı."
+     ]
+    ]
+   }
+  ]
+ },
+ "redding": {
+  "lid": "de",
+  "mv": "reddingen",
+  "niveau": "B1",
+  "kort": "kurtarış (kaleci); kurtarma",
+  "anlamlar": [
+   {
+    "tr": "(kaleci) kurtarış",
+    "not": "futbol",
+    "voorbeelden": [
+     [
+      "Wat een geweldige redding van de keeper!",
+      "Kaleciden ne muhteşem bir kurtarış!"
+     ]
+    ]
+   },
+   {
+    "tr": "kurtarma",
+    "voorbeelden": [
+     [
+      "De redding van de drenkeling duurde een uur.",
+      "Boğulmak üzere olan kişinin kurtarılması bir saat sürdü."
+     ]
+    ]
+   }
+  ]
+ },
+ "uithalen": {
+  "niveau": "B2",
+  "kort": "sert şut çekmek; yaramazlık yapmak; ateş püskürmek",
+  "vormen": "haalde uit / haalden uit · heeft uitgehaald",
+  "not": "Ayrılabilir fiil: haalt uit.",
+  "anlamlar": [
+   {
+    "tr": "sert şut çekmek (vurmak)",
+    "not": "futbol",
+    "voorbeelden": [
+     [
+      "Hij haalt uit met links en de keeper pakt de bal.",
+      "Solla sert vuruyor ve kaleci topu tutuyor."
+     ]
+    ]
+   },
+   {
+    "tr": "yaramazlık yapmak",
+    "kalip": [
+     [
+      "Wat heb je uitgehaald?",
+      "Ne yaptın bakalım?"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Wat hebben jullie uitgehaald?",
+      "Ne yaptınız bakalım?"
+     ]
+    ]
+   },
+   {
+    "tr": "(birine) ateş püskürmek",
+    "kalip": [
+     [
+      "uithalen naar iemand",
+      "birine ateş püskürmek"
+     ]
+    ],
+    "voorbeelden": [
+     [
+      "Hij haalde uit naar zijn collega.",
+      "İş arkadaşına ateş püskürdü."
+     ]
+    ]
+   }
+  ]
+ }
+}

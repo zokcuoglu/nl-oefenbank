@@ -82,6 +82,18 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--flag);outline-offse
 .wrow .ex{margin:4px 0 0;font-size:15px;color:var(--muted)}
 .wrow .ex i{color:var(--ink)}
 .wrow .st{margin-left:auto;font-size:14px}
+.wrow .other{margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:15px;color:var(--muted)}
+.wrow .other b{color:var(--ink)}
+
+/* ---------- Short commentary texts (section "verslag") ---------- */
+.teksten{display:grid;gap:12px;margin-bottom:18px}
+.tekst{background:var(--card);border:2px solid var(--line);border-left:6px solid var(--flag);border-radius:12px;padding:12px 16px}
+.tekst h3{font-size:20px}
+.tekst .sub{color:var(--muted);font-size:14px}
+.tekst p{margin:8px 0 0}
+.tekst p i{display:block;color:var(--muted);font-size:15px}
+.tekst .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tekst .chips a{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;text-decoration:none}
 
 /* ---------- Result ---------- */
 .summary{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
@@ -141,6 +153,7 @@ setTimeout(function () {
     <button class="back" data-menu>← Bölümler</button>
     <div class="shead"><span class="ic" id="sIc"></span><div><h2 id="sNl"></h2><div class="status" id="sTr"></div></div></div>
     <p class="intro" id="sIntro"></p>
+    <div class="teksten" id="sTeksten"></div>
     <div class="play">
       <button class="btn" id="goCards">🃏 Kaartjes</button>
       <button class="btn" id="goMatch">🧩 Koppelen</button>
@@ -212,8 +225,13 @@ function openSection(id) {
       <span class="st" title="${esc(s.label)}">${s.icon}</span></div>
       <p class="mean">${esc(w.tr)}</p>
       ${w.voorbeeld ? `<p class="ex"><i lang="nl">${esc(w.voorbeeld)}</i>${w.voorbeeld_tr ? ` — ${esc(w.voorbeeld_tr)}` : ""}</p>` : ""}
-      ${w.uitleg ? `<p class="ex">${esc(w.uitleg)}</p>` : ""}</article>`;
+      ${w.uitleg ? `<p class="ex">${esc(w.uitleg)}</p>` : ""}
+      ${(w.meer || []).length ? `<p class="other"><b>Başka anlamı / daha fazla örnek:</b>${w.meer.map(m => `<br><i lang="nl">${esc(m.nl)}</i> — ${esc(m.tr)}`).join("")}</p>` : ""}</article>`;
   }).join("");
+  // Short commentary texts (only the "verslag" section has them): Dutch line + Turkish line, then links to the words
+  $("sTeksten").innerHTML = (cur.teksten || []).map(t => `<article class="tekst"><h3 lang="nl">${esc(t.titel)}</h3><div class="sub">${esc(t.tr_titel)}</div>
+      ${t.regels.map(([nl, tr]) => `<p><span lang="nl">${esc(nl)}</span><i>${esc(tr)}</i></p>`).join("")}
+      <div class="chips">${t.ids.map(i => BYID[i]).filter(Boolean).map(w => `<a lang="nl" href="${wordLink(w)}">${esc(w.nl)}</a>`).join("")}</div></article>`).join("");
   $("goCards").onclick = () => startCards(byStatus(list), cur);
   $("goMatch").onclick = () => startMatch(list, cur);
   show("sectie"); scrollTo(0, 0);

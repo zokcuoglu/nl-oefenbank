@@ -41889,6 +41889,366 @@
 "voorbeeld_door": "claude"
 },
 {
+"id": "v132",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "aflossen",
+"soort": "woord",
+"tr": "yerine geçmek; nöbeti devralmak; borç ödemek",
+"niveau": "B2",
+"groep": "7",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "ww",
+"voorbeeld": "Na een uur wordt de spits afgelost door een jonge speler.",
+"voorbeeld_tr": "Bir saat sonra santrforun yerine genç bir oyuncu giriyor.",
+"uitleg": "Ayrılabilir fiil: lost af, loste af, heeft afgelost. Futbolda 'wisselen' ile aynı. Başka anlamları: nöbeti devralmak ve borç ödemek.",
+"meer": [
+{
+"nl": "Om zes uur lost de nachtploeg de dagploeg af.",
+"tr": "Saat altıda gece ekibi gündüz ekibinin yerini alıyor."
+},
+{
+"nl": "Wij lossen elke maand een stuk van de hypotheek af.",
+"tr": "Her ay ipotek borcunun bir kısmını ödüyoruz."
+}
+],
+"in_nieuws": [],
+"definitie": "iemands plaats innemen of een schuld stap voor stap betalen",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v133",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "invallen",
+"soort": "woord",
+"tr": "yedekten oyuna girmek; birinin yerine bakmak; (karanlık) basmak",
+"niveau": "B2",
+"groep": "7",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "ww",
+"voorbeeld": "De spits is geblesseerd, dus een jonge speler valt in.",
+"voorbeeld_tr": "Santrfor sakat, bu yüzden genç bir oyuncu oyuna giriyor.",
+"uitleg": "Ayrılabilir fiil: valt in, viel in, is ingevallen. Takım sohbetinde de geçer: 'Fijn dat David kon invallen'.",
+"meer": [
+{
+"nl": "Ik val vandaag in voor mijn collega.",
+"tr": "Bugün iş arkadaşımın yerine bakıyorum."
+},
+{
+"nl": "Rond vijf uur valt de duisternis in.",
+"tr": "Saat beş civarında hava kararıyor."
+}
+],
+"in_nieuws": [],
+"definitie": "als vervanger meedoen of iemands taak tijdelijk overnemen",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v134",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de opstelling",
+"soort": "woord",
+"tr": "ilk 11, diziliş; kurulum, düzen; tutum",
+"niveau": "B2",
+"groep": "7",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "De trainer maakt de opstelling bekend: vier verdedigers en twee aanvallers.",
+"voorbeeld_tr": "Teknik direktör ilk 11'i açıklıyor: dört savunmacı ve iki forvet.",
+"uitleg": "opstellen = dizmek, yerleştirmek. Futbol dışında da kullanılır: eşyaların düzeni, bir konudaki tutum.",
+"meer": [
+{
+"nl": "De opstelling van de tafels in de zaal is veranderd.",
+"tr": "Salondaki masaların düzeni değişti."
+},
+{
+"nl": "Zijn opstelling in het gesprek was erg kritisch.",
+"tr": "Görüşmedeki tutumu çok eleştireldi."
+}
+],
+"in_nieuws": [],
+"definitie": "de manier waarop spelers op het veld staan",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v135",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de doelman",
+"soort": "woord",
+"tr": "kaleci (resmî)",
+"niveau": "B1",
+"groep": "6",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "De doelman pakt de bal met twee handen.",
+"voorbeeld_tr": "Kaleci topu iki eliyle tutuyor.",
+"uitleg": "Günlük dilde daha çok 'de keeper' denir. Spiker ve gazeteler 'doelman' yazar.",
+"meer": [],
+"in_nieuws": [],
+"voorbeeld_door": "claude"
+},
+{
+"id": "v136",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "het middenveld",
+"soort": "woord",
+"tr": "orta saha; sivil toplum",
+"niveau": "B1",
+"groep": "6",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Hij speelt op het middenveld en geeft veel passes.",
+"voorbeeld_tr": "Orta sahada oynuyor ve çok pas veriyor.",
+"uitleg": "de middenvelder = orta saha oyuncusu. Haberlerde 'het maatschappelijk middenveld' sivil toplum anlamına gelir.",
+"meer": [
+{
+"nl": "Het maatschappelijk middenveld bestaat uit verenigingen en stichtingen.",
+"tr": "Sivil toplum, dernekler ve vakıflardan oluşur."
+}
+],
+"in_nieuws": [],
+"definitie": "het deel van het veld tussen de verdediging en de aanval",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v137",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de verdediging",
+"soort": "woord",
+"tr": "savunma; savunmaya geçmek",
+"niveau": "B1",
+"groep": "6",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Onze verdediging staat dit seizoen heel sterk.",
+"voorbeeld_tr": "Savunmamız bu sezon çok güçlü.",
+"uitleg": "verdedigen = savunmak, de verdediger = savunmacı. Mahkemede de 'de verdediging' savunma tarafıdır.",
+"meer": [
+{
+"nl": "De verdediging vraagt om vrijspraak.",
+"tr": "Savunma beraat talep ediyor."
+}
+],
+"in_nieuws": [],
+"definitie": "de spelers die proberen een doelpunt van de tegenstander te voorkomen",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v138",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de aanval",
+"soort": "woord",
+"tr": "hücum; saldırı; nöbet, kriz",
+"niveau": "B1",
+"groep": "6",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Met drie spitsen is onze aanval gevaarlijk.",
+"voorbeeld_tr": "Üç santrforla hücum hattımız tehlikeli.",
+"uitleg": "aanvallen = saldırmak, hücum etmek. de aanvaller = hücumcu (v035).",
+"meer": [
+{
+"nl": "Hij kreeg een hartaanval.",
+"tr": "Kalp krizi geçirdi."
+},
+{
+"nl": "De aanval op het dorp begon in de nacht.",
+"tr": "Köye saldırı gece başladı."
+}
+],
+"in_nieuws": [],
+"definitie": "de spelers die proberen een doelpunt te maken",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v139",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de flank",
+"soort": "woord",
+"tr": "kanat (futbol); yan taraf",
+"niveau": "B2",
+"groep": "7",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Hij rent langs de flank en geeft een voorzet.",
+"voorbeeld_tr": "Kanattan koşuyor ve orta yapıyor.",
+"uitleg": "Spikerler çoğul kullanır: 'op de flanken' = kanatlarda. Askerî dilde de ordunun yanı demektir.",
+"meer": [
+{
+"nl": "De flank van het leger werd aangevallen.",
+"tr": "Ordunun yan kanadı saldırıya uğradı."
+}
+],
+"in_nieuws": [],
+"definitie": "de zijkant van het veld",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v140",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de redding",
+"soort": "woord",
+"tr": "kurtarış (kaleci); kurtarma",
+"niveau": "B1",
+"groep": "6",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Wat een geweldige redding van de keeper!",
+"voorbeeld_tr": "Kaleciden ne muhteşem bir kurtarış!",
+"uitleg": "redden = kurtarmak. Kaleci şutu çıkarınca spiker 'een redding' der.",
+"meer": [
+{
+"nl": "De redding van de drenkeling duurde een uur.",
+"tr": "Boğulmak üzere olan kişinin kurtarılması bir saat sürdü."
+}
+],
+"in_nieuws": [],
+"definitie": "het tegenhouden van een schot door de keeper",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v141",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "uithalen",
+"soort": "woord",
+"tr": "sert şut çekmek; yaramazlık yapmak; ateş püskürmek",
+"niveau": "B2",
+"groep": "7",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "ww",
+"voorbeeld": "Hij haalt uit met links en de keeper pakt de bal.",
+"voorbeeld_tr": "Solla sert vuruyor ve kaleci topu tutuyor.",
+"uitleg": "Ayrılabilir fiil: haalt uit, haalde uit, heeft uitgehaald. 'Wat heb je uitgehaald?' = Ne yaptın bakalım? (yaramazlık).",
+"meer": [
+{
+"nl": "Wat hebben jullie uitgehaald?",
+"tr": "Ne yaptınız bakalım?"
+},
+{
+"nl": "Hij haalde uit naar zijn collega.",
+"tr": "İş arkadaşına ateş püskürdü."
+}
+],
+"in_nieuws": [],
+"definitie": "heel hard schieten of heel boos reageren",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v142",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de speelronde",
+"soort": "woord",
+"tr": "maç haftası, tur",
+"niveau": "B1",
+"groep": "7",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Na de zesde speelronde staan wij bovenaan.",
+"voorbeeld_tr": "Altıncı maç haftasından sonra zirvedeyiz.",
+"uitleg": "speel (oyun) + ronde (tur). 'Speelronde 6' = 6. hafta.",
+"meer": [],
+"in_nieuws": [],
+"voorbeeld_door": "claude"
+},
+{
+"id": "v143",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "het eindsignaal",
+"soort": "woord",
+"tr": "final düdüğü",
+"niveau": "B2",
+"groep": "7",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Bij het eindsignaal juichen alle spelers.",
+"voorbeeld_tr": "Final düdüğünde bütün oyuncular sevinç çığlığı atıyor.",
+"uitleg": "eind = son, signaal = işaret. Hakemin maçı bitiren düdüğü.",
+"meer": [],
+"in_nieuws": [],
+"voorbeeld_door": "claude"
+},
+{
+"id": "v144",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de inworp",
+"soort": "woord",
+"tr": "taç atışı",
+"niveau": "B1",
+"groep": "6",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "De bal gaat over de zijlijn: inworp voor de tegenstander.",
+"voorbeeld_tr": "Top yan çizgiyi geçti: rakibe taç atışı.",
+"uitleg": "inwerpen = içeri atmak. Taç atışında top iki elle atılır.",
+"meer": [],
+"in_nieuws": [],
+"voorbeeld_door": "claude"
+},
+{
 "id": "b008",
 "bron": "basis",
 "bronnen": [
@@ -52804,6 +53164,118 @@
 "in_nieuws": [],
 "definitie": "iemand iets laten begrijpen",
 "lijst": "Staal groep 5 · Nacht",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v145",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "een kaart trekken",
+"soort": "uitdrukking",
+"tr": "kart göstermek (hakem); (oyunda) kart çekmek",
+"niveau": "B2",
+"groep": "7",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "De scheidsrechter trekt een gele kaart voor de speler.",
+"voorbeeld_tr": "Hakem oyuncuya sarı kart gösteriyor.",
+"uitleg": "Hakem için 'een kaart trekken' denir. Aynı kalıp oyun kartı için de geçer.",
+"meer": [
+{
+"nl": "Trek een kaart uit de stapel.",
+"tr": "Desteden bir kart çek."
+}
+],
+"in_nieuws": [],
+"definitie": "als scheidsrechter een speler een kaart geven",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v146",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "zich laten vallen",
+"soort": "uitdrukking",
+"tr": "kasten yere düşmek (futbol); kendini bırakmak",
+"niveau": "B2",
+"groep": "7",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "De aanvaller laat zich vallen, maar de scheidsrechter fluit niet.",
+"voorbeeld_tr": "Forvet kendini yere atıyor ama hakem düdük çalmıyor.",
+"uitleg": "'iemand laten vallen' ise birini yüzüstü bırakmak demektir. Farklı kalıp!",
+"meer": [
+{
+"nl": "Hij liet zich in de stoel vallen.",
+"tr": "Kendini koltuğa bıraktı."
+}
+],
+"in_nieuws": [],
+"definitie": "doen alsof je gevallen bent om een overtreding te krijgen",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v147",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "op het verkeerde been staan",
+"soort": "uitdrukking",
+"tr": "ters ayağa yakalanmak; beklenmedik durumda şaşırmak",
+"niveau": "B2",
+"groep": "vo",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "uitdr",
+"voorbeeld": "De aanvaller draait weg en de verdediger staat op het verkeerde been.",
+"voorbeeld_tr": "Forvet dönüyor, savunmacı ters ayağa yakalanıyor.",
+"uitleg": "Genel dilde 'iemand op het verkeerde been zetten' = birini şaşırtmak, yanıltmak.",
+"meer": [
+{
+"nl": "Zijn vraag zette me op het verkeerde been.",
+"tr": "Sorusu beni hazırlıksız yakaladı."
+}
+],
+"in_nieuws": [],
+"definitie": "verrast zijn doordat iets anders gaat dan je dacht",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v148",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "in bloedvorm zijn",
+"soort": "uitdrukking",
+"tr": "harika formda olmak",
+"niveau": "B2",
+"groep": "vo",
+"thema": "voetbal",
+"subthema": "",
+"register": "informeel",
+"tur": "vaste_comb",
+"voorbeeld": "De spits is in bloedvorm: hij scoort elke wedstrijd.",
+"voorbeeld_tr": "Santrfor harika formda: her maçta gol atıyor.",
+"uitleg": "'in topvorm zijn' de aynı anlamda. Spor dışında iş için de söylenir.",
+"meer": [
+{
+"nl": "Ik ben deze week in bloedvorm: alles lukt.",
+"tr": "Bu hafta harika formdayım: her şey yolunda."
+}
+],
+"in_nieuws": [],
+"definitie": "heel goed presteren op dit moment",
 "voorbeeld_door": "claude"
 }
 ]

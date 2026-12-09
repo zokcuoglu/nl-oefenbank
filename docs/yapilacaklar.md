@@ -3,7 +3,7 @@
 Açık işlerin tek listesi. Yeni bir iş çıkınca buraya eklenir, bitince "Bitenler" bölümüne taşınır (tarih ve PR ile).
 Önem: **Yüksek** = yakında bir şeyi bozuyor ya da sınavdan / bir tarihten önce lazım · **Orta** = sitenin tutarlılığı veya kullanışlılığı için gerekli · **Düşük** = olsa iyi olur.
 
-Son güncelleme: 2026-12-05
+Son güncelleme: 2026-12-09
 
 ## Senin yapacakların (sitede ya da Firebase'de elle)
 
@@ -43,6 +43,7 @@ Son güncelleme: 2026-12-05
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-12-09 | Voetbalwoorden: maç yorumundan 17 yeni kelime ve deyim (aflossen, invallen, uithalen …), çok anlamlı kelimelerde diğer anlamlar, sayfanın sonunda üç kısa maç yorumu metni | PR_NUM |
 | 2026-12-05 | Thema Nacht siteye taşındı (30 kelime havuzda, kartlar + cümle testi `kids/g5/nacht.html`); Weer sayfasına gökyüzü ve şimşek; Voetbalwoorden futbol sahası temasıyla, 10 deyim daha | #67 |
 | 2026-12-05 | Voetbalwoorden sayfası: 6 bölüm, 106 kelime ve deyim (93 yeni), her kelimenin kendi sayfası, kart çevirme ve eşleştirme | #66 |
 | 2026-11-30 | Perşembe mailinde "Sitede yeni" sırayla: her mailde en eski 3 satır, sığmayanlar sonraki maillere kalıyor; 14 Ocak haftası "bitmek" dersiyle eklendi | #62 |
