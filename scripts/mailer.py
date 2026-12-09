@@ -4,16 +4,16 @@ The workflow runs this every hour (--mode hourly). Each run:
   1. "hesabın onaylandı" mail to newly approved accounts + queued announcements
   2. the news mail, when the admin schedule says so (default: Monday 08:00, Amsterdam time);
      logged in nieuws_sent/{date}
-  3. the weekly summary, when the schedule says so (default: Sunday 18:00); logged in mail_log/weekly-{date}
-  4. "Haftanın Hollandacası" for adults (an idiom, a word, a culture note, what is new on the site),
-     when the schedule says so (default: Thursday 19:00); content in data/weekbrief.json, logged in mail_log/brief-{date}
-  5. "Kelime incelemesi" for adults (one word taken apart: parts, history, relatives), when the schedule says so
-     (default: Tuesday 19:00); content in data/woordstudie.json, logged in mail_log/woord-{date}
-  6. the daily Lezen mails for adults preparing for the Lezen exam (default every day 07:00 and 19:00): yesterday's
-     wrong answers explained, today's summary, a tip and a reading piece (see scripts/lezen_mail.py);
-     logged in mail_log/lezen_ochtend-{date} and mail_log/lezen_aksam-{date}
+  3. "Haftanın Hollandacası" for adults (an idiom, a word, a culture note, what is new on the site, and the week's
+     word study from data/woordstudie.json), when the schedule says so (default: Thursday 19:00); content in
+     data/weekbrief.json, logged in mail_log/brief-{date}
+  Only for people who switch them on in their profile (off by default since Dec 2026):
+  4. the weekly summary (default: Sunday 18:00); logged in mail_log/weekly-{date}
+  5. the daily reminder (default: every day 16:00); logged in mail_log/daily-{date}
+  For the admins: the weekly wish summary (Monday 09:00) and, in August, children move up one groep.
+Since Dec 2026 there is no separate word study mail and no daily Lezen mail any more (git history has them).
 The schedule lives in Firestore settings/mail and is edited on the admin page.
-Manual runs can force one job: --mode news, --mode weekly, --mode brief or --mode woord (ignores the schedule).
+Manual runs can force one job: --mode news, --mode brief, --mode weekly or --mode daily (ignores the schedule).
 --mode test sends a preview of the next news mail, a sample weekly summary and a sample welcome mail to one
 address (TEST_TO, default: the sending address). It writes nothing, so the real schedule is not affected.
 
@@ -36,7 +36,6 @@ import hashlib
 import smtplib
 import urllib.parse
 
-import lezen_mail   # daily Lezen mails (same folder)
 from collections import Counter
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
@@ -46,14 +45,13 @@ from zoneinfo import ZoneInfo
 SITE = "https://zokcuoglu.github.io/nl-oefenbank/"
 ROOT = Path(__file__).resolve().parent.parent
 AMS = ZoneInfo("Europe/Amsterdam")
-NOTE_WEEKLY = "Haftalık özeti istemiyorsan sitede Profil sayfasından kapatabilirsin."
+NOTE_WEEKLY = "Haftalık özeti profilinde sen açtın; istemiyorsan Profil sayfasından kapatabilirsin."
+NOTE_ACCOUNT = "Hangi e-postaları alacağını sitede Profil sayfasından seçebilirsin."
 NOTE_NEWS_MAIL = "Haftalık haberi istemiyorsan sitede Profil sayfasından kapatabilirsin."
 NOTE_NEWS = "Bu duyuru NL Oefenbank üyelerine gönderildi."
-NOTE_WOORD = "“Kelime incelemesi” e-postasını istemiyorsan sitede Profil sayfasından kapatabilirsin."
 NOTE_TALEP = "Bu özet sadece adminlere gider. Zamanını yönetim panelinin E-posta sekmesinden değiştirebilirsin."
 NOTE_BRIEF = "“Haftanın Hollandacası”nı istemiyorsan sitede Profil sayfasından kapatabilirsin."
-NOTE_DAILY = "Bu günlük hatırlatmayı istemiyorsan sitede Profil sayfasından kapatabilirsin."
-NOTE_LEZEN = "Lezen sınavına kadar günde iki kez gelir, sınav gününden sonra durur. İstemiyorsan Profil sayfasından kapatabilirsin."
+NOTE_DAILY = "Günlük hatırlatmayı profilinde sen açtın; istemiyorsan Profil sayfasından kapatabilirsin."
 
 # Site colours (light theme) for the HTML template; inline styles because mail clients drop <style>
 C = {"ground": "#F2F4F7", "surface": "#FFFFFF", "line": "#D3DAE3", "ink": "#142033", "muted": "#566377",
@@ -224,8 +222,8 @@ def run_hourly(db, sender, now, dry_run=False):
     for uid, u in users:
         if is_approved(u) and u.get("email") and not u.get("welcome_sent_at"):
             text = (f"Merhaba {first_name(u)},\n\nNL Oefenbank hesabın onaylandı. Artık siteye girip alıştırmalara başlayabilirsin.\n\n"
-                    "Haftada bir, o haftanın kısa bir özetini e-postayla alacaksın.")
-            send_simple(sender, u["email"], "NL Oefenbank: hesabın onaylandı", "Hesabın onaylandı", text, NOTE_WEEKLY,
+                    "Her pazartesi bir haber, her perşembe “Haftanın Hollandacası” e-postası alacaksın. Diğer e-postaları Profil sayfasından açabilirsin.")
+            send_simple(sender, u["email"], "NL Oefenbank: hesabın onaylandı", "Hesabın onaylandı", text, NOTE_ACCOUNT,
                         link=SITE, link_label="Siteye git")
             if not dry_run:
                 db.collection("users").document(uid).update({"welcome_sent_at": iso(now)})
@@ -255,12 +253,9 @@ def run_hourly(db, sender, now, dry_run=False):
 DEFAULT_SCHEDULE = {"news": {"enabled": True, "weekday": 1, "hour": 8},
                     "weekly": {"enabled": True, "weekday": 7, "hour": 18},
                     "brief": {"enabled": True, "weekday": 4, "hour": 19},
-                    "woord": {"enabled": True, "weekday": 2, "hour": 19},
                     "talep": {"enabled": True, "weekday": 1, "hour": 9},
                     # weekday 0 = every day
-                    "daily": {"enabled": True, "weekday": 0, "hour": 16},
-                    "lezen_ochtend": {"enabled": True, "weekday": 0, "hour": 7},
-                    "lezen_aksam": {"enabled": True, "weekday": 0, "hour": 19}}
+                    "daily": {"enabled": True, "weekday": 0, "hour": 16}}
 
 
 def load_schedule(db):
@@ -407,8 +402,9 @@ def news_html(item, date_str, greeting=""):
 
 
 def wants_news(u):
-    """Profile checkbox, on by default for adults (like the weekly summary); email_daily is its old name."""
-    return bool(u.get("email_news", u.get("email_daily", True)))
+    """Profile checkbox (email_news), on unless switched off. (Before Oct 2026 the news switch was called
+    email_daily; that name is now the daily reminder, so it no longer counts here.)"""
+    return u.get("email_news") is not False
 
 
 def run_news(db, sender, now, dry_run=False, force=False):
@@ -532,6 +528,11 @@ def weekly_text(u, attempts, titles, today):
     return "\n".join(lines)
 
 
+def wants_weekly(u):
+    """Switched on in the profile (email_weekly; for a child the parent sets it); off by default since Dec 2026."""
+    return u.get("email_weekly") is True
+
+
 def run_weekly(db, sender, now, dry_run=False, force=False):
     titles = module_titles()
     today = now.astimezone(AMS).date()
@@ -550,14 +551,14 @@ def run_weekly(db, sender, now, dry_run=False, force=False):
         summary = weekly_text(u, att, titles, today)
         name = u.get("name") or "Öğrenci"
 
-        if u.get("email_weekly", True):
+        if wants_weekly(u):
             send_simple(sender, u["email"], "NL Oefenbank: haftalık özetin", "Haftalık özetin",
                         f"Merhaba {first_name(u)},\n\n{summary}", NOTE_WEEKLY, link=SITE, link_label="Çalışmaya devam et")
             count += 1
 
         # Children: the linked parent gets a copy (once, even if they share an e-mail address)
         parent = users.get(u.get("parent_uid") or "")
-        if u.get("type") == "child" and parent and parent.get("email") and parent["email"] != u["email"]:
+        if wants_weekly(u) and u.get("type") == "child" and parent and parent.get("email") and parent["email"] != u["email"]:
             send_simple(sender, parent["email"], f"NL Oefenbank: {name} için haftalık özet", f"{name} için haftalık özet",
                         f"Merhaba {first_name(parent)},\n\n{name} bu hafta:\n\n{summary}", NOTE_WEEKLY)
             count += 1
@@ -624,9 +625,37 @@ def word_entry(ref):
     return w
 
 
-def brief_mail(week, nieuw, greeting, tanitim=None):
+def woord_sent_ids(db):
+    """Word study entries already mailed: in the Thursday briefs ("woord_ids") or in the old Tuesday mails."""
+    logs = [d.to_dict() for d in db.collection("mail_log").stream()]
+    return ({i for x in logs if x.get("job") == "brief" for i in x.get("woord_ids", [])}
+            | {x.get("woord_id") for x in logs if x.get("job") == "woord"} | {i for x in logs if x.get("job") == "woord" for i in x.get("extra_ids", [])})
+
+
+WOORD_KIND = {"woord": ("Kelime", "woordstudie/?w="), "kalip": ("Günlük konuşma", "woordstudie/?bolum=gunluk&w="), "deyim": ("Deyim", "woordstudie/?w=")}
+
+
+def woord_part(entries):
+    """The brief's word study part: one line per entry (word, daily-speech pattern, idiom) with a link.
+    Returns (plain lines, html)."""
+    if not entries:
+        return [], ""
+    rows = []
+    for x in entries:
+        label, path = WOORD_KIND[soort(x)]
+        head = f"{x.get('lidwoord', '')} {x['woord']}".strip()
+        rows.append((label, head, x["tr"], x.get("kort", ""), SITE + path + x["id"]))
+    plain = ["KELİME İNCELEMESİ (sitede salı yayınlandı)"] + [f"  • {l}: {h}  –  {t}\n    {k}\n    {u}" for l, h, t, k, u in rows] + [""]
+    html = "".join(f'<div style="margin:8px 0;line-height:1.5"><span style="font-size:12px;color:{C["muted"]}">{esc(l)}</span><br>'
+                   f'<a href="{esc(u)}" style="color:inherit;font-weight:700;text-decoration:underline" lang="nl">{esc(h)}</a>'
+                   f' <span style="color:{C["muted"]}">{esc(t)}</span>' + (f'<br><span style="font-size:14px">{esc(k)}</span>' if k else "") + "</div>"
+                   for l, h, t, k, u in rows)
+    return plain, html
+
+
+def brief_mail(week, nieuw, greeting, tanitim=None, woorden=()):
     """Plain text and HTML of one brief. nieuw = list of {tekst, href} to show under "Sitede yeni";
-    tanitim = one game or kids section to introduce this week."""
+    tanitim = one game or kids section to introduce this week; woorden = the week's word study entries."""
     d, w, c, pr = word_entry(week["deyim"]), word_entry(week["woord"]), week["cultuur"], week["probeer"]
     link = lambda href: SITE + (href or "")
     plain = [greeting, "",
@@ -634,6 +663,8 @@ def brief_mail(week, nieuw, greeting, tanitim=None):
              f"Örnek: {d['voorbeeld']}", f"({d['voorbeeld_tr']})", link(d["href"]), "",
              f"HAFTANIN KELİMESİ ({w['niveau']})", f"{w['nl']}  –  {w['tr']}", f"Örnek: {w['voorbeeld']}", f"({w['voorbeeld_tr']})", link(w["href"]), "",
              f"HOLLANDA'DA: {c['titel']}", c["tekst"], ""]
+    wp_plain, wp_html = woord_part(woorden)
+    plain += wp_plain
     if nieuw:
         plain += ["SİTEDE YENİ"] + [f"  • {n['tekst']}" + (f" {link(n['href'])}" if n.get("href") else "") for n in nieuw] + [""]
     if tanitim:
@@ -651,6 +682,8 @@ def brief_mail(week, nieuw, greeting, tanitim=None):
              + label("Haftanın deyimi") + big(d["nl"], d["tr"], d["href"]) + (f'<div style="line-height:1.55">{esc(d["uitleg"])}</div>' if d["uitleg"] else "") + example(d["voorbeeld"], d["voorbeeld_tr"])
              + label(f"Haftanın kelimesi · {w['niveau']}") + big(w["nl"], w["tr"], w["href"]) + example(w["voorbeeld"], w["voorbeeld_tr"])
              + label("Hollanda'da") + f'<div style="font-weight:700;margin-bottom:4px">{esc(c["titel"])}</div><div style="line-height:1.6">{esc(c["tekst"])}</div>')
+    if wp_html:
+        inner += label("Kelime incelemesi · sitede salı yayınlandı") + wp_html
     if nieuw:
         inner += label("Sitede yeni") + "".join(
             f'<div style="margin:4px 0;line-height:1.5">• ' + (f'<a href="{esc(link(n["href"]))}" style="color:{C["blue"]}">{esc(n["tekst"])}</a>' if n.get("href") else esc(n["tekst"])) + "</div>"
@@ -663,7 +696,7 @@ def brief_mail(week, nieuw, greeting, tanitim=None):
     return "\n".join(plain), inner
 
 
-# ---------- weekly word study: "Kelime incelemesi" (adults) ----------
+# ---------- weekly word study ("Kelime incelemesi"): published on the site on Tuesdays, mailed in the brief ----------
 
 def load_woord():
     return json.loads((ROOT / "data" / "woordstudie.json").read_text(encoding="utf-8"))
@@ -675,112 +708,10 @@ def soort(w):
 
 
 def pick_woord(words, sent_ids, today, kind="woord"):
-    """The oldest entry of this kind whose date has come and that was not mailed yet. Unlike the brief, a missed
-    one is not skipped: they are not tied to a season, so they go out one by one in order."""
+    """The oldest entry of this kind whose date has come and that was not mailed yet (a missed one is not skipped:
+    they are not tied to a season). sent_ids: ids in the Thursday briefs and in the old Tuesday mails."""
     due = [w for w in words if soort(w) == kind and w["datum"] <= today and w["id"] not in sent_ids]
     return min(due, key=lambda w: w["datum"]) if due else None
-
-
-def wants_woord(u):
-    """Adults, on by default; switched off on the profile page (email_woord)."""
-    return u.get("type") != "child" and bool(u.get("email_woord", True))
-
-
-def extra_block(x):
-    """Short part for a pattern (kalip) or idiom (deyim) under the word: what it means, one or two examples, link.
-    Returns (plain lines, html)."""
-    # patterns live on the daily-speech page, idioms on the word study page
-    link = f"{SITE}woordstudie/?{'bolum=gunluk&' if soort(x) == 'kalip' else ''}w={x['id']}"
-    head = "GÜNLÜK KONUŞMA: BU HAFTANIN KALIBI" if soort(x) == "kalip" else "BU HAFTANIN DEYİMİ"
-    exs = x["voorbeelden"][:2]
-    plain = ["", "—" * 20, head, f"{x['woord']}  –  {x['tr']}", x["kort"]] + [f"  • {e['nl']} ({e['tr']})" for e in exs] + [link]
-    label = f'<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:{C["muted"]};margin:0 0 6px">{esc(head.capitalize())}</div>'
-    html = (f'<div style="border-top:1px solid #e5ddd0;margin:28px 0 0;padding-top:18px">' + label
-            + f'<div style="font-size:20px;font-weight:700" lang="nl">{esc(x["woord"])}</div>'
-            + f'<div style="margin:2px 0 8px">{esc(x["tr"])}</div>'
-            + f'<div style="line-height:1.55;color:#333">{esc(x["kort"])}</div>'
-            + "".join(f'<div style="margin:6px 0;line-height:1.5"><i lang="nl">{esc(e["nl"])}</i><br><span style="color:{C["muted"]};font-size:14px">{esc(e["tr"])}</span></div>' for e in exs)
-            + f'<a href="{esc(link)}" style="color:{C["blue"]}">Tamamı ve 5 soru →</a></div>')
-    return plain, html
-
-
-def woord_mail(w, greeting, extras=()):
-    """Plain text and HTML of one word study mail: the short version, the full page is on the site.
-    extras: this week's pattern and idiom, added below the word in that order (pattern, idiom last)."""
-    link = f"{SITE}woordstudie/?w={w['id']}"
-    head = f"{w['lidwoord']} {w['woord']}".strip()
-    rel = [v for v in w["verwant"] if v["taal"] != "Hollandaca"][:4]
-    plain = [greeting, "", f"BU HAFTANIN KELİMESİ ({w['niveau']})", f"{head}  –  {w['tr']}", w["definitie"], "", w["kort"], "",
-             ] + (["ANLAM ZİNCİRİ", "  " + " → ".join(k["nl"] for k in w["keten"]), ""] if w.get("keten") else []) + [
-             "KELİMEYİ PARÇALA"] + [f"  • {p['deel']}: {p['uitleg']}" for p in w["opbouw"]] + ["",
-             "AKRABALARI"] + [f"  • {v['taal']}: {v['woord']} ({v['uitleg']})" for v in rel] + ["",
-             "AİLESİ"] + [f"  • {f['nl']} – {f['tr']}" for f in w["familie"][:4]] + ["",
-             f"Örnek: {w['voorbeelden'][0]['nl']}", f"({w['voorbeelden'][0]['tr']})", "",
-             "Kökeni, gramer notu ve 5 soru sitede:", link]
-
-    label = lambda t: f'<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:{C["muted"]};margin:22px 0 6px">{esc(t)}</div>'
-    row = lambda a, b: f'<div style="margin:5px 0;line-height:1.5"><b lang="nl">{esc(a)}</b> <span style="color:{C["muted"]}">{esc(b)}</span></div>'
-    inner = (f'<p style="margin:0 0 4px">{esc(greeting)}</p>'
-             + label(f"Bu haftanın kelimesi · {w['niveau']}")
-             + f'<div style="font-size:26px;font-weight:700;line-height:1.2" lang="nl">{esc(head)}</div>'
-             + f'<div style="font-size:17px;margin:4px 0 2px">{esc(w["tr"])}</div>'
-             + f'<div style="color:{C["muted"]};font-style:italic" lang="nl">{esc(w["definitie"])}</div>'
-             + f'<p style="line-height:1.6;margin:14px 0 0">{esc(w["kort"])}</p>'
-             + (label("Anlam zinciri") + f'<div style="font-size:16px;font-weight:700;line-height:1.6">{" → ".join(esc(k["nl"]) for k in w["keten"])}</div>'
-                + "".join(row(k["nl"], k["uitleg"]) for k in w["keten"][1:]) if w.get("keten") else "")
-             + (label("Dikkat") + f'<div style="line-height:1.55"><b>{esc(w["anders"]["titel"])}</b><br>{esc(w["anders"]["tekst"])}</div>' if w.get("anders") else "")
-             + label("Kelimeyi parçala") + "".join(row(p["deel"], p["uitleg"]) for p in w["opbouw"])
-             + label("Akrabaları") + "".join(row(f'{v["taal"]}: {v["woord"]}', v["uitleg"]) for v in rel)
-             + label("Ailesi") + "".join(row(f["nl"], f["tr"]) for f in w["familie"][:4])
-             + f'<div style="border-left:3px solid {C["accent"]};padding:4px 0 4px 12px;margin:18px 0 0"><span lang="nl" style="font-style:italic">{esc(w["voorbeelden"][0]["nl"])}</span>'
-             + f'<br><span style="color:{C["muted"]};font-size:14px">{esc(w["voorbeelden"][0]["tr"])}</span></div>'
-             + f'<p style="margin:18px 0 0;line-height:1.55">Kökeni, gramer notu, “bunu biliyor muydun?” ve 5 soru sitede.</p>'
-             + button(link, "Kelimenin tamamını gör"))
-    for x in sorted(extras, key=lambda x: soort(x) == "deyim"):   # pattern before idiom
-        p2, h2 = extra_block(x)
-        plain += p2
-        inner += h2
-    return "\n".join(plain), inner
-
-
-def run_woord(db, sender, now, dry_run=False, force=False):
-    today = now.astimezone(AMS).date().isoformat()
-    log_col = db.collection("mail_log")
-    logs = [x for x in (d.to_dict() for d in log_col.stream()) if x.get("job") == "woord"]
-    if not force and any(x.get("date") == today for x in logs):
-        print(f"woord: already sent for {today}")
-        return
-    words = load_woord()["woorden"]
-    sent = {x.get("woord_id") for x in logs} | {i for x in logs for i in x.get("extra_ids", [])}
-    w = pick_woord(words, sent, today)
-    # This week's daily pattern and idiom ride along in the same mail (each only once, oldest due first)
-    extras = [x for x in (pick_woord(words, sent, today, k) for k in ("kalip", "deyim")) if x]
-    users = [d.to_dict() for d in db.collection("users").stream()]
-    if not w and any(x["id"] not in sent for x in words if soort(x) == "woord"):
-        print("woord: next word is not due yet")
-        return
-    if not w:
-        # Every word was mailed: tell the admins once (the log entry stops a repeat in the next hourly runs)
-        if any(x.get("date") == today or not x.get("woord_id") for x in logs):
-            print("woord: list used up, admins already told")
-            return
-        for a in (u for u in users if u.get("role") == "admin" and u.get("email")):
-            send_simple(sender, a["email"], "NL Oefenbank: “Kelime incelemesi” listesi bitti", "Yeni kelimeler gerekli",
-                        "data/woordstudie.json dosyasındaki bütün kelimeler gönderildi. Bu hafta e-posta gitmedi; yeni kelime eklenince devam eder.",
-                        "Bu bilgi e-postası sadece adminlere gönderilir.")
-        print("woord: no words left")
-        if not dry_run:
-            log_col.document(f"woord-{today}").set({"job": "woord", "date": today, "woord_id": None, "sent_at": iso(now), "mails": 0})
-        return
-    subs = {u["email"]: u for u in users if is_approved(u) and u.get("email") and wants_woord(u)}
-    for email in sorted(subs):
-        plain, inner = woord_mail(w, f"Merhaba {first_name(subs[email])},", extras)
-        body = plain + f"\n\n--\nNL Oefenbank · {SITE}\n{NOTE_WOORD}\nAbonelikten çık: {SITE}profile.html"
-        sender.send(email, f"🔎 Kelime incelemesi: {w['woord']} ({w['tr'].split(' / ')[0].split(',')[0]})", body, html_body=html_wrap("Kelime incelemesi", inner, NOTE_WOORD))
-    print(f"woord: {w['id']} + {[x['id'] for x in extras]} -> {len(subs)} recipients")
-    if not dry_run:
-        log_col.document(f"woord-{today}").set({"job": "woord", "date": today, "woord_id": w["id"], "extra_ids": [x["id"] for x in extras],
-                                                 "sent_at": iso(now), "mails": len(subs)})
 
 
 NIEUW_MAX = 3   # "Sitede yeni" lines per brief; lines that do not fit move on to the next briefs
@@ -801,7 +732,8 @@ def nieuw_queue(data, logs, now):
     start = max((x.get("date", "") for x in briefs if "nieuw_keys" not in x),
                 default="" if briefs else (now.astimezone(AMS).date() - dt.timedelta(days=14)).isoformat())
     todo = [n for n in data.get("nieuw", []) if start < n["datum"] <= today and nieuw_key(n) not in shown]
-    return sorted(todo, key=lambda n: n["datum"])[:NIEUW_MAX]
+    # Lines marked "eerst" (must be in the next mail) go first, then the oldest
+    return sorted(todo, key=lambda n: (not n.get("eerst"), n["datum"]))[:NIEUW_MAX]
 
 
 def run_brief(db, sender, now, dry_run=False, force=False):
@@ -833,15 +765,19 @@ def run_brief(db, sender, now, dry_run=False, force=False):
     nieuw = nieuw_queue(data, logs, now)
     subs = {u["email"]: u for u in users if is_approved(u) and u.get("email") and wants_brief(u)}
     tanitim = pick_tanitim([x.get("tanitim") for x in logs])
+    # This week's word study (word, daily-speech pattern, idiom): each entry once, the oldest due first
+    wsent, wall = woord_sent_ids(db), load_woord()["woorden"]
+    woorden = [x for x in (pick_woord(wall, wsent, today, k) for k in ("woord", "kalip", "deyim")) if x]
     for email in sorted(subs):
-        plain, inner = brief_mail(week, nieuw, f"Merhaba {first_name(subs[email])},", tanitim)
+        plain, inner = brief_mail(week, nieuw, f"Merhaba {first_name(subs[email])},", tanitim, woorden)
         body = plain + f"\n\n--\nNL Oefenbank · {SITE}\n{NOTE_BRIEF}\nAbonelikten çık: {SITE}profile.html"
         sender.send(email, f"🇳🇱 Haftanın Hollandacası: {word_entry(week['deyim'])['nl']}", body, html_body=html_wrap("Haftanın Hollandacası", inner, NOTE_BRIEF))
-    print(f"brief: {week['id']} -> {len(subs)} recipients, {len(nieuw)} new-on-site lines")
+    print(f"brief: {week['id']} -> {len(subs)} recipients, {len(nieuw)} new-on-site lines, word study {[x['id'] for x in woorden]}")
     if not dry_run:
         log_col.document(f"brief-{today}").set({"job": "brief", "date": today, "week_id": week["id"], "sent_at": iso(now), "mails": len(subs),
                                                  "tanitim": tanitim["id"] if tanitim else None,
-                                                 "nieuw_keys": [nieuw_key(n) for n in nieuw]})
+                                                 "nieuw_keys": [nieuw_key(n) for n in nieuw],
+                                                 "woord_ids": [x["id"] for x in woorden]})
 
 
 # ---------- daily reminder: who did what today (adults, 16:00) ----------
@@ -851,8 +787,8 @@ DAILY_WINDOW = dt.timedelta(hours=4)   # a run later than this after 16:00 skips
 
 
 def wants_daily(u):
-    """Adults, on by default; switched off on the profile page (email_daily)."""
-    return u.get("type") != "child" and bool(u.get("email_daily", True))
+    """Adults who switched it on in their profile (email_daily); off by default since Dec 2026."""
+    return u.get("type") != "child" and u.get("email_daily") is True
 
 
 def activity_names(att, titles):
@@ -906,69 +842,6 @@ def run_daily(db, sender, now, dry_run=False, force=False):
         log_ref.set({"job": "daily", "date": today, "sent_at": iso(now), "mails": count})
 
 
-# ---------- daily Lezen mails (morning: yesterday's mistakes; evening: today's summary) ----------
-
-LEZEN_WINDOW = dt.timedelta(hours=4)   # a run later than this after the slot skips it (a 07:00 mail at noon is no use)
-
-
-def wants_lezen(u):
-    """Adults, on by default; switched off on the profile page (email_lezen)."""
-    return u.get("type") != "child" and bool(u.get("email_lezen", True))
-
-
-def lezen_rounds(db, uid, since_iso):
-    """Lezen rounds (B1 and A2) of one person since a moment, newest first."""
-    att = [d.to_dict() for d in where_gte(db.collection("users").document(uid).collection("attempts"), "finished_at", since_iso).stream()]
-    return [a for a in att if a.get("module") in lezen_mail.MODULES]
-
-
-def run_lezen(db, sender, now, slot, dry_run=False, force=False, only_to=None, only_uid=None):
-    """slot 0 = morning mail (yesterday's wrong answers), 1 = evening mail (today's summary).
-    only_to/only_uid: test run, one preview of that person's mail to one address, nothing written."""
-    job = ("lezen_ochtend", "lezen_aksam")[slot]
-    local = now.astimezone(AMS)
-    today = local.date()
-    log_ref = db.collection("mail_log").document(f"{job}-{today.isoformat()}")
-    if not force and not only_to and log_ref.get().exists:
-        print(f"{job}: already sent for {today}")
-        return
-    sets = lezen_mail.load_sets()
-    piece = lezen_mail.piece_for(lezen_mail.pieces(sets), today, slot)
-    midnight = local.replace(hour=0, minute=0, second=0, microsecond=0)
-    day_start = midnight - dt.timedelta(days=1) if slot == 0 else midnight   # morning: yesterday; evening: today
-    day_end = midnight if slot == 0 else midnight + dt.timedelta(days=1)
-    count = 0
-    for d in db.collection("users").stream():
-        uid, u = d.id, d.to_dict()
-        if only_uid and uid != only_uid:
-            continue
-        if not only_uid and (not is_approved(u) or not u.get("email") or not wants_lezen(u)):
-            continue
-        exam = lezen_mail.exam_date(u)
-        if exam and exam < today and not only_uid:
-            continue                                  # exam is over: no more Lezen mails
-        if slot == 1 and exam == today and not only_uid:
-            continue                                  # exam day: only the morning "succes" mail
-        rounds = lezen_rounds(db, uid, iso(now - dt.timedelta(days=60)))
-        if not rounds and not only_uid:
-            continue                                  # never did Lezen: not preparing for it here
-        if not exam and not only_uid and not any(a.get("finished_at", "") >= iso(now - dt.timedelta(days=lezen_mail.WITHOUT_DATE_DAYS)) for a in rounds):
-            continue                                  # no exam date and not active lately
-        in_day = [a for a in rounds if iso(day_start) <= a.get("finished_at", "") < iso(day_end)]
-        if slot == 0:
-            subject, plain, inner = lezen_mail.morning_mail(u, lezen_mail.wrong_answers(in_day, sets), today, exam, piece, sys.modules[__name__], rounds)
-            title = "Lezen · günaydın"
-        else:
-            subject, plain, inner = lezen_mail.evening_mail(u, in_day, rounds, today, exam, piece, sets, sys.modules[__name__])
-            title = "Lezen · bugünün özeti"
-        to = only_to or u["email"]
-        sender.send(to, ("[TEST] " if only_to else "") + subject, plain, html_body=html_wrap(title, inner, NOTE_LEZEN))
-        count += 1
-    print(f"{job}: {count} mails (piece {piece['id']})")
-    if not dry_run and not only_to:
-        log_ref.set({"job": job, "date": today.isoformat(), "sent_at": iso(now), "mails": count, "piece": piece["id"]})
-
-
 # ---------- test: preview mails to one address ----------
 
 def run_test(db, sender, now, to):
@@ -990,32 +863,21 @@ def run_test(db, sender, now, to):
                 f"Merhaba {first_name(u)},\n\n{summary}", NOTE_WEEKLY, link=SITE, link_label="Çalışmaya devam et")
 
     text = (f"Merhaba {first_name(u)},\n\nNL Oefenbank hesabın onaylandı. Artık siteye girip alıştırmalara başlayabilirsin.\n\n"
-            "Haftada bir, o haftanın kısa bir özetini e-postayla alacaksın.")
-    send_simple(sender, to, "[TEST] NL Oefenbank: hesabın onaylandı", "Hesabın onaylandı", text, NOTE_WEEKLY, link=SITE, link_label="Siteye git")
+            "Her pazartesi bir haber, her perşembe “Haftanın Hollandacası” e-postası alacaksın. Diğer e-postaları Profil sayfasından açabilirsin.")
+    send_simple(sender, to, "[TEST] NL Oefenbank: hesabın onaylandı", "Hesabın onaylandı", text, NOTE_ACCOUNT, link=SITE, link_label="Siteye git")
     # "Haftanın Hollandacası": the week that would go out next
     logs = [x for x in (d.to_dict() for d in db.collection("mail_log").stream()) if x.get("job") == "brief"]
     data = load_brief()
     sent_ids = {x.get("week_id") for x in logs}
     week = pick_week(data["weken"], sent_ids, now.astimezone(AMS).date().isoformat()) \
         or min((w for w in data["weken"] if w["id"] not in sent_ids), key=lambda w: w["datum"], default=None)
+    wsent, wall = woord_sent_ids(db), load_woord()["woorden"]
+    nxt_of = lambda k: min((x for x in wall if soort(x) == k and x["id"] not in wsent), key=lambda x: x["datum"], default=None)
+    woorden = [x for x in (nxt_of(k) for k in ("woord", "kalip", "deyim")) if x]
     if week:
-        plain, inner = brief_mail(week, nieuw_queue(data, logs, now), f"Merhaba {first_name(u)},")
+        plain, inner = brief_mail(week, nieuw_queue(data, logs, now), f"Merhaba {first_name(u)},", pick_tanitim([x.get("tanitim") for x in logs]), woorden)
         sender.send(to, f"[TEST] 🇳🇱 Haftanın Hollandacası: {word_entry(week['deyim'])['nl']}", plain, html_body=html_wrap("Haftanın Hollandacası", inner, NOTE_BRIEF))
-    # "Kelime incelemesi": the word that would go out next (even if its date is still ahead)
-    wl = [x for x in (d.to_dict() for d in db.collection("mail_log").stream()) if x.get("job") == "woord"]
-    wlogs = {x.get("woord_id") for x in wl} | {i for x in wl for i in x.get("extra_ids", [])}
-    allw = load_woord()["woorden"]
-    nxt_of = lambda k: min((x for x in allw if soort(x) == k and x["id"] not in wlogs), key=lambda x: x["datum"], default=None)
-    nxt = nxt_of("woord")
-    if nxt:
-        plain, inner = woord_mail(nxt, f"Merhaba {first_name(u)},", [x for x in (nxt_of("kalip"), nxt_of("deyim")) if x])
-        sender.send(to, f"[TEST] 🔎 Kelime incelemesi: {nxt['woord']}", plain, html_body=html_wrap("Kelime incelemesi", inner, NOTE_WOORD))
-    print(f"test: next word study: {nxt and nxt['id']}")
-    # Lezen mails: the first admin's own real answers (yesterday's mistakes / today's rounds)
-    if uid:
-        run_lezen(db, sender, now, 0, only_to=to, only_uid=uid)
-        run_lezen(db, sender, now, 1, only_to=to, only_uid=uid)
-    print(f"test: {4 if week else 3} preview mails sent (next news item: #{item.get('nr')} {item['id']}; next brief: {week and week['id']})")
+    print(f"test: {4 if week else 3} preview mails sent (next news item: #{item.get('nr')} {item['id']}; next brief: {week and week['id']}; word study {[x['id'] for x in woorden]})")
 
 
 # ---------- entry point ----------
@@ -1104,20 +966,39 @@ def run_talep(db, sender, now, dry_run=False, force=False):
         log_col.document(f"talep-{today}").set({"job": "talep", "date": today, "sent_at": iso(now), "mails": len(admins) if new else 0, "count": len(new)})
 
 
+def optin_reset_once(db, now, dry_run=False):
+    """Dec 2026: the daily reminder and the weekly summary became opt-in. Once, switch both off for every existing
+    account (most had them on only because that was the default); a flag in settings/mail_optin stops a repeat.
+    After this, only people (or parents) who switch them on in the profile get them."""
+    flag = db.collection("settings").document("mail_optin")
+    snap = flag.get()
+    if snap.exists and (snap.to_dict() or {}).get("reset_2026_12"):
+        return
+    n = 0
+    for d in db.collection("users").stream():
+        u = d.to_dict() or {}
+        if u.get("email_daily") is not False or u.get("email_weekly") is not False:
+            n += 1
+            if not dry_run:
+                d.reference.update({"email_daily": False, "email_weekly": False})
+    print(f"optin reset: daily reminder and weekly summary switched off for {n} accounts")
+    if not dry_run:
+        flag.set({"reset_2026_12": iso(now), "accounts": n})
+
+
 def run_scheduled(db, sender, now, dry_run=False):
     """The hourly job: always the quick checks, plus news/weekly/brief when the schedule says so."""
     sender.job = "hourly"
     run_hourly(db, sender, now, dry_run=dry_run)
+    optin_reset_once(db, now, dry_run=dry_run)
     sched = load_schedule(db)
     print(f"schedule: {sched} | now {now.astimezone(AMS):%a %H:%M} Amsterdam")
     news_dates = [d.to_dict().get("date", "") for d in db.collection("nieuws_sent").stream()]
     mail_log = [d.to_dict() for d in db.collection("mail_log").stream()]
     weekly_dates = [x.get("date", "") for x in mail_log if x.get("job") == "weekly"]
     brief_dates = [x.get("date", "") for x in mail_log if x.get("job") == "brief"]
-    woord_dates = [x.get("date", "") for x in mail_log if x.get("job") == "woord"]
     talep_dates = [x.get("date", "") for x in mail_log if x.get("job") == "talep"]
     daily_dates = [x.get("date", "") for x in mail_log if x.get("job") == "daily"]
-    lezen_dates = {j: [x.get("date", "") for x in mail_log if x.get("job") == j] for j in ("lezen_ochtend", "lezen_aksam")}
     if is_due(sched["news"], now, news_dates):
         sender.job = "news"
         run_news(db, sender, now, dry_run=dry_run)
@@ -1127,19 +1008,12 @@ def run_scheduled(db, sender, now, dry_run=False):
     if is_due(sched["brief"], now, brief_dates):
         sender.job = "brief"
         run_brief(db, sender, now, dry_run=dry_run)
-    if is_due(sched["woord"], now, woord_dates):
-        sender.job = "woord"
-        run_woord(db, sender, now, dry_run=dry_run)
     if is_due(sched["talep"], now, talep_dates):
         sender.job = "talep"
         run_talep(db, sender, now, dry_run=dry_run)
     if is_due(sched["daily"], now, daily_dates) and now - last_slot(sched["daily"], now) <= DAILY_WINDOW:
         sender.job = "daily"
         run_daily(db, sender, now, dry_run=dry_run)
-    for slot, job in enumerate(("lezen_ochtend", "lezen_aksam")):
-        if is_due(sched[job], now, lezen_dates[job]) and now - last_slot(sched[job], now) <= LEZEN_WINDOW:
-            sender.job = job
-            run_lezen(db, sender, now, slot, dry_run=dry_run)
     sender.job = "groep"
     run_groep_up(db, sender, now, dry_run=dry_run)  # does nothing outside August
 
@@ -1156,7 +1030,7 @@ def env_or_stop(names):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["hourly", "news", "weekly", "brief", "woord", "talep", "daily", "lezen_ochtend", "lezen_aksam", "test", "groep"], required=True,
+    ap.add_argument("--mode", choices=["hourly", "news", "weekly", "brief", "talep", "daily", "test", "groep"], required=True,
                     help="hourly = scheduled run; news/weekly/brief = send that job now, ignoring the schedule; test = previews to one address; "
                          "groep = move children up one groep now (use with --dry-run to only see what would change)")
     ap.add_argument("--dry-run", action="store_true")
@@ -1188,14 +1062,10 @@ def main():
         run_news(db, sender, now, dry_run=args.dry_run, force=True)
     elif args.mode == "talep":
         run_talep(db, sender, now, dry_run=args.dry_run, force=True)
-    elif args.mode == "woord":
-        run_woord(db, sender, now, dry_run=args.dry_run, force=True)
     elif args.mode == "brief":
         run_brief(db, sender, now, dry_run=args.dry_run, force=True)
     elif args.mode == "daily":
         run_daily(db, sender, now, dry_run=args.dry_run, force=True)
-    elif args.mode in ("lezen_ochtend", "lezen_aksam"):
-        run_lezen(db, sender, now, 0 if args.mode == "lezen_ochtend" else 1, dry_run=args.dry_run, force=True)
     elif args.mode == "groep":
         run_groep_up(db, sender, now, dry_run=args.dry_run, force=True)
     else:

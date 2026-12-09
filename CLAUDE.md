@@ -20,6 +20,7 @@ small fixes nobody notices, and single news items / word study words (those have
   future date) gets its line on its release date, not earlier.
 - `tekst`: Turkish, one or two short sentences: what is new and what you can do with it.
 - `href`: relative link to the exact page (empty only if there is no page).
+- `"eerst": true` (optional): the line must be in the next Thursday mail; it goes before the queue (each mail shows 3 lines).
 - Several commits about one feature → one line. Do not change lines of weeks that were already mailed,
   except typos.
 
