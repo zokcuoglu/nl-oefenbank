@@ -70,7 +70,7 @@ const wordsOf = t => pool.woorden.filter(w => (!isChild || w.groep !== "vo") && 
 const lastOf = t => attempts.find(a => t.modules.includes(a.module));
 
 // A child sees the themes of its own groep; a child without groep sees all; adults see all
-const shown = conf.themas.filter(t => !isChild || !profile.groep || t.groups.includes(profile.groep))
+const shown = conf.themas.filter(t => !isChild || (!t.adults && (!profile.groep || t.groups.includes(profile.groep))))
   .sort((a, b) => !!b.current - !!a.current);   // the current school theme first
 
 document.getElementById("app").innerHTML = shown.length ? shown.map(t => {

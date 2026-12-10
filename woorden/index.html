@@ -115,12 +115,14 @@ const COUNTS = [10, 20, 30, 50];
 const PREF = "woorden-cfg";
 // ?lijst=weer: only the words of that school list (bron "school", thema "weer"); opened from kids/woordkaarten.html
 const LIJST = new URLSearchParams(location.search).get("lijst");
+// ?thema=werkdag: only the words of that theme of the pool (any source); opened from temalar/ and the card page
+const THEMA = new URLSearchParams(location.search).get("thema");
 const S = { pool: [], byId: {}, attempts: [], view: "setup", quiz: null, showReview: false, onlyWrong: false, search: "",
   cfg: { bron: "alle", levels: ["B1"], groepen: [], themas: [], subthema: "", turen: [], register: "alle", status: [], side: "tr", n: 20, mode: "leer", weak: true },
   // Labels come from woorden.json (filled after loading)
   L: { turen: {}, themas: {}, subthemas: {}, registers: {} }, st: {}, game: null, played: null };
 try { Object.assign(S.cfg, JSON.parse(localStorage.getItem(PREF) || "{}")); } catch (e) {}
-const saveCfg = () => { if (LIJST) return; try { localStorage.setItem(PREF, JSON.stringify(S.cfg)); } catch (e) {} };
+const saveCfg = () => { if (LIJST || THEMA) return; try { localStorage.setItem(PREF, JSON.stringify(S.cfg)); } catch (e) {} };
 
 // ---------- Small helpers ----------
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -161,7 +163,11 @@ S.cfg.groepen = (S.cfg.groepen || []).filter(g => GROEPEN.includes(g));
 if (GROEPEN.includes(ownGroep) && (new URLSearchParams(location.search).get("groep") || !S.cfg.groepen.length)) S.cfg.groepen = [ownGroep];
 if (!S.cfg.groepen.length) S.cfg.groepen = ["3"];
 if (isChild) { S.pool = S.pool.filter(w => w.groep !== "vo"); S.byId = Object.fromEntries(S.pool.map(w => [w.id, w])); if (S.cfg.bron === "werk") S.cfg.bron = "alle"; }
-if (LIJST) {
+if (THEMA) {
+  S.pool = S.pool.filter(w => w.thema === THEMA); S.byId = Object.fromEntries(S.pool.map(w => [w.id, w]));
+  Object.assign(S.cfg, { bron: "alle", levels: [...new Set(S.pool.map(w => w.niveau))], groepen: [...new Set(S.pool.map(w => w.groep))],
+    themas: [], subthema: "", turen: [], register: "alle", status: [] });
+} else if (LIJST) {
   // School list mode: pool = that list only, all its levels and groepen selected
   // A word belongs to a school list by its 'lijst' column (last part after "·"); older rows without lijst by thema
   S.pool = S.pool.filter(w => hasBron(w, "school") && (w.lijst ? w.lijst.split("·").pop().trim().toLowerCase() === LIJST : w.thema === LIJST)); S.byId = Object.fromEntries(S.pool.map(w => [w.id, w]));

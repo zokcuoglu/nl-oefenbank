@@ -144,11 +144,14 @@ import { mountCards, mountMatch, wordStatus, statusOf, STATUS, STATUS_ORDER, shu
 
 // Which school list: ?lijst=weer -> the school words of "Staal groep 5 · Weer" from data/woorden.json.
 // A word belongs to a list by its 'lijst' column (last part, after "·"); older rows without lijst by their thema.
-const LIJST = new URLSearchParams(location.search).get("lijst") || "weer";
-const inList = (w, l) => hasBron(w, "school") && (w.lijst ? w.lijst.split("·").pop().trim().toLowerCase() === l : w.thema === l);
+const QS = new URLSearchParams(location.search);
+// ?thema=werkdag: a theme of the word pool (any source); ?lijst=nacht: a school list (bron school)
+const THEMA = QS.get("thema");
+const LIJST = THEMA || QS.get("lijst") || "weer";
+const inList = (w, l) => THEMA ? w.thema === THEMA : hasBron(w, "school") && (w.lijst ? w.lijst.split("·").pop().trim().toLowerCase() === l : w.thema === l);
 // Lists with their own sentence test page (made from the school sheet)
 const ZINNEN = { nacht: "g5/nacht.html" };
-const MODULE = "school-" + LIJST;        // same id as the card in data/catalog.json (titles in mail/admin)
+const MODULE = (THEMA ? "thema-" : "school-") + LIJST;        // same id as the card in data/catalog.json (titles in mail/admin)
 const $ = id => document.getElementById(id);
 const show = s => ["menu", "play", "result"].forEach(x => $(x).hidden = x !== s);
 
@@ -165,13 +168,13 @@ const byStatus = list => { const st = wordStatus(ALL); return shuffle(list).sort
 // ---------- Menu ----------
 function renderMenu() {
   game?.stop(); game = null;
-  const lijst = WORDS[0]?.lijst || LIJST;
+  const lijst = THEMA ? "Werkdag · iş ve günlük konuşma" : WORDS[0]?.lijst || LIJST;
   $("mTitle").innerHTML = `Thema <mark>${esc(LIJST.charAt(0).toUpperCase() + LIJST.slice(1))}</mark>`;
   $("mSub").textContent = `${lijst} · ${WORDS.length} woorden`;
   // How many words he knows: from every saved round (cards, matching, word test)
   const st = wordStatus(ALL), count = k => WORDS.filter(w => statusOf(st, w.id) === k).length;
   $("mStatus").textContent = ["kent", "bezig", "zwak", "nieuw"].map(k => `${STATUS[k].icon} ${STATUS[k].label} ${count(k)}`).join(" · ");
-  $("goToets").href = `../woorden/?lijst=${encodeURIComponent(LIJST)}`;
+  $("goToets").href = `../woorden/?${THEMA ? "thema" : "lijst"}=${encodeURIComponent(LIJST)}`;
   $("goZinnen").hidden = !ZINNEN[LIJST]; if (ZINNEN[LIJST]) $("goZinnen").href = ZINNEN[LIJST];
   drawBand();
   const cards = mine().filter(a => a.test === "kaarten"), match = mine().filter(a => a.test === "koppelen");
