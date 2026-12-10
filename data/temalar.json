@@ -1,0 +1,25 @@
+{
+  "_about": "Themes of the theme hub (temalar/index.html). groups: which school groepen see the theme (adults see all). current: the theme the school works on now, shown first with a label. count: how the words are counted from data/woorden.json (school list = bron school + lijst, thema = column thema). modules: module ids whose last result is shown on the card. links: what the theme offers, each a page of the site; adults:true = shown to adults only.",
+  "themas": [
+    { "id": "nacht", "modules": ["school-nacht", "g5-nacht"], "icon": "🌙", "nl": "Nacht", "tr": "Gece", "bron": "Staal groep 5 · Thema Nacht", "current": true, "groups": ["groep5"],
+      "count": { "school": "nacht" }, "band": "linear-gradient(135deg,#5a2a6b,#e8735a)",
+      "links": [
+        { "t": "Kartlar, eşleştirme ve test", "d": "Hafıza kartları, eşleştirme ve kelime testi", "href": "kids/woordkaarten.html?lijst=nacht" },
+        { "t": "Cümle testi", "d": "Üç seviye: boşluk doldurma, ipuçlarıyla", "href": "kids/g5/nacht.html" },
+        { "t": "Kelime listesi", "d": "Tüm kelimeler, anlamlar ve örnekler", "href": "woorden/?lijst=nacht" }
+      ] },
+    { "id": "weer", "modules": ["school-weer"], "icon": "⛅", "nl": "Weer", "tr": "Hava durumu", "bron": "Staal groep 5 · Thema Weer", "groups": ["groep5"],
+      "count": { "school": "weer" }, "band": "linear-gradient(135deg,#2f6fb5,#7fb8e8)",
+      "links": [
+        { "t": "Kartlar, eşleştirme ve test", "d": "Hafıza kartları, eşleştirme ve kelime testi", "href": "kids/woordkaarten.html?lijst=weer" },
+        { "t": "Kelime listesi", "d": "Tüm kelimeler, anlamlar ve örnekler", "href": "woorden/?lijst=weer" }
+      ] },
+    { "id": "voetbal", "modules": ["voetbal", "voetbal-kids"], "icon": "⚽", "nl": "Voetbal", "tr": "Futbol", "bron": "Çocuk futbolu, maç yorumu, deyimler", "groups": ["groep5", "groep6", "groep7", "groep8"],
+      "count": { "thema": "voetbal" }, "band": "linear-gradient(135deg,#2e8b4b,#7cc27a)",
+      "links": [
+        { "t": "Bölümler, kartlar ve eşleştirme", "d": "Kurallar, mevkiler, maç anları, spiker dili", "href": "voetbal/" },
+        { "t": "Maç yorumu metinleri", "d": "Kısa metinler, kelimeler tıklanınca açılır", "href": "voetbal/?s=verslag", "adults": true },
+        { "t": "Voetbal testi", "d": "Üç seviye, cümle içinde doğru kelime", "href": "voetbal/?s=toets" }
+      ] }
+  ]
+}

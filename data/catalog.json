@@ -17,8 +17,12 @@
       "title": "Dersler",
       "desc": "Konu anlatımı ve alıştırma: video dersler, gramer ve günlük konuşma."
     },
+    "kelimeler": {
+      "title": "Kelimeler ve temalar",
+      "desc": "Kelime testi, haftalık kelime incelemesi ve konu konu kelime temaları (futbol, gece, hava)."
+    },
     "media": {
-      "title": "Lezen en kijken in niveaus",
+      "title": "Okuma ve izleme",
       "desc": "Haftada bir kısa video ve aynı haber A0'dan C1'e altı seviyede."
     }
   },
@@ -99,19 +103,27 @@
       "status": "ready"
     },
     {
+      "id": "woorden",
+      "area": "kelimeler",
+      "title": "Kelime testi",
+      "desc": "Temel kelimeler, iş notları ve haberlerden 890+ kelime ve deyim. Seviyeni (A0–C2), kaynağı ve soru sayısını seç; öğrenme veya sınav modu, ipuçları ve sonda bütün cevaplar.",
+      "href": "woorden/",
+      "status": "ready"
+    },
+    {
       "id": "woordstudie",
-      "area": "media",
+      "area": "kelimeler",
       "title": "Kelime incelemesi",
       "desc": "Haftada bir kelime: nasıl kurulduğu, nereden geldiği, başka dillerdeki akrabaları, ailesi ve 5 soru.",
       "href": "woordstudie/",
       "status": "ready"
     },
     {
-      "id": "woorden",
-      "area": "media",
-      "title": "Kelime testi",
-      "desc": "Temel kelimeler, iş notları ve haberlerden 890+ kelime ve deyim. Seviyeni (A0–C2), kaynağı ve soru sayısını seç; öğrenme veya sınav modu, ipuçları ve sonda bütün cevaplar.",
-      "href": "woorden/",
+      "id": "temalar",
+      "area": "kelimeler",
+      "title": "Temalar",
+      "desc": "Konu konu kelimeler: Voetbal, Nacht (gece), Weer (hava). Her temada kartlar, eşleştirme, metinler ve test bir arada.",
+      "href": "temalar/",
       "status": "ready"
     },
     {
@@ -120,7 +132,8 @@
       "title": "Okul temaları (Staal groep 5)",
       "desc": "Çocukların okulda çalıştığı kelime listeleri: Thema Nacht (gece) ve Thema Weer (hava). Kartlar, eşleştirme, test ve cümle testi; biz de aynı kelimelerle çalışalım.",
       "href": "kids/woordkaarten.html?lijst=nacht",
-      "status": "ready"
+      "status": "ready",
+      "home": false
     },
     {
       "id": "voetbal",
@@ -128,7 +141,8 @@
       "title": "Voetbalwoorden",
       "desc": "Futbol kelimeleri: çocuk futbolu (6 tegen 6) kuralları, mevkiler, maç anları, spiker dili ve futboldan günlük dile geçen deyimler. Kart çevirme ve eşleştirme.",
       "href": "voetbal/",
-      "status": "ready"
+      "status": "ready",
+      "home": false
     },
     {
       "id": "knm",
@@ -210,6 +224,20 @@
       "status": "ready"
     },
     {
+      "id": "temalar-kids",
+      "area": "kids",
+      "group": [
+        "groep5",
+        "groep6",
+        "groep7",
+        "groep8"
+      ],
+      "title": "Temalar",
+      "desc": "Okul teması ve futbol kelimeleri: kartlar, eşleştirme ve testler. Güncel tema en üstte.",
+      "href": "temalar/",
+      "status": "ready"
+    },
+    {
       "id": "g5-eer-oor-eur",
       "area": "kids",
       "group": "groep5",
@@ -225,7 +253,8 @@
       "title": "Thema Weer (Staal)",
       "desc": "Okul listesi, 30 hava durumu kelimesi: hafıza kartları, eşleştirme ve test. Arka yüz Hollandaca tanım ya da Türkçe.",
       "href": "kids/woordkaarten.html?lijst=weer",
-      "status": "ready"
+      "status": "ready",
+      "home": false
     },
     {
       "id": "school-nacht",
@@ -234,7 +263,8 @@
       "title": "Thema Nacht (Staal)",
       "desc": "Okul listesi, 30 gece kelimesi: hafıza kartları, eşleştirme, test ve üç seviyeli cümle testi (ipuçlarıyla).",
       "href": "kids/woordkaarten.html?lijst=nacht",
-      "status": "ready"
+      "status": "ready",
+      "home": false
     },
     {
       "id": "g5-nacht",
@@ -249,11 +279,17 @@
     {
       "id": "voetbal-kids",
       "area": "kids",
-      "group": ["groep5", "groep6", "groep7", "groep8"],
+      "group": [
+        "groep5",
+        "groep6",
+        "groep7",
+        "groep8"
+      ],
       "title": "Voetbalwoorden",
       "desc": "Voetbal in het Nederlands: de regels van 6 tegen 6, de spelers en de wedstrijd. Kaartjes en koppelen.",
       "href": "voetbal/",
-      "status": "ready"
+      "status": "ready",
+      "home": false
     },
     {
       "id": "g5-rekenen",

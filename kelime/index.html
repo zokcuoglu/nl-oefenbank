@@ -77,6 +77,8 @@ document.querySelector("[data-back]").onclick = e => { e.preventDefault(); histo
 
 // Links in the data are relative to the site root
 const site = href => new URL("../" + href, import.meta.url).href;
+// Links to a place on the site carry ?hl=<word>: js/hl.js on that page marks the word and scrolls to it
+const placeLink = href => site(href + (href.includes("?") ? "&" : "?") + "hl=" + encodeURIComponent(word));
 const exHtml = v => `<div class="ex" lang="nl">${esc(v.nl)}${v.tr ? `<i lang="tr">${esc(v.tr)}</i>` : ""}</div>`;
 const kalHtml = list => (list || []).map(([nl, tr]) => `<div class="kal"><b lang="nl">${esc(nl)}</b> = ${esc(tr)}</div>`).join("");
 
@@ -103,11 +105,11 @@ function page(w, info) {
   const extras = (info.tags || []).filter(t => t.extra);
   info.tags = (info.tags || []).filter(t => !t.extra);
   const more = extras.length ? `<section class="panel"><h3>Ayrıntılı anlatım</h3>${extras.map(t => `<div class="ex">${t.z ? `<span lang="tr">${esc(t.z)}</span>` : ""}
-      <div class="src"><a href="${esc(site(t.href))}">${esc(t.t)} →</a></div></div>`).join("")}</section>` : "";
+      <div class="src"><a href="${esc(placeLink(t.href))}">${esc(t.t)} →</a></div></div>`).join("")}</section>` : "";
   const places = info.tags?.length ? `<section class="panel places"><h3>Geçtiği yerler (sınavlar ve site)</h3>${info.tags.map(t => `<div class="ex">
       ${t.anl ? `<div class="src" style="margin-bottom:2px"><b>Anlam ${t.anl}:</b> ${esc(t.anlt)}</div>` : ""}
       ${t.z ? `<span lang="nl">${esc(t.z)}</span>${t.zt ? `<i lang="tr">${esc(t.zt)}</i>` : ""}` : ""}
-      <div class="src"><a href="${esc(site(t.href))}">${esc(t.t)} →</a></div></div>`).join("")}</section>` : "";
+      <div class="src"><a href="${esc(placeLink(t.href))}">${esc(t.t)} →</a></div></div>`).join("")}</section>` : "";
   // Related entries (an idiom and its base word, two words that are easily mixed up): one page each, linked both ways
   const zie = info.zie?.length ? `<section class="panel"><h3>Bak ook</h3><p class="links" style="margin:0">${info.zie.map(z =>
       `<a href="./?w=${encodeURIComponent(z)}" lang="nl">${esc(z)}</a>`).join("")}</p></section>` : "";

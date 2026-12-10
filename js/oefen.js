@@ -67,6 +67,7 @@ const CSS = `
 .of-sub{color:var(--muted);font-size:15px}
 .of-ex{font-size:15px;max-height:9.5em;overflow:auto;border-left:3px solid var(--line);padding-left:10px;text-align:left;max-width:52ch}
 .of-ex em{color:var(--muted)}
+.of-more{display:inline-block;margin-top:8px;font-size:14px;color:inherit;opacity:.8;text-decoration:underline}
 .of-tap{position:absolute;bottom:10px;font-size:13px;color:var(--muted)}
 .of-say{position:absolute;top:10px;right:12px;background:none;border:none;font-size:22px;cursor:pointer}
 .of-tags{position:absolute;top:12px;left:14px;font-size:12px;color:var(--muted)}
@@ -100,10 +101,11 @@ export function mountCards(el, words, { side = "tr", tags = () => "", onDone, on
     <div class="of-flip" tabindex="0" role="button" aria-label="Kaart omdraaien">
       <div class="of-in">
         <div class="of-face"><span class="of-tags" data-tags></span><button class="of-say" data-say aria-label="Voorlezen">🔊</button><div class="of-word" lang="nl" data-word></div><span class="of-tap">Tik om te draaien · spatie</span></div>
-        <div class="of-face b"><button class="of-say" data-say aria-label="Voorlezen">🔊</button><div class="of-main" data-main></div><div class="of-sub" data-sub></div><div class="of-ex" data-ex></div></div>
+        <div class="of-face b"><button class="of-say" data-say aria-label="Voorlezen">🔊</button><div class="of-main" data-main></div><div class="of-sub" data-sub></div><div class="of-ex" data-ex></div><a class="of-more" data-more>Kelime sayfası →</a></div>
       </div></div>
     <div class="of-judge"><button class="no" data-no>✗ Nog oefenen <small>←</small></button><button class="ok" data-ok>✓ Ken ik <small>→</small></button></div>`;
   const $ = s => el.querySelector(s), flip = $(".of-flip");
+  $("[data-more]").addEventListener("click", e => e.stopPropagation());
   function draw() {
     const w = C.queue[0];
     flip.classList.remove("back");
@@ -115,6 +117,8 @@ export function mountCards(el, words, { side = "tr", tags = () => "", onDone, on
     // Main example plus up to 2 extra examples (other meanings / uses), so the meaning sticks
     const ex = [{ nl: w.voorbeeld, tr: w.voorbeeld_tr }, ...shuffle(w.meer || []).slice(0, 2)].filter(e => e.nl);
     $("[data-ex]").innerHTML = ex.map(e => `<span lang="nl">${esc(e.nl)}</span>${e.tr ? `<br><em>${esc(e.tr)}</em>` : ""}`).join("<br>");
+    // Link to the word page (kelime/?w=<word without de/het>); a click must not flip the card back
+    $("[data-more]").href = new URL("../kelime/?w=" + encodeURIComponent(w.nl.toLowerCase().replace(/^(de|het|een)\s+/, "").trim()), import.meta.url).href;
     $("[data-count]").textContent = `Nog ${C.queue.length}`;
     $("[data-known]").textContent = `✓ ${C.known}/${words.length}`;
     $("[data-prog]").style.width = (C.known / words.length * 100) + "%";
