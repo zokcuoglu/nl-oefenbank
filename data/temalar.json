@@ -1,5 +1,5 @@
 {
-  "_about": "Themes of the theme hub (temalar/index.html). groups: which school groepen see the theme (adults see all). current: the theme the school works on now, shown first with a label. count: how the words are counted from data/woorden.json (school list = bron school + lijst, thema = column thema). modules: module ids whose last result is shown on the card. links: what the theme offers, each a page of the site; adults:true = shown to adults only.",
+  "_about": "Themes of the theme hub (temalar/index.html). groups: which school groepen see the theme (adults see all). current: the theme the school works on now, shown first with a label. count: how the words are counted from data/woorden.json (school list = bron school + lijst, thema = column thema). modules: module ids whose last result is shown on the card. links: what the theme offers, each a page of the site; adults (theme) or adults:true (link) = shown to adults only.",
   "themas": [
     { "id": "nacht", "modules": ["school-nacht", "g5-nacht"], "icon": "🌙", "nl": "Nacht", "tr": "Gece", "bron": "Staal groep 5 · Thema Nacht", "current": true, "groups": ["groep5"],
       "count": { "school": "nacht" }, "band": "linear-gradient(135deg,#5a2a6b,#e8735a)",
@@ -13,6 +13,12 @@
       "links": [
         { "t": "Kartlar, eşleştirme ve test", "d": "Hafıza kartları, eşleştirme ve kelime testi", "href": "kids/woordkaarten.html?lijst=weer" },
         { "t": "Kelime listesi", "d": "Tüm kelimeler, anlamlar ve örnekler", "href": "woorden/?lijst=weer" }
+      ] },
+    { "id": "werkdag", "modules": ["thema-werkdag"], "icon": "💼", "nl": "Werkdag", "tr": "İş ve günlük konuşma", "bron": "Toplantı, e-posta ve sohbette sık duyulan kalıplar", "adults": true, "groups": [],
+      "count": { "thema": "werkdag" }, "band": "linear-gradient(135deg,#2a4a7a,#6f8fc0)",
+      "links": [
+        { "t": "Kartlar, eşleştirme ve test", "d": "Hafıza kartları, eşleştirme ve kelime testi", "href": "kids/woordkaarten.html?thema=werkdag" },
+        { "t": "Kelime listesi ve test", "d": "van tevoren, achteraf, tussendoor, in de tussentijd…", "href": "woorden/?thema=werkdag" }
       ] },
     { "id": "voetbal", "modules": ["voetbal", "voetbal-kids"], "icon": "⚽", "nl": "Voetbal", "tr": "Futbol", "bron": "Çocuk futbolu, maç yorumu, deyimler", "groups": ["groep5", "groep6", "groep7", "groep8"],
       "count": { "thema": "voetbal" }, "band": "linear-gradient(135deg,#2e8b4b,#7cc27a)",

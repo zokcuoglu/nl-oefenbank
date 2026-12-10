@@ -463,6 +463,12 @@
 "niveau": "B1"
 },
 {
+"id": "v149",
+"nl": "inmiddels",
+"tr": "bu arada; şimdiye kadar",
+"niveau": "B1"
+},
+{
 "id": "w204",
 "nl": "maar goed",
 "tr": "neyse, her neyse",
@@ -538,12 +544,6 @@
 "id": "k633",
 "nl": "de ouderen",
 "tr": "yaşlılar",
-"niveau": "A2"
-},
-{
-"id": "k645",
-"nl": "de schrijver",
-"tr": "yazar",
 "niveau": "A2"
 }
 ],

@@ -53,6 +53,7 @@
 "kennismaken": "Kennismaken · tanışma, selamlaşma",
 "maatschappij": "Nieuws & maatschappij · haber, toplum",
 "voetbal": "Voetbal · futbol",
+"werkdag": "Werkdag · iş ve günlük konuşma",
 "algemeen": "Algemeen · genel"
 },
 "subthemas": {
@@ -7355,7 +7356,7 @@
 "tr": "sonradan, sonra",
 "niveau": "B1",
 "groep": "5",
-"thema": "werk",
+"thema": "werkdag",
 "subthema": "",
 "register": "neutraal",
 "tur": "bw",
@@ -8243,7 +8244,7 @@
 "tr": "zaten, her halükârda",
 "niveau": "B1",
 "groep": "6",
-"thema": "algemeen",
+"thema": "werkdag",
 "subthema": "",
 "register": "neutraal",
 "tur": "bw",
@@ -8690,7 +8691,7 @@
 "tr": "arada, bu sırada",
 "niveau": "B1",
 "groep": "vo",
-"thema": "werk",
+"thema": "werkdag",
 "subthema": "presentatie",
 "register": "neutraal",
 "tur": "bw",
@@ -9098,7 +9099,7 @@
 "tr": "(bir işi) üstlenmek, ele almak; yeniden ele almak",
 "niveau": "B1",
 "groep": "6",
-"thema": "werk",
+"thema": "werkdag",
 "subthema": "",
 "register": "neutraal",
 "tur": "sch_ww",
@@ -11786,7 +11787,7 @@
 "tr": "en kısa sürede",
 "niveau": "A2",
 "groep": "vo",
-"thema": "werk",
+"thema": "werkdag",
 "subthema": "e-mail",
 "register": "neutraal",
 "tur": "afk",
@@ -11808,7 +11809,7 @@
 "tr": "gerekirse, muhtemelen",
 "niveau": "B1",
 "groep": "vo",
-"thema": "werk",
+"thema": "werkdag",
 "subthema": "e-mail",
 "register": "neutraal",
 "tur": "afk",
@@ -29984,14 +29985,19 @@
 "tr": "önceden",
 "niveau": "B1",
 "groep": "7",
-"thema": "tijd",
+"thema": "werkdag",
 "subthema": "",
 "register": "formeel",
 "tur": "bw",
-"voorbeeld": "",
-"voorbeeld_tr": "",
-"uitleg": "",
-"meer": [],
+"voorbeeld": "Je moet vooraf betalen.",
+"voorbeeld_tr": "Önceden ödemen gerekiyor.",
+"uitleg": "'Van tevoren' ile aynı anlamda; yazıda ve resmî dilde 'vooraf' daha sık.",
+"meer": [
+{
+"nl": "Meld je vooraf aan.",
+"tr": "Önceden kaydol."
+}
+],
 "in_nieuws": [],
 "definitie": "van tevoren"
 },
@@ -38490,7 +38496,7 @@
 "tr": "şimdilik, geçici olarak",
 "niveau": "B1",
 "groep": "vo",
-"thema": "tijd",
+"thema": "werkdag",
 "subthema": "",
 "register": "neutraal",
 "tur": "bw",
@@ -43146,6 +43152,102 @@
 "voorbeeld_door": "claude"
 },
 {
+"id": "v149",
+"bron": "werk",
+"bronnen": [
+"werk"
+],
+"nl": "inmiddels",
+"soort": "woord",
+"tr": "bu arada; şimdiye kadar",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "bw",
+"voorbeeld": "Het probleem is inmiddels opgelost.",
+"voorbeeld_tr": "Sorun bu arada çözüldü.",
+"uitleg": "Bir şeyin şimdiye kadar olduğunu söyler. 'Ondertussen' ile benzer.",
+"meer": [
+{
+"nl": "Ik werk hier inmiddels twee jaar.",
+"tr": "Burada artık iki yıldır çalışıyorum."
+}
+],
+"in_nieuws": [
+"kroket",
+"albertheijn",
+"wolf",
+"pieterburen",
+"fossiel"
+],
+"definitie": "in de tijd tussen toen en nu",
+"voorbeeld_door": "claude",
+"item": "kroket",
+"nr": 1
+},
+{
+"id": "v150",
+"bron": "werk",
+"bronnen": [
+"werk"
+],
+"nl": "eventueel",
+"soort": "woord",
+"tr": "gerekirse; olası olarak",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "bw",
+"voorbeeld": "Eventueel kan ik je morgen helpen.",
+"voorbeeld_tr": "Gerekirse yarın sana yardım edebilirim.",
+"uitleg": "E-posta ve notlarda kısaltması: evt.",
+"meer": [
+{
+"nl": "Wil je eventueel nog iets drinken?",
+"tr": "İstersen bir şey daha içmek ister misin?"
+}
+],
+"in_nieuws": [],
+"definitie": "als het nodig is of als het kan",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v151",
+"bron": "werk",
+"bronnen": [
+"werk"
+],
+"nl": "vastlopen",
+"soort": "woord",
+"tr": "takılmak, tıkanmak, ilerleyememek",
+"niveau": "B2",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "sch_ww",
+"voorbeeld": "Ik loop vast met deze opdracht.",
+"voorbeeld_tr": "Bu görevde takıldım.",
+"uitleg": "Ayrılabilir fiil: loopt vast, liep vast, is vastgelopen. Kişi (ik loop vast) ve bilgisayar için kullanılır.",
+"meer": [
+{
+"nl": "Mijn computer is vastgelopen.",
+"tr": "Bilgisayarım dondu."
+},
+{
+"nl": "Het gesprek liep vast.",
+"tr": "Konuşma tıkandı."
+}
+],
+"in_nieuws": [],
+"definitie": "niet verder kunnen",
+"voorbeeld_door": "claude"
+},
+{
 "id": "b008",
 "bron": "basis",
 "bronnen": [
@@ -44180,7 +44282,7 @@
 "tr": "... üzerine, ... vesilesiyle",
 "niveau": "B2",
 "groep": "8",
-"thema": "werk",
+"thema": "werkdag",
 "subthema": "e-mail",
 "register": "formeel",
 "tur": "structuur",
@@ -45745,7 +45847,7 @@
 "tr": "ile görüşerek",
 "niveau": "B2",
 "groep": "vo",
-"thema": "werk",
+"thema": "werkdag",
 "subthema": "",
 "register": "formeel",
 "tur": "vaste_comb",
@@ -46318,7 +46420,7 @@
 "tr": "koordine etmek",
 "niveau": "B2",
 "groep": "vo",
-"thema": "werk",
+"thema": "werkdag",
 "subthema": "",
 "register": "neutraal",
 "tur": "vaste_comb",
@@ -51250,14 +51352,19 @@
 "tr": "önceden",
 "niveau": "B1",
 "groep": "6",
-"thema": "tijd",
+"thema": "werkdag",
 "subthema": "",
 "register": "neutraal",
 "tur": "vaste_comb",
-"voorbeeld": "",
-"voorbeeld_tr": "",
-"uitleg": "",
-"meer": [],
+"voorbeeld": "Je moet dit van tevoren reserveren.",
+"voorbeeld_tr": "Bunu önceden rezerve etmen gerekiyor.",
+"uitleg": "'Vooraf' ve 'op voorhand' ile aynı anlamda. Konuşmada 'van tevoren' çok duyulur.",
+"meer": [
+{
+"nl": "Ik had het van tevoren niet gezien.",
+"tr": "Bunu önceden görmemiştim."
+}
+],
 "in_nieuws": [],
 "definitie": "voordat iets gebeurt"
 },
@@ -54357,6 +54464,108 @@
 "meer": [],
 "in_nieuws": [],
 "definitie": "voor de dag voorbij is; uiteindelijk",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v152",
+"bron": "werk",
+"bronnen": [
+"werk"
+],
+"nl": "op voorhand",
+"soort": "uitdrukking",
+"tr": "önceden, peşinen",
+"niveau": "B2",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "formeel",
+"tur": "vaste_comb",
+"voorbeeld": "Dat kun je op voorhand niet weten.",
+"voorbeeld_tr": "Bunu önceden bilemezsin.",
+"uitleg": "'Van tevoren' ve 'vooraf' ile aynı anlamda; biraz yazı dili.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "voordat iets gebeurt",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v153",
+"bron": "werk",
+"bronnen": [
+"werk"
+],
+"nl": "in de tussentijd",
+"soort": "uitdrukking",
+"tr": "bu arada, bu süre içinde",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Ik wacht op antwoord. In de tussentijd werk ik aan iets anders.",
+"voorbeeld_tr": "Cevap bekliyorum. Bu arada başka bir işle uğraşıyorum.",
+"uitleg": "İki olay arasındaki boşluğu anlatır. 'Ondertussen' da aynı anlamda.",
+"meer": [
+{
+"nl": "De pizza is nog niet klaar. In de tussentijd dekken we de tafel.",
+"tr": "Pizza daha hazır değil. Bu arada sofrayı kuruyoruz."
+}
+],
+"in_nieuws": [],
+"definitie": "in de tijd tussen twee momenten",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v154",
+"bron": "werk",
+"bronnen": [
+"werk"
+],
+"nl": "na afloop",
+"soort": "uitdrukking",
+"tr": "bittikten sonra, sonunda",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Na afloop van de vergadering drinken we koffie.",
+"voorbeeld_tr": "Toplantı bittikten sonra kahve içiyoruz.",
+"uitleg": "'Na afloop van + olay' ya da tek başına kullanılır: Na afloop is er koffie. = Bitince kahve var.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "nadat iets klaar is",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v155",
+"bron": "werk",
+"bronnen": [
+"werk"
+],
+"nl": "erop terugkomen",
+"soort": "uitdrukking",
+"tr": "bu konuya sonra dönmek",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Ik kom er morgen op terug.",
+"voorbeeld_tr": "Bu konuya yarın döneceğim.",
+"uitleg": "'Ik kom erop terug' = şimdi cevap veremiyorum, sonra dönerim. Tam hali: terugkomen op iets.",
+"meer": [
+{
+"nl": "Kunnen we daar later op terugkomen?",
+"tr": "Buna sonra dönebilir miyiz?"
+}
+],
+"in_nieuws": [],
+"definitie": "later weer over iets praten",
 "voorbeeld_door": "claude"
 }
 ]
