@@ -161,11 +161,12 @@ export const todayBox = inner => `<details class="tbox" open><summary>Bugünkü 
 // That way the links work from every page that shows a game.
 export const siteUrl = href => new URL("../" + href, import.meta.url).href;
 // Source/where-taught tags: each one a small link that opens that exact text or lesson.
+// With a word, the link carries ?hl=<word> (js/hl.js marks it on the target page).
 // A tag without a link (own example sentence) is plain grey text.
 // The sentence that made the match (z) is the tooltip, so the player sees why the tag is there.
-export const tagLinks = tags => `<span class="tags">${(tags || []).map(t => {
+export const tagLinks = (tags, word = "") => `<span class="tags">${(tags || []).map(t => {
   const tip = t.z ? ` title="${esc(t.z)}"` : "";
-  return t.href ? `<a class="tag" href="${esc(siteUrl(t.href))}"${tip}>${esc(t.t)}</a>` : `<span class="tag"${tip}>${esc(t.t)}</span>`;
+  return t.href ? `<a class="tag" href="${esc(siteUrl(t.href) + (word ? (t.href.includes("?") ? "&" : "?") + "hl=" + encodeURIComponent(word) : ""))}"${tip}>${esc(t.t)}</a>` : `<span class="tag"${tip}>${esc(t.t)}</span>`;
 }).join("")}</span>`;
 // Placeholder for the tags of a word in the word games; filled from woordinfo.json once it is on the page
 export const tagSlot = word => `<span class="tags" data-tagsfor="${esc(word)}"></span>`;
@@ -182,7 +183,7 @@ export function bindWordInfo(root, lookup) {
     for (const el of slots) {
       el.dataset.done = "1";
       const info = await lookup(el.dataset.tagsfor);
-      el.outerHTML = tagLinks((info?.tags || []).slice(0, TAGS_IN_ROW));
+      el.outerHTML = tagLinks((info?.tags || []).slice(0, TAGS_IN_ROW), el.dataset.tagsfor);
     }
   };
   new MutationObserver(fill).observe(root, { childList: true, subtree: true });

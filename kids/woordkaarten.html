@@ -100,7 +100,7 @@ setTimeout(function () {
 </head>
 <body>
 <div class="wrap">
-  <div class="sitebar"><a href="../">← Ana sayfa</a><span id="ub"></span></div>
+  <div class="sitebar"><a href="../temalar/">← Temalar</a><span id="ub"></span></div>
 
   <!-- MENU: choose what the back of a card / the matching tile shows, then a mode -->
   <section id="menu">
@@ -231,7 +231,7 @@ function result(title, stats, hard, again) {
   $("rTitle").textContent = title;
   $("rStats").innerHTML = stats.map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
   $("rListBox").hidden = !hard.length;
-  $("rList").innerHTML = hard.map(w => `<article class="rbox"><b lang="nl">${esc(w.nl)}</b>
+  $("rList").innerHTML = hard.map(w => `<article class="rbox"><b lang="nl"><a href="../kelime/?w=${encodeURIComponent(w.nl.toLowerCase().replace(/^(de|het|een)\s+/, "").trim())}">${esc(w.nl)}</a></b>
     <p lang="nl">${esc(w.definitie || "")}</p><p><strong>Anlamı:</strong> ${esc(w.tr)}</p><p lang="nl"><em>${esc(w.voorbeeld)}</em></p></article>`).join("");
   $("rAgain").onclick = again;
   show("result");
