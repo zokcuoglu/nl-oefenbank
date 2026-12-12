@@ -41,6 +41,7 @@ Son güncelleme: 2026-12-12
 | Orta | Tema yapısı: Weer ve Nacht (ve sonra Werk) Voetbal gibi tek tema sayfasına taşınacak (çocuk/yetişkin yazı tipi, test sayfanın içinde) | Şimdilik Temalar sayfası (`temalar/`) üç temayı tek yerde topluyor, eski sayfalar duruyor. Nacht cümle testi `js/themaquiz.js` motoruna taşınmalı. Eski adresler çalışmaya devam etmeli. |
 | Orta | Voetbal: çapraz bulmaca ve kelime avı (motorlar `slimspel/` içinde hazır) | Zana'ya sorulacak: bulmaca ipucu Hollandaca açıklama mı, Türkçe anlam mı? |
 | Düşük | Voetbal: Aston Villa–PSG maçından kelimeler | uitbraak, afleggen, ingreep / tussenkomst, kappen, appelleren, inzet, het blok, de routinier, raakelings, de marges. |
+| Düşük | Yabancı diller (beklemede): İngilizce ve İspanyolca A0–A1, biraz Almanca | Sadece öğrenciler, groep 5 ve üstü. Ana sayfada Taal'ın yanında ayrı blok ("Vreemde talen"). Zana şimdilik beklemeye aldı (2026-12-12); başlamadan önce plan onaylanacak. |
 | Düşük | Spreken konu anlatımı (dil eylemleri, kalıp cümleler, tuzaklar) | Spreken şimdilik duraklatıldı; ne kadarının yapıldığı kontrol edilecek. |
 
 ## Bitenler
