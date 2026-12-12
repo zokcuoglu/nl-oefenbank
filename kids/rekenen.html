@@ -67,6 +67,17 @@ body.nl-only .tr{display:none}
 .eglabel{font-family:var(--f-display);font-weight:600;font-size:14px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .theory p{margin:0 0 8px}.theory p:last-child{margin:0}
 @media (max-width:560px){.theory{grid-template-columns:1fr}.theory svg{max-width:220px;margin:0 auto}}
+/* Fact of the day (space topics): a bright box above the theory, with a button for another fact */
+.fact{background:color-mix(in srgb,var(--accent) 35%,var(--card));border:2px solid var(--ink);border-radius:14px;padding:12px 16px;margin-top:14px}
+.fact p{margin:0 0 6px}.fact .eglabel{color:var(--ink)}
+/* Planet cards: one per planet, a coloured ball, the same rows on every card */
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:12px}
+.pcard{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.pcard h3{display:flex;align-items:center;gap:8px;font-size:19px;margin:0}
+.pcard .ball{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);flex:none}
+.pcard dl{margin:8px 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}
+.pcard dt{color:var(--muted)}.pcard dd{margin:0}
+.pcard .wist{border-top:2px dashed var(--line);padding-top:8px;margin:0}
 .words{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 18px;background:color-mix(in srgb,var(--accent) 30%,var(--card));border-radius:14px;padding:12px 16px;margin-top:12px;font-size:15px}
 .words b{font-weight:700}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
@@ -141,8 +152,10 @@ details.spiek summary{cursor:pointer;color:var(--muted)}
     <button class="link" data-go="menu">← Onderwerpen · Konular</button>
     <h1 id="tTitle" style="margin-top:8px"></h1>
     <p class="sub tr" id="tTitleTr"></p>
+    <div id="tFact"></div>
     <h2>Uitleg <span class="tr">· Konu anlatımı</span></h2>
     <div id="tTheory"></div>
+    <div id="tCards"></div>
     <div class="words" id="tWords"></div>
     <h2>Oefenen <span class="tr">· Alıştırma (5 soru, hatırlatma açık)</span></h2>
     <div class="actions">
@@ -212,10 +225,10 @@ import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.19.0/firebase
 const VAK = new URLSearchParams(location.search).get("vak") === "natuur" ? "natuur" : "rekenen";
 const SUBJECT = {
   rekenen: { module: "g5-rekenen", file: "./rekenen-vragen.js?v=3", h1: "<mark>Rekenen</mark> &amp; meetkunde", title: "Rekenen & meetkunde" },
-  natuur: { module: "g5-natuur", file: "./natuur-vragen.js?v=4", h1: "<mark>Natuur</mark> &amp; techniek", title: "Natuur & techniek" }
+  natuur: { module: "g5-natuur", file: "./natuur-vragen.js?v=5", h1: "<mark>Natuur</mark> &amp; techniek", title: "Natuur & techniek" }
 }[VAK];
 const MODULE = SUBJECT.module;
-const { TOPICS, THEORY, WORDS, makeQuestion, isCorrect } = await import(SUBJECT.file);
+const { TOPICS, THEORY, WORDS, makeQuestion, isCorrect, FACTS = {}, CARDS = {} } = await import(SUBJECT.file);
 document.title = SUBJECT.title; document.getElementById("pageH1").innerHTML = SUBJECT.h1;
 const $ = id => document.getElementById(id);
 const LEVELS = { 1: ["Makkelijk", "Kolay"], 2: ["Andersom", "Orta"], 3: ["Vraagstuk", "Problem"] };
@@ -322,10 +335,25 @@ let TOPIC = null;
 // withExamples = false leaves the everyday stories out (the cheat sheet during practice only needs the rules)
 const theoryHtml = (id, withExamples = true) => THEORY[id].filter(b => withExamples || !b.eg).map(b => `<div class="theory ${b.fig ? "" : "nofig"} ${b.eg ? "eg" : ""}">${b.fig ? `<div>${b.fig}</div>` : ""}<div>
   ${b.eg ? `<p class="eglabel">Uit het dagelijks leven <span class="tr">· Günlük hayattan</span></p>` : ""}<p>${b.nl}</p><p class="tr">${b.tr}</p></div></div>`).join("");
+// Fact of the day: the same fact all day (picked by the day number), the button shows another one at random
+function showFact(id, i) {
+  const list = FACTS[id]; if (!list) { $("tFact").innerHTML = ""; return; }
+  if (i === null) i = dayNr(new Date().toISOString()) % list.length;
+  $("tFact").innerHTML = `<div class="fact"><p class="eglabel">${i === dayNr(new Date().toISOString()) % list.length ? "Weetje van de dag" : "Nog een weetje"} <span class="tr">· ${i === dayNr(new Date().toISOString()) % list.length ? "Günün bilgisi" : "Bir bilgi daha"}</span></p>
+    <p>${list[i][0]}</p><p class="tr">${list[i][1]}</p><button class="btn ghost" id="factBtn" type="button">Nog een weetje<small class="tr">Bir bilgi daha</small></button></div>`;
+  $("factBtn").onclick = () => { let j = i; while (list.length > 1 && j === i) j = Math.floor(Math.random() * list.length); showFact(id, j); };
+}
+// One planet card: name, kind, the rows (label: value) and a "did you know"
+const cardHtml = c => `<div class="pcard"><h3><span class="ball" style="background:${c.color}"></span>${esc(c.nl)} <span class="tr">· ${esc(c.tr)}</span></h3>
+  <p style="margin:2px 0 0">${esc(c.kind_nl)} <span class="tr">· ${esc(c.kind_tr)}</span></p>
+  <dl>${c.rows.map(r => `<dt>${esc(r.lnl)}<br><span class="tr">${esc(r.ltr)}</span></dt><dd>${esc(r.vnl)}<br><span class="tr">${esc(r.vtr)}</span></dd>`).join("")}</dl>
+  <p class="wist"><b>Wist je dat?</b> ${c.fact_nl}</p><p class="tr" style="margin:4px 0 0">${c.fact_tr}</p></div>`;
 function openTopic(id) {
   TOPIC = topicOf(id);
   $("tTitle").textContent = TOPIC.nl; $("tTitleTr").textContent = TOPIC.tr;
   $("tTheory").innerHTML = theoryHtml(id);
+  showFact(id, null);
+  $("tCards").innerHTML = CARDS[id] ? `<h2>De planeten <span class="tr">· Gezegenler tek tek</span></h2><div class="pcards">${CARDS[id].map(cardHtml).join("")}</div>` : "";
   $("tWords").innerHTML = WORDS[id].map(([nl, tr]) => `<span><b>${esc(nl)}</b> = ${esc(tr)}</span>`).join("");
   const b = best(id);
   $("tBest").innerHTML = b ? both(`Beste toets tot nu toe: ${b.score}/${b.total}.`, `Şimdiye kadarki en iyi sınav: ${b.score}/${b.total}.`) : "";

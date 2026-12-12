@@ -6,7 +6,8 @@
 // sums, so each question is written by hand with one right and a few wrong answers. Only the parts with a
 // calculation (density, volume, counting atoms) draw fresh numbers.
 import { ri, pick, shuffle, Q, svg, T, MC, maker, isCorrect } from "./vragen-basis.js?v=3";
-import { N_TOPICS, N_GEN, N_THEORY, N_WORDS } from "./natuur-78.js?v=4";
+import { N_TOPICS, N_GEN, N_THEORY, N_WORDS } from "./natuur-78.js?v=5";
+import { H_TOPICS, H_GEN, H_THEORY, H_WORDS, H_FACTS, H_CARDS } from "./natuur-heelal.js?v=1";
 export { isCorrect };
 
 // All topics start hidden; the admin opens them on the admin page (tab İçerik).
@@ -17,7 +18,7 @@ export const TOPICS = [
   { id: "atoom", nl: "Atomen en moleculen", tr: "Atomlar ve moleküller", sub_nl: "waar alles van gemaakt is", sub_tr: "her şey neyden yapılmış", open: false }
 ];
 TOPICS.forEach(t => { t.band = "5-6"; t.school = false; });   // enrichment: beyond what school does in these years
-TOPICS.push(...N_TOPICS);
+TOPICS.push(...N_TOPICS, ...H_TOPICS);
 
 const FLOAT = [{ v: "drijft", nl: "het drijft", tr: "yüzer" }, { v: "zinkt", nl: "het zinkt", tr: "batar" }];
 
@@ -196,7 +197,7 @@ GEN.atoom = [
   ]
 ];
 
-Object.assign(GEN, N_GEN);
+Object.assign(GEN, N_GEN, H_GEN);
 export const makeQuestion = maker(GEN);
 export const kindsPerLevel = topicId => GEN[topicId].map(l => l.length);
 
@@ -248,3 +249,7 @@ export const WORDS = {
 };
 Object.assign(THEORY, N_THEORY);
 Object.assign(WORDS, N_WORDS);
+Object.assign(THEORY, H_THEORY);
+Object.assign(WORDS, H_WORDS);
+// Only the space topics have these: a fact of the day above the theory and one card per planet under it
+export const FACTS = H_FACTS, CARDS = H_CARDS;
