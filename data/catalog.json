@@ -1,5 +1,5 @@
 {
-  "_about": "List of exercises shown on the home page. area: nt2 (adults only), kids (everyone, by groep) or slimspel (everyone, games on the Slimspel site). status: ready or soon. NT2 modules may have niveau \"B1\" or \"A2\" (inburgering); the home page shows the ones matching the exam level on the profile. No niveau = both (KNM). home: false = not shown as a card on the home page (still used for titles in mail/admin). open_any: list of topic ids (kids/rekenen.html); students see the card only when the admin opened at least one of them. group may be one groep or a list of groepen.",
+  "_about": "List of exercises shown on the home page. area: nt2 (adults only), kids (everyone, by groep) or slimspel (everyone, games on the Slimspel site). status: ready or soon. NT2 modules may have niveau \"B1\" or \"A2\" (inburgering); the home page shows the ones matching the exam level on the profile. No niveau = both (KNM). home: false = not shown as a card on the home page (still used for titles in mail/admin). open_any: list of topic ids (kids/rekenen.html); students see the card only when the admin opened at least one of them. group may be one groep or a list of groepen. vak (kids and slimspel): taal / rekenen / natuur / spel = the block the card goes under on the student home page; kort = the one short line shown there. Slimspel games can be switched off for students on the admin page (tab İçerik), stored in settings/rekenen as open[\"game:<module id>\"] = false.",
   "areas": {
     "nt2": {
       "title": "NT2 sınavları",
@@ -235,7 +235,9 @@
       "title": "Temalar",
       "desc": "Okul teması ve futbol kelimeleri: kartlar, eşleştirme ve testler. Güncel tema en üstte.",
       "href": "temalar/",
-      "status": "ready"
+      "status": "ready",
+      "vak": "taal",
+      "kort": "Okul teması ve futbol kelimeleri."
     },
     {
       "id": "g5-eer-oor-eur",
@@ -244,7 +246,9 @@
       "title": "Woorden met eer · oor · eur",
       "desc": "4 test, 72 cümle. Doğru kelimeyi 3 seçenekten seç.",
       "href": "kids/g5/eer-oor-eur.html",
-      "status": "ready"
+      "status": "ready",
+      "vak": "taal",
+      "kort": "Doğru kelimeyi 3 seçenekten seç."
     },
     {
       "id": "school-weer",
@@ -254,7 +258,9 @@
       "desc": "Okul listesi, 30 hava durumu kelimesi: hafıza kartları, eşleştirme ve test. Arka yüz Hollandaca tanım ya da Türkçe.",
       "href": "kids/woordkaarten.html?lijst=weer",
       "status": "ready",
-      "home": false
+      "home": false,
+      "vak": "taal",
+      "kort": "30 hava durumu kelimesi."
     },
     {
       "id": "school-nacht",
@@ -264,7 +270,9 @@
       "desc": "Okul listesi, 30 gece kelimesi: hafıza kartları, eşleştirme, test ve üç seviyeli cümle testi (ipuçlarıyla).",
       "href": "kids/woordkaarten.html?lijst=nacht",
       "status": "ready",
-      "home": false
+      "home": false,
+      "vak": "taal",
+      "kort": "30 gece kelimesi."
     },
     {
       "id": "g5-nacht",
@@ -274,7 +282,9 @@
       "desc": "Thema Nacht kelimeleriyle cümle testi.",
       "href": "kids/g5/nacht.html",
       "home": false,
-      "status": "ready"
+      "status": "ready",
+      "vak": "taal",
+      "kort": "Gece kelimeleriyle cümle testi."
     },
     {
       "id": "voetbal-kids",
@@ -289,7 +299,9 @@
       "desc": "Voetbal in het Nederlands: de regels van 6 tegen 6, de spelers en de wedstrijd. Kaartjes en koppelen.",
       "href": "voetbal/",
       "status": "ready",
-      "home": false
+      "home": false,
+      "vak": "taal",
+      "kort": "Futbol kelimeleri."
     },
     {
       "id": "g5-rekenen",
@@ -303,7 +315,9 @@
       "title": "Rekenen & meetkunde",
       "desc": "Okul konuları (akıldan hesap, bölme, saat, para, ölçme, kesirler, yuvarlama; groep 7-8'de yüzde, ondalık sayı, oran, ortalama, hız) ve ek konular (çevre ve alan, 1'den n'e toplam, üslü sayılar, Fibonacci). Hollandaca ve Türkçe anlatım, alıştırma, sınav ve günlük tekrar.",
       "href": "kids/rekenen.html",
-      "status": "ready"
+      "status": "ready",
+      "vak": "rekenen",
+      "kort": "Anlatım, alıştırma ve sınav."
     },
     {
       "id": "g5-natuur",
@@ -315,7 +329,7 @@
         "groep8"
       ],
       "title": "Natuur & techniek",
-      "desc": "Işık, kütle ve özkütle, yüzme ve batma, atomlar; groep 7-8'de elektrik, mıknatıslar, kuvvetler, ses, maddenin halleri, güneş sistemi. Hollandaca ve Türkçe anlatım, alıştırma ve sınav.",
+      "desc": "Işık, kütle ve özkütle, yüzme ve batma, atomlar, güneş sistemi, gece-gündüz ve mevsimler; groep 7-8'de elektrik, mıknatıslar, kuvvetler, ses, maddenin halleri. Hollandaca ve Türkçe anlatım, alıştırma ve sınav.",
       "href": "kids/rekenen.html?vak=natuur",
       "status": "ready",
       "open_any": [
@@ -328,8 +342,11 @@
         "krachten",
         "geluid",
         "fasen",
-        "zonnestelsel"
-      ]
+        "zonnestelsel",
+        "seizoenen"
+      ],
+      "vak": "natuur",
+      "kort": "Işık, güneş sistemi, mıknatıs ve daha fazlası."
     },
     {
       "id": "slimspel-woordle-tr",
@@ -346,7 +363,9 @@
       "title": "Sudoku",
       "desc": "Günün bulmacası: her gün her seviyeden bir tane, herkes için aynı. 4×4 ve 6×6.",
       "href": "slimspel/sudoku/",
-      "status": "ready"
+      "status": "ready",
+      "vak": "spel",
+      "kort": "Günün sayı bulmacası."
     },
     {
       "id": "slimspel-kruiswoord",
@@ -354,7 +373,9 @@
       "title": "Kruiswoord",
       "desc": "Günün çengel bulmacası: her gün her seviyeden bir tane, herkes için aynı. Makkelijk'te emoji ipuçları.",
       "href": "slimspel/kruiswoord/",
-      "status": "ready"
+      "status": "ready",
+      "vak": "spel",
+      "kort": "Günün çengel bulmacası."
     },
     {
       "id": "slimspel-paspuzzel",
@@ -362,7 +383,9 @@
       "title": "Paspuzzel",
       "desc": "Bulmaca dergilerindeki gibi: listedeki kelimeleri sık bir tabloya yerleştir, en altta çözüm kelimesi çıkar. Her gün yeni.",
       "href": "slimspel/paspuzzel/",
-      "status": "ready"
+      "status": "ready",
+      "vak": "spel",
+      "kort": "Kelimeleri tabloya yerleştir."
     },
     {
       "id": "slimspel-kriskras",
@@ -370,7 +393,9 @@
       "title": "Kriskras",
       "desc": "Günün kelime yerleştirme bulmacası: listedeki kelimeleri tabloda doğru yere koy.",
       "href": "slimspel/kriskras/",
-      "status": "ready"
+      "status": "ready",
+      "vak": "spel",
+      "kort": "Kelimeleri doğru yere koy."
     },
     {
       "id": "slimspel-woordzoeker",
@@ -378,7 +403,9 @@
       "title": "Woordzoeker",
       "desc": "Günün kelime avı: her gün her seviyeden bir tane, herkes için aynı. Dieren, landen, voetbal ve daha fazlası.",
       "href": "slimspel/woordzoeker/",
-      "status": "ready"
+      "status": "ready",
+      "vak": "spel",
+      "kort": "Günün kelime avı."
     },
     {
       "id": "slimspel-woordle",
@@ -386,7 +413,9 @@
       "title": "Woordle",
       "desc": "Günün kelimesini 6 denemede bul (4, 5 ya da 6 harf). Kelimeler bizim listelerden; sonunda Türkçe anlamı çıkar.",
       "href": "slimspel/woordle/",
-      "status": "ready"
+      "status": "ready",
+      "vak": "spel",
+      "kort": "Günün kelimesini bul."
     },
     {
       "id": "slimspel-blokjes",
@@ -394,7 +423,9 @@
       "title": "Blokjes",
       "desc": "Günün şekil bulmacası: blokları çerçeveye boşluksuz yerleştir. Her gün yeni, herkes için aynı.",
       "href": "slimspel/blokjes/",
-      "status": "ready"
+      "status": "ready",
+      "vak": "spel",
+      "kort": "Blokları boşluksuz yerleştir."
     },
     {
       "id": "slimspel-tafels",
@@ -402,7 +433,9 @@
       "title": "Tafels",
       "desc": "Çarpım tablosu 1–10: 10 soruluk alıştırma ya da 60 saniyede rekor denemesi.",
       "href": "slimspel/tafels/",
-      "status": "ready"
+      "status": "ready",
+      "vak": "spel",
+      "kort": "Çarpım tablosu alıştırması."
     },
     {
       "id": "slimspel-kennis",
@@ -410,7 +443,9 @@
       "title": "Algemene kennis",
       "desc": "Landen, talen, voetbal, dieren, natuur ve Nederland: 10 soruluk turlar, her cevaptan sonra kısa bir bilgi.",
       "href": "slimspel/kennis/",
-      "status": "ready"
+      "status": "ready",
+      "vak": "spel",
+      "kort": "Genel kültür soruları."
     },
     {
       "id": "slimspel-memory",
@@ -418,7 +453,9 @@
       "title": "Memory",
       "desc": "Eşleri bul: ülke–başkent, hayvan–yavrusu, İngilizce–Hollandaca, çarpım tablosu.",
       "href": "slimspel/memory/",
-      "status": "ready"
+      "status": "ready",
+      "vak": "spel",
+      "kort": "Eşleri bul."
     },
     {
       "id": "slimspel-snake",
@@ -426,7 +463,9 @@
       "title": "Snake",
       "desc": "Yılan doğru cevabı yiyerek büyür: çarpım tablosu ya da 100'e kadar toplama-çıkarma.",
       "href": "slimspel/snake/",
-      "status": "ready"
+      "status": "ready",
+      "vak": "spel",
+      "kort": "Yılan doğru cevabı yer."
     },
     {
       "id": "slimspel-schuifpuzzel",
@@ -434,7 +473,9 @@
       "title": "Schuifpuzzel",
       "desc": "Kaydırmalı bulmaca: sayıları boş kare üzerinden sıraya diz. 3×3, 4×4, 5×5.",
       "href": "slimspel/schuifpuzzel/",
-      "status": "ready"
+      "status": "ready",
+      "vak": "spel",
+      "kort": "Sayıları sıraya diz."
     },
     {
       "id": "slimspel-2048",
@@ -442,7 +483,9 @@
       "title": "2048",
       "desc": "Aynı sayıları birleştirerek 2048'e ulaş.",
       "href": "slimspel/2048/",
-      "status": "ready"
+      "status": "ready",
+      "vak": "spel",
+      "kort": "Aynı sayıları birleştir."
     },
     {
       "id": "woorden-groep4",
@@ -451,7 +494,9 @@
       "title": "Woordentest",
       "desc": "Groep 4 ve önceki yılların kelimeleri: anlamı, Hollandacası, boşluk doldurma. İpucu ve sonda bütün cevaplar.",
       "href": "woorden/?groep=4",
-      "status": "ready"
+      "status": "ready",
+      "vak": "taal",
+      "kort": "Kelimelerin anlamı ve yazılışı."
     },
     {
       "id": "woorden-groep5",
@@ -460,7 +505,9 @@
       "title": "Woordentest",
       "desc": "Groep 5 ve önceki yılların kelimeleri: anlamı, Hollandacası, boşluk doldurma. İpucu ve sonda bütün cevaplar.",
       "href": "woorden/?groep=5",
-      "status": "ready"
+      "status": "ready",
+      "vak": "taal",
+      "kort": "Kelimelerin anlamı ve yazılışı."
     },
     {
       "id": "woorden-groep6",
@@ -469,7 +516,9 @@
       "title": "Woordentest",
       "desc": "Groep 6 ve önceki yılların kelimeleri: anlamı, Hollandacası, boşluk doldurma. İpucu ve sonda bütün cevaplar.",
       "href": "woorden/?groep=6",
-      "status": "ready"
+      "status": "ready",
+      "vak": "taal",
+      "kort": "Kelimelerin anlamı ve yazılışı."
     }
   ]
 }

@@ -29,3 +29,7 @@ small fixes nobody notices, and single news items / word study words (those have
 The single list of open work, with an importance label (Yüksek / Orta / Düşük). When a session leaves something
 open (a decision Zana still has to make, a step she must do in Firebase or GitHub, work postponed), add a row.
 When an item is done, move it to "Bitenler" with the date and PR. Update "Son güncelleme".
+
+## Pull requests
+
+Zana wants every PR merged automatically: open the PR, then merge it right away (squash) without asking.

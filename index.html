@@ -78,6 +78,18 @@ details.sec>summary::before{content:"▸";color:var(--muted);font-size:18px;widt
 details.sec[open]>summary::before{content:"▾"}
 details.sec>summary h2{margin:0}
 .secbody{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+/* Student home: a short welcome, then one block per subject; cards with a coloured left edge */
+.hallo h1{margin:0;font-size:30px}.hallo p{margin:4px 0 0}
+.vak h2,.verder h2{font-size:20px;margin:0 0 10px;padding-left:10px;border-left:5px solid var(--c,var(--ink))}
+.vak h2 .muted,.verder h2 .muted{font-size:14px;font-weight:400}
+.kcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+a.kcard{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:12px 14px;color:inherit;text-decoration:none}
+a.kcard:hover{border-color:var(--c)}
+a.kcard b{font-size:17px}a.kcard>span:not(.chip){color:var(--muted);font-size:14px}a.kcard .chip{align-self:flex-start;margin-top:2px}
+#app:has(.hallo){gap:26px}
+/* Subjects with one or two cards (Rekenen, Natuur) sit side by side; the big ones take the full width */
+.vakken{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px 20px}
+.vak.wide{grid-column:1/-1}
 .linklist{display:flex;gap:8px;flex-wrap:wrap}
 .linklist a{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;color:inherit;text-decoration:none;font-size:14px}
 .linklist a:hover{border-color:var(--accent)}
@@ -124,10 +136,11 @@ function card(m) {
 
 // Cards with "open_any" (catalog): shown to students only when the admin opened at least one of those topics
 // (settings/rekenen, admin page tab İçerik). Admins always see the card. One small read, only if such a card exists.
+// The same document also says which Slimspel games are switched off for students: open["game:<module id>"] = false.
 let topicOpen = {};
-if (cat.modules.some(m => m.open_any)) {
-  try { const sn = await getDoc(doc(db, "settings", "rekenen")); if (sn.exists()) topicOpen = sn.data().open || {}; } catch (e) {}
-}
+try { const sn = await getDoc(doc(db, "settings", "rekenen")); if (sn.exists()) topicOpen = sn.data().open || {}; } catch (e) {}
+const realAdmin = profile.role === "admin" && !profile._view;
+const gameOn = m => realAdmin || topicOpen["game:" + m.id] !== false;
 const cardShown = m => !m.open_any || (profile.role === "admin" && !profile._view) || m.open_any.some(id => topicOpen[id] === true);
 
 function kidsSection() {
@@ -213,7 +226,31 @@ const nt2Html = isChild ? "" : `<div class="pane" data-pane="nt2" hidden>
   <div class="area-head"><h2>${esc(cat.areas.nt2.title)}</h2><span class="muted">${esc(cat.areas.nt2.desc)} ${levelNote}</span></div>
   <section class="cards">${nt2.map(card).join("")}</section></div>`;
 
-app.innerHTML = `
+// ---------- Student home (child accounts, and the admin's "view as student") ----------
+// Why: the old page was one long, foldable list of mixed cards. Children need: what to continue, then the subjects.
+// Each card in the catalog has a "vak" (taal / rekenen / natuur / spel) and a short line ("kort").
+const VAKKEN = [
+  { id: "taal", nl: "Taal", tr: "Dil ve kelimeler", c: "#2F6FDE" },
+  { id: "rekenen", nl: "Rekenen", tr: "Matematik", c: "#C8551B" },
+  { id: "natuur", nl: "Natuur & techniek", tr: "Fen", c: "#2E8B57" },
+  { id: "spel", nl: "Spelletjes", tr: "Öğretici oyunlar", c: "#7B4FC4" }
+];
+function kidCard(m, color) {
+  const last = lastBy[m.id];
+  return `<a class="kcard" style="--c:${color}" href="${ROOT}${m.href}"><b>${esc(m.title)}</b><span>${esc(m.kort || "")}</span>${last ? `<span class="chip num">son: ${last.score}/${last.total}</span>` : ""}</a>`;
+}
+function studentHome() {
+  const g = profile.groep;
+  if (!g) return `<div class="notice">Grubun henüz ayarlanmamış. Yöneticiden profiline grubunu eklemesini iste.</div>`;
+  const mine = cat.modules.filter(m => m.status === "ready" && m.home !== false && m.vak && (
+    m.area === "kids" ? [].concat(m.group).includes(g) && cardShown(m) : m.area === "slimspel" && gameOn(m)));
+  const blocks = VAKKEN.map(v => { const ms = mine.filter(m => m.vak === v.id); return ms.length ? `<section class="vak${ms.length > 2 ? " wide" : ""}" style="--c:${v.c}">
+    <h2>${esc(v.nl)} <span class="muted">· ${esc(v.tr)}</span></h2><div class="kcards">${ms.map(m => kidCard(m, v.c)).join("")}</div></section>` : ""; }).join("");
+  const verder = recent.length ? `<section class="verder"><h2>Verder <span class="muted">· kaldığın yerden devam et</span></h2><div class="kcards">${recent.map(m => kidCard(m, "var(--ink)")).join("")}</div></section>` : "";
+  return `<section class="hallo"><h1>Hallo ${esc((profile.name || user.displayName || "").split(" ")[0])}!</h1><p class="muted">${esc(cat.groups[g] || g)} · Wat ga je vandaag doen? <span>Bugün ne yapacaksın?</span></p></section>${verder}<div class="vakken">${blocks}</div>`;
+}
+
+app.innerHTML = isChild ? studentHome() : `
   <section class="panel"><span class="eyebrow">Hoş geldin</span><h2 style="margin-top:4px">${esc(profile.name || user.displayName || "")}</h2>
     <p class="muted" style="margin:6px 0 0;max-width:62ch">${isChild ? "Okul alıştırmaların aşağıda. Bir teste tıkla ve başla." : "Genel Hollandaca çalışması “Hollandaca” sekmesinde, sınav hazırlığı “NT2 sınavı” sekmesinde."}</p></section>
   ${reviewRow}

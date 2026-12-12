@@ -123,6 +123,17 @@ import { gate, userBox, loadAttempts, today } from "./js/core.js";
 const { user, profile } = await gate();
 document.getElementById("user").innerHTML = userBox(user, profile);
 
+// Games the admin switched off for students (admin page, tab İçerik; settings/rekenen open["game:slimspel-<game>"] = false)
+// are not shown here. The admin always sees every game. A read error simply shows everything.
+if (profile.role !== "admin") {
+  try {
+    const { getFirestore, doc, getDoc } = await import("https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js");
+    const sn = await getDoc(doc(getFirestore(), "settings", "rekenen"));
+    const open = sn.exists() ? sn.data().open || {} : {};
+    document.querySelectorAll("a.card").forEach(c => { if (open["game:slimspel-" + c.getAttribute("href").replace(/\/$/, "")] === false) c.style.display = "none"; });
+  } catch {}
+}
+
 // How many daily puzzles there are per game today: children see 2 levels, adults 3; sudoku has 2 sizes per level
 const levels = profile.type === "child" ? 2 : 3;
 const perGame = { sudoku: 2 * levels, kruiswoord: levels, kriskras: levels, paspuzzel: levels, woordzoeker: levels, blokjes: levels, woordle: 1 };   // Woordle: only 5 letters for now
