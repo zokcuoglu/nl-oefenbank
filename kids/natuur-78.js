@@ -1,4 +1,5 @@
-// Natuur & techniek for groep 7-8: electricity, forces, sound, states of matter, the solar system.
+// Natuur & techniek for groep 7-8: electricity, magnetism, forces, sound, states of matter.
+// (The solar system moved to kids/natuur-heelal.js, together with day, night and seasons.)
 // Merged into kids/natuur-vragen.js. All topics start hidden; the admin opens them (admin page, tab İçerik).
 // These are the usual natuur & techniek themes of the upper years of Dutch primary school; the questions
 // are written by hand, with fresh numbers only where something is calculated.
@@ -9,8 +10,7 @@ export const N_TOPICS = [
   { id: "magnetisme", nl: "Magnetisme", tr: "Manyetizma (mıknatıslar)", sub_nl: "aantrekken, afstoten, kompas", sub_tr: "çekme, itme, pusula", open: false, band: "7-8", school: true },
   { id: "krachten", nl: "Krachten en hefbomen", tr: "Kuvvetler ve kaldıraçlar", sub_nl: "duwen, trekken, wrijving, wip", sub_tr: "itme, çekme, sürtünme, tahterevalli", open: false, band: "7-8", school: true },
   { id: "geluid", nl: "Geluid", tr: "Ses", sub_nl: "trillingen, hoog en laag, echo", sub_tr: "titreşim, ince ve kalın ses, yankı", open: false, band: "7-8", school: true },
-  { id: "fasen", nl: "Vast, vloeibaar en gas", tr: "Katı, sıvı ve gaz", sub_nl: "smelten, koken, verdampen", sub_tr: "erime, kaynama, buharlaşma", open: false, band: "7-8", school: true },
-  { id: "zonnestelsel", nl: "Het zonnestelsel", tr: "Güneş sistemi", sub_nl: "zon, planeten, dag en nacht, seizoenen", sub_tr: "Güneş, gezegenler, gece gündüz, mevsimler", open: false, band: "7-8", school: true }
+  { id: "fasen", nl: "Vast, vloeibaar en gas", tr: "Katı, sıvı ve gaz", sub_nl: "smelten, koken, verdampen", sub_tr: "erime, kaynama, buharlaşma", open: false, band: "7-8", school: true }
 ];
 
 const fig = {
@@ -207,39 +207,6 @@ N_GEN.fasen = [
   ]
 ];
 
-// ----- Het zonnestelsel
-const PLANETS = ["Mercurius", "Venus", "Aarde", "Mars", "Jupiter", "Saturnus", "Uranus", "Neptunus"];
-const PLANETS_TR = ["Merkür", "Venüs", "Dünya", "Mars", "Jüpiter", "Satürn", "Uranüs", "Neptün"];
-N_GEN.zonnestelsel = [
-  [
-    () => Q("Hoeveel planeten heeft ons zonnestelsel?", "Güneş sistemimizde kaç gezegen vardır?", 8, "", `Acht: ${PLANETS.join(", ")}.`, `Sekiz: ${PLANETS_TR.join(", ")}.`),
-    MC("Wat is de zon?", "Güneş nedir?", ["een ster", "bir yıldız"], [["een planeet", "bir gezegen"], ["een maan", "bir uydu"], ["een komeet", "bir kuyruklu yıldız"]],
-      "De zon is een ster: een enorme bol heet gas die zelf licht geeft. Alle andere sterren zijn ook zonnen, maar veel verder weg.", "Güneş bir yıldızdır: kendi ışığını veren, sıcak gazdan oluşan dev bir küre. Diğer bütün yıldızlar da birer güneştir ama çok daha uzaktadır."),
-    MC("Waardoor is het dag en nacht?", "Gece ve gündüz neden olur?", ["de aarde draait om haar eigen as", "Dünya kendi ekseni etrafında döner"], [["de zon draait om de aarde", "Güneş Dünya'nın etrafında döner"], ["de maan schuift voor de zon", "Ay Güneş'in önüne geçer"], ["de zon gaat 's nachts uit", "Güneş gece söner"]],
-      "De aarde draait in 24 uur één keer rond. De kant die naar de zon is gekeerd heeft dag.", "Dünya 24 saatte bir kez döner. Güneş'e bakan tarafta gündüz olur."),
-    () => { const i = ri(0, 6), others = PLANETS.map((p, k) => k).filter(k => k !== i + 1).sort(() => Math.random() - 0.5).slice(0, 3);
-      return Q(`De planeten op volgorde vanaf de zon: ${PLANETS.slice(0, i + 1).join(", ")}, … Welke planeet komt daarna?`, `Gezegenler Güneş'ten uzaklık sırasıyla: ${PLANETS_TR.slice(0, i + 1).join(", ")}, … Sıradaki gezegen hangisi?`, PLANETS[i + 1], "", `De volgorde: ${PLANETS.join(", ")}.`, `Sıra: ${PLANETS_TR.join(", ")}.`,
-        { opts: [i + 1, ...others].sort(() => Math.random() - 0.5).map(k => ({ v: PLANETS[k], nl: PLANETS[k], tr: PLANETS_TR[k] })) }); }
-  ],
-  [
-    MC("Hoe lang doet de aarde over één rondje om de zon?", "Dünya'nın Güneş etrafında bir tur atması ne kadar sürer?", ["een jaar", "bir yıl"], [["een dag", "bir gün"], ["een maand", "bir ay"], ["een week", "bir hafta"]],
-      "Eén rondje om de zon duurt ongeveer 365 dagen: een jaar.", "Güneş etrafında bir tur yaklaşık 365 gün sürer: bir yıl."),
-    MC("Waardoor hebben we zomer en winter?", "Yaz ve kış neden olur?", ["de as van de aarde staat scheef", "Dünya'nın ekseni eğiktir"], [["in de zomer staat de aarde dichter bij de zon", "yazın Dünya Güneş'e daha yakındır"], ["de zon brandt in de zomer harder", "Güneş yazın daha güçlü yanar"], ["de wolken houden in de winter de warmte tegen", "bulutlar kışın ısıyı engeller"]],
-      "Door de scheve as krijgt het noorden in juni meer en langer zonlicht dan in december. De afstand tot de zon is niet de oorzaak.", "Eğik eksen yüzünden kuzey yarım küre haziranda aralığa göre daha çok ve daha uzun süre güneş alır. Nedeni Güneş'e uzaklık değildir."),
-    MC("Waarom zien we de maan soms rond en soms als een sikkel?", "Ay'ı neden bazen yuvarlak, bazen hilal şeklinde görürüz?", ["we zien steeds een ander deel van de verlichte helft", "aydınlık yarısının her seferinde farklı bir kısmını görürüz"], [["de maan wordt echt kleiner en groter", "Ay gerçekten küçülüp büyür"], ["de aarde staat ervoor", "Dünya önüne geçer"], ["wolken bedekken een stuk", "bulutlar bir kısmını örter"]],
-      "De zon verlicht altijd de helft van de maan. De maan draait om de aarde, dus wij kijken er steeds anders tegenaan.", "Güneş her zaman Ay'ın yarısını aydınlatır. Ay Dünya'nın etrafında döndüğü için ona her seferinde farklı açıdan bakarız."),
-    MC("Welke planeet is het grootst?", "En büyük gezegen hangisidir?", ["Jupiter", "Jüpiter"], [["Aarde", "Dünya"], ["Saturnus", "Satürn"], ["Mars", "Mars"]],
-      "Jupiter is zo groot dat de aarde er meer dan duizend keer in past.", "Jüpiter o kadar büyüktür ki içine binden fazla Dünya sığar.")
-  ],
-  [
-    () => { const n = ri(2, 9); return Q(`De aarde draait in 24 uur één keer om haar as. Hoeveel uur duurt het voordat ze ${n} keer is rondgedraaid?`, `Dünya kendi ekseni etrafında 24 saatte bir kez döner. ${n} kez dönmesi kaç saat sürer?`, 24 * n, "uur", `${n} × 24 = ${24 * n} uur (${n} dagen).`, `${n} × 24 = ${24 * n} saat (${n} gün).`); },
-    () => { const m = ri(2, 6) * 6; return Q(`Op de maan weegt alles 6 keer zo weinig als op aarde. Een rugzak weegt op aarde ${m} kg op de weegschaal. Wat geeft de weegschaal op de maan aan?`, `Ay'da her şey Dünya'dakinin 6'da biri kadar ağırlıktadır. Bir sırt çantası Dünya'da tartıda ${m} kg geliyor. Tartı Ay'da kaç kg gösterir?`, m / 6, "kg", `${m} : 6 = ${m / 6}.`, `${m} : 6 = ${m / 6}.`); },
-    () => { return Q(`Licht van de zon doet er ongeveer 8 minuten over om de aarde te bereiken. Mars staat verder weg: daar doet het licht ongeveer 13 minuten over. Hoeveel minuten langer is het licht onderweg naar Mars?`, `Güneş ışığının Dünya'ya ulaşması yaklaşık 8 dakika sürer. Mars daha uzaktadır: ışık oraya yaklaşık 13 dakikada ulaşır. Işık Mars'a kaç dakika daha geç ulaşır?`, 5, "minuten", "13 − 8 = 5 minuten.", "13 − 8 = 5 dakika."); },
-    MC("Waarom valt de maan niet weg van de aarde?", "Ay neden Dünya'dan uzaklaşıp gitmez?", ["de zwaartekracht van de aarde houdt haar in een baan", "Dünya'nın yer çekimi onu yörüngede tutar"], [["de maan zit vast aan de aarde", "Ay Dünya'ya bağlıdır"], ["de zon duwt de maan terug", "Güneş Ay'ı geri iter"], ["de maan is te licht om te bewegen", "Ay hareket edemeyecek kadar hafiftir"]],
-      "De maan beweegt snel opzij en wordt tegelijk naar de aarde getrokken. Samen geeft dat een baan rond de aarde.", "Ay hızla yana doğru hareket eder ve aynı anda Dünya'ya doğru çekilir. İkisi birlikte Dünya çevresinde bir yörünge oluşturur.")
-  ]
-];
-
 export const N_THEORY = {
   elektriciteit: [
     { nl: "<b>Wat is stroom?</b> Denk aan een kring van kinderen die een bal doorgeven. De batterij is het kind dat de bal steeds weer een duw geeft. De draad is de weg. Het lampje gaat branden als de bal erlangs komt. Is de kring ergens open, dan stopt alles.<br>Stroom kun je niet zien, maar wel wat hij doet: licht, warmte, beweging en geluid.",
@@ -286,12 +253,6 @@ export const N_THEORY = {
       tr: "Maddeler <b>katı</b>, <b>sıvı</b> ya da <b>gaz</b> halde olabilir. Suda: buz, su, su buharı.<br>katı → sıvı: <b>erime</b> (0 °C) &nbsp; sıvı → katı: <b>donma</b><br>sıvı → gaz: <b>buharlaşma</b> (su 100 °C'de kaynar) &nbsp; gaz → sıvı: <b>yoğuşma</b><br>Madde aynı kalır: sadece parçacıklar daha hızlı ya da daha yavaş hareket eder." },
     { eg: true, nl: "<b>Beslagen spiegel</b>: na het douchen condenseert waterdamp op het koude glas.<br><b>De was</b> droogt doordat het water verdampt, ook zonder dat het kookt.<br><b>Strooizout</b>: zout water bevriest pas onder nul, daarom strooit men zout op gladde wegen.<br><b>Regen</b>: zeewater verdampt, wordt hoog in de lucht wolk en valt als regen terug. Dat is de waterkringloop.",
       tr: "<b>Buğulanan ayna</b>: duştan sonra su buharı soğuk camda yoğuşur.<br><b>Çamaşır</b>, su kaynamadan da buharlaştığı için kurur.<br><b>Yol tuzu</b>: tuzlu su ancak sıfırın altında donar, bu yüzden buzlu yollara tuz dökülür.<br><b>Yağmur</b>: deniz suyu buharlaşır, yükseklerde bulut olur ve yağmur olarak geri düşer. Bu su döngüsüdür." }
-  ],
-  zonnestelsel: [
-    { nl: "De <b>zon</b> is een ster. Er draaien <b>8 planeten</b> omheen: Mercurius, Venus, Aarde, Mars, Jupiter, Saturnus, Uranus, Neptunus.<br><b>Dag en nacht</b>: de aarde draait in 24 uur om haar as.<br><b>Jaar</b>: de aarde draait in ongeveer 365 dagen om de zon.<br><b>Seizoenen</b>: de as van de aarde staat scheef. Niet de afstand tot de zon, maar de stand bepaalt of het zomer of winter is.",
-      tr: "<b>Güneş</b> bir yıldızdır. Etrafında <b>8 gezegen</b> döner: Merkür, Venüs, Dünya, Mars, Jüpiter, Satürn, Uranüs, Neptün.<br><b>Gece ve gündüz</b>: Dünya 24 saatte kendi ekseni etrafında döner.<br><b>Yıl</b>: Dünya yaklaşık 365 günde Güneş'in etrafında döner.<br><b>Mevsimler</b>: Dünya'nın ekseni eğiktir. Yaz ya da kış olmasını Güneş'e uzaklık değil, bu eğiklik belirler." },
-    { eg: true, nl: "<b>Hoe groot?</b> Stel dat de zon een voetbal is. Dan is de aarde een peperkorrel op ongeveer 25 meter afstand, en Jupiter een knikker op ruim 100 meter.<br><b>De maan</b> geeft zelf geen licht. Je ziet het stuk waar de zon op schijnt; daarom verandert de vorm elke nacht een beetje.<br><b>Zomer en winter</b>: in december is het in Nederland winter en in Australië zomer, op dezelfde dag.",
-      tr: "<b>Ne kadar büyük?</b> Güneş bir futbol topu olsaydı Dünya yaklaşık 25 metre uzakta bir karabiber tanesi, Jüpiter de 100 metreden uzakta bir bilye olurdu.<br><b>Ay</b> kendi ışığını vermez. Güneş'in aydınlattığı kısmını görürsün; şekli bu yüzden her gece biraz değişir.<br><b>Yaz ve kış</b>: aralık ayında Hollanda'da kış, Avustralya'da yazdır; aynı gün." }
   ]
 };
 
@@ -300,6 +261,5 @@ export const N_WORDS = {
   magnetisme: [["magneet", "mıknatıs"], ["aantrekken", "çekmek"], ["afstoten", "itmek"], ["noordpool", "kuzey kutbu"], ["zuidpool", "güney kutbu"], ["magneetveld", "manyetik alan"], ["kompas", "pusula"], ["elektromagneet", "elektromıknatıs"], ["ijzer / staal", "demir / çelik"]],
   krachten: [["kracht", "kuvvet"], ["duwen", "itmek"], ["trekken", "çekmek"], ["wrijving", "sürtünme"], ["zwaartekracht", "yer çekimi"], ["hefboom", "kaldıraç"], ["wip", "tahterevalli"], ["evenwicht", "denge"], ["luchtweerstand", "hava direnci"]],
   geluid: [["geluid", "ses"], ["trillen", "titreşmek"], ["hoge toon", "ince ses"], ["lage toon", "kalın ses"], ["hard", "yüksek sesli"], ["zacht", "alçak sesli"], ["echo", "yankı"], ["snaar", "tel"]],
-  fasen: [["vast", "katı"], ["vloeibaar", "sıvı"], ["gas", "gaz"], ["smelten", "erimek"], ["bevriezen", "donmak"], ["verdampen", "buharlaşmak"], ["condenseren", "yoğuşmak"], ["koken", "kaynamak"], ["waterdamp", "su buharı"]],
-  zonnestelsel: [["zon", "Güneş"], ["ster", "yıldız"], ["planeet", "gezegen"], ["maan", "Ay"], ["aarde", "Dünya"], ["as", "eksen"], ["baan", "yörünge"], ["seizoen", "mevsim"]]
+  fasen: [["vast", "katı"], ["vloeibaar", "sıvı"], ["gas", "gaz"], ["smelten", "erimek"], ["bevriezen", "donmak"], ["verdampen", "buharlaşmak"], ["condenseren", "yoğuşmak"], ["koken", "kaynamak"], ["waterdamp", "su buharı"]]
 };
