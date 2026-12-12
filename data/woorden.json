@@ -43248,6 +43248,75 @@
 "voorbeeld_door": "claude"
 },
 {
+"id": "k917",
+"bron": "woordstudie",
+"bronnen": [
+"woordstudie"
+],
+"nl": "grijpen",
+"soort": "woord",
+"tr": "kapmak, yakalamak, uzanıp tutmak",
+"niveau": "B1",
+"groep": "vo",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "ww",
+"voorbeeld": "Hij greep zijn tas en rende naar de bus.",
+"voorbeeld_tr": "Çantasını kaptı ve otobüse koştu.",
+"uitleg": "Geçmiş: greep, heeft gegrepen.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "snel iets pakken en vasthouden",
+"voorbeeld_door": "claude"
+},
+{
+"id": "k918",
+"bron": "woordstudie",
+"bronnen": [
+"woordstudie"
+],
+"nl": "begrijpen",
+"soort": "woord",
+"tr": "anlamak",
+"niveau": "A2",
+"groep": "vo",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "ww",
+"voorbeeld": "Ik begrijp de vraag niet.",
+"voorbeeld_tr": "Soruyu anlamıyorum.",
+"uitleg": "Geçmiş: begreep, heeft begrepen. be + grijpen: zihinle kavramak.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "weten wat iets betekent of hoe iets werkt",
+"voorbeeld_door": "claude"
+},
+{
+"id": "k919",
+"bron": "woordstudie",
+"bronnen": [
+"woordstudie"
+],
+"nl": "de griep",
+"soort": "woord",
+"tr": "grip (hastalık)",
+"niveau": "A2",
+"groep": "vo",
+"thema": "gezondheid",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Ik lig met griep in bed.",
+"voorbeeld_tr": "Gripten yatıyorum.",
+"uitleg": "Fransızca grippe'ten; o da gripper (kapmak) fiilinden.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "een ziekte met koorts, hoofdpijn en spierpijn",
+"voorbeeld_door": "claude"
+},
+{
 "id": "b008",
 "bron": "basis",
 "bronnen": [

@@ -8980,6 +8980,271 @@
     "Stoett (DBNL): den draad kwijt zijn; van streek zijn",
     "Onze Taal: de kluts kwijtraken"
    ]
+  },
+  {
+   "id": "grijpen",
+   "datum": "2027-03-16",
+   "woord": "grijpen",
+   "woorden": [
+    "k917",
+    "k918",
+    "k919"
+   ],
+   "lidwoord": "",
+   "niveau": "B1",
+   "thema": "begrijpen",
+   "tr": "kapmak, yakalamak, uzanıp tutmak",
+   "definitie": "Snel iets pakken en vasthouden.",
+   "kort": "Elle kapmak demek. Ama asıl güzel yanı akrabaları: be- ekleyince begrijpen (anlamak, yani zihinle kavramak) olur; aynı Germen kelimesi Fransızcaya geçip gripper (kapmak) ve grippe olmuş, Hollandacaya da griep olarak geri dönmüş. İngilizcedeki grip (tutuş) de aynı aileden. Türkçedeki “kavramak” da hem elle tutmak hem anlamak: aynı resim.",
+   "opbouw": [
+    {
+     "deel": "grijpen",
+     "uitleg": "kapmak, tutmak (kök)"
+    },
+    {
+     "deel": "be- + grijpen",
+     "uitleg": "begrijpen: bir şeyi tamamen kavramak → anlamak"
+    },
+    {
+     "deel": "begrip",
+     "uitleg": "isim: anlayış; kavram"
+    },
+    {
+     "deel": "greep",
+     "uitleg": "isim: tutuş, kavrayış (ve grijpen'in geçmişi: hij greep)"
+    }
+   ],
+   "keten": [
+    {
+     "nl": "*grīpan",
+     "tr": "kapmak, yakalamak",
+     "uitleg": "Eski Germen fiili: elle sıkıca tutmak."
+    },
+    {
+     "nl": "grijpen",
+     "tr": "kapmak",
+     "uitleg": "Hollandacada kökün kendisi: Orta Hollandaca gripen, Eski Hollandaca grīpan."
+    },
+    {
+     "nl": "begrijpen",
+     "tr": "anlamak",
+     "uitleg": "be- + grijpen: bir şeyi baştan sona kavramak. Önce elle, sonra zihinle. Almanca begreifen de aynı yoldan gelmiş."
+    },
+    {
+     "nl": "gripper",
+     "tr": "Fransızca: kapmak",
+     "uitleg": "Aynı Germen kelimesi Fransızcaya geçmiş (Frankça ya da başka bir Germen dilinden)."
+    },
+    {
+     "nl": "grippe",
+     "tr": "Fransızca: grip hastalığı",
+     "uitleg": "İlk anlamı “yakalanma”. Hastalık insanı aniden “yakalar”."
+    },
+    {
+     "nl": "griep",
+     "tr": "Hollandaca: grip",
+     "uitleg": "Fransızca grippe'ten alınmış: Germen kelimesi Fransızca üzerinden geri dönmüş."
+    }
+   ],
+   "geschiedenis": [
+    "grijpen, Orta Hollandaca gripen ve Eski Hollandaca grīpan'dan geliyor. Germen dillerinin eski bir fiili: sıkıca tutmak, kapmak.",
+    "begrijpen, Eski Hollandaca bigrīpan'dan: bi- (bugün be-) + grīpan. İlk anlamı “kavramak, içine almak”, sonra “anlamak”. Aynı kelime Almancada begreifen, Frizcede begripe olmuş; İsveççe begripa ve Danca begribe ise Almanca tarafından ödünç alınmış.",
+    "griep, Fransızca grippe'ten alınma. Fransızca grippe, gripper (kapmak, tutturmak) fiilinden yapılmış; gripper ise bir Germen dilinden geçmiş. Kelime 1700'lerin ortasındaki büyük bir grip salgınından sonra Avrupa dillerine yayılmış."
+   ],
+   "verwant": [
+    {
+     "taal": "Türkçe",
+     "woord": "kavramak",
+     "uitleg": "hem elle tutmak hem anlamak: aynı mantık, ama akraba kelime değil"
+    },
+    {
+     "taal": "İngilizce",
+     "woord": "grip, gripe",
+     "uitleg": "Eski İngilizce grīpan / grippan “kapmak”tan: aynı Germen kökü"
+    },
+    {
+     "taal": "Almanca",
+     "woord": "begreifen, der Begriff",
+     "uitleg": "anlamak, kavram: Hollandaca begrijpen, begrip ile birebir"
+    },
+    {
+     "taal": "Fransızca",
+     "woord": "gripper, la grippe",
+     "uitleg": "Germen dilinden ödünç: kapmak → grip hastalığı"
+    },
+    {
+     "taal": "Almanca / İngilizce",
+     "woord": "die Grippe, grippe",
+     "uitleg": "Fransızcadan alınmış: Hollandaca griep ile aynı yol"
+    }
+   ],
+   "familie": [
+    {
+     "nl": "begrijpen",
+     "tr": "anlamak: Ik begrijp het niet."
+    },
+    {
+     "nl": "het begrip",
+     "tr": "anlayış; kavram: Dank je voor je begrip."
+    },
+    {
+     "nl": "begrijpelijk",
+     "tr": "anlaşılır; anlaşılabilir"
+    },
+    {
+     "nl": "het onbegrip",
+     "tr": "anlayışsızlık, anlamama"
+    },
+    {
+     "nl": "de greep",
+     "tr": "tutuş, kavrayış; sap"
+    },
+    {
+     "nl": "ingrijpen",
+     "tr": "müdahale etmek"
+    },
+    {
+     "nl": "de griep",
+     "tr": "grip (hastalık)"
+    }
+   ],
+   "voorbeelden": [
+    {
+     "nl": "Het kind greep naar de koekjes.",
+     "tr": "Çocuk kurabiyelere uzandı."
+    },
+    {
+     "nl": "Sorry, ik begrijp het niet. Kunt u het nog een keer uitleggen?",
+     "tr": "Pardon, anlamadım. Bir kez daha açıklayabilir misiniz?"
+    },
+    {
+     "nl": "Bedankt voor uw begrip.",
+     "tr": "Anlayışınız için teşekkürler."
+    },
+    {
+     "nl": "Mijn collega heeft griep; hij is vandaag thuis.",
+     "tr": "İş arkadaşım grip; bugün evde."
+    }
+   ],
+   "dialoog": [
+    {
+     "nl": "A: Heb je het begrepen?",
+     "tr": "A: Anladın mı?"
+    },
+    {
+     "nl": "B: Nee, ik snap het nog niet helemaal.",
+     "tr": "B: Hayır, henüz tam anlamadım."
+    },
+    {
+     "nl": "A: Geen probleem, ik leg het nog een keer uit.",
+     "tr": "A: Sorun değil, bir daha anlatayım."
+    },
+    {
+     "nl": "B: Ah, nu begrijp ik het!",
+     "tr": "B: Ha, şimdi anladım!"
+    }
+   ],
+   "gramer": {
+    "titel": "Kuvvetli fiil: ij → ee → e",
+    "tekst": "grijpen ve begrijpen kuralsız (kuvvetli) fiildir. Geçmişte ij → ee olur, ortaçta → e. begrijpen'de ge- eklenmez, çünkü be- zaten var: heeft begrepen (begegrepen değil).",
+    "voorbeelden": [
+     {
+      "nl": "Ik grijp – ik greep – ik heb gegrepen",
+      "tr": "kaparım – kaptım – kaptım (perfect)"
+     },
+     {
+      "nl": "Ik begrijp – ik begreep – ik heb begrepen",
+      "tr": "anlarım – anladım – anladım (perfect)"
+     },
+     {
+      "nl": "Ik begreep er niets van.",
+      "tr": "Hiçbir şey anlamadım."
+     }
+    ]
+   },
+   "anders": {
+    "titel": "Dikkat: “anlamadım” için grijpen denmez",
+    "tekst": "Türkçede “kavrayamadım” diyebilirsin ama Hollandacada “ik grijp het niet” denmez. Anlamak için begrijpen ya da günlük dilde snappen kullanılır: Ik begrijp het niet / Ik snap het niet. grijpen sadece elle (ya da bir fırsatı) kapmak için: een kans grijpen.",
+    "voorbeelden": [
+     {
+      "nl": "Ik snap het niet.",
+      "tr": "Anlamıyorum. (günlük)"
+     },
+     {
+      "nl": "Hij greep zijn kans.",
+      "tr": "Fırsatı yakaladı."
+     }
+    ]
+   },
+   "weetje": "Grip olunca Hollandalılar “Ik heb griep” der; hafif soğuk algınlığına ise “Ik ben verkouden” denir. Gerçek griep ateşli ve ağırdır; burun akıntısı için griep demek abartılı sayılır.",
+   "vragen": [
+    {
+     "id": "gr-1",
+     "type": "mc",
+     "vraag": "begrijpen nasıl kurulmuş?",
+     "opties": [
+      "be + grijpen",
+      "begrip + pen",
+      "be + rijpen"
+     ],
+     "juist": 0,
+     "uitleg": "be- + grijpen: zihinle kavramak."
+    },
+    {
+     "id": "gr-2",
+     "type": "mc",
+     "vraag": "“Anlamadım” nasıl denir?",
+     "opties": [
+      "Ik heb het niet gegrepen.",
+      "Ik heb het niet begrepen."
+     ],
+     "juist": 1,
+     "uitleg": "anlamak = begrijpen; grijpen sadece elle kapmak."
+    },
+    {
+     "id": "gr-3",
+     "type": "mc",
+     "vraag": "griep kelimesi Hollandacaya hangi dilden gelmiş?",
+     "opties": [
+      "İngilizceden",
+      "Fransızcadan",
+      "Almancadan"
+     ],
+     "juist": 1,
+     "uitleg": "Fransızca grippe, gripper (kapmak) fiilinden."
+    },
+    {
+     "id": "gr-4",
+     "type": "mc",
+     "vraag": "grijpen'in geçmiş zamanı (tekil)?",
+     "opties": [
+      "grijpte",
+      "greep",
+      "grap"
+     ],
+     "juist": 1,
+     "uitleg": "ij → ee: ik greep, heb gegrepen."
+    },
+    {
+     "id": "gr-5",
+     "type": "type",
+     "tr": "Anlayışınız için teşekkürler.",
+     "antwoorden": [
+      "Bedankt voor uw begrip",
+      "Dank u voor uw begrip",
+      "Bedankt voor je begrip",
+      "Dank je voor je begrip"
+     ],
+     "uitleg": "begrip = anlayış."
+    }
+   ],
+   "bronnen": [
+    "Wiktionary: grijpen (Middle Dutch gripen, Old Dutch grīpan)",
+    "Wiktionary / Kaikki: begrijpen (Old Dutch bigrīpan, be- + grijpen)",
+    "Kaikki: Proto-West Germanic *bigrīpan (descendants: begrijpen, begreifen, begripe)",
+    "Wiktionary: griep (borrowed from French grippe, from gripper)",
+    "Etymonline: grippe, grip, gripe"
+   ]
   }
  ]
 }
