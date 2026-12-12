@@ -523,6 +523,12 @@
 "niveau": "B1"
 },
 {
+"id": "k918",
+"nl": "begrijpen",
+"tr": "anlamak",
+"niveau": "A2"
+},
+{
 "id": "k052",
 "nl": "bijvoorbeeld",
 "tr": "örneğin",
@@ -538,12 +544,6 @@
 "id": "k064",
 "nl": "de opleiding",
 "tr": "eğitim, öğrenim (meslek)",
-"niveau": "A2"
-},
-{
-"id": "k633",
-"nl": "de ouderen",
-"tr": "yaşlılar",
 "niveau": "A2"
 }
 ],
