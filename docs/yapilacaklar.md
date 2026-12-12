@@ -12,6 +12,7 @@ Son güncelleme: 2026-12-12
 | Yüksek | `firestore.rules` dosyasının son hâlini Firebase Console → Firestore → Rules'a yapıştırıp **Publish** | Birçok sohbette "bekliyor" kaldı (veli bölümü, oyun sonuçları, kelime sayacı, istek kutusu). Yapıldıysa bu satırı sil. |
 | Yüksek | Resmî sınav rehberini gerçek hesapla bir kez dene: metin metin çöz, not görünüyor mu, "Raporu kopyala" çalışıyor mu | Sınav 1 Aralık. Sayfa sadece sahte girişle denendi. |
 | Orta | Admin → İçerik: "Het zonnestelsel" ve yeni "Dag, nacht en seizoenen" konularını öğrencilere aç | İkisi de gizli başlar; yönetici olarak sen zaten görürsün. Güneş sistemi artık groep 5-6 ek konularında. |
+| Orta | Admin → İçerik → "Spelletjes": öğretici olmayan oyunların işaretini kaldırıp Kaydet | Kapatılan oyun çocuk ana sayfasında ve Slimspel ana sayfasında görünmez. |
 | Düşük | GitHub'daki eski dalları sil (şu an 63 dal) | Zararsız; Claude buradan silemiyor. |
 
 ## E-posta

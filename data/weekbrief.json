@@ -101,6 +101,7 @@
     { "datum": "2026-12-10", "tekst": "Ana sayfa düzenlendi: yeni “Kelimeler ve temalar” bölümü (Kelime testi, Kelime incelemesi, Temalar), “Okuma ve izleme” sadece haberler. Temalar sayfasında Nacht, Weer ve Voetbal tek yerde; güncel okul teması en üstte.", "href": "temalar/" },
     { "datum": "2026-12-10", "tekst": "Bir kelimenin sayfasında “Geçtiği yerler”e tıklayınca artık o metin açılıyor ve kelime sarıyla işaretlenip kaydırılıyor. Kelime kartlarının arkasında da kelime sayfasına link var.", "href": "kelime/?w=aflossen" },
     { "datum": "2026-12-10", "tekst": "Yeni tema (sadece yetişkin hesabında): Werkdag. Toplantıda ve günlük konuşmada sık duyulan 19 kalıp (van tevoren, achteraf, in de tussentijd, erop terugkomen, vastlopen…); kartlar, eşleştirme ve test.", "href": "temalar/#t-werkdag" },
-    { "datum": "2026-12-12", "tekst": "Çocuklar için Doğa bölümünde Güneş sistemi yenilendi: günün bilgisi, her gezegen (Ay ve Plüton dahil) için bir kart ve “Merkür en sıcak gezegen mi?” gibi düşündüren sorular. Gece, gündüz ve mevsimler artık ayrı bir konu.", "href": "kids/rekenen.html?vak=natuur" }
+    { "datum": "2026-12-12", "tekst": "Çocuklar için Doğa bölümünde Güneş sistemi yenilendi: günün bilgisi, her gezegen (Ay ve Plüton dahil) için bir kart ve “Merkür en sıcak gezegen mi?” gibi düşündüren sorular. Gece, gündüz ve mevsimler artık ayrı bir konu.", "href": "kids/rekenen.html?vak=natuur" },
+    { "datum": "2026-12-12", "tekst": "Çocuk hesaplarının ana sayfası sadeleşti: önce “Verder”, sonra derslere göre bloklar (Taal, Rekenen, Natuur & techniek, Spelletjes). Öğretici olmayan oyunlar yönetici tarafından kapatılabiliyor.", "href": "" }
   ]
 }
