@@ -39554,7 +39554,7 @@
 "tr": "canı sıkılmak, bozulmak, hayal kırıklığına uğramak (samimi)",
 "niveau": "B1",
 "groep": "vo",
-"thema": "werk",
+"thema": "werkdag",
 "subthema": "",
 "register": "informeel",
 "tur": "ww",
@@ -43317,6 +43317,307 @@
 "voorbeeld_door": "claude"
 },
 {
+"id": "v156",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de mantelzorger",
+"soort": "woord",
+"tr": "hasta/yaşlı yakınına bakan kişi",
+"niveau": "B2",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Mijn buurman is mantelzorger voor zijn moeder.",
+"voorbeeld_tr": "Komşum annesine bakıyor (resmî bakım görevlisi değil, yakını olarak).",
+"uitleg": "Fiil hali: mantelzorgen = bir yakınına ücretsiz bakmak. Hollanda'da çok kullanılan bir kelime.",
+"meer": [
+{
+"nl": "Hij is aan het mantelzorgen.",
+"tr": "O, bir yakınına bakım veriyor."
+}
+],
+"in_nieuws": [],
+"definitie": "iemand die onbetaald voor een zieke of oudere bekende zorgt",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v157",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de oppas",
+"soort": "woord",
+"tr": "çocuk bakıcısı (geçici)",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "We hebben vanavond een oppas nodig voor de kinderen.",
+"voorbeeld_tr": "Bu akşam çocuklar için bir bakıcıya ihtiyacımız var.",
+"uitleg": "Fiil hali: oppassen (op iemand) = bakmak, göz kulak olmak.",
+"meer": [
+{
+"nl": "Kun je een oppas regelen?",
+"tr": "Bir bakıcı ayarlayabilir misin?"
+}
+],
+"in_nieuws": [],
+"definitie": "iemand die tijdelijk op kinderen past",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v158",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de tenue",
+"soort": "woord",
+"tr": "forma (spor takımı kıyafeti)",
+"niveau": "B2",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Vergeet je tenue niet voor de wedstrijd.",
+"voorbeeld_tr": "Maç için formanı unutma.",
+"uitleg": "",
+"meer": [],
+"in_nieuws": [],
+"definitie": "de kleding van een sportteam",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v160",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "oppikken",
+"soort": "woord",
+"tr": "(birini) yoldan almak; (bilgi, kelime) kapmak",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "sch_ww",
+"voorbeeld": "Ik pik je om zeven uur op.",
+"voorbeeld_tr": "Seni yedide alırım.",
+"uitleg": "Ayrılabilir fiil: pikt op, pikte op, heeft opgepikt.",
+"meer": [
+{
+"nl": "Hij pikt snel nieuwe woorden op.",
+"tr": "Yeni kelimeleri çabuk kapıyor."
+}
+],
+"in_nieuws": [],
+"definitie": "iemand of iets ergens ophalen; iets snel leren",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v161",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "meerijden",
+"soort": "woord",
+"tr": "birlikte (arabayla) gitmek",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "sch_ww",
+"voorbeeld": "Mag ik met jou meerijden?",
+"voorbeeld_tr": "Seninle (arabanda) gelebilir miyim?",
+"uitleg": "Ayrılabilir fiil: rijdt mee, reed mee, is meegereden.",
+"meer": [
+{
+"nl": "Wij rijden met Jan mee.",
+"tr": "Jan ile birlikte gidiyoruz."
+}
+],
+"in_nieuws": [],
+"definitie": "als passagier in de auto van iemand anders meegaan",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v162",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "supporteren",
+"soort": "woord",
+"tr": "destek olmak; (takımı) tribünden desteklemek",
+"niveau": "B2",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "ww",
+"voorbeeld": "Wij gaan zaterdag onze zoon supporteren.",
+"voorbeeld_tr": "Cumartesi oğlumuzu desteklemeye gidiyoruz.",
+"uitleg": "",
+"meer": [],
+"in_nieuws": [],
+"definitie": "langs de lijn een team of sporter aanmoedigen",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v163",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "borrelen",
+"soort": "woord",
+"tr": "oturup bir şeyler içip sohbet etmek",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "ww",
+"voorbeeld": "Na de training gaan we nog even borrelen.",
+"voorbeeld_tr": "Antrenmandan sonra bir süre oturup sohbet edeceğiz.",
+"uitleg": "De borrel = bu oturum. Genelde içkiyle olur ama kola, çay gibi alkolsüz içeceklerle de olur.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "met anderen iets drinken en gezellig praten",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v164",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "keepen",
+"soort": "woord",
+"tr": "kalecilik yapmak",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "ww",
+"voorbeeld": "Wie keept er vanavond?",
+"voorbeeld_tr": "Bu akşam kim kaleci?",
+"uitleg": "De keeper = kaleci.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "als keeper in het doel staan",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v165",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de omhaal",
+"soort": "woord",
+"tr": "röveşata",
+"niveau": "B2",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Hij scoorde met een prachtige omhaal.",
+"voorbeeld_tr": "Harika bir röveşata ile gol attı.",
+"uitleg": "",
+"meer": [],
+"in_nieuws": [],
+"definitie": "een schot waarbij de speler achterover in de lucht springt en de bal over zijn hoofd schiet",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v166",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "zuinig",
+"soort": "woord",
+"tr": "idareli, tutumlu",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "bn",
+"voorbeeld": "Hij is zuinig met zijn geld.",
+"voorbeeld_tr": "Parasını idareli harcıyor.",
+"uitleg": "Kalıp: zuinig zijn met iets = bir şeyi idareli kullanmak.",
+"meer": [
+{
+"nl": "Wees zuinig met het water.",
+"tr": "Suyu idareli kullan."
+}
+],
+"in_nieuws": [],
+"definitie": "niet te veel gebruiken of uitgeven",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v167",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "opgevoerd",
+"soort": "woord",
+"tr": "güçlendirilmiş, modifiye (motor, araba)",
+"niveau": "B2",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "bn",
+"voorbeeld": "Zijn scooter is opgevoerd.",
+"voorbeeld_tr": "Onun scooter'ı modifiye edilmiş, daha güçlü.",
+"uitleg": "Fiil hali: opvoeren = (gücünü) artırmak.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "sneller of krachtiger gemaakt dan normaal",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v168",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "gewild",
+"soort": "woord",
+"tr": "rağbet gören, çok istenen",
+"niveau": "B2",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "bn",
+"voorbeeld": "Kaartjes voor die wedstrijd zijn erg gewild.",
+"voorbeeld_tr": "O maçın biletleri çok rağbet görüyor.",
+"uitleg": "",
+"meer": [],
+"in_nieuws": [],
+"definitie": "veel mensen willen het hebben",
+"voorbeeld_door": "claude"
+},
+{
 "id": "b008",
 "bron": "basis",
 "bronnen": [
@@ -44491,7 +44792,7 @@
 "tr": "her halükârda, en azından",
 "niveau": "B1",
 "groep": "6",
-"thema": "werk",
+"thema": "werkdag",
 "subthema": "vergadering",
 "register": "neutraal",
 "tur": "vaste_comb",
@@ -44844,7 +45145,7 @@
 "tr": "fark etmek, çakmak",
 "niveau": "B1",
 "groep": "5",
-"thema": "algemeen",
+"thema": "werkdag",
 "subthema": "",
 "register": "neutraal",
 "tur": "uitdr",
@@ -47988,7 +48289,7 @@
 "tr": "geçmiş olsun!",
 "niveau": "A2",
 "groep": "3",
-"thema": "gezondheid",
+"thema": "werkdag",
 "subthema": "",
 "register": "neutraal",
 "tur": "uitdr",
@@ -54635,6 +54936,246 @@
 ],
 "in_nieuws": [],
 "definitie": "later weer over iets praten",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v170",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "Sterkte!",
+"soort": "uitdrukking",
+"tr": "Dayan! Güç dilerim!",
+"niveau": "A2",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Je moeder ligt in het ziekenhuis? Sterkte!",
+"voorbeeld_tr": "Annen hastanede mi? Dayan!",
+"uitleg": "Zor bir dönemden geçen birine söylenir (hastalık, kayıp, zor bir durum). Hasta kişiye 'Beterschap!' denir.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "wat je zegt tegen iemand die iets moeilijks meemaakt",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v171",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "Neem de tijd!",
+"soort": "uitdrukking",
+"tr": "Acele etme!",
+"niveau": "A2",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Neem de tijd, er is geen haast.",
+"voorbeeld_tr": "Acele etme, bir telaş yok.",
+"uitleg": "",
+"meer": [],
+"in_nieuws": [],
+"definitie": "doe het rustig, je hoeft je niet te haasten",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v172",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "iemand een lift geven",
+"soort": "uitdrukking",
+"tr": "birini arabayla götürmek/bırakmak",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Ik geef je een lift naar het station.",
+"voorbeeld_tr": "Seni istasyona arabayla bırakırım.",
+"uitleg": "Alan kişi: een lift krijgen. 'De lift' asansör de demektir.",
+"meer": [
+{
+"nl": "Ik kreeg een lift van mijn buurman.",
+"tr": "Komşum beni arabasıyla götürdü."
+}
+],
+"in_nieuws": [],
+"definitie": "iemand in je auto laten meerijden",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v173",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "dat is nog eens een ...",
+"soort": "uitdrukking",
+"tr": "işte bu gerçekten bir ...",
+"niveau": "B2",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Dat is nog eens een mooie verrassing!",
+"voorbeeld_tr": "İşte bu gerçekten güzel bir sürpriz!",
+"uitleg": "Beğeniyle, övgüyle söylenir.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "zo zeg je dat je iets echt mooi of goed vindt",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v174",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "uitzien naar",
+"soort": "uitdrukking",
+"tr": "dört gözle beklemek",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Ik zie uit naar je bezoek.",
+"voorbeeld_tr": "Ziyaretini dört gözle bekliyorum.",
+"uitleg": "Ayrılabilir: ik zie uit naar. Eruitzien (görünmek) başka bir fiildir.",
+"meer": [
+{
+"nl": "We zien uit naar de vakantie.",
+"tr": "Tatili iple çekiyoruz."
+}
+],
+"in_nieuws": [],
+"definitie": "iets graag willen of verwachten",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v175",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "op verzoek",
+"soort": "uitdrukking",
+"tr": "istek üzerine",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Het cadeau wordt op verzoek ingepakt.",
+"voorbeeld_tr": "Hediye, istenirse paketleniyor.",
+"uitleg": "",
+"meer": [],
+"in_nieuws": [],
+"definitie": "als iemand erom vraagt",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v176",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "een kwestie van perspectief",
+"soort": "uitdrukking",
+"tr": "bakış açısı meselesi",
+"niveau": "B2",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Is het glas half vol of half leeg? Dat is een kwestie van perspectief.",
+"voorbeeld_tr": "Bardak yarı dolu mu, yarı boş mu? Bu bakış açısı meselesi.",
+"uitleg": "",
+"meer": [],
+"in_nieuws": [],
+"definitie": "hoe je het ziet hangt af van je standpunt",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v177",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "in het netje",
+"soort": "uitdrukking",
+"tr": "ağlara (gol)",
+"niveau": "B2",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Hij schiet de bal in het netje.",
+"voorbeeld_tr": "Topu ağlara gönderiyor.",
+"uitleg": "Futbolda gol atmak. Şaka olarak da kullanılır. Netjes hoor! = Aferin!",
+"meer": [],
+"in_nieuws": [],
+"definitie": "in het doel scoren",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v178",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "Netjes hoor!",
+"soort": "uitdrukking",
+"tr": "Aferin! Güzel iş!",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Alles al klaar? Netjes hoor!",
+"voorbeeld_tr": "Hepsi hazır mı? Aferin!",
+"uitleg": "",
+"meer": [],
+"in_nieuws": [],
+"definitie": "zo zeg je dat iemand iets goed gedaan heeft",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v179",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "buiten adem zijn",
+"soort": "uitdrukking",
+"tr": "nefes nefese olmak",
+"niveau": "B1",
+"groep": "vo",
+"thema": "werkdag",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Na de trap was ik buiten adem.",
+"voorbeeld_tr": "Merdivenden sonra nefes nefeseydim.",
+"uitleg": "Hızlı nefes alıp vermek. Kalıp: buiten adem raken.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "moeilijk ademen door inspanning",
 "voorbeeld_door": "claude"
 }
 ]

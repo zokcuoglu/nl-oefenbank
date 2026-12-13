@@ -2187,6 +2187,12 @@
 ],
 "mantelzorg": [
 {
+"id": "v156",
+"nl": "de mantelzorger",
+"tr": "hasta/yaşlı yakınına bakan kişi",
+"niveau": "B2"
+},
+{
 "id": "n-ober-u4",
 "nl": "desnoods",
 "tr": "gerekirse, olmadı",
@@ -2358,12 +2364,6 @@
 "id": "w221",
 "nl": "zichzelf",
 "tr": "kendisi, kendileri",
-"niveau": "B1"
-},
-{
-"id": "k467",
-"nl": "zodat",
-"tr": "böylece, -sin diye",
 "niveau": "B1"
 }
 ],
