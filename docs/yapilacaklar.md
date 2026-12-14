@@ -45,6 +45,7 @@ Son güncelleme: 2026-12-14
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-12-14 | Yetişkin ana sayfası sade: hoş geldin kutusu ve hızlı linkler kalktı; öğrenci bölümü ve Slimspel ayrı “Okul ve Slimspel” sekmesinde (`#okul`) | #81 |
 | 2026-12-14 | Vreemde talen (sadece öğrenciler, groep 5–8): İngilizce, İspanyolca, Almanca A0–A1, 7 konu, sesli kartlar / eşleştirme / test (`talen/`, `data/talen.json`); çocuk ana sayfasında karşılama şeridi, güncel tema ve simgeli ders başlıkları | #80 |
 | 2026-12-14 | Çocuk ana sayfası: dikey, renkli kartlar ve simgeler (`icon` katalogda) | #79 |
 | 2026-12-14 | Voetbal: futbol kelimeleriyle günlük kruiswoord ve woordzoeker (`?thema=voetbal`, `data/voetbal-puzzel.json`, ipucu Hollandaca açıklama); Aston Villa–PSG maçından 11 kelime | #79 |
