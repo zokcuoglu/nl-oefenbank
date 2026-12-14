@@ -8,14 +8,17 @@
 <meta name="theme-color" content="#C8551B">
 <title>Woordkaarten</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 /* Same worksheet look as the other kids pages (kids/g5/eer-oor-eur.html) */
 :root{
   --paper:#eef3fb;--card:#ffffff;--ink:#1d2a4d;--muted:#5b6788;--line:#c9d4ea;
   --accent:#ffd84d;--accent-ink:#1d2a4d;--good:#1f8a4c;--good-bg:#e1f5e8;--bad:#c4372e;--bad-bg:#fde6e3;
   --f-display:"Fredoka","Trebuchet MS",system-ui,sans-serif;--f-body:"Andika","Verdana",system-ui,sans-serif;
+  --flag:#ffd84d;--grass:#3b6fd8;   /* used by the quiz engine (js/themaquiz.js) */
 }
+/* Adults see the same page in the site fonts (as on the Voetbal theme page); children keep Fredoka / Andika */
+body.adult{--f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#121a2e;--card:#1b2540;--ink:#e6ecfa;--muted:#9aa6c4;--line:#2e3a5c;
   --accent:#f5cf3a;--accent-ink:#1d2a4d;--good:#5fd18e;--good-bg:#173a28;--bad:#ff8077;--bad-bg:#45201d;color-scheme:dark}}
@@ -125,6 +128,7 @@ setTimeout(function () {
 
   <!-- PLAY: flashcards or matching game, drawn by js/oefen.js -->
   <section id="play" hidden></section>
+  <section id="toets" hidden><div id="quizHost"></div></section>
 
   <!-- RESULT (Turkish explanation for the parent, like the other kids pages) -->
   <section id="result" hidden>
@@ -140,6 +144,7 @@ setTimeout(function () {
 
 <script type="module">
 import { gate, userBox, saveAttempt, loadAllAttempts, esc } from "../js/core.js";
+import { mountQuiz, quizAvailable } from "../js/themaquiz.js";
 import { mountCards, mountMatch, wordStatus, statusOf, STATUS, STATUS_ORDER, shuffle, fmtTime as fmt, setAlias, hasBron } from "../js/oefen.js";
 
 // Which school list: ?lijst=weer -> the school words of "Staal groep 5 · Weer" from data/woorden.json.
@@ -149,11 +154,11 @@ const QS = new URLSearchParams(location.search);
 const THEMA = QS.get("thema");
 const LIJST = THEMA || QS.get("lijst") || "weer";
 const inList = (w, l) => THEMA ? w.thema === THEMA : hasBron(w, "school") && (w.lijst ? w.lijst.split("·").pop().trim().toLowerCase() === l : w.thema === l);
-// Lists with their own sentence test page (made from the school sheet)
-const ZINNEN = { nacht: "g5/nacht.html" };
+// Sentence tests of a list live in data/thema-toetsen.json and run here with the shared quiz engine (js/themaquiz.js)
+let TOETS = null;   // { module, title, toetsen } of this list, or null
 const MODULE = (THEMA ? "thema-" : "school-") + LIJST;        // same id as the card in data/catalog.json (titles in mail/admin)
 const $ = id => document.getElementById(id);
-const show = s => ["menu", "play", "result"].forEach(x => $(x).hidden = x !== s);
+const show = s => ["menu", "play", "result", "toets"].forEach(x => $(x).hidden = x !== s);
 
 // Back side: Dutch definition (as on the school sheet) or Turkish meaning; remembered in this browser
 let side = localStorage.getItem("woordkaarten:side") || "def";
@@ -175,7 +180,9 @@ function renderMenu() {
   const st = wordStatus(ALL), count = k => WORDS.filter(w => statusOf(st, w.id) === k).length;
   $("mStatus").textContent = ["kent", "bezig", "zwak", "nieuw"].map(k => `${STATUS[k].icon} ${STATUS[k].label} ${count(k)}`).join(" · ");
   $("goToets").href = `../woorden/?${THEMA ? "thema" : "lijst"}=${encodeURIComponent(LIJST)}`;
-  $("goZinnen").hidden = !ZINNEN[LIJST]; if (ZINNEN[LIJST]) $("goZinnen").href = ZINNEN[LIJST];
+  const hasQuiz = !!TOETS && quizAvailable(TOETS.toetsen, WORDS);
+  $("goZinnen").hidden = !hasQuiz;
+  if (hasQuiz) { $("goZinnen").href = `?lijst=${encodeURIComponent(LIJST)}&s=toets`; $("goZinnen").onclick = e => { e.preventDefault(); openQuiz(); }; }
   drawBand();
   const cards = mine().filter(a => a.test === "kaarten"), match = mine().filter(a => a.test === "koppelen");
   $("bestCards").textContent = cards.length ? `Beste: ${Math.max(...cards.map(a => a.score))}/${cards[0].total} meteen goed` : "";
@@ -252,9 +259,28 @@ function save({ test, title, ms, score, total, answers }) {
 $("goCards").onclick = () => startCards();
 $("goMatch").onclick = () => startMatch();
 
+// ---------- Sentence test (shared engine) ----------
+// Results are saved under the list's own module (Nacht: "g5-nacht", as on the old page), so earlier results still count.
+// The old page saved the level id as test ("m"); the engine expects "toets-m": older results are read in that form.
+let quiz = null;
+function openQuiz() {
+  game?.stop(); game = null; quiz?.stop();
+  history.replaceState(null, "", `?lijst=${encodeURIComponent(LIJST)}&s=toets`);
+  const qm = TOETS.module || MODULE;
+  quiz = mountQuiz($("quizHost"), {
+    title: TOETS.title || LIJST, tests: TOETS.toetsen, words: WORDS, count: 15,
+    wordLink: w => `../kelime/?w=${encodeURIComponent(w.nl.toLowerCase().replace(/^(de|het|een)\s+/, "").trim())}`,
+    attempts: ALL.filter(a => a.module === qm).map(a => a.test && !String(a.test).startsWith("toets-") ? { ...a, test: "toets-" + a.test } : a),
+    onSave: a => { const attempt = { ...a, module: qm }; ALL.unshift(attempt); return saveAttempt(USER.uid, qm, attempt); },
+    onQuit: () => { quiz?.stop(); quiz = null; history.replaceState(null, "", `?lijst=${encodeURIComponent(LIJST)}`); renderMenu(); }
+  });
+  show("toets"); scrollTo(0, 0);
+}
+
 // ---------- Start: login, then load the words of this list ----------
 const { user, profile } = await gate({ area: "kids", title: "Woordkaarten", seen: MODULE });
 USER = user;
+document.body.classList.toggle("adult", profile.type !== "child");
 $("ub").innerHTML = userBox(user, profile);
 try {
   const data = await (await fetch("../data/woorden.json", { cache: "no-cache" })).json();
@@ -263,7 +289,8 @@ try {
 } catch (e) { $("mSub").textContent = "Kelimeler yüklenemedi: " + e.message; throw e; }
 if (!WORDS.length) { $("mSub").textContent = `Bu liste bulunamadı: ${LIJST}`; throw new Error("empty list"); }
 ALL = await loadAllAttempts(user.uid).catch(() => []);   // all modules: the word test also counts for the status
-renderMenu();
+TOETS = await fetch("../data/thema-toetsen.json", { cache: "no-cache" }).then(r => r.json()).then(d => d[LIJST] || null).catch(() => null);
+QS.get("s") === "toets" && TOETS && quizAvailable(TOETS.toetsen, WORDS) ? openQuiz() : renderMenu();
 </script>
 </body>
 </html>

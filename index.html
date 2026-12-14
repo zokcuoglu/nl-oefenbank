@@ -82,10 +82,14 @@ details.sec>summary h2{margin:0}
 .hallo h1{margin:0;font-size:30px}.hallo p{margin:4px 0 0}
 .vak h2,.verder h2{font-size:20px;margin:0 0 10px;padding-left:10px;border-left:5px solid var(--c,var(--ink))}
 .vak h2 .muted,.verder h2 .muted{font-size:14px;font-weight:400}
-.kcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-a.kcard{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:12px 14px;color:inherit;text-decoration:none}
-a.kcard:hover{border-color:var(--c)}
-a.kcard b{font-size:17px}a.kcard>span:not(.chip){color:var(--muted);font-size:14px}a.kcard .chip{align-self:flex-start;margin-top:2px}
+/* Vertical, coloured tiles: subject colour as a soft background, a big icon on top, then title and one short line */
+.kcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+a.kcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:168px;padding:14px;border-radius:14px;color:inherit;text-decoration:none;
+  background:color-mix(in srgb,var(--c) 13%,var(--surface));border:2px solid color-mix(in srgb,var(--c) 30%,var(--surface));transition:transform .12s,border-color .12s}
+a.kcard:hover,a.kcard:focus-visible{border-color:var(--c);transform:translateY(-2px)}
+a.kcard .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:30px;background:var(--c);margin-bottom:4px}
+a.kcard b{font-size:17px;line-height:1.2}a.kcard>span.sub{color:var(--muted);font-size:14px;line-height:1.35}
+a.kcard .chip{margin-top:auto;background:var(--surface)}
 #app:has(.hallo){gap:26px}
 /* Subjects with one or two cards (Rekenen, Natuur) sit side by side; the big ones take the full width */
 .vakken{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px 20px}
@@ -237,7 +241,7 @@ const VAKKEN = [
 ];
 function kidCard(m, color) {
   const last = lastBy[m.id];
-  return `<a class="kcard" style="--c:${color}" href="${ROOT}${m.href}"><b>${esc(m.title)}</b><span>${esc(m.kort || "")}</span>${last ? `<span class="chip num">son: ${last.score}/${last.total}</span>` : ""}</a>`;
+  return `<a class="kcard" style="--c:${color}" href="${ROOT}${m.href}"><span class="ic" aria-hidden="true">${m.icon || "⭐"}</span><b>${esc(m.title)}</b><span class="sub">${esc(m.kort || "")}</span>${last ? `<span class="chip num">son: ${last.score}/${last.total}</span>` : ""}</a>`;
 }
 function studentHome() {
   const g = profile.groep;
@@ -246,7 +250,7 @@ function studentHome() {
     m.area === "kids" ? [].concat(m.group).includes(g) && cardShown(m) : m.area === "slimspel" && gameOn(m)));
   const blocks = VAKKEN.map(v => { const ms = mine.filter(m => m.vak === v.id); return ms.length ? `<section class="vak${ms.length > 2 ? " wide" : ""}" style="--c:${v.c}">
     <h2>${esc(v.nl)} <span class="muted">· ${esc(v.tr)}</span></h2><div class="kcards">${ms.map(m => kidCard(m, v.c)).join("")}</div></section>` : ""; }).join("");
-  const verder = recent.length ? `<section class="verder"><h2>Verder <span class="muted">· kaldığın yerden devam et</span></h2><div class="kcards">${recent.map(m => kidCard(m, "var(--ink)")).join("")}</div></section>` : "";
+  const verder = recent.length ? `<section class="verder"><h2>Verder <span class="muted">· kaldığın yerden devam et</span></h2><div class="kcards">${recent.map(m => kidCard(m, (VAKKEN.find(v => v.id === m.vak) || {}).c || "#5D6577")).join("")}</div></section>` : "";
   return `<section class="hallo"><h1>Hallo ${esc((profile.name || user.displayName || "").split(" ")[0])}!</h1><p class="muted">${esc(cat.groups[g] || g)} · Wat ga je vandaag doen? <span>Bugün ne yapacaksın?</span></p></section>${verder}<div class="vakken">${blocks}</div>`;
 }
 

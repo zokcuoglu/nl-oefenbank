@@ -1,5 +1,5 @@
 {
-  "_about": "List of exercises shown on the home page. area: nt2 (adults only), kids (everyone, by groep) or slimspel (everyone, games on the Slimspel site). status: ready or soon. NT2 modules may have niveau \"B1\" or \"A2\" (inburgering); the home page shows the ones matching the exam level on the profile. No niveau = both (KNM). home: false = not shown as a card on the home page (still used for titles in mail/admin). open_any: list of topic ids (kids/rekenen.html); students see the card only when the admin opened at least one of them. group may be one groep or a list of groepen. vak (kids and slimspel): taal / rekenen / natuur / spel = the block the card goes under on the student home page; kort = the one short line shown there. Slimspel games can be switched off for students on the admin page (tab İçerik), stored in settings/rekenen as open[\"game:<module id>\"] = false.",
+  "_about": "List of exercises shown on the home page. area: nt2 (adults only), kids (everyone, by groep) or slimspel (everyone, games on the Slimspel site). status: ready or soon. NT2 modules may have niveau \"B1\" or \"A2\" (inburgering); the home page shows the ones matching the exam level on the profile. No niveau = both (KNM). home: false = not shown as a card on the home page (still used for titles in mail/admin). open_any: list of topic ids (kids/rekenen.html); students see the card only when the admin opened at least one of them. group may be one groep or a list of groepen. vak (kids and slimspel): taal / rekenen / natuur / spel = the block the card goes under on the student home page; kort = the one short line shown there. Slimspel games can be switched off for students on the admin page (tab İçerik), stored in settings/rekenen as open[\"game:<module id>\"] = false. icon: emoji on the student tile.",
   "areas": {
     "nt2": {
       "title": "NT2 sınavları",
@@ -237,7 +237,8 @@
       "href": "temalar/",
       "status": "ready",
       "vak": "taal",
-      "kort": "Okul teması ve futbol kelimeleri."
+      "kort": "Okul teması ve futbol kelimeleri.",
+      "icon": "🧩"
     },
     {
       "id": "g5-eer-oor-eur",
@@ -248,7 +249,8 @@
       "href": "kids/g5/eer-oor-eur.html",
       "status": "ready",
       "vak": "taal",
-      "kort": "Doğru kelimeyi 3 seçenekten seç."
+      "kort": "Doğru kelimeyi 3 seçenekten seç.",
+      "icon": "🔤"
     },
     {
       "id": "school-weer",
@@ -260,7 +262,8 @@
       "status": "ready",
       "home": false,
       "vak": "taal",
-      "kort": "30 hava durumu kelimesi."
+      "kort": "30 hava durumu kelimesi.",
+      "icon": "⛅"
     },
     {
       "id": "school-nacht",
@@ -272,7 +275,8 @@
       "status": "ready",
       "home": false,
       "vak": "taal",
-      "kort": "30 gece kelimesi."
+      "kort": "30 gece kelimesi.",
+      "icon": "🌙"
     },
     {
       "id": "g5-nacht",
@@ -280,11 +284,12 @@
       "group": "groep5",
       "title": "Nacht · Zinnentest",
       "desc": "Thema Nacht kelimeleriyle cümle testi.",
-      "href": "kids/g5/nacht.html",
+      "href": "kids/woordkaarten.html?lijst=nacht&s=toets",
       "home": false,
       "status": "ready",
       "vak": "taal",
-      "kort": "Gece kelimeleriyle cümle testi."
+      "kort": "Gece kelimeleriyle cümle testi.",
+      "icon": "🌙"
     },
     {
       "id": "voetbal-kids",
@@ -301,7 +306,8 @@
       "status": "ready",
       "home": false,
       "vak": "taal",
-      "kort": "Futbol kelimeleri."
+      "kort": "Futbol kelimeleri.",
+      "icon": "⚽"
     },
     {
       "id": "g5-rekenen",
@@ -317,7 +323,8 @@
       "href": "kids/rekenen.html",
       "status": "ready",
       "vak": "rekenen",
-      "kort": "Anlatım, alıştırma ve sınav."
+      "kort": "Anlatım, alıştırma ve sınav.",
+      "icon": "➗"
     },
     {
       "id": "g5-natuur",
@@ -346,7 +353,8 @@
         "seizoenen"
       ],
       "vak": "natuur",
-      "kort": "Işık, güneş sistemi, mıknatıs ve daha fazlası."
+      "kort": "Işık, güneş sistemi, mıknatıs ve daha fazlası.",
+      "icon": "🔬"
     },
     {
       "id": "slimspel-woordle-tr",
@@ -365,7 +373,8 @@
       "href": "slimspel/sudoku/",
       "status": "ready",
       "vak": "spel",
-      "kort": "Günün sayı bulmacası."
+      "kort": "Günün sayı bulmacası.",
+      "icon": "🔢"
     },
     {
       "id": "slimspel-kruiswoord",
@@ -375,7 +384,8 @@
       "href": "slimspel/kruiswoord/",
       "status": "ready",
       "vak": "spel",
-      "kort": "Günün çengel bulmacası."
+      "kort": "Günün çengel bulmacası.",
+      "icon": "✏️"
     },
     {
       "id": "slimspel-paspuzzel",
@@ -385,7 +395,8 @@
       "href": "slimspel/paspuzzel/",
       "status": "ready",
       "vak": "spel",
-      "kort": "Kelimeleri tabloya yerleştir."
+      "kort": "Kelimeleri tabloya yerleştir.",
+      "icon": "🧱"
     },
     {
       "id": "slimspel-kriskras",
@@ -395,7 +406,8 @@
       "href": "slimspel/kriskras/",
       "status": "ready",
       "vak": "spel",
-      "kort": "Kelimeleri doğru yere koy."
+      "kort": "Kelimeleri doğru yere koy.",
+      "icon": "❎"
     },
     {
       "id": "slimspel-woordzoeker",
@@ -405,7 +417,28 @@
       "href": "slimspel/woordzoeker/",
       "status": "ready",
       "vak": "spel",
-      "kort": "Günün kelime avı."
+      "kort": "Günün kelime avı.",
+      "icon": "🔍"
+    },
+    {
+      "id": "slimspel-kruiswoord-voetbal",
+      "area": "slimspel",
+      "title": "Voetbal kruiswoord",
+      "desc": "Futbol kelimeleriyle günün çengel bulmacası; ipucu Hollandaca açıklama.",
+      "href": "slimspel/kruiswoord/?thema=voetbal",
+      "status": "ready",
+      "home": false,
+      "icon": "⚽"
+    },
+    {
+      "id": "slimspel-woordzoeker-voetbal",
+      "area": "slimspel",
+      "title": "Voetbal woordzoeker",
+      "desc": "Futbol kelimeleriyle günün kelime avı.",
+      "href": "slimspel/woordzoeker/?thema=voetbal",
+      "status": "ready",
+      "home": false,
+      "icon": "⚽"
     },
     {
       "id": "slimspel-woordle",
@@ -415,7 +448,8 @@
       "href": "slimspel/woordle/",
       "status": "ready",
       "vak": "spel",
-      "kort": "Günün kelimesini bul."
+      "kort": "Günün kelimesini bul.",
+      "icon": "🟩"
     },
     {
       "id": "slimspel-blokjes",
@@ -425,7 +459,8 @@
       "href": "slimspel/blokjes/",
       "status": "ready",
       "vak": "spel",
-      "kort": "Blokları boşluksuz yerleştir."
+      "kort": "Blokları boşluksuz yerleştir.",
+      "icon": "🟦"
     },
     {
       "id": "slimspel-tafels",
@@ -435,7 +470,8 @@
       "href": "slimspel/tafels/",
       "status": "ready",
       "vak": "spel",
-      "kort": "Çarpım tablosu alıştırması."
+      "kort": "Çarpım tablosu alıştırması.",
+      "icon": "✖️"
     },
     {
       "id": "slimspel-kennis",
@@ -445,7 +481,8 @@
       "href": "slimspel/kennis/",
       "status": "ready",
       "vak": "spel",
-      "kort": "Genel kültür soruları."
+      "kort": "Genel kültür soruları.",
+      "icon": "💡"
     },
     {
       "id": "slimspel-memory",
@@ -455,7 +492,8 @@
       "href": "slimspel/memory/",
       "status": "ready",
       "vak": "spel",
-      "kort": "Eşleri bul."
+      "kort": "Eşleri bul.",
+      "icon": "🃏"
     },
     {
       "id": "slimspel-snake",
@@ -465,7 +503,8 @@
       "href": "slimspel/snake/",
       "status": "ready",
       "vak": "spel",
-      "kort": "Yılan doğru cevabı yer."
+      "kort": "Yılan doğru cevabı yer.",
+      "icon": "🐍"
     },
     {
       "id": "slimspel-schuifpuzzel",
@@ -475,7 +514,8 @@
       "href": "slimspel/schuifpuzzel/",
       "status": "ready",
       "vak": "spel",
-      "kort": "Sayıları sıraya diz."
+      "kort": "Sayıları sıraya diz.",
+      "icon": "🔀"
     },
     {
       "id": "slimspel-2048",
@@ -485,7 +525,8 @@
       "href": "slimspel/2048/",
       "status": "ready",
       "vak": "spel",
-      "kort": "Aynı sayıları birleştir."
+      "kort": "Aynı sayıları birleştir.",
+      "icon": "🎲"
     },
     {
       "id": "woorden-groep4",
@@ -496,7 +537,8 @@
       "href": "woorden/?groep=4",
       "status": "ready",
       "vak": "taal",
-      "kort": "Kelimelerin anlamı ve yazılışı."
+      "kort": "Kelimelerin anlamı ve yazılışı.",
+      "icon": "📖"
     },
     {
       "id": "woorden-groep5",
@@ -507,7 +549,8 @@
       "href": "woorden/?groep=5",
       "status": "ready",
       "vak": "taal",
-      "kort": "Kelimelerin anlamı ve yazılışı."
+      "kort": "Kelimelerin anlamı ve yazılışı.",
+      "icon": "📖"
     },
     {
       "id": "woorden-groep6",
@@ -518,7 +561,8 @@
       "href": "woorden/?groep=6",
       "status": "ready",
       "vak": "taal",
-      "kort": "Kelimelerin anlamı ve yazılışı."
+      "kort": "Kelimelerin anlamı ve yazılışı.",
+      "icon": "📖"
     }
   ]
 }

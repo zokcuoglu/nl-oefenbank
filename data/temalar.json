@@ -5,7 +5,7 @@
       "count": { "school": "nacht" }, "band": "linear-gradient(135deg,#5a2a6b,#e8735a)",
       "links": [
         { "t": "Kartlar, eşleştirme ve test", "d": "Hafıza kartları, eşleştirme ve kelime testi", "href": "kids/woordkaarten.html?lijst=nacht" },
-        { "t": "Cümle testi", "d": "Üç seviye: boşluk doldurma, ipuçlarıyla", "href": "kids/g5/nacht.html" },
+        { "t": "Cümle testi", "d": "Üç seviye: boşluk doldurma, ipuçlarıyla", "href": "kids/woordkaarten.html?lijst=nacht&s=toets" },
         { "t": "Kelime listesi", "d": "Tüm kelimeler, anlamlar ve örnekler", "href": "woorden/?lijst=nacht" }
       ] },
     { "id": "weer", "modules": ["school-weer"], "icon": "⛅", "nl": "Weer", "tr": "Hava durumu", "bron": "Staal groep 5 · Thema Weer", "groups": ["groep5"],
@@ -20,12 +20,13 @@
         { "t": "Kartlar, eşleştirme ve test", "d": "Hafıza kartları, eşleştirme ve kelime testi", "href": "kids/woordkaarten.html?thema=werkdag" },
         { "t": "Kelime listesi ve test", "d": "van tevoren, achteraf, tussendoor, in de tussentijd…", "href": "woorden/?thema=werkdag" }
       ] },
-    { "id": "voetbal", "modules": ["voetbal", "voetbal-kids"], "icon": "⚽", "nl": "Voetbal", "tr": "Futbol", "bron": "Çocuk futbolu, maç yorumu, deyimler", "groups": ["groep5", "groep6", "groep7", "groep8"],
+    { "id": "voetbal", "modules": ["voetbal", "voetbal-kids", "slimspel-kruiswoord-voetbal", "slimspel-woordzoeker-voetbal"], "icon": "⚽", "nl": "Voetbal", "tr": "Futbol", "bron": "Çocuk futbolu, maç yorumu, deyimler", "groups": ["groep5", "groep6", "groep7", "groep8"],
       "count": { "thema": "voetbal" }, "band": "linear-gradient(135deg,#2e8b4b,#7cc27a)",
       "links": [
         { "t": "Bölümler, kartlar ve eşleştirme", "d": "Kurallar, mevkiler, maç anları, spiker dili", "href": "voetbal/" },
         { "t": "Maç yorumu metinleri", "d": "Kısa metinler, kelimeler tıklanınca açılır", "href": "voetbal/?s=verslag", "adults": true },
-        { "t": "Voetbal testi", "d": "Üç seviye, cümle içinde doğru kelime", "href": "voetbal/?s=toets" }
+        { "t": "Voetbal testi", "d": "Üç seviye, cümle içinde doğru kelime", "href": "voetbal/?s=toets" },
+        { "t": "Kruiswoord ve woordzoeker", "d": "Futbol kelimeleriyle her gün yeni bulmaca", "href": "slimspel/kruiswoord/?thema=voetbal" }
       ] }
   ]
 }
