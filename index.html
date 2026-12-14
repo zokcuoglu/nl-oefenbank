@@ -27,11 +27,12 @@ setTimeout(function () {
   <div class="wrap">
     <div class="brand"><small>Hollandaca çalışma</small><h1>NL Oefenbank</h1></div>
     <div class="navlinks" id="ub"></div>
-    <!-- Three tabs: general Dutch, NT2 exam practice, daily games. The choice is kept in the address (#nt2, #oyunlar), so a reload or a shared link opens the same tab -->
+    <!-- Four tabs: general Dutch, NT2 exam practice, daily games, school exercises + Slimspel. The choice is kept in the address (#nt2, #oyunlar, #okul), so a reload or a shared link opens the same tab -->
     <nav class="tabs hometabs" role="tablist">
       <button class="tab" role="tab" data-tab="calisma" aria-selected="true">Hollandaca</button>
       <button class="tab" role="tab" data-tab="nt2" aria-selected="false">NT2 sınavı</button>
       <button class="tab" role="tab" data-tab="oyunlar" aria-selected="false">Uitdaging van de dag</button>
+      <button class="tab" role="tab" data-tab="okul" aria-selected="false">Okul ve Slimspel</button>
     </nav>
   </div>
 </header>
@@ -230,9 +231,11 @@ const generalHtml = [
   isChild ? "" : section("dersler", cat.areas.dersler.title, esc(cat.areas.dersler.desc), `<section class="cards">${cat.modules.filter(m => m.area === "dersler").map(card).join("")}</section>`, true),
   isChild ? "" : section("media", cat.areas.media.title, esc(cat.areas.media.desc), `<section class="cards">${cat.modules.filter(m => m.area === "media" && m.home !== false).map(card).join("")}</section>`, true),
   isChild ? "" : section("kelimeler", cat.areas.kelimeler.title, esc(cat.areas.kelimeler.desc), `<section class="cards">${cat.modules.filter(m => m.area === "kelimeler" && m.home !== false).map(card).join("")}</section>`, true),
-  section("kids", cat.areas.kids.title, esc(cat.areas.kids.desc), kidsSection(), isChild),
-  section("slimspel", cat.areas.slimspel.title, `${slim.length} oyun · ${esc(cat.areas.slimspel.desc)}`, slimBody, isChild)
 ].join("");
+// Adults: the school exercises and Slimspel games have their own tab ("Okul ve Slimspel"), so the Dutch tab stays short
+const okulHtml = isChild ? "" : `<div class="pane" data-pane="okul" hidden>
+  ${section("kids", cat.areas.kids.title, esc(cat.areas.kids.desc), kidsSection(), true)}
+  ${section("slimspel", cat.areas.slimspel.title, `${slim.length} oyun · ${esc(cat.areas.slimspel.desc)}`, slimBody, true)}</div>`;
 const nt2Html = isChild ? "" : `<div class="pane" data-pane="nt2" hidden>
   <div class="area-head"><h2>${esc(cat.areas.nt2.title)}</h2><span class="muted">${esc(cat.areas.nt2.desc)} ${levelNote}</span></div>
   <section class="cards">${nt2.map(card).join("")}</section></div>`;
@@ -271,14 +274,10 @@ function studentHome() {
 }
 
 app.innerHTML = isChild ? studentHome() : `
-  <section class="panel"><span class="eyebrow">Hoş geldin</span><h2 style="margin-top:4px">${esc(profile.name || user.displayName || "")}</h2>
-    <p class="muted" style="margin:6px 0 0;max-width:62ch">${isChild ? "Okul alıştırmaların aşağıda. Bir teste tıkla ve başla." : "Genel Hollandaca çalışması “Hollandaca” sekmesinde, sınav hazırlığı “NT2 sınavı” sekmesinde."}</p></section>
   ${reviewRow}
   ${recentRow}
-  <div class="pane" data-pane="calisma">
-    <nav class="jump">${SECTIONS.map(s => `<button data-jump="${s.id}">${esc(s.title)}</button>`).join("")}</nav>
-    ${generalHtml}</div>
-  ${nt2Html}`;
+  <div class="pane" data-pane="calisma">${generalHtml}</div>
+  ${nt2Html}${okulHtml}`;
 
 // Remember open/closed per section; a quick link opens its section and scrolls to it
 app.querySelectorAll("details.sec").forEach(d => d.addEventListener("toggle", () => {
@@ -342,8 +341,9 @@ const hashTab = () => {
   if (noGames) return "calisma";
   if (location.hash.startsWith("#oyunlar")) return "oyunlar";
   if (location.hash === "#nt2") return "nt2";
+  if (location.hash === "#okul") return "okul";
   let t = ""; try { t = localStorage.getItem(TAB_KEY) || ""; } catch {}
-  return t === "nt2" ? "nt2" : "calisma";
+  return ["nt2", "okul"].includes(t) ? t : "calisma";
 };
 const hashGame = () => location.hash.startsWith("#oyunlar/") ? decodeURIComponent(location.hash.slice(9)) : "";
 function showTab(tab) {
@@ -355,7 +355,7 @@ function showTab(tab) {
   if (tab === "oyunlar") { let g = hashGame(); if (!g) try { g = localStorage.getItem("nloefenbank:game") || ""; } catch {} showGame(g); }
   window.__playtime?.draw();   // play-time clock only shows on the games tab
 }
-document.querySelectorAll(".hometabs .tab").forEach(b => b.onclick = () => { history.replaceState(null, "", b.dataset.tab === "oyunlar" ? "#oyunlar" : b.dataset.tab === "nt2" ? "#nt2" : location.pathname); showTab(b.dataset.tab); });
+document.querySelectorAll(".hometabs .tab").forEach(b => b.onclick = () => { history.replaceState(null, "", b.dataset.tab === "oyunlar" ? "#oyunlar" : b.dataset.tab === "nt2" ? "#nt2" : b.dataset.tab === "okul" ? "#okul" : location.pathname); showTab(b.dataset.tab); });
 document.querySelectorAll("#gamenav button").forEach(b => b.onclick = () => showGame(b.dataset.game));
 addEventListener("hashchange", () => showTab(hashTab()));
 showTab(hashTab());
