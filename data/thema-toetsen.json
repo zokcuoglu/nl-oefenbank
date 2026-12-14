@@ -1,0 +1,484 @@
+{
+ "_about": "Theme tests for the shared quiz engine (js/themaquiz.js), per school list (?lijst=) or theme (?thema=) of kids/woordkaarten.html. type def: word shown, pick its Dutch definition (wrong ones from other words of the list). type zin: items = [sentence with ___, right, wrong 1, wrong 2, word id, optional Turkish tip]. module: the module id the results are saved under (kept from the old page, so earlier results still count).",
+ "nacht": {
+  "module": "g5-nacht",
+  "title": "Nacht",
+  "toetsen": [
+   {
+    "id": "m",
+    "name": "Makkelijk",
+    "level": 1,
+    "type": "def",
+    "desc": "Wat betekent het woord? Kies de goede uitleg."
+   },
+   {
+    "id": "g",
+    "name": "Gemiddeld",
+    "level": 2,
+    "type": "zin",
+    "desc": "Welk woord past in de zin?",
+    "items": [
+     [
+      "Sanne schrijft een gedicht voor Moederdag. Ze kan goed ___.",
+      "dichten",
+      "dimmen",
+      "waken",
+      "s101"
+     ],
+     [
+      "___ wint ons team morgen de wedstrijd!",
+      "Hopelijk",
+      "Zelden",
+      "Amper",
+      "s102"
+     ],
+     [
+      "Het was ___ en iedereen in huis sliep.",
+      "in het holst van de nacht",
+      "volledig",
+      "hopelijk",
+      "s103"
+     ],
+     [
+      "De postbode komt een pakje ___.",
+      "leveren",
+      "dichten",
+      "dimmen",
+      "k495"
+     ],
+     [
+      "Papa werkt vannacht in de fabriek, hij heeft ___.",
+      "nachtdienst",
+      "sterrenhemel",
+      "poëzie",
+      "s105"
+     ],
+     [
+      "De ___ let op dat er 's nachts niemand inbreekt.",
+      "nachtwaker",
+      "wegwerker",
+      "vroege vogel",
+      "s106"
+     ],
+     [
+      "Gedichten lezen en schrijven heet ook wel ___.",
+      "poëzie",
+      "duisternis",
+      "schemer",
+      "s107"
+     ],
+     [
+      "Grote lampen ___ het podium.",
+      "verlichten",
+      "doven",
+      "beseffen",
+      "s108"
+     ],
+     [
+      "Om vijf uur zit Daan al te ontbijten. Hij is een echte ___.",
+      "vroege vogel",
+      "nachtwaker",
+      "wegwerker",
+      "s109"
+     ],
+     [
+      "De hond blijft de hele nacht bij het huis ___.",
+      "waken",
+      "dichten",
+      "leveren",
+      "s110"
+     ],
+     [
+      "De ___ maken een nieuw fietspad.",
+      "wegwerkers",
+      "nachtwakers",
+      "vroege vogels",
+      "s111"
+     ],
+     [
+      "Mijn oom is ___ als buschauffeur.",
+      "werkzaam",
+      "volledig",
+      "nachtelijk",
+      "s112"
+     ],
+     [
+      "Ik eet ___ spruitjes, want ik vind ze vies.",
+      "zelden",
+      "hopelijk",
+      "volledig",
+      "s113"
+     ],
+     [
+      "Als de zon 's avonds achter de zee verdwijnt, zie je de ___.",
+      "zonsondergang",
+      "zonsopkomst",
+      "sterrenhemel",
+      "s114"
+     ],
+     [
+      "'s Ochtends vroeg zie je de ___ boven de huizen.",
+      "zonsopkomst",
+      "zonsondergang",
+      "duisternis",
+      "s115"
+     ],
+     [
+      "Het was zo donker dat ik ___ iets kon zien.",
+      "amper",
+      "zelden",
+      "volledig",
+      "s116"
+     ],
+     [
+      "Pas thuis ___ ik dat ik mijn jas vergeten was.",
+      "besefte",
+      "dimde",
+      "doofde",
+      "s117"
+     ],
+     [
+      "Deze film maakt kinderen ___ van het belang van slaap.",
+      "bewust",
+      "verlicht",
+      "nachtelijk",
+      "s118"
+     ],
+     [
+      "Mama ___ de lamp, zodat de baby rustig kan slapen.",
+      "dimt",
+      "levert",
+      "waakt",
+      "s119"
+     ],
+     [
+      "Na het kampvuur ___ we het vuur met water.",
+      "doven",
+      "dichten",
+      "verlichten",
+      "s120"
+     ],
+     [
+      "In de ___ van de grot zag ik niets.",
+      "duisternis",
+      "zonsopkomst",
+      "poëzie",
+      "s121"
+     ],
+     [
+      "Een zaklamp geeft ___.",
+      "kunstlicht",
+      "duisternis",
+      "schemer",
+      "s122"
+     ],
+     [
+      "Door ___ raken vogels 's nachts de weg kwijt.",
+      "lichtvervuiling",
+      "poëzie",
+      "nachtdienst",
+      "s123"
+     ],
+     [
+      "Uilen en vleermuizen zijn ___ dieren.",
+      "nachtelijke",
+      "volledige",
+      "verlichte",
+      "s124"
+     ],
+     [
+      "In de ___ is het niet meer licht, maar ook nog niet donker.",
+      "schemer",
+      "duisternis",
+      "sterrenhemel",
+      "s125"
+     ],
+     [
+      "De zon ___ fel, doe je zonnebril op!",
+      "schijnt",
+      "dooft",
+      "waakt",
+      "s126"
+     ],
+     [
+      "'s Nachts, ver weg van de stad, zie je een prachtige ___.",
+      "sterrenhemel",
+      "nachtdienst",
+      "lichtvervuiling",
+      "s127"
+     ],
+     [
+      "De sterren ___ aan de hemel.",
+      "twinkelen",
+      "dimmen",
+      "leveren",
+      "s128"
+     ],
+     [
+      "De straat is 's nachts goed ___, dus je kunt veilig fietsen.",
+      "verlicht",
+      "bewust",
+      "werkzaam",
+      "s129"
+     ],
+     [
+      "De taart is ___ op, er is niets meer over.",
+      "volledig",
+      "amper",
+      "zelden",
+      "k438"
+     ]
+    ]
+   },
+   {
+    "id": "z",
+    "name": "Moeilijk",
+    "level": 3,
+    "type": "zin",
+    "desc": "Woorden die op elkaar lijken. Let goed op!",
+    "items": [
+     [
+      "Doe het licht niet helemaal uit, ___ het alleen een beetje.",
+      "dim",
+      "doof",
+      "verlicht",
+      "s119",
+      "dimmen = ışığı kısmak (biraz azaltmak), doven = tamamen söndürmek."
+     ],
+     [
+      "De kaars is ___, nu is het helemaal donker.",
+      "gedoofd",
+      "gedimd",
+      "verlicht",
+      "s120",
+      "Tamamen karanlık → ışık sönmüş: doven."
+     ],
+     [
+      "Om zes uur 's ochtends komt de zon op: dat is de ___.",
+      "zonsopkomst",
+      "zonsondergang",
+      "schemer",
+      "s115",
+      "op-komst = yukarı çıkış (doğuş), onder-gang = aşağı iniş (batış)."
+     ],
+     [
+      "Om negen uur 's avonds zakt de zon weg: dat is de ___.",
+      "zonsondergang",
+      "zonsopkomst",
+      "duisternis",
+      "s114",
+      "onder = aşağı. Güneş aşağı iniyor → zonsondergang."
+     ],
+     [
+      "Lantaarns ___ het pad naar de schuur.",
+      "verlichten",
+      "verlicht",
+      "verlichting",
+      "s108",
+      "verlichten bir eylem (aydınlatmak); verlicht bir durum (aydınlatılmış)."
+     ],
+     [
+      "Het pad naar de schuur is goed ___.",
+      "verlicht",
+      "verlichten",
+      "dimmen",
+      "s129",
+      "'is ... verlicht' → yolun durumu anlatılıyor: aydınlatılmış."
+     ],
+     [
+      "Ik kom ___ in de bioscoop, maar één keer per jaar.",
+      "zelden",
+      "amper",
+      "hopelijk",
+      "s113",
+      "zelden = ne sıklıkta (nadiren), amper = ne kadar (zar zor)."
+     ],
+     [
+      "De tas is zo zwaar, ik kan hem ___ optillen.",
+      "amper",
+      "zelden",
+      "volledig",
+      "s116",
+      "Kaç kez değil, ne kadar zor olduğu soruluyor → amper."
+     ],
+     [
+      "Ik ___ pas later hoe gevaarlijk het was.",
+      "besefte",
+      "maakte bewust",
+      "waakte",
+      "s117",
+      "beseffen = kendin fark edersin; bewust maken = başkasına fark ettirirsin."
+     ],
+     [
+      "Met deze poster ___ wij mensen bewust van lichtvervuiling.",
+      "maken",
+      "beseffen",
+      "dimmen",
+      "s118",
+      "Başkalarına fark ettiriyoruz → bewust maken."
+     ],
+     [
+      "De nachtwaker werkt als iedereen slaapt. De ___ is juist al wakker als de zon opkomt.",
+      "vroege vogel",
+      "nachtdienst",
+      "wegwerker",
+      "s109",
+      ""
+     ],
+     [
+      "De nachtwaker heeft een ___ van tien uur 's avonds tot zes uur 's ochtends.",
+      "nachtdienst",
+      "nachtwaker",
+      "nachtelijk",
+      "s105",
+      "nachtdienst = çalışma saati (vardiya), nachtwaker = kişi (bekçi)."
+     ],
+     [
+      "Een ___ bewaakt 's nachts een gebouw.",
+      "nachtwaker",
+      "wegwerker",
+      "vroege vogel",
+      "s106",
+      ""
+     ],
+     [
+      "Het licht van de maan is geen ___, want mensen maken het niet.",
+      "kunstlicht",
+      "lichtvervuiling",
+      "schemer",
+      "s122",
+      "kunst-licht = insan yapımı ışık. Güneş, ay ve yıldız ışığı doğal."
+     ],
+     [
+      "Te veel lampen in de nacht is slecht voor dieren. Dat heet ___.",
+      "lichtvervuiling",
+      "kunstlicht",
+      "duisternis",
+      "s123",
+      "vervuiling = kirlilik. Fazla yapay ışık doğayı rahatsız ediyor."
+     ],
+     [
+      "Het is net na zonsondergang en nog niet helemaal donker: het is ___.",
+      "schemer",
+      "duisternis",
+      "in het holst van de nacht",
+      "s125",
+      "schemer = aydınlık ile karanlık arası; duisternis = tamamen karanlık."
+     ],
+     [
+      "Om drie uur, ___, belde de buurman aan.",
+      "in het holst van de nacht",
+      "in de schemer",
+      "bij zonsopkomst",
+      "s103",
+      ""
+     ],
+     [
+      "Een mooie sterrenhemel zie je ___ in een grote stad, door al het licht.",
+      "zelden",
+      "volledig",
+      "hopelijk",
+      "s113",
+      ""
+     ],
+     [
+      "Sterren lijken te knipperen: ze ___.",
+      "twinkelen",
+      "schijnen",
+      "dimmen",
+      "s128",
+      "twinkelen = yanıp söner gibi parlamak; schijnen = sadece ışık vermek."
+     ],
+     [
+      "De zon ___ de hele dag op het strand.",
+      "schijnt",
+      "twinkelt",
+      "dimt",
+      "s126",
+      "Güneş yanıp sönmez, sürekli ışık verir → schijnen."
+     ],
+     [
+      "Ik hoop dat het niet gaat regenen. ___ blijft het droog.",
+      "Hopelijk",
+      "Volledig",
+      "Amper",
+      "s102",
+      ""
+     ],
+     [
+      "Een dichter schrijft gedichten. Hij houdt van ___.",
+      "poëzie",
+      "duisternis",
+      "lichtvervuiling",
+      "s107",
+      "dichten = şiir yazmak (eylem), poëzie = şiirler (isim)."
+     ],
+     [
+      "Wat doe je als je een gedicht maakt? Je ___.",
+      "dicht",
+      "dimt",
+      "dooft",
+      "s101",
+      "'je' ile şimdiki zaman: kök → dicht."
+     ],
+     [
+      "Mijn buurvrouw is al twintig jaar ___ als nachtwaker.",
+      "werkzaam",
+      "nachtelijk",
+      "volledig",
+      "s112",
+      ""
+     ],
+     [
+      "Een ___ wandeling met een zaklamp is spannend.",
+      "nachtelijke",
+      "nachtelijk",
+      "nachtdienst",
+      "s124",
+      "'een wandeling' (de-woord) önünde sıfat -e alır: nachtelijke."
+     ],
+     [
+      "De winkel laat de nieuwe koelkast thuis ___.",
+      "leveren",
+      "waken",
+      "dichten",
+      "k495",
+      ""
+     ],
+     [
+      "De soldaat moet de hele nacht ___ bij de poort.",
+      "waken",
+      "leveren",
+      "beseffen",
+      "s110",
+      ""
+     ],
+     [
+      "De klas is ___ leeg, er is niemand meer.",
+      "volledig",
+      "amper",
+      "zelden",
+      "k438",
+      "Hiç kimse kalmadı → tamamen: volledig."
+     ],
+     [
+      "In de ___ van het bos hoorde ik een uil roepen.",
+      "duisternis",
+      "zonsopkomst",
+      "poëzie",
+      "s121",
+      ""
+     ],
+     [
+      "Kijk omhoog! De ___ is vannacht heel helder.",
+      "sterrenhemel",
+      "schemer",
+      "zonsondergang",
+      "s127",
+      ""
+     ]
+    ]
+   }
+  ]
+ }
+}

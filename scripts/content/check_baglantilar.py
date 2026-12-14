@@ -50,14 +50,18 @@ for sec in load("data/voetbal.json")["secties"]:
         for i in tx["ids"]:
             known(i, f"voetbal text {tx['titel']}")
 
-# Football quiz (data/voetbal.json "toetsen"): word ids exist, right answer is not repeated as a wrong one
-for tst in load("data/voetbal.json").get("toetsen", []):
-    for r in tst.get("items", []):
-        known(r[4], f"voetbal toets {tst['id']}")
-        if len(set(r[1:4])) != 3:
-            errors.append(f"voetbal toets {tst['id']}: answers must differ: {r[0][:50]}")
-        if "___" not in r[0]:
-            errors.append(f"voetbal toets {tst['id']}: sentence has no ___: {r[0][:50]}")
+# Theme quizzes (data/voetbal.json "toetsen", data/thema-toetsen.json per list): word ids exist,
+# the right answer is not repeated as a wrong one, every sentence has a gap
+_quizzes = [("voetbal", load("data/voetbal.json").get("toetsen", []))] + \
+    [(k, v["toetsen"]) for k, v in load("data/thema-toetsen.json").items() if not k.startswith("_")]
+for name, tests in _quizzes:
+    for tst in tests:
+        for r in tst.get("items", []):
+            known(r[4], f"{name} toets {tst['id']}")
+            if len(set(r[1:4])) != 3:
+                errors.append(f"{name} toets {tst['id']}: answers must differ: {r[0][:50]}")
+            if "___" not in r[0]:
+                errors.append(f"{name} toets {tst['id']}: sentence has no ___: {r[0][:50]}")
 
 # 3. links inside the data files and the waiting list
 knm = load("data/knm.json")

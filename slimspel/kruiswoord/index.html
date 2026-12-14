@@ -116,9 +116,13 @@ setTimeout(() => {
 
 <script type="module">
 import { gate, userBox, saveAttempt, loadAttempts, flash, loadLocal, saveLocal, postScore, loadBoard, boardHtml, today, esc } from "../js/core.js";
-import { makePuzzle, seededRandom } from "./engine.js";
+import { makePuzzle, seededRandom, LEVEL } from "./engine.js";
 
-const MODULE = "slimspel-kruiswoord";
+// ?thema=voetbal: the football words of the theme page (data/voetbal-puzzel.json) instead of the everyday list.
+// Own module id, storage keys, seed and ranking, so the everyday daily puzzle stays exactly as it was.
+const THEMA = new URLSearchParams(location.search).get("thema") === "voetbal" ? "voetbal" : "";
+const KEY = THEMA ? "kruiswoord-voetbal" : "kruiswoord";
+const MODULE = "slimspel-" + KEY;
 const LEVELS = { makkelijk: "Makkelijk", normaal: "Normaal", moeilijk: "Moeilijk" };
 const LEVEL_INFO = {
   makkelijk: "5 korte woorden, met een plaatje als hint.",
@@ -128,24 +132,35 @@ const LEVEL_INFO = {
 const $ = id => document.getElementById(id);
 
 const { user, profile } = await gate({ seen: MODULE });
+if (THEMA) LEVEL_INFO.makkelijk = "5 korte woorden, met een zin als hint.";
 $("user").innerHTML = userBox(user, profile);
 
 // Children see two levels, adults all three (same rule as sudoku and woordzoeker)
 const levels = profile.type === "child" ? ["makkelijk", "normaal"] : Object.keys(LEVELS);
-const bank = await fetch("woorden.json", { cache: "no-cache" }).then(r => r.json());
+const bank = THEMA
+  // Children get only the words of the children's sections (k)
+  ? await fetch("../../data/voetbal-puzzel.json", { cache: "no-cache" }).then(r => r.json()).then(b => profile.type === "child"
+      ? { ...b, words: b.words.filter(x => x.k), themes: b.themes.filter(t => t.id === "voetbal-kids") }
+      : { ...b, themes: b.themes.filter(t => t.id === "voetbal") })
+  : await fetch("woorden.json", { cache: "no-cache" }).then(r => r.json());
+if (THEMA) {   // title and back link point to the football theme page
+  document.title = document.title.replace("Slimspel", "Voetbal");
+  const back = document.querySelector("a.back"); back.href = "../../voetbal/"; back.textContent = "← Voetbal";
+  document.querySelector("h1").insertAdjacentHTML("afterbegin", "⚽ ");
+}
 
 let history = [];
 try { history = await loadAttempts(user.uid, MODULE); } catch {}
 
-let level = loadLocal("kruiswoord:level", "makkelijk");
+let level = loadLocal(`${KEY}:level`, "makkelijk");
 if (!levels.includes(level)) level = "makkelijk";
 let S = null;
 
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const solvedToday = lv => history.find(h => h.test === lv && h.day === today());
-const progressKey = (day, lv) => `kruiswoord:progress:${day}:${lv}`;
+const progressKey = (day, lv) => `${KEY}:progress:${day}:${lv}`;
 try { // forget unfinished puzzles of earlier days
-  Object.keys(localStorage).filter(k => k.startsWith("slimspel:kruiswoord:progress:") && !k.includes(today()))
+  Object.keys(localStorage).filter(k => k.startsWith(`slimspel:${KEY}:progress:`) && !k.includes(today()))
     .forEach(k => localStorage.removeItem(k));
 } catch {}
 
@@ -153,7 +168,7 @@ try { // forget unfinished puzzles of earlier days
 function drawSetup() {
   $("levels").innerHTML = levels.map(l =>
     `<button class="chip${l === level ? " on" : ""}" data-v="${l}">${LEVELS[l]}${solvedToday(l) ? " ✓" : ""}</button>`).join("");
-  $("levels").querySelectorAll("button").forEach(b => b.onclick = () => { level = b.dataset.v; saveLocal("kruiswoord:level", level); drawSetup(); });
+  $("levels").querySelectorAll("button").forEach(b => b.onclick = () => { level = b.dataset.v; saveLocal(`${KEY}:level`, level); drawSetup(); });
   $("levelInfo").textContent = LEVEL_INFO[level];
   const done = solvedToday(level);
   $("today").hidden = !done;
@@ -167,7 +182,7 @@ function drawSetup() {
 async function drawBoard(elId, lv) {
   const el = $(elId);
   el.innerHTML = `<p class="board-empty">Laden…</p>`;
-  try { el.innerHTML = boardHtml(await loadBoard(today(), "kruiswoord-" + lv), user.uid); }
+  try { el.innerHTML = boardHtml(await loadBoard(today(), KEY + "-" + lv), user.uid); }
   catch { el.innerHTML = `<p class="board-empty">De ranglijst is nu niet beschikbaar.</p>`; }
 }
 $("go").onclick = () => start();
@@ -179,7 +194,8 @@ function start() {
   const day = today();
   if (solvedToday(level)) return drawSetup();
   // Same seed for everybody on the same day -> the same puzzle for everybody
-  const P = makePuzzle(level, bank, seededRandom(`${day}|kruiswoord|${level}`));
+  // Football words have no pictures: there "makkelijk" means short words with a sentence as hint
+  const P = makePuzzle(THEMA ? { ...LEVEL[level], emoji: false } : level, bank, seededRandom(`${day}|${KEY}|${level}`));
   const saved = loadLocal(progressKey(day, level), null);
   S = { day, level, P, done: false,
         grid: saved?.grid?.length === P.solution.length ? saved.grid : P.solution.map(() => ""),
@@ -380,7 +396,7 @@ function finish() {
   document.querySelector("#done .saveerr")?.remove();
   saveAttempt(user.uid, MODULE, attempt).catch(e =>
     $("resultText").insertAdjacentHTML("afterend", `<p class="saveerr">Score niet opgeslagen (${e.code || "fout"}).</p>`));
-  const posted = postScore(user, profile, S.day, "kruiswoord-" + S.level, time_s, hints).catch(() => {});
+  const posted = postScore(user, profile, S.day, KEY + "-" + S.level, time_s, hints).catch(() => {});
 
   setTimeout(() => {
     show("done");

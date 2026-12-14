@@ -103,6 +103,9 @@
     { "datum": "2026-12-10", "tekst": "Yeni tema (sadece yetişkin hesabında): Werkdag. Toplantıda ve günlük konuşmada sık duyulan 19 kalıp (van tevoren, achteraf, in de tussentijd, erop terugkomen, vastlopen…); kartlar, eşleştirme ve test.", "href": "temalar/#t-werkdag" },
     { "datum": "2026-12-12", "tekst": "Çocuklar için Doğa bölümünde Güneş sistemi yenilendi: günün bilgisi, her gezegen (Ay ve Plüton dahil) için bir kart ve “Merkür en sıcak gezegen mi?” gibi düşündüren sorular. Gece, gündüz ve mevsimler artık ayrı bir konu.", "href": "kids/rekenen.html?vak=natuur" },
     { "datum": "2026-12-12", "tekst": "Çocuk hesaplarının ana sayfası sadeleşti: önce “Verder”, sonra derslere göre bloklar (Taal, Rekenen, Natuur & techniek, Spelletjes). Öğretici olmayan oyunlar yönetici tarafından kapatılabiliyor.", "href": "" },
-    { "datum": "2026-12-13", "tekst": "Werkdag temasına günlük konuşma kalıpları eklendi (Sterkte!, Neem de tijd!, meerijden, borrelen, uitzien naar, netjes hoor…): takım grubu yazışmalarında sık geçenler.", "href": "temalar/#t-werkdag" }
+    { "datum": "2026-12-13", "tekst": "Werkdag temasına günlük konuşma kalıpları eklendi (Sterkte!, Neem de tijd!, meerijden, borrelen, uitzien naar, netjes hoor…): takım grubu yazışmalarında sık geçenler.", "href": "temalar/#t-werkdag" },
+    { "datum": "2026-12-14", "tekst": "Çocuk ana sayfasındaki kartlar yenilendi: dikey, ders rengine boyanmış kutular ve büyük simgeler; 'Verder' kartları da kendi dersinin renginde.", "href": "" },
+    { "datum": "2026-12-14", "tekst": "Voetbal temasında futbol kelimeleriyle her gün yeni kruiswoord ve woordzoeker (ipucu Hollandaca açıklama); Aston Villa–PSG maçından 11 yeni kelime (uitbraak, afleggen, raakelings…).", "href": "voetbal/" },
+    { "datum": "2026-12-14", "tekst": "Nacht cümle testi artık tema sayfasının içinde (Bölümler → Zinnentest); eski sonuçlar korunuyor. Weer ve Nacht sayfaları yetişkin hesabında sitenin yazı tipiyle.", "href": "kids/woordkaarten.html?lijst=nacht&s=toets" }
   ]
 }

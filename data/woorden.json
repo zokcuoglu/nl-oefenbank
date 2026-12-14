@@ -43618,6 +43618,316 @@
 "voorbeeld_door": "claude"
 },
 {
+"id": "v180",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de uitbraak",
+"soort": "woord",
+"tr": "kontra atak çıkışı",
+"niveau": "B2",
+"groep": "vo",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Na een snelle uitbraak scoort de spits.",
+"voorbeeld_tr": "Hızlı bir kontra atak çıkışından sonra santrfor gol atıyor.",
+"uitleg": "Savunmadan hızla rakip kaleye koşmak. 'De counter' ile benzer.",
+"meer": [
+{
+"nl": "Er was een uitbraak uit de gevangenis.",
+"tr": "Hapishaneden bir firar oldu."
+}
+],
+"in_nieuws": [],
+"definitie": "een snelle aanval vanuit de verdediging",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v181",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "afleggen",
+"soort": "woord",
+"tr": "(topu) yana/geriye bırakmak; (sınav) vermek; (yol) kat etmek",
+"niveau": "B2",
+"groep": "vo",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "sch_ww",
+"voorbeeld": "De spits legt de bal af op de middenvelder.",
+"voorbeeld_tr": "Santrfor topu orta saha oyuncusuna bırakıyor.",
+"uitleg": "Ayrılabilir fiil: legt af, legde af, heeft afgelegd.",
+"meer": [
+{
+"nl": "Ik heb het examen afgelegd.",
+"tr": "Sınava girdim."
+},
+{
+"nl": "We legden tien kilometer af.",
+"tr": "On kilometre yol kat ettik."
+}
+],
+"in_nieuws": [],
+"definitie": "de bal opzij of terug naar een medespeler spelen",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v182",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "kappen",
+"soort": "woord",
+"tr": "(topla) ani yön değiştirmek; (ağaç) kesmek; bırakmak",
+"niveau": "B2",
+"groep": "vo",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "ww",
+"voorbeeld": "Hij kapt naar binnen en schiet.",
+"voorbeeld_tr": "İçeri çekip şut atıyor.",
+"uitleg": "Futbolda topla hızlıca içe ya da dışa dönmek. Günlük dilde 'ermee kappen' = bir şeyi bırakmak.",
+"meer": [
+{
+"nl": "Ze kappen de oude boom.",
+"tr": "Yaşlı ağacı kesiyorlar."
+},
+{
+"nl": "Ik kap ermee!",
+"tr": "Bırakıyorum!"
+}
+],
+"in_nieuws": [],
+"definitie": "met de bal snel van richting veranderen",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v183",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de tussenkomst",
+"soort": "woord",
+"tr": "araya girme, müdahale (topa)",
+"niveau": "B2",
+"groep": "vo",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Door een goede tussenkomst van de verdediger gaat de kans verloren.",
+"voorbeeld_tr": "Savunmacının iyi bir müdahalesiyle pozisyon kayboluyor.",
+"uitleg": "Savunmacının topu kesmesi ya da bloklaması. Resmî dilde: 'tussenkomst van de rechter' (hâkimin müdahalesi).",
+"meer": [],
+"in_nieuws": [],
+"definitie": "het onderscheppen of blokkeren van de bal door een verdediger",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v184",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "het blok",
+"soort": "woord",
+"tr": "(savunma) blok; kütük; blok (bina)",
+"niveau": "B2",
+"groep": "vo",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Het blok van de thuisploeg staat goed.",
+"voorbeeld_tr": "Ev sahibinin savunma bloğu iyi duruyor.",
+"uitleg": "Birlikte ve sıkı savunan oyuncular.",
+"meer": [
+{
+"nl": "Een blok hout.",
+"tr": "Bir kütük odun."
+},
+{
+"nl": "Hij woont in het blok naast de school.",
+"tr": "Okulun yanındaki blokta oturuyor."
+}
+],
+"in_nieuws": [],
+"definitie": "de spelers die samen dicht bij elkaar verdedigen",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v185",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de routinier",
+"soort": "woord",
+"tr": "tecrübeli oyuncu, kurt",
+"niveau": "B2",
+"groep": "vo",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "De routinier blijft rustig onder druk.",
+"voorbeeld_tr": "Tecrübeli oyuncu baskı altında sakin kalıyor.",
+"uitleg": "",
+"meer": [],
+"in_nieuws": [],
+"definitie": "een speler met veel ervaring",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v186",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "raakelings",
+"soort": "woord",
+"tr": "kıl payı, sıyırarak",
+"niveau": "B2",
+"groep": "vo",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "bw",
+"voorbeeld": "De bal gaat raakelings naast de paal.",
+"voorbeeld_tr": "Top direğin yanından kıl payı dışarı gidiyor.",
+"uitleg": "Neredeyse değecek kadar yakın.",
+"meer": [
+{
+"nl": "De auto ging raakelings langs de fietser.",
+"tr": "Araba bisikletlinin yanından sıyırarak geçti."
+}
+],
+"in_nieuws": [],
+"definitie": "zo dichtbij dat het bijna raakt",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v187",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de marge",
+"soort": "woord",
+"tr": "fark, pay (marj)",
+"niveau": "B2",
+"groep": "vo",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "De marges zijn klein in deze wedstrijd.",
+"voorbeeld_tr": "Bu maçta farklar çok küçük.",
+"uitleg": "Çoğul: de marges. Ticarette: kâr marjı.",
+"meer": [
+{
+"nl": "De winkel heeft een kleine marge op melk.",
+"tr": "Dükkânın sütte kâr payı küçük."
+}
+],
+"in_nieuws": [],
+"definitie": "het kleine verschil of de ruimte die er is",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v188",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "appelleren",
+"soort": "woord",
+"tr": "(hakeme) itiraz edip karar istemek; hitap etmek",
+"niveau": "C1",
+"groep": "vo",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "ww",
+"voorbeeld": "De verdedigers appelleren voor buitenspel.",
+"voorbeeld_tr": "Savunmacılar ofsayt için el kaldırıp itiraz ediyor.",
+"uitleg": "Futbolda el kaldırarak hakemden karar istemek. 'Appelleren aan' = (duygulara) hitap etmek.",
+"meer": [
+{
+"nl": "De reclame appelleert aan ons gevoel.",
+"tr": "Reklam duygularımıza hitap ediyor."
+}
+],
+"in_nieuws": [],
+"definitie": "met een gebaar de scheidsrechter om een beslissing vragen",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v189",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de ingreep",
+"soort": "woord",
+"tr": "müdahale; ameliyat",
+"niveau": "B2",
+"groep": "vo",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Na een ingreep van de VAR krijgt de thuisploeg een strafschop.",
+"voorbeeld_tr": "VAR'ın müdahalesinden sonra ev sahibi takım penaltı kazanıyor.",
+"uitleg": "Fiil: ingrijpen (müdahale etmek).",
+"meer": [
+{
+"nl": "Hij moet een kleine ingreep ondergaan.",
+"tr": "Küçük bir ameliyat olması gerekiyor."
+}
+],
+"in_nieuws": [],
+"definitie": "het moment dat iemand ingrijpt",
+"voorbeeld_door": "claude"
+},
+{
+"id": "v190",
+"bron": "basis",
+"bronnen": [
+"basis"
+],
+"nl": "de inzet",
+"soort": "woord",
+"tr": "çaba, mücadele; (maçta) söz konusu olan",
+"niveau": "B1",
+"groep": "vo",
+"thema": "voetbal",
+"subthema": "",
+"register": "neutraal",
+"tur": "zn",
+"voorbeeld": "Het team speelt met veel inzet.",
+"voorbeeld_tr": "Takım çok mücadeleyle oynuyor.",
+"uitleg": "'Met inzet spelen' = canını dişine takarak oynamak.",
+"meer": [
+{
+"nl": "De inzet van de finale is de beker.",
+"tr": "Finalde söz konusu olan kupa."
+}
+],
+"in_nieuws": [],
+"definitie": "de moeite en energie die je ergens in stopt",
+"voorbeeld_door": "claude"
+},
+{
 "id": "b008",
 "bron": "basis",
 "bronnen": [
