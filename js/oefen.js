@@ -46,7 +46,8 @@ export const STATUS_ORDER = { zwak: 0, nieuw: 1, bezig: 2, kent: 3 };
 // ---------- Small helpers ----------
 export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const fmtTime = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
-export const speak = t => { if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "nl-NL"; u.rate = .9; speechSynthesis.speak(u); };
+// lang: the voice language; the foreign-language pages (talen/) use en-GB, es-ES, de-DE
+export const speak = (t, lang = "nl-NL") => { if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = lang; u.rate = .9; speechSynthesis.speak(u); };
 // What the back of a card / the matching tile shows: Turkish, or the Dutch definition when there is one
 export const meaningOf = (w, side) => side === "def" && w.definitie ? w.definitie : w.tr;
 
@@ -68,6 +69,7 @@ const CSS = `
 .of-ex{font-size:15px;max-height:9.5em;overflow:auto;border-left:3px solid var(--line);padding-left:10px;text-align:left;max-width:52ch}
 .of-ex em{color:var(--muted)}
 .of-more{display:inline-block;margin-top:8px;font-size:14px;color:inherit;opacity:.8;text-decoration:underline}
+.of-more[hidden]{display:none}
 .of-tap{position:absolute;bottom:10px;font-size:13px;color:var(--muted)}
 .of-say{position:absolute;top:10px;right:12px;background:none;border:none;font-size:22px;cursor:pointer}
 .of-tags{position:absolute;top:12px;left:14px;font-size:12px;color:var(--muted)}
@@ -93,7 +95,8 @@ function injectCss() {
 // ---------- Flashcards ----------
 // words: entries from woorden.json. side: "tr" or "def". onDone({ ms, first: {id: bool}, words }), onQuit().
 // "Nog oefenen" puts the card back 3 places later, so the round ends only when every card was "Ken ik".
-export function mountCards(el, words, { side = "tr", tags = () => "", onDone, onQuit }) {
+// lang: language of the word on the card (voice and lang attribute); wordPage: false hides the link to the Dutch word page
+export function mountCards(el, words, { side = "tr", tags = () => "", onDone, onQuit, lang = "nl-NL", wordPage = true }) {
   injectCss();
   const C = { queue: shuffle(words), first: {}, known: 0, t0: Date.now() };
   el.innerHTML = `<div class="of-bar"><button class="of-link" data-q>← Stoppen</button><span class="of-chip" data-count></span><span class="of-chip" data-known></span></div>
@@ -106,6 +109,8 @@ export function mountCards(el, words, { side = "tr", tags = () => "", onDone, on
     <div class="of-judge"><button class="no" data-no>✗ Nog oefenen <small>←</small></button><button class="ok" data-ok>✓ Ken ik <small>→</small></button></div>`;
   const $ = s => el.querySelector(s), flip = $(".of-flip");
   $("[data-more]").addEventListener("click", e => e.stopPropagation());
+  $("[data-more]").hidden = !wordPage;
+  $("[data-word]").lang = lang.slice(0, 2);
   function draw() {
     const w = C.queue[0];
     flip.classList.remove("back");
@@ -137,7 +142,7 @@ export function mountCards(el, words, { side = "tr", tags = () => "", onDone, on
   };
   function stop() { document.removeEventListener("keydown", key); }
   flip.onclick = e => { if (!e.target.closest("[data-say]")) flip.classList.toggle("back"); };
-  el.querySelectorAll("[data-say]").forEach(b => b.onclick = () => speak(C.queue[0].nl));
+  el.querySelectorAll("[data-say]").forEach(b => b.onclick = () => speak(C.queue[0].nl, lang));
   $("[data-ok]").onclick = () => judge(true);
   $("[data-no]").onclick = () => judge(false);
   $("[data-q]").onclick = () => { stop(); onQuit(); };
@@ -150,7 +155,7 @@ export function mountCards(el, words, { side = "tr", tags = () => "", onDone, on
 // Rounds of `pairs` words: click a word, then its meaning (or the other way round).
 // onDone({ ms, errors, wrong: Set(ids), words }). Words whose meaning text is already in a round wait for the next round,
 // so two tiles with the same text never appear together.
-export function mountMatch(el, words, { side = "tr", pairs = 6, onDone, onQuit }) {
+export function mountMatch(el, words, { side = "tr", pairs = 6, onDone, onQuit, lang = "nl-NL" }) {
   injectCss();
   const rounds = [];
   let rest = shuffle(words);
@@ -181,7 +186,7 @@ export function mountMatch(el, words, { side = "tr", pairs = 6, onDone, onQuit }
     const b = e.target.closest(".of-tile"); if (!b || b.disabled) return;
     if (!M.sel || M.sel.dataset.kind === b.dataset.kind) {   // first pick, or another pick in the same column
       M.sel?.classList.remove("sel"); M.sel = b; b.classList.add("sel");
-      if (b.dataset.kind === "w") speak(b.textContent);
+      if (b.dataset.kind === "w") speak(b.textContent, lang);
       return;
     }
     const a = M.sel; M.sel = null; a.classList.remove("sel");

@@ -28,6 +28,7 @@ Son güncelleme: 2026-12-14
 | Önem | İş | Not |
 |---|---|---|
 | Orta | 967 kelime sayfasında Hollandaca açıklama (NT2 sözlüğü kutusu) yok | Kaynak: `woorden.csv` / `uitdrukkingen.csv` → `definitie`. Partiler hâlinde, sınavdan sonra. |
+| Düşük | Vreemde talen: yeni konular (vücut, giysiler, hava, günler/aylar) ve kısa cümleler | İlk 7 konu hazır; anlamlar Hollandaca + Türkçe. |
 | Orta | Haber metinlerinin altındaki sözlük satırları (gloss) kelime sayfalarına bağlı değil | Bir kısmı kelime kaynağında yok; önce kaynağa eklenmeli. `nieuws/index.html` (gloss). |
 | Düşük | Kelime sayfasına Van Dale linki | Ücretsiz sayfanın adresi doğrulanamadı; doğrulanmadan eklenmeyecek. |
 
@@ -38,13 +39,13 @@ Son güncelleme: 2026-12-14
 | Orta | Öğrenci hesabı başka bir groep'un sayfasını doğrudan linkle açabiliyor mu? Gerekirse kilitle | Ana sayfada sadece kendi groep'u görünüyor; doğrudan adres kontrolü sohbette cevapsız kaldı. Önce kontrol edilecek. |
 | Orta | Sınıflar: öğretmen sınıf açar, sınıftakiler birbirinin özetini görür | Profilde ve yönetimde "yakında" yazıyor. |
 | Düşük | Voetbalwoorden: futbol deyimleri için sitede örnek metin (haber/lezen) | Deyimlerin çoğu şimdilik sadece kendi sayfasında geçiyor. |
-| Düşük | Yabancı diller (beklemede): İngilizce ve İspanyolca A0–A1, biraz Almanca | Sadece öğrenciler, groep 5 ve üstü. Ana sayfada Taal'ın yanında ayrı blok ("Vreemde talen"). Zana şimdilik beklemeye aldı (2026-12-12); başlamadan önce plan onaylanacak. |
 | Düşük | Spreken konu anlatımı (dil eylemleri, kalıp cümleler, tuzaklar) | Spreken şimdilik duraklatıldı; ne kadarının yapıldığı kontrol edilecek. |
 
 ## Bitenler
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-12-14 | Vreemde talen (sadece öğrenciler, groep 5–8): İngilizce, İspanyolca, Almanca A0–A1, 7 konu, sesli kartlar / eşleştirme / test (`talen/`, `data/talen.json`); çocuk ana sayfasında karşılama şeridi, güncel tema ve simgeli ders başlıkları | #80 |
 | 2026-12-14 | Çocuk ana sayfası: dikey, renkli kartlar ve simgeler (`icon` katalogda) | #79 |
 | 2026-12-14 | Voetbal: futbol kelimeleriyle günlük kruiswoord ve woordzoeker (`?thema=voetbal`, `data/voetbal-puzzel.json`, ipucu Hollandaca açıklama); Aston Villa–PSG maçından 11 kelime | #79 |
 | 2026-12-14 | Tema yapısı: Nacht cümle testi ortak motora taşındı, tema sayfasının içinde (`data/thema-toetsen.json`); eski adres yönlendiriyor; Weer/Nacht sayfası yetişkinde site yazı tipiyle | #79 |

@@ -310,6 +310,57 @@
       "icon": "⚽"
     },
     {
+      "id": "talen-en",
+      "area": "kids",
+      "group": [
+        "groep5",
+        "groep6",
+        "groep7",
+        "groep8"
+      ],
+      "vak": "talen",
+      "title": "English",
+      "desc": "İngilizce A0–A1: konu konu kelimeler (selamlaşma, sayılar, renkler, hayvanlar, aile, okul, yiyecekler), sesli kartlar, eşleştirme ve test.",
+      "kort": "İngilizce kelimeler, sesli.",
+      "href": "talen/?taal=en",
+      "status": "ready",
+      "icon": "🇬🇧"
+    },
+    {
+      "id": "talen-es",
+      "area": "kids",
+      "group": [
+        "groep5",
+        "groep6",
+        "groep7",
+        "groep8"
+      ],
+      "vak": "talen",
+      "title": "Español",
+      "desc": "İspanyolca A0–A1: konu konu kelimeler, sesli kartlar, eşleştirme ve test.",
+      "kort": "İspanyolca kelimeler, sesli.",
+      "href": "talen/?taal=es",
+      "status": "ready",
+      "icon": "🇪🇸"
+    },
+    {
+      "id": "talen-de",
+      "area": "kids",
+      "group": [
+        "groep5",
+        "groep6",
+        "groep7",
+        "groep8"
+      ],
+      "vak": "talen",
+      "title": "Deutsch",
+      "desc": "Almanca A0–A1: konu konu kelimeler, sesli kartlar, eşleştirme ve test.",
+      "kort": "Almanca kelimeler, sesli.",
+      "href": "talen/?taal=de",
+      "status": "ready",
+      "icon": "🇩🇪"
+    },
+    {
       "id": "g5-rekenen",
       "area": "kids",
       "group": [

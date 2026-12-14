@@ -79,8 +79,15 @@ details.sec[open]>summary::before{content:"▾"}
 details.sec>summary h2{margin:0}
 .secbody{display:flex;flex-direction:column;gap:14px;margin-top:14px}
 /* Student home: a short welcome, then one block per subject; cards with a coloured left edge */
-.hallo h1{margin:0;font-size:30px}.hallo p{margin:4px 0 0}
-.vak h2,.verder h2{font-size:20px;margin:0 0 10px;padding-left:10px;border-left:5px solid var(--c,var(--ink))}
+/* Welcome band: a coloured strip with the name, the groep and today's date */
+.hallo{background:linear-gradient(120deg,#2F6FDE,#7B4FC4);color:#fff;border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:16px}
+.hallo .wave{font-size:44px;line-height:1}.hallo h1{margin:0;font-size:30px;color:#fff}.hallo p{margin:4px 0 0;color:#fff;opacity:.92}
+/* Current school theme, shown big on top (data/temalar.json, current: true) */
+a.spot{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;color:#fff;text-decoration:none}
+a.spot .ic{font-size:46px;line-height:1}a.spot b{display:block;font-size:22px}a.spot span{opacity:.92}
+a.spot .go{margin-left:auto;background:#ffd84d;color:#1d2a4d;border-radius:999px;padding:8px 16px;font-weight:600;white-space:nowrap}
+.vak h2,.verder h2{font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vak h2 .vi,.verder h2 .vi{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--c,#5D6577);font-size:19px}
 .vak h2 .muted,.verder h2 .muted{font-size:14px;font-weight:400}
 /* Vertical, coloured tiles: subject colour as a soft background, a big icon on top, then title and one short line */
 .kcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -160,7 +167,7 @@ function kidsSection() {
   // a child only has its own groep anyway. A groep that has nothing left to show is skipped for adults.
   const done = new Set();
   return groups.map(g => {
-    const ms = cat.modules.filter(m => m.area === "kids" && [].concat(m.group).includes(g) && m.home !== false && cardShown(m) && !done.has(m.id));
+    const ms = cat.modules.filter(m => m.area === "kids" && m.vak !== "talen" && [].concat(m.group).includes(g) && m.home !== false && cardShown(m) && !done.has(m.id));
     ms.forEach(m => done.add(m.id));
     if (!ms.length && profile.type !== "child" && cat.modules.some(m => m.area === "kids" && m.home !== false && [].concat(m.group).includes(g))) return "";
     return `<section><div class="area-head"><h3>${esc(cat.groups[g])}${g === profile.groep ? ` <span class="chip accent">senin grubun</span>` : ""}</h3></div>
@@ -234,24 +241,33 @@ const nt2Html = isChild ? "" : `<div class="pane" data-pane="nt2" hidden>
 // Why: the old page was one long, foldable list of mixed cards. Children need: what to continue, then the subjects.
 // Each card in the catalog has a "vak" (taal / rekenen / natuur / spel) and a short line ("kort").
 const VAKKEN = [
-  { id: "taal", nl: "Taal", tr: "Dil ve kelimeler", c: "#2F6FDE" },
-  { id: "rekenen", nl: "Rekenen", tr: "Matematik", c: "#C8551B" },
-  { id: "natuur", nl: "Natuur & techniek", tr: "Fen", c: "#2E8B57" },
-  { id: "spel", nl: "Spelletjes", tr: "Öğretici oyunlar", c: "#7B4FC4" }
+  { id: "taal", nl: "Taal", tr: "Dil ve kelimeler", c: "#2F6FDE", i: "📚" },
+  { id: "talen", nl: "Vreemde talen", tr: "Yabancı diller", c: "#0E8A8A", i: "🌍" },
+  { id: "rekenen", nl: "Rekenen", tr: "Matematik", c: "#C8551B", i: "➗" },
+  { id: "natuur", nl: "Natuur & techniek", tr: "Fen", c: "#2E8B57", i: "🔬" },
+  { id: "spel", nl: "Spelletjes", tr: "Öğretici oyunlar", c: "#7B4FC4", i: "🎮" }
 ];
 function kidCard(m, color) {
   const last = lastBy[m.id];
   return `<a class="kcard" style="--c:${color}" href="${ROOT}${m.href}"><span class="ic" aria-hidden="true">${m.icon || "⭐"}</span><b>${esc(m.title)}</b><span class="sub">${esc(m.kort || "")}</span>${last ? `<span class="chip num">son: ${last.score}/${last.total}</span>` : ""}</a>`;
 }
+// Themes (for the current school theme on the student home); only loaded for children
+const temas = isChild ? await fetch(`${ROOT}data/temalar.json`, { cache: "no-cache" }).then(r => r.json()).catch(() => null) : null;
 function studentHome() {
   const g = profile.groep;
   if (!g) return `<div class="notice">Grubun henüz ayarlanmamış. Yöneticiden profiline grubunu eklemesini iste.</div>`;
   const mine = cat.modules.filter(m => m.status === "ready" && m.home !== false && m.vak && (
     m.area === "kids" ? [].concat(m.group).includes(g) && cardShown(m) : m.area === "slimspel" && gameOn(m)));
   const blocks = VAKKEN.map(v => { const ms = mine.filter(m => m.vak === v.id); return ms.length ? `<section class="vak${ms.length > 2 ? " wide" : ""}" style="--c:${v.c}">
-    <h2>${esc(v.nl)} <span class="muted">· ${esc(v.tr)}</span></h2><div class="kcards">${ms.map(m => kidCard(m, v.c)).join("")}</div></section>` : ""; }).join("");
-  const verder = recent.length ? `<section class="verder"><h2>Verder <span class="muted">· kaldığın yerden devam et</span></h2><div class="kcards">${recent.map(m => kidCard(m, (VAKKEN.find(v => v.id === m.vak) || {}).c || "#5D6577")).join("")}</div></section>` : "";
-  return `<section class="hallo"><h1>Hallo ${esc((profile.name || user.displayName || "").split(" ")[0])}!</h1><p class="muted">${esc(cat.groups[g] || g)} · Wat ga je vandaag doen? <span>Bugün ne yapacaksın?</span></p></section>${verder}<div class="vakken">${blocks}</div>`;
+    <h2><span class="vi" aria-hidden="true">${v.i}</span>${esc(v.nl)} <span class="muted">· ${esc(v.tr)}</span></h2><div class="kcards">${ms.map(m => kidCard(m, v.c)).join("")}</div></section>` : ""; }).join("");
+  const verder = recent.length ? `<section class="verder"><h2><span class="vi" aria-hidden="true">⏯️</span>Verder <span class="muted">· kaldığın yerden devam et</span></h2><div class="kcards">${recent.map(m => kidCard(m, (VAKKEN.find(v => v.id === m.vak) || {}).c || "#5D6577")).join("")}</div></section>` : "";
+  // The current school theme of this groep, big on top
+  const th = (temas?.themas || []).find(t => t.current && t.groups.includes(g));
+  const spot = th ? `<a class="spot" style="background:${th.band}" href="${ROOT}temalar/#t-${esc(th.id)}"><span class="ic">${th.icon}</span>
+    <span><b>Thema ${esc(th.nl)}</b><span>Güncel okul teması · ${esc(th.tr)}</span></span><span class="go">Oefenen →</span></a>` : "";
+  const datum = new Date().toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "long" });
+  return `<section class="hallo"><span class="wave" aria-hidden="true">👋</span><div><h1>Hallo ${esc((profile.name || user.displayName || "").split(" ")[0])}!</h1>
+    <p>${esc(cat.groups[g] || g)} · ${esc(datum)} · Wat ga je vandaag doen? <span>Bugün ne yapacaksın?</span></p></div></section>${spot}${verder}<div class="vakken">${blocks}</div>`;
 }
 
 app.innerHTML = isChild ? studentHome() : `
