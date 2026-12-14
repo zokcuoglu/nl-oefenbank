@@ -1,0 +1,708 @@
+{
+ "_about": "Foreign languages for students (talen/index.html): A0-A1 words per theme. Each word: nl (Dutch meaning), tr (Turkish), e (emoji), and the word in en / es / de (Spanish and German with their article, because the article belongs to the word). id = <theme>-<number>, the same for every language; saved answers use <lang>-<id>.",
+ "talen": [
+  {
+   "id": "en",
+   "nl": "Engels",
+   "tr": "İngilizce",
+   "eigen": "English",
+   "flag": "🇬🇧",
+   "voice": "en-GB"
+  },
+  {
+   "id": "es",
+   "nl": "Spaans",
+   "tr": "İspanyolca",
+   "eigen": "Español",
+   "flag": "🇪🇸",
+   "voice": "es-ES"
+  },
+  {
+   "id": "de",
+   "nl": "Duits",
+   "tr": "Almanca",
+   "eigen": "Deutsch",
+   "flag": "🇩🇪",
+   "voice": "de-DE"
+  }
+ ],
+ "themas": [
+  {
+   "id": "groeten",
+   "icon": "👋",
+   "nl": "Groeten",
+   "tr": "Selamlaşma",
+   "woorden": [
+    {
+     "id": "groeten-1",
+     "nl": "hallo",
+     "tr": "merhaba",
+     "e": "👋",
+     "en": "hello",
+     "es": "hola",
+     "de": "hallo"
+    },
+    {
+     "id": "groeten-2",
+     "nl": "goedemorgen",
+     "tr": "günaydın",
+     "e": "🌅",
+     "en": "good morning",
+     "es": "buenos días",
+     "de": "guten Morgen"
+    },
+    {
+     "id": "groeten-3",
+     "nl": "tot ziens",
+     "tr": "güle güle",
+     "e": "🚪",
+     "en": "goodbye",
+     "es": "adiós",
+     "de": "auf Wiedersehen"
+    },
+    {
+     "id": "groeten-4",
+     "nl": "alsjeblieft",
+     "tr": "lütfen",
+     "e": "🙏",
+     "en": "please",
+     "es": "por favor",
+     "de": "bitte"
+    },
+    {
+     "id": "groeten-5",
+     "nl": "dank je",
+     "tr": "teşekkürler",
+     "e": "😊",
+     "en": "thank you",
+     "es": "gracias",
+     "de": "danke"
+    },
+    {
+     "id": "groeten-6",
+     "nl": "ja",
+     "tr": "evet",
+     "e": "✅",
+     "en": "yes",
+     "es": "sí",
+     "de": "ja"
+    },
+    {
+     "id": "groeten-7",
+     "nl": "nee",
+     "tr": "hayır",
+     "e": "❌",
+     "en": "no",
+     "es": "no",
+     "de": "nein"
+    },
+    {
+     "id": "groeten-8",
+     "nl": "hoe gaat het?",
+     "tr": "nasılsın?",
+     "e": "🙂",
+     "en": "how are you?",
+     "es": "¿qué tal?",
+     "de": "wie geht's?"
+    },
+    {
+     "id": "groeten-9",
+     "nl": "ik heet …",
+     "tr": "benim adım …",
+     "e": "🪪",
+     "en": "my name is …",
+     "es": "me llamo …",
+     "de": "ich heiße …"
+    },
+    {
+     "id": "groeten-10",
+     "nl": "sorry",
+     "tr": "özür dilerim",
+     "e": "😔",
+     "en": "sorry",
+     "es": "perdón",
+     "de": "Entschuldigung"
+    }
+   ]
+  },
+  {
+   "id": "getallen",
+   "icon": "🔢",
+   "nl": "Getallen",
+   "tr": "Sayılar",
+   "woorden": [
+    {
+     "id": "getallen-1",
+     "nl": "één",
+     "tr": "bir",
+     "e": "1️⃣",
+     "en": "one",
+     "es": "uno",
+     "de": "eins"
+    },
+    {
+     "id": "getallen-2",
+     "nl": "twee",
+     "tr": "iki",
+     "e": "2️⃣",
+     "en": "two",
+     "es": "dos",
+     "de": "zwei"
+    },
+    {
+     "id": "getallen-3",
+     "nl": "drie",
+     "tr": "üç",
+     "e": "3️⃣",
+     "en": "three",
+     "es": "tres",
+     "de": "drei"
+    },
+    {
+     "id": "getallen-4",
+     "nl": "vier",
+     "tr": "dört",
+     "e": "4️⃣",
+     "en": "four",
+     "es": "cuatro",
+     "de": "vier"
+    },
+    {
+     "id": "getallen-5",
+     "nl": "vijf",
+     "tr": "beş",
+     "e": "5️⃣",
+     "en": "five",
+     "es": "cinco",
+     "de": "fünf"
+    },
+    {
+     "id": "getallen-6",
+     "nl": "zes",
+     "tr": "altı",
+     "e": "6️⃣",
+     "en": "six",
+     "es": "seis",
+     "de": "sechs"
+    },
+    {
+     "id": "getallen-7",
+     "nl": "zeven",
+     "tr": "yedi",
+     "e": "7️⃣",
+     "en": "seven",
+     "es": "siete",
+     "de": "sieben"
+    },
+    {
+     "id": "getallen-8",
+     "nl": "acht",
+     "tr": "sekiz",
+     "e": "8️⃣",
+     "en": "eight",
+     "es": "ocho",
+     "de": "acht"
+    },
+    {
+     "id": "getallen-9",
+     "nl": "negen",
+     "tr": "dokuz",
+     "e": "9️⃣",
+     "en": "nine",
+     "es": "nueve",
+     "de": "neun"
+    },
+    {
+     "id": "getallen-10",
+     "nl": "tien",
+     "tr": "on",
+     "e": "🔟",
+     "en": "ten",
+     "es": "diez",
+     "de": "zehn"
+    }
+   ]
+  },
+  {
+   "id": "kleuren",
+   "icon": "🎨",
+   "nl": "Kleuren",
+   "tr": "Renkler",
+   "woorden": [
+    {
+     "id": "kleuren-1",
+     "nl": "rood",
+     "tr": "kırmızı",
+     "e": "🔴",
+     "en": "red",
+     "es": "rojo",
+     "de": "rot"
+    },
+    {
+     "id": "kleuren-2",
+     "nl": "blauw",
+     "tr": "mavi",
+     "e": "🔵",
+     "en": "blue",
+     "es": "azul",
+     "de": "blau"
+    },
+    {
+     "id": "kleuren-3",
+     "nl": "geel",
+     "tr": "sarı",
+     "e": "🟡",
+     "en": "yellow",
+     "es": "amarillo",
+     "de": "gelb"
+    },
+    {
+     "id": "kleuren-4",
+     "nl": "groen",
+     "tr": "yeşil",
+     "e": "🟢",
+     "en": "green",
+     "es": "verde",
+     "de": "grün"
+    },
+    {
+     "id": "kleuren-5",
+     "nl": "zwart",
+     "tr": "siyah",
+     "e": "⚫",
+     "en": "black",
+     "es": "negro",
+     "de": "schwarz"
+    },
+    {
+     "id": "kleuren-6",
+     "nl": "wit",
+     "tr": "beyaz",
+     "e": "⚪",
+     "en": "white",
+     "es": "blanco",
+     "de": "weiß"
+    },
+    {
+     "id": "kleuren-7",
+     "nl": "oranje",
+     "tr": "turuncu",
+     "e": "🟠",
+     "en": "orange",
+     "es": "naranja",
+     "de": "orange"
+    },
+    {
+     "id": "kleuren-8",
+     "nl": "paars",
+     "tr": "mor",
+     "e": "🟣",
+     "en": "purple",
+     "es": "morado",
+     "de": "lila"
+    },
+    {
+     "id": "kleuren-9",
+     "nl": "bruin",
+     "tr": "kahverengi",
+     "e": "🟤",
+     "en": "brown",
+     "es": "marrón",
+     "de": "braun"
+    },
+    {
+     "id": "kleuren-10",
+     "nl": "roze",
+     "tr": "pembe",
+     "e": "🩷",
+     "en": "pink",
+     "es": "rosa",
+     "de": "rosa"
+    }
+   ]
+  },
+  {
+   "id": "dieren",
+   "icon": "🐾",
+   "nl": "Dieren",
+   "tr": "Hayvanlar",
+   "woorden": [
+    {
+     "id": "dieren-1",
+     "nl": "de hond",
+     "tr": "köpek",
+     "e": "🐶",
+     "en": "dog",
+     "es": "el perro",
+     "de": "der Hund"
+    },
+    {
+     "id": "dieren-2",
+     "nl": "de kat",
+     "tr": "kedi",
+     "e": "🐱",
+     "en": "cat",
+     "es": "el gato",
+     "de": "die Katze"
+    },
+    {
+     "id": "dieren-3",
+     "nl": "het paard",
+     "tr": "at",
+     "e": "🐴",
+     "en": "horse",
+     "es": "el caballo",
+     "de": "das Pferd"
+    },
+    {
+     "id": "dieren-4",
+     "nl": "de koe",
+     "tr": "inek",
+     "e": "🐮",
+     "en": "cow",
+     "es": "la vaca",
+     "de": "die Kuh"
+    },
+    {
+     "id": "dieren-5",
+     "nl": "de vogel",
+     "tr": "kuş",
+     "e": "🐦",
+     "en": "bird",
+     "es": "el pájaro",
+     "de": "der Vogel"
+    },
+    {
+     "id": "dieren-6",
+     "nl": "de vis",
+     "tr": "balık",
+     "e": "🐟",
+     "en": "fish",
+     "es": "el pez",
+     "de": "der Fisch"
+    },
+    {
+     "id": "dieren-7",
+     "nl": "het konijn",
+     "tr": "tavşan",
+     "e": "🐰",
+     "en": "rabbit",
+     "es": "el conejo",
+     "de": "das Kaninchen"
+    },
+    {
+     "id": "dieren-8",
+     "nl": "de muis",
+     "tr": "fare",
+     "e": "🐭",
+     "en": "mouse",
+     "es": "el ratón",
+     "de": "die Maus"
+    },
+    {
+     "id": "dieren-9",
+     "nl": "de leeuw",
+     "tr": "aslan",
+     "e": "🦁",
+     "en": "lion",
+     "es": "el león",
+     "de": "der Löwe"
+    },
+    {
+     "id": "dieren-10",
+     "nl": "de olifant",
+     "tr": "fil",
+     "e": "🐘",
+     "en": "elephant",
+     "es": "el elefante",
+     "de": "der Elefant"
+    }
+   ]
+  },
+  {
+   "id": "familie",
+   "icon": "👪",
+   "nl": "Familie",
+   "tr": "Aile",
+   "woorden": [
+    {
+     "id": "familie-1",
+     "nl": "de moeder",
+     "tr": "anne",
+     "e": "👩",
+     "en": "mother",
+     "es": "la madre",
+     "de": "die Mutter"
+    },
+    {
+     "id": "familie-2",
+     "nl": "de vader",
+     "tr": "baba",
+     "e": "👨",
+     "en": "father",
+     "es": "el padre",
+     "de": "der Vater"
+    },
+    {
+     "id": "familie-3",
+     "nl": "de broer",
+     "tr": "erkek kardeş",
+     "e": "👦",
+     "en": "brother",
+     "es": "el hermano",
+     "de": "der Bruder"
+    },
+    {
+     "id": "familie-4",
+     "nl": "de zus",
+     "tr": "kız kardeş",
+     "e": "👧",
+     "en": "sister",
+     "es": "la hermana",
+     "de": "die Schwester"
+    },
+    {
+     "id": "familie-5",
+     "nl": "de oma",
+     "tr": "büyükanne",
+     "e": "👵",
+     "en": "grandma",
+     "es": "la abuela",
+     "de": "die Oma"
+    },
+    {
+     "id": "familie-6",
+     "nl": "de opa",
+     "tr": "büyükbaba",
+     "e": "👴",
+     "en": "grandpa",
+     "es": "el abuelo",
+     "de": "der Opa"
+    },
+    {
+     "id": "familie-7",
+     "nl": "de baby",
+     "tr": "bebek",
+     "e": "👶",
+     "en": "baby",
+     "es": "el bebé",
+     "de": "das Baby"
+    },
+    {
+     "id": "familie-8",
+     "nl": "het gezin",
+     "tr": "aile",
+     "e": "🏠",
+     "en": "family",
+     "es": "la familia",
+     "de": "die Familie"
+    },
+    {
+     "id": "familie-9",
+     "nl": "de vriend",
+     "tr": "arkadaş",
+     "e": "🤝",
+     "en": "friend",
+     "es": "el amigo",
+     "de": "der Freund"
+    }
+   ]
+  },
+  {
+   "id": "school",
+   "icon": "🏫",
+   "nl": "School",
+   "tr": "Okul",
+   "woorden": [
+    {
+     "id": "school-1",
+     "nl": "de school",
+     "tr": "okul",
+     "e": "🏫",
+     "en": "school",
+     "es": "la escuela",
+     "de": "die Schule"
+    },
+    {
+     "id": "school-2",
+     "nl": "de leraar",
+     "tr": "öğretmen",
+     "e": "🧑‍🏫",
+     "en": "teacher",
+     "es": "el profesor",
+     "de": "der Lehrer"
+    },
+    {
+     "id": "school-3",
+     "nl": "het boek",
+     "tr": "kitap",
+     "e": "📕",
+     "en": "book",
+     "es": "el libro",
+     "de": "das Buch"
+    },
+    {
+     "id": "school-4",
+     "nl": "de pen",
+     "tr": "tükenmez kalem",
+     "e": "🖊️",
+     "en": "pen",
+     "es": "el bolígrafo",
+     "de": "der Kugelschreiber"
+    },
+    {
+     "id": "school-5",
+     "nl": "het potlood",
+     "tr": "kurşun kalem",
+     "e": "✏️",
+     "en": "pencil",
+     "es": "el lápiz",
+     "de": "der Bleistift"
+    },
+    {
+     "id": "school-6",
+     "nl": "de rugzak",
+     "tr": "sırt çantası",
+     "e": "🎒",
+     "en": "backpack",
+     "es": "la mochila",
+     "de": "der Rucksack"
+    },
+    {
+     "id": "school-7",
+     "nl": "de stoel",
+     "tr": "sandalye",
+     "e": "🪑",
+     "en": "chair",
+     "es": "la silla",
+     "de": "der Stuhl"
+    },
+    {
+     "id": "school-8",
+     "nl": "de schaar",
+     "tr": "makas",
+     "e": "✂️",
+     "en": "scissors",
+     "es": "las tijeras",
+     "de": "die Schere"
+    },
+    {
+     "id": "school-9",
+     "nl": "de computer",
+     "tr": "bilgisayar",
+     "e": "💻",
+     "en": "computer",
+     "es": "el ordenador",
+     "de": "der Computer"
+    },
+    {
+     "id": "school-10",
+     "nl": "de liniaal",
+     "tr": "cetvel",
+     "e": "📏",
+     "en": "ruler",
+     "es": "la regla",
+     "de": "das Lineal"
+    }
+   ]
+  },
+  {
+   "id": "eten",
+   "icon": "🍎",
+   "nl": "Eten",
+   "tr": "Yiyecekler",
+   "woorden": [
+    {
+     "id": "eten-1",
+     "nl": "de appel",
+     "tr": "elma",
+     "e": "🍎",
+     "en": "apple",
+     "es": "la manzana",
+     "de": "der Apfel"
+    },
+    {
+     "id": "eten-2",
+     "nl": "de banaan",
+     "tr": "muz",
+     "e": "🍌",
+     "en": "banana",
+     "es": "el plátano",
+     "de": "die Banane"
+    },
+    {
+     "id": "eten-3",
+     "nl": "het brood",
+     "tr": "ekmek",
+     "e": "🍞",
+     "en": "bread",
+     "es": "el pan",
+     "de": "das Brot"
+    },
+    {
+     "id": "eten-4",
+     "nl": "de melk",
+     "tr": "süt",
+     "e": "🥛",
+     "en": "milk",
+     "es": "la leche",
+     "de": "die Milch"
+    },
+    {
+     "id": "eten-5",
+     "nl": "het water",
+     "tr": "su",
+     "e": "💧",
+     "en": "water",
+     "es": "el agua",
+     "de": "das Wasser"
+    },
+    {
+     "id": "eten-6",
+     "nl": "de kaas",
+     "tr": "peynir",
+     "e": "🧀",
+     "en": "cheese",
+     "es": "el queso",
+     "de": "der Käse"
+    },
+    {
+     "id": "eten-7",
+     "nl": "het ei",
+     "tr": "yumurta",
+     "e": "🥚",
+     "en": "egg",
+     "es": "el huevo",
+     "de": "das Ei"
+    },
+    {
+     "id": "eten-8",
+     "nl": "de sinaasappel",
+     "tr": "portakal",
+     "e": "🍊",
+     "en": "orange",
+     "es": "la naranja",
+     "de": "die Orange"
+    },
+    {
+     "id": "eten-9",
+     "nl": "de aardbei",
+     "tr": "çilek",
+     "e": "🍓",
+     "en": "strawberry",
+     "es": "la fresa",
+     "de": "die Erdbeere"
+    },
+    {
+     "id": "eten-10",
+     "nl": "de wortel",
+     "tr": "havuç",
+     "e": "🥕",
+     "en": "carrot",
+     "es": "la zanahoria",
+     "de": "die Karotte"
+    }
+   ]
+  }
+ ]
+}
