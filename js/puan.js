@@ -5,6 +5,7 @@
 // points = (finish + accuracy x max) x difficulty, rounded
 //   daily games ("oyun-*", Woordle)   10 + 10        x1
 //   news quiz                         15 + 10        x1   (a news item is worth at least a daily game)
+//   Onder de loep: one part (5 questions) 5 + 5, whole video / mixed test 15 + 10
 //   Lezen A2 (one text = 3 questions) 15 + 10        x1.0 per text
 //   Lezen B1 (one text = 6 questions) 15 + 10        x1.5 per text   (B1 texts are ~5x longer, twice the questions)
 //   KNM (10 questions = one round)    10 + 10        x1.2 per 10 questions
@@ -21,6 +22,7 @@ export function pointsOf(a) {
   let p;
   if (m.startsWith("oyun-") || m.startsWith("slimspel-woordle")) p = base(10, 10);
   else if (m === "nieuws") p = base(15, 10);
+  else if (m === "loep") p = (a.test || "").includes(":") ? base(5, 5) : base(15, 10);
   else if (m === "lezen-a2") p = base(15, 10) * Math.max(1, tot / 3);
   else if (m === "lezen" || m === "lezen-teksten") p = base(15, 10) * 1.5 * Math.max(1, tot / 6);
   else if (m === "knm") p = base(10, 10) * 1.2 * Math.max(1, tot / 10);

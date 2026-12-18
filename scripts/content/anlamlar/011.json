@@ -35,11 +35,9 @@
    {"tr": "esnek (malzeme)", "voorbeelden": [["Het biljet is sterk en flexibel.", "Banknot sağlam ve esnek."]]},
    {"tr": "esnek (zaman, kişi)", "kalip": [["flexibele werktijden", "esnek çalışma saatleri"]]}
   ]},
- "flink": {"niveau": "B1", "kort": "epeyce, iyice; sağlam, güçlü",
-  "anlamlar": [
-   {"tr": "epeyce, iyice (miktar, derece)", "kalip": [["flink wat", "epey, bir hayli"]], "voorbeelden": [["Juist dat nieuwe gebouw blijkt een molensteen: de bouw viel flink duurder uit dan verwacht.", "Tam da o yeni bina boyunda bir yük çıkıyor: inşaat beklenenden epey pahalıya geldi."]]},
-   {"tr": "cesur, güçlü (özellikle çocuk için)", "kalip": [["Wat ben je flink!", "Ne kadar cesursun!"]]}
-  ]},
+ "flink": {"niveau": "B1", "kort": "epeyce, iyice; sağlam, güçlü", "anlamlar": [
+   {"tr": "epeyce, iyice (miktar, derece)", "kalip": [["flink wat", "epey, bir hayli"]], "voorbeelden": [["Juist dat nieuwe gebouw blijkt een molensteen: de bouw viel flink duurder uit dan verwacht.", "Tam da o yeni bina boyunda bir yük çıkıyor: inşaat beklenenden epey pahalıya geldi."], ["Een supermarkt die 12345 als wachtwoord gebruikt, moet inderdaad flink aan de bak.", "Şifre olarak 12345 kullanan bir süpermarketin gerçekten sıkı çalışması gerekiyor."]]},
+   {"tr": "cesur, güçlü (özellikle çocuk için)", "kalip": [["Wat ben je flink!", "Ne kadar cesursun!"]]}]},
  "gemeente": {"lid": "de", "mv": "gemeenten / gemeentes", "niveau": "B1", "kort": "belediye", "not": "Kayıt, adres, evlilik gibi işler belediyede yapılır (BRP).",
   "anlamlar": [
    {"tr": "belediye (kurum ve bölge)", "kalip": [["inschrijven bij de gemeente", "belediyeye kaydolmak"], ["het gemeentehuis", "belediye binası"]], "voorbeelden": [["De gemeente legt een nieuw park aan.", "Belediye yeni bir park yapıyor."]]}
@@ -90,11 +88,9 @@
   "anlamlar": [
    {"tr": "takvime koymak, planlamak", "voorbeelden": [["Ik plan een overleg in voor dinsdag.", "Salı için bir toplantı koyuyorum."], ["Is de demo al ingepland?", "Demo takvime kondu mu?"]]}
   ]},
- "intussen": {"niveau": "B1", "kort": "bu arada, o sırada; artık", "not": "Anlamı ondertussen ile aynı.",
-  "anlamlar": [
-   {"tr": "bu arada, o sırada", "voorbeelden": [["Achter de schermen speelt intussen meer.", "Bu arada perde arkasında başka şeyler de oluyor."]]},
-   {"tr": "artık, şimdiye kadar", "voorbeelden": [["Intussen heb ik het gedeeld in de groep.", "Bu arada grupta paylaştım."]]}
-  ]},
+ "intussen": {"niveau": "B1", "kort": "bu arada, o sırada; artık", "not": "Anlamı ondertussen ile aynı.", "anlamlar": [
+   {"tr": "bu arada, o sırada", "voorbeelden": [["Achter de schermen speelt intussen meer.", "Bu arada perde arkasında başka şeyler de oluyor."], ["Intussen blijft het dilemma bestaan.", "Bu arada ikilem sürüyor."]]},
+   {"tr": "artık, şimdiye kadar", "voorbeelden": [["Intussen heb ik het gedeeld in de groep.", "Bu arada grupta paylaştım."]]}]},
  "kantinedienst": {"lid": "de", "niveau": "B1", "kort": "kantin görevi (kulüpte gönüllü)",
   "anlamlar": [
    {"tr": "kantin görevi (spor kulübünde gönüllü nöbet)", "voorbeelden": [["Zaterdag heb ik kantinedienst.", "Cumartesi kantin görevim var."]]}
@@ -243,11 +239,9 @@
    {"tr": "küçük madde, konu (toplantıda)", "voorbeelden": [["Ik heb nog een puntje.", "Bir maddem daha var."]]},
    {"tr": "uç, sivri uç", "kalip": [["het puntje van je neus", "burnunun ucu"], ["als puntje bij paaltje komt", "iş ciddiye binince"]]}
   ]},
- "risico": {"lid": "het", "mv": "risico's", "niveau": "B1", "kort": "risk; (sigortada) muafiyet", "not": "KNM: huisarts ziyareti eigen risico'dan düşmez.",
-  "anlamlar": [
-   {"tr": "risk", "kalip": [["risico lopen", "risk altında olmak"], ["het risico op", "… riski"]], "voorbeelden": [["Roken verhoogt het risico op ziektes.", "Sigara içmek hastalık riskini artırır."], ["Een eigen zaak is veel risico.", "Kendi işin çok risklidir."]]},
-   {"tr": "(eigen risico) muafiyet: sağlık sigortasında yılda önce kendinin ödediği tutar", "voorbeelden": [["Moet je eigen risico betalen als je naar de huisarts gaat?", "Aile hekimine gidince muafiyet ödemek zorunda mısın?"], ["Als je kiest voor een eigen risico, betaal je alle kosten zelf.", "Muafiyet seçersen bütün masrafları kendin ödersin."], ["Wie betaalt het eigen risico?", "Muafiyet tutarını kim öder?"], ["Als je kiest voor een hoger eigen risico moet je meer eigen risico betalen.", "Daha yüksek bir muafiyet seçersen daha fazla muafiyet ödemen gerekir."], ["Het gaat van je eigen risico af.", "Muafiyet tutarından düşülür."]]}
-  ]},
+ "risico": {"lid": "het", "mv": "risico's", "niveau": "B1", "kort": "risk; (sigortada) muafiyet", "not": "KNM: huisarts ziyareti eigen risico'dan düşmez.", "anlamlar": [
+   {"tr": "risk", "kalip": [["risico lopen", "risk altında olmak"], ["het risico op", "… riski"]], "voorbeelden": [["Roken verhoogt het risico op ziektes.", "Sigara içmek hastalık riskini artırır."], ["Een eigen zaak is veel risico.", "Kendi işin çok risklidir."], ["Voor de opdrachtgever is dat ideaal: de risico's liggen bij de uitvoerder, die na gebruik wordt afgedankt.", "İşi veren için bu ideal: riskler, kullanıldıktan sonra bir kenara atılan uygulayıcıya kalıyor."]]},
+   {"tr": "(eigen risico) muafiyet: sağlık sigortasında yılda önce kendinin ödediği tutar", "voorbeelden": [["Moet je eigen risico betalen als je naar de huisarts gaat?", "Aile hekimine gidince muafiyet ödemek zorunda mısın?"], ["Als je kiest voor een eigen risico, betaal je alle kosten zelf.", "Muafiyet seçersen bütün masrafları kendin ödersin."], ["Wie betaalt het eigen risico?", "Muafiyet tutarını kim öder?"], ["Als je kiest voor een hoger eigen risico moet je meer eigen risico betalen.", "Daha yüksek bir muafiyet seçersen daha fazla muafiyet ödemen gerekir."], ["Het gaat van je eigen risico af.", "Muafiyet tutarından düşülür."]]}]},
  "roddelen": {"vormen": "roddelde / roddelden · heeft geroddeld", "niveau": "B1", "kort": "dedikodu yapmak",
   "anlamlar": [
    {"tr": "dedikodu yapmak", "kalip": [["roddelen over", "… hakkında dedikodu yapmak"], ["de roddel", "dedikodu"]], "voorbeelden": [["Op het werk wordt veel geroddeld.", "İşte çok dedikodu yapılıyor."]]}

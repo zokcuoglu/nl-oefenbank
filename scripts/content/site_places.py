@@ -80,6 +80,11 @@ def all_places():
                            {"q": q.get("q"), "opts": q.get("opts")}))
     for it in load("data/nieuws.json")["items"]:
         P.append(place(f"Nieuws · {it['titel']}", f"nieuws/?id={it['id']}", "nieuws", it))
+    # Onder de loep: one place per part of a video (the link opens that part)
+    for it in load("data/loep.json")["items"]:
+        for d in it["delen"]:
+            P.append(place(f"Onder de loep · {d['titel']}", f"loep/?id={it['id']}&deel={d['nr']}", "loep",
+                           {k: d[k] for k in ("titel", "a0", "a1", "a2", "b1", "b2", "c1")}))   # texts only: the word examples have their own source
     for f, lab, base in [("lezen-teksten.json", "Lezen B1", "lezen/teksten.html?t="), ("lezen-a2.json", "Lezen A2", "lezen/teksten.html?set=a2&t=")]:
         for t in load(f"data/{f}")["teksten"]:
             P.append(place(f"{lab} · {t['titel']}", base + t["id"], "lezen", t))

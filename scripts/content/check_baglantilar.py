@@ -68,6 +68,7 @@ knm = load("data/knm.json")
 targets = {
     "kelime/?w=": pages,
     "nieuws/?id=": {i["id"] for i in load("data/nieuws.json")["items"]},
+    "loep/?id=": {i["id"] for i in load("data/loep.json")["items"]},
     "woordstudie/?w=": {w["id"] for w in load("data/woordstudie.json")["woorden"]},
     "woordstudie/?bolum=gunluk&w=": {w["id"] for w in load("data/woordstudie.json")["woorden"]},
     "dersler/?les=": {l["id"] for l in load("data/dersler.json")["lessen"]},

@@ -2317,10 +2317,10 @@
      "zt": "Okulu bırakıp iş aramak."
     },
     {
-     "t": "Lezen B1 · Studiegids Taalcentrum De Brug: praktische informatie",
-     "href": "lezen/teksten.html?t=studiegids",
-     "z": "Wil je stoppen met je cursus?",
-     "zt": "Kursunu bırakmak mı istiyorsun?"
+     "t": "Onder de loep · Waarom doet Rusland dit?",
+     "href": "loep/?id=hybride-oorlog&deel=2",
+     "z": "Rusland wil: Nederland stopt met helpen.",
+     "zt": "Rusya şunu istiyor: Hollanda yardım etmeyi bıraksın."
     }
    ]
   },
@@ -3028,6 +3028,12 @@
      "href": "spreken/?v=341",
      "z": "Maak een planning en werk elke dag een paar uur aan je werkstuk.",
      "zt": "Bir plan yap ve her gün birkaç saat ödevin üzerinde çalış."
+    },
+    {
+     "t": "Onder de loep · Wat doen we terug?",
+     "href": "loep/?id=hybride-oorlog&deel=4",
+     "z": "Er is dus werk aan de winkel.",
+     "zt": "Yani yapılacak iş çok."
     },
     {
      "t": "Lezen B1 · Thuiswerken: vrijheid of eenzaamheid?",
@@ -4528,7 +4534,14 @@
      "tr": "E-postama hâlâ cevap bekliyorum."
     }
    ],
-   "tags": []
+   "tags": [
+    {
+     "t": "Onder de loep · Wat doen we terug?",
+     "href": "loep/?id=hybride-oorlog&deel=4",
+     "z": "Over het antwoord op de Russische acties doet NAVO-chef Mark Rutte geheimzinnig: er zijn opties genoeg, maar niet allemaal openbaar.",
+     "zt": "NATO'nun başındaki Mark Rutte, Rus eylemlerine verilecek cevap konusunda gizemli davranıyor: seçenek çok ama hepsi açıklanmıyor."
+    }
+   ]
   },
   "de reden voor": {
    "tr": "-in sebebi",
@@ -4713,6 +4726,12 @@
      "href": "woorden/",
      "z": "Ik had het erover dat we later beginnen.",
      "zt": "Daha geç başlayacağımızdan bahsediyordum."
+    },
+    {
+     "t": "Onder de loep · Wat is een hybride oorlog?",
+     "href": "loep/?id=hybride-oorlog&deel=1",
+     "z": "Arjen Lubach wil het hebben over iets belangrijks: de hybride oorlog.",
+     "zt": "Arjen Lubach önemli bir şeyden söz etmek istiyor: hibrit savaş."
     }
    ]
   },
@@ -4767,6 +4786,11 @@
      "href": "nieuws/?id=albertheijn",
      "z": "Net werd bekend dat er waarschijnlijk hackers uit het buitenland achter zitten.",
      "zt": "Az önce bunun arkasında muhtemelen yurtdışından bilgisayar korsanlarının olduğu öğrenildi."
+    },
+    {
+     "t": "Kelime listesi · ergens achter zitten",
+     "href": "woorden/",
+     "z": "Ik weet niet wie erachter zit."
     }
    ]
   },
