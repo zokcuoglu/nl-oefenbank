@@ -109,7 +109,7 @@ const GRANK = { "1-2": 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, vo: 9 };
 const RANK = { A0: 0, A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
 const REG_ALL = { alle: "Hepsi" };   // + registers from woorden.json (formeel / neutraal / informeel)
 const SIDES = { tr: "Türkçe", def: "Hollandaca tanım (varsa)" };
-const BRONNEN = { alle: "Hepsi", basis: "Temel kelimeler", school: "Okul listeleri", werk: "İş notları", nieuws: "Haberler" };
+const BRONNEN = { alle: "Hepsi", basis: "Temel kelimeler", school: "Okul listeleri", werk: "İş notları", nieuws: "Haberler", loep: "Uzun videolar" };
 const TYPES = { nl2tr: "Anlamı ne?", tr2nl: "Hollandacası ne?", gap: "Boşluk doldurma", def: "Tanımdan bul" };
 const COUNTS = [10, 20, 30, 50];
 const PREF = "woorden-cfg";
@@ -135,7 +135,7 @@ const keyTokens = nl => nl.toLowerCase().replace(/\(.*?\)|\[.*?\]/g, " ").replac
 const stem = t => t.length > 4 ? t.slice(0, Math.max(4, t.length - 2)) : t;
 // Hide the entry's own words in a hint, so the hint helps without giving the answer away
 const mask = (text, w) => { let s = esc(text || ""); for (const t of keyTokens(w.nl)) s = s.replace(new RegExp(`(^|[^\\p{L}])(${stem(t)}[\\p{L}']*)`, "giu"), "$1…"); return s; };
-const srcLabel = w => w.bron === "werk" ? "İş notları" : w.bron === "basis" ? "Temel kelimeler" : w.bron === "school" ? `Okul: ${w.lijst}` : `Haber #${w.nr}`;
+const srcLabel = w => w.bron === "werk" ? "İş notları" : w.bron === "basis" ? "Temel kelimeler" : w.bron === "school" ? `Okul: ${w.lijst}` : w.bron === "loep" ? "Onder de loep" : `Haber #${w.nr}`;
 const groepLabel = g => g === "vo" ? "ortaokul+" : "groep " + g;
 const groepChip = g => `<span class="chip">${esc(groepLabel(g))}</span>`;
 // Rules and comparisons ("geen vs niet", "[emir] + gerust") stay in the word list but are not asked as questions
@@ -308,7 +308,7 @@ function vSetup() {
         <div><p class="lbl">Tür · dilbilgisi</p>${chips("turen", L.turen, c.turen, "tur", "tur")}</div>
         <div><p class="lbl">Durum</p>${chips("status", Object.fromEntries(Object.entries(STATUS).map(([k, v]) => [k, v.icon + " " + v.label])), c.status, "status", "")}
           <p class="examnote" style="margin:6px 0 0">🟢 = test ya da eşleştirmede arka arkaya 3 doğru. Kartta "Ken ik" en fazla 🟡'ye çıkarır. Bir yanlış 🔴 yapar.</p></div>
-        <div><p class="lbl">Kaynak</p>${seg("bron", isChild ? Object.fromEntries(Object.entries(BRONNEN).filter(([k]) => k !== "werk")) : BRONNEN, c.bron)}</div>
+        <div><p class="lbl">Kaynak</p>${seg("bron", isChild ? Object.fromEntries(Object.entries(BRONNEN).filter(([k]) => !["werk", "loep"].includes(k))) : BRONNEN, c.bron)}</div>
         ${isChild ? "" : `<div><p class="lbl">Üslup</p>${seg("register", { ...REG_ALL, ...Object.fromEntries(Object.entries(L.registers).map(([k, v]) => [k, short(v)])) }, c.register)}</div>`}
       </div></details>`;
 

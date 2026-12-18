@@ -9,7 +9,7 @@ from here. Other files only point at a row by its id (news items, weekly mail, w
 
 Columns (same in both files):
   id            never change it: users' word status is saved per id (b001 basis, w001 work notes, s001 school,
-                n-<news>-w1 / -u1 news, k001 / u001 new words and expressions)
+                n-<news>-w1 / -u1 news, l-<video>-w1 / -u1 Onder de loep, k001 / u001 new words and expressions)
   nl            the word in dictionary form, with de/het for nouns
   tur           grammatical type (TUREN below), decides which of the two files the row is in
   tr            Turkish meaning; several senses separated by ";"
@@ -21,7 +21,7 @@ Columns (same in both files):
   meer          more examples: "nl = tr | nl = tr" (optional)
   definitie     Dutch definition (school lists, news words; optional)
   woordsoort    how the news page writes the type ("zn (mv)", "vw" ...); empty = from tur
-  bron          where the row came from: basis, werk, school, nieuws, mail, woordstudie, bekleme, lezen (";" = several)
+  bron          where the row came from: basis, werk, school, nieuws, mail, woordstudie, bekleme, lezen, loep (";" = several)
   lijst         school list name (bron school)
   voorbeeld_door  who wrote the example (work notes)
   alias         old ids of copies merged into this row (";"); answers saved under them still count
@@ -34,7 +34,7 @@ FILES = {"woorden": HERE / "woorden.csv", "uitdrukkingen": HERE / "uitdrukkingen
 LEVELS = ["A0", "A1", "A2", "B1", "B2", "C1", "C2"]
 GROEPEN = ["1-2", "3", "4", "5", "6", "7", "8", "vo"]
 PHRASE_TUR = {"uitdr", "vaste_comb", "zin", "structuur"}
-BRONNEN = {"basis", "werk", "school", "nieuws", "mail", "woordstudie", "bekleme", "lezen"}
+BRONNEN = {"basis", "werk", "school", "nieuws", "mail", "woordstudie", "bekleme", "lezen", "loep"}
 TUREN = {
     "zn": "Zelfstandig naamwoord · isim", "ww": "Werkwoord · fiil", "sch_ww": "Scheidbaar werkwoord · ayrılabilen fiil",
     "bn": "Bijvoeglijk naamwoord · sıfat", "bw": "Bijwoord · zarf", "klein": "Kleine woorden · zamir, edat, bağlaç",

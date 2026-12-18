@@ -89,13 +89,12 @@
   "anlamlar": [
    {"tr": "tereyağı", "kalip": [["boter, kaas en eieren", "XOX oyunu (tic-tac-toe)"]], "voorbeelden": [["Doe wat boter op je brood.", "Ekmeğine biraz tereyağı sür."]]}
   ]},
- "boven": {"niveau": "A1", "kort": "yukarıda, üst katta; üstünde; -in üzerinde (yaş, sayı)",
-  "anlamlar": [
+ "boven": {"niveau": "A1", "kort": "yukarıda, üst katta; üstünde; -in üzerinde (yaş, sayı)", "anlamlar": [
    {"tr": "yukarıda, üst katta", "kalip": [["naar boven", "yukarıya"]], "voorbeelden": [["Ik wil graag naar de Euromast, want vanaf boven heb je een mooi uitzicht over de stad.", "Euromast'a gitmek istiyorum çünkü yukarıdan şehrin güzel bir manzarası var."]]},
    {"tr": "üstünde, üst kısmında", "voorbeelden": [["Schrijf de datum boven je brief.", "Tarihi mektubunun üstüne yaz."], ["Hetzelfde gebeurt boven ons hoofd: warme lucht stijgt op van het aardoppervlak, koelt af en er ontstaan wolken.", "Aynı şey başımızın üstünde de olur: sıcak hava yeryüzünden yükselir, soğur ve bulutlar oluşur."]]},
    {"tr": "(yaş, sayı) üstünde, fazla", "kalip": [["boven de vijftig", "elli yaş üstü"]], "voorbeelden": [["'Wie neemt er nu iemand van boven de vijftig aan?' Inmiddels werkt ze als doktersassistent in een huisartsenpraktijk.", "'Elli yaş üstü birini kim işe alır ki?' Artık bir aile hekimi muayenehanesinde doktor asistanı olarak çalışıyor."]]},
-   {"tr": "(deyim) het hoofd boven water houden: zor durumda ayakta kalmak", "kalip": [["het hoofd boven water houden", "başını suyun üstünde tutmak = ayakta kalmak"]], "voorbeelden": [["Lukt het niet om het hoofd boven water te houden, dan verliezen veertig medewerkers hun baan.", "Ayakta kalmayı başaramazlarsa kırk çalışan işini kaybedecek."]]}
-  ]},
+   {"tr": "(deyim) het hoofd boven water houden: zor durumda ayakta kalmak", "kalip": [["het hoofd boven water houden", "başını suyun üstünde tutmak = ayakta kalmak"]], "voorbeelden": [["Lukt het niet om het hoofd boven water te houden, dan verliezen veertig medewerkers hun baan.", "Ayakta kalmayı başaramazlarsa kırk çalışan işini kaybedecek."]]},
+   {"tr": "(kalıp) te boven gaan: -i aşmak, -in ötesinde olmak", "voorbeelden": [["Dat drinkwater ooit schaars zou kunnen worden, gaat velen het voorstellingsvermogen te boven, tot en met een minister die blindvaart op de dorpswinkel.", "İçme suyunun bir gün kıt olabileceği, köydeki markete körü körüne güvenen bakan dahil birçok kişinin hayal gücünü aşıyor."]]}]},
  "bril": {"lid": "de", "mv": "brillen", "niveau": "A1", "kort": "gözlük",
   "anlamlar": [
    {"tr": "gözlük", "kalip": [["een bril dragen", "gözlük takmak"], ["zonnebril", "güneş gözlüğü"]], "voorbeelden": [["U heeft bij opticien ZiezoBril een nieuwe bril gekocht.", "ZiezoBril gözlükçüsünden yeni bir gözlük aldınız."]]}
@@ -288,12 +287,10 @@
   "anlamlar": [
    {"tr": "bal", "voorbeelden": [["Warme honing is vloeibaar.", "Sıcak bal akışkandır."]]}
   ]},
- "hoop": {"lid": "de", "mv": "hopen", "niveau": "A2", "kort": "umut; yığın; umuyorum (hopen)",
-  "anlamlar": [
-   {"tr": "umut", "kalip": [["de hoop opgeven", "umudu kaybetmek"]]},
+ "hoop": {"lid": "de", "mv": "hopen", "niveau": "A2", "kort": "umut; yığın; umuyorum (hopen)", "anlamlar": [
+   {"tr": "umut", "kalip": [["de hoop opgeven", "umudu kaybetmek"]], "voorbeelden": [["Vluchtelingen worden via Wit-Rusland de grens over geduwd, in de hoop dat wij daar ruzie over krijgen.", "Mülteciler, biz bu konuda kavga edelim umuduyla Belarus üzerinden sınırın öbür yanına itiliyor."]]},
    {"tr": "(ik hoop) umuyorum (hopen fiili)", "voorbeelden": [["Ik hoop dat uw zus snel beter wordt.", "Umarım kız kardeşiniz çabuk iyileşir."], ["Ik hoop dat het niet te veel lawaai maakt.", "Umarım çok fazla gürültü yapmaz."]]},
-   {"tr": "yığın", "kalip": [["een hoop", "bir sürü"]]}
-  ]},
+   {"tr": "yığın", "kalip": [["een hoop", "bir sürü"]]}]},
  "ijs": {"lid": "het", "niveau": "A1", "kort": "buz; dondurma",
   "anlamlar": [
    {"tr": "buz", "kalip": [["schaatsen op natuurijs", "doğal buzda paten kaymak"]], "voorbeelden": [["Bij het koude ijs ontstaan meteen druppeltjes.", "Soğuk buzun yanında hemen damlacıklar oluşur."]]},
@@ -413,11 +410,10 @@
   "anlamlar": [
    {"tr": "kaşık", "kalip": [["eetlepel", "yemek kaşığı"], ["theelepel", "çay kaşığı"]], "voorbeelden": [["Doe er een theelepel zout bij.", "Bir çay kaşığı tuz ekle."]]}
   ]},
- "liep": {"niveau": "A1", "kort": "yürüdü (lopen fiilinin geçmişi)", "not": "lopen: liep / liepen · heeft/is gelopen.",
-  "anlamlar": [
+ "liep": {"niveau": "A1", "kort": "yürüdü (lopen fiilinin geçmişi)", "not": "lopen: liep / liepen · heeft/is gelopen.", "anlamlar": [
    {"tr": "yürüdü (lopen → liep, çoğul liepen)", "voorbeelden": [["Ik liep naar huis en toen ging mijn tas kapot.", "Eve yürüyordum, sonra çantam yırtıldı."], ["'Hij liep ongezien naar buiten.' Wat betekent ongezien?", "'Görünmeden dışarı çıktı.' Ongezien ne demek?"], ["Er staan voetstappen in het cement, want iemand liep erover.", "Çimentoda ayak izleri var, çünkü biri üzerinden yürüdü."]]},
-   {"tr": "(akmak, gitmek anlamında) aktı; gitti", "kalip": [["in de soep lopen", "suya düşmek, bozulmak"]], "voorbeelden": [["Door het slechte weer liep het feest in de soep.", "Kötü hava yüzünden parti suya düştü."], ["Er kwam geen bekertje uit de machine, dus de koffie liep over mijn handen.", "Makineden bardak çıkmadı, bu yüzden kahve ellerime aktı."]]}
-  ]},
+   {"tr": "(akmak, gitmek anlamında) aktı; gitti", "kalip": [["in de soep lopen", "suya düşmek, bozulmak"]], "voorbeelden": [["Door het slechte weer liep het feest in de soep.", "Kötü hava yüzünden parti suya düştü."], ["Er kwam geen bekertje uit de machine, dus de koffie liep over mijn handen.", "Makineden bardak çıkmadı, bu yüzden kahve ellerime aktı."]]},
+   {"tr": "(goed/slecht aflopen) iyi/kötü bitti, sonuçlandı", "voorbeelden": [["Dat liep goed af, maar in een grote stad ligt dat anders.", "O olay iyi bitti ama büyük bir şehirde durum farklı."]]}]},
  "lijn": {"lid": "de", "mv": "lijnen", "niveau": "A1", "kort": "çizgi; (otobüs) hat; tasma", "kaliplar": [["aan de lijn blijven", "telefonda beklemek"], ["aan de lijn doen", "diyet yapmak"]],
   "anlamlar": [
    {"tr": "çizgi", "voorbeelden": [["U gaat direct achter de lijn op de grond staan.", "Yerdeki çizginin hemen arkasında duruyorsunuz."], ["Een groeicurve is een mooie lijn.", "Büyüme eğrisi güzel bir çizgidir."], ["Je moet een lijn tekenen tussen 3 katten en het cijfer 3.", "3 kedi ile 3 rakamı arasına bir çizgi çekmelisin."]]},

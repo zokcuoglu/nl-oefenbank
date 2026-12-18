@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Onder de loep · NL Oefenbank</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+/* Level colours (CEFR A1 -> C1), light and dark */
+.lvl-chip{font-family:var(--mono);font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;border:1.5px solid currentColor}
+.levelbox{border-left:4px solid var(--lc);padding:4px 0 4px 16px;margin-top:6px}
+.levelbox p{margin:0 0 10px;max-width:68ch;line-height:1.7}
+.levelbox strong{background:var(--accent-soft);border-radius:3px;padding:0 2px}
+.gloss{font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+.video{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:10px;overflow:hidden;background:var(--sunk)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.idiom{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.idiom:last-child{border-bottom:0}
+.idiom b{font-family:var(--display);font-size:17px}
+.dword{padding:10px 0;border-bottom:1px dashed var(--line)} .dword:last-child{border-bottom:0}
+.grammar .gh{font-weight:600;color:var(--blue);margin:14px 0 6px}
+.grammar .gx{background:var(--blue-soft);border-radius:6px;padding:6px 10px;margin:4px 0;font-size:14.5px}
+.newsrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.newsrow:hover b{color:var(--accent)}
+.newsrow img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+@media (max-width:480px){.newsrow img{width:72px}}
+main a:not(.btn):not(.newsrow){color:var(--blue)}
+/* Quiz card */
+.qcard{display:flex;flex-direction:column;gap:12px}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.qq{font-size:19px;font-weight:500;line-height:1.5;margin:0;max-width:60ch}
+.qq .gapb{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--accent);text-align:center;font-weight:600}
+.qq .gapb.ok{color:var(--ok);border-color:var(--ok)} .qq .gapb.no{color:var(--bad);border-color:var(--bad)}
+.opt .mark{flex:none}
+.qfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.streak{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.bigscore{font-family:var(--display);font-size:46px;font-weight:700;line-height:1}
+.toetscard{border:2px dashed var(--line)}
+.toetsrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;margin:2px 0 6px;border:2px dashed var(--line);border-radius:10px;color:inherit;text-decoration:none}
+.lvlfilter .seg button{font-family:var(--mono)}
+details.ans summary{cursor:pointer;font-weight:600;color:var(--blue)}
+  .klink{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+/* Onder de loep: one page per video, parts folded, one clip player per part */
+.partnav{position:sticky;top:0;z-index:20;background:var(--ground);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.partnav button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;min-width:40px;padding:7px 11px;font:inherit;font-size:14px;cursor:pointer}
+.partnav button:hover{border-color:var(--accent)}
+.partnav button.done{background:var(--ok-soft);border-color:var(--ok)}
+.partnav .seg{margin-left:auto}
+.part{padding:0;scroll-margin-top:120px} #final{scroll-margin-top:120px}
+.part>summary{list-style:none;cursor:pointer;padding:16px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary .no{font-family:var(--display);font-size:26px;font-weight:700;color:var(--accent);min-width:1.1em}
+.part>summary h3{margin:0}
+.part>summary .time{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.part[open]>summary{border-bottom:1px solid var(--line)}
+.partbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:24px}
+.partbody h4{font-family:var(--display);font-size:17px;margin:0 0 8px}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 center/cover;display:grid;place-items:center}
+.poster span{background:rgba(0,0,0,.78);color:#fff;border-radius:10px;padding:10px 18px;font:600 15px var(--body)}
+.poster:hover span{background:var(--accent);color:var(--accent-ink)}
+.listen{background:var(--blue-soft);border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:14.5px}
+@media (max-width:520px){.partnav{gap:6px;padding:8px 0}.partnav>button{min-width:0;flex:1;padding:6px 4px}.partnav .seg{width:100%}.partnav .seg button{flex:1;padding:6px 2px}.part,#final{scroll-margin-top:100px}.part>summary{padding:14px;gap:10px}.partbody{padding:14px}.partnav .seg{margin-left:0}}
+</style>
+<script>
+// Watchdog: explain on screen when the login module cannot load (network block)
+setTimeout(function () {
+  if (window.__coreReady) return;
+  var d = document.createElement("div");
+  d.setAttribute("style", "position:fixed;left:16px;right:16px;bottom:16px;z-index:200;background:#F7ECD6;color:#7a4e0c;border-radius:10px;padding:14px 16px;font:15px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto");
+  d.innerHTML = "<b>Sayfa yüklenemedi.</b> Giriş sistemi (Google/Firebase) indirilemedi. Ctrl+Shift+R ile yenile. Ağ veya reklam engelleyici Google'ı engelliyor olabilir.";
+  document.body.appendChild(d);
+}, 10000);
+</script>
+<script src="../js/hl.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><small><a href="../">← Ana sayfa</a> · <span>Uzun videolar, bölüm bölüm</span></small><h1 lang="nl">Onder de loep</h1></div>
+    <div class="navlinks" id="ub"></div>
+  </div>
+</header>
+<div class="wrap"><main id="app"><p class="muted">Yükleniyor…</p></main></div>
+
+<script type="module">
+// Onder de loep: longer videos studied part by part on ONE page. Every part has its own clip, text (A0-C1), words,
+// idioms and 5 questions; under the parts come the grammar and the test of the whole video. After every 4 videos
+// there is a mixed test. No mail, no release dates: every approved adult sees everything (data/loep.json).
+// Rounds are saved as attempts (module "loep"): test = "<video>:<part>", "<video>" or "toets-<n>".
+import { gate, userBox, esc, saveAttempt, loadAttempts, markSeen } from "../js/core.js";
+import { scoreFor } from "../js/stats.js";
+
+const app = document.getElementById("app");
+const LEVELS = ["a0", "a1", "a2", "b1", "b2", "c1"];
+const RANK = { A0: 0, A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+const CATS = { begrip: "Begrip", woorden: "Woorden", uitdrukkingen: "Uitdrukkingen", grammatica: "Grammatica" };
+const PREF = "loep-level";
+let level = "b1", D = null, attempts = [];
+try { const l = localStorage.getItem(PREF); if (LEVELS.includes(l)) level = l; } catch (e) {}
+
+const $ = id => document.getElementById(id);
+const rich = t => esc(t || "").replace(/&lt;(\/?)strong&gt;/g, "<$1strong>");   // only <strong> is kept as markup
+const paras = t => (t || "").split(/\n\s*\n/).map(p => `<p>${rich(p)}</p>`).join("");
+const plain = t => (t || "").replace(/<[^>]+>/g, "");
+const ytId = u => (u.match(/(?:v=|youtu\.be\/)([\w-]{11})/) || [])[1];
+const mmss = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const lvlChip = l => `<span class="lvl-chip" style="color:var(--${l.toLowerCase()})">${esc(l)}</span>`;
+const speak = (text, rate) => { if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "nl-NL"; u.rate = rate; speechSynthesis.speak(u); };
+// Every word and idiom opens its own word page (same key as kelime/: lower case, without de/het/een)
+const kLink = nl => `<a class="klink" href="../kelime/?w=${encodeURIComponent(nl.toLowerCase().replace(/^(de|het|een)\s+/, "").trim())}" lang="nl">${esc(nl)}</a>`;
+const scoreChip = test => { const s = scoreFor(attempts, test); return s ? `<span class="chip ok num">en iyi %${s.best}</span>` : `<span class="chip">test çözülmedi</span>`; };
+
+const { user, profile } = await gate({ area: "nt2", title: "Onder de loep", seen: "loep" });
+$("ub").innerHTML = userBox(user, profile);
+try { D = await (await fetch("../data/loep.json", { cache: "no-cache" })).json(); }
+catch (e) { app.innerHTML = `<div class="notice">Videolar yüklenemedi: ${esc(e.message)}</div>`; throw e; }
+attempts = await loadAttempts(user.uid, "loep").catch(() => []);
+
+const params = new URLSearchParams(location.search);
+const item = D.items.find(i => i.id === params.get("id"));
+const mix = D.toetsen.find(t => t.id === params.get("toets"));
+
+// ---------- Clips: a picture first, the player only after a click ----------
+// Why: seven YouTube players on one page are slow. Starting a clip also closes the one that was playing.
+const poster = (from, to, label) => `<div class="video" data-from="${from}" data-to="${to}" data-label="${esc(label)}">${posterBtn(label)}</div>`;
+const posterBtn = label => `<button class="poster" data-act="play" style="background-image:url(https://i.ytimg.com/vi/${ytId(item.video_url)}/hqdefault.jpg)"><span>▶ ${esc(label)}</span></button>`;
+function play(box) {
+  document.querySelectorAll(".video iframe").forEach(f => { const b = f.parentElement; b.innerHTML = posterBtn(b.dataset.label); });
+  const q = new URLSearchParams({ autoplay: 1, rel: 0, start: box.dataset.from, cc_lang_pref: "nl", cc_load_policy: 1 });
+  if (+box.dataset.to) q.set("end", box.dataset.to);
+  box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId(item.video_url)}?${q}" title="${esc(box.dataset.label)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+}
+
+// ---------- List ----------
+function vList() {
+  const row = i => { const n = i.delen.filter(d => scoreFor(attempts, `${i.id}:${d.nr}`)).length;
+    return `<a class="newsrow" href="?id=${encodeURIComponent(i.id)}"><img src="https://i.ytimg.com/vi/${ytId(i.video_url)}/hqdefault.jpg" alt="" loading="lazy">
+      <span style="min-width:0"><b lang="nl">${esc(i.titel)}</b><br><span class="muted" style="font-size:13px">${esc(i.titel_tr)} · ${esc(i.bron)} · ${Math.round(i.duur / 60)} dk · ${i.delen.length} bölüm · ${esc(i.niveau_video)}</span></span>
+      <span class="chip num">${n}/${i.delen.length} bölüm</span></a>`; };
+  return `<section class="panel"><p style="margin:0;max-width:64ch"><b lang="nl">Iets onder de loep nemen</b> = bir şeyi büyüteç altına almak, yakından incelemek. Burada uzun videoları bölüm bölüm çalışıyoruz: önce o parçayı izle, metnini kendi seviyende oku, kısa testini çöz. En altta bütün videonun testi var.</p></section>
+    <section class="panel"><div class="sectionhead"><h3>Videolar</h3></div>${D.items.map(i => row(i) +
+      D.toetsen.filter(t => t.tot === i.nr).map(t => `<a class="toetsrow" href="?toets=${t.id}"><b>${esc(t.titel)}</b><span class="muted">20 soru</span><span style="margin-left:auto">${scoreChip(t.id)}</span></a>`).join("")).join("")}
+      <p class="muted" style="font-size:13px;margin:10px 0 0">Her ${D.mix_every} videoda bir, o ana kadarki bütün videolardan karma test açılır.</p></section>`;
+}
+
+// ---------- One video ----------
+const vText = d => `<div class="levelbox" style="--lc:var(--${level})" lang="nl"><div class="row" style="margin-bottom:6px">${lvlChip(level.toUpperCase())}
+    <button class="btn ghost" style="padding:2px 10px;font-size:13px" data-act="speak" data-d="${d.nr}" lang="tr">Sesli oku</button></div>
+  ${paras(d[level])}<div class="gloss">${rich(d.gloss[level])}</div></div>`;
+const vWord = w => `<div class="idiom"><div class="row">${lvlChip(w.niveau)} <b>${kLink(w.nl)}</b>${w.register === "informeel" ? `<span class="chip">samimi</span>` : ""}
+    <button class="btn ghost" style="padding:1px 8px;font-size:12px;margin-left:auto" data-act="say" data-t="${esc(w.voorbeeld || w.nl)}">Sesli</button></div>
+  ${w.definitie ? `<span lang="nl">${esc(w.definitie)}</span>` : ""}<span>${esc(w.tr)}</span>${w.uitleg ? `<span class="muted" style="font-size:14px">${esc(w.uitleg)}</span>` : ""}
+  ${w.voorbeeld ? `<span style="font-size:14.5px"><i lang="nl">${esc(w.voorbeeld)}</i><br><span class="muted">${esc(w.voorbeeld_tr || "")}</span></span>` : ""}</div>`;
+const grammar = raw => raw.split("\n").map(t => t.trim()).filter(Boolean).map(t => /^\d+\)/.test(t) ? `<p class="gh">${esc(t)}</p>` : t.startsWith("•") ? `<div class="gx">${esc(t.slice(1).trim())}</div>` : `<p style="margin:4px 0">${esc(t)}</p>`).join("");
+const navHtml = () => item.delen.map(d => `<button data-act="go" data-d="${d.nr}" class="${scoreFor(attempts, `${item.id}:${d.nr}`) ? "done" : ""}" title="${esc(d.titel)}" aria-label="Bölüm ${d.nr}: ${esc(d.titel)}">${d.nr}</button>`).join("")
+  + `<button data-act="go" data-d="final" class="${scoreFor(attempts, item.id) ? "done" : ""}">Test</button>`
+  + `<div class="seg" role="group" aria-label="Metin seviyesi">${LEVELS.map(l => `<button data-act="level" data-l="${l}" class="${l === level ? "on" : ""}" aria-pressed="${l === level}" style="border-radius:0;min-width:0">${l.toUpperCase()}</button>`).join("")}</div>`;
+
+function vItem() {
+  const open = +params.get("deel") || 1;
+  return `<p style="margin:0"><a href="./">← Tüm videolar</a></p>
+    <section class="panel"><span class="eyebrow">${esc(item.bron)} · ${mmss(item.duur)} · video seviyesi ${esc(item.niveau_video)}</span>
+      <h2 style="margin:4px 0 2px" lang="nl">${esc(item.titel)}</h2><p class="muted" style="margin:0 0 10px">${esc(item.titel_tr)}</p>
+      <p style="margin:0 0 10px;max-width:68ch">${esc(item.niveau_uitleg)}</p>
+      ${item.let_op ? `<p class="muted" style="margin:0 0 14px;max-width:68ch;font-size:14px">${esc(item.let_op)}</p>` : ""}
+      ${poster(0, 0, "Bütün videoyu izle")}</section>
+    <nav class="partnav" id="nav" aria-label="Bölümler">${navHtml()}</nav>
+    ${item.delen.map(d => `<details class="panel part" id="deel-${d.nr}"${d.nr === open ? " open" : ""}>
+      <summary><span class="no">${d.nr}</span><span><h3 lang="nl">${esc(d.titel)}</h3><span class="muted">${esc(d.titel_tr)}</span> <span class="time">${mmss(d.start)}–${mmss(d.end)}</span></span><span id="s-${d.nr}">${scoreChip(`${item.id}:${d.nr}`)}</span></summary>
+      <div class="partbody">
+        <div><p class="listen"><b>Dinlerken:</b> ${esc(d.luister)}</p>${poster(d.start, d.end, `${d.nr}. bölümü izle`)}</div>
+        <div><h4>Metin</h4><div id="t-${d.nr}">${vText(d)}</div></div>
+        <div><h4>Deyimler ve kalıplar</h4>${d.uitdrukkingen.map(vWord).join("")}</div>
+        <details class="ans"><summary>Kelimeler (${d.woorden.length})</summary>${d.woorden.map(vWord).join("")}</details>
+        <div id="q-${d.nr}"></div>
+      </div></details>`).join("")}
+    ${item.slot ? `<p class="muted" style="margin:0">${esc(item.slot)}</p>` : ""}
+    <section class="panel grammar"><h3>Videodaki gramer</h3><div lang="nl">${grammar(item.grammatica)}</div></section>
+    <section class="panel" id="final"><div id="q-final"></div></section>`;
+}
+
+// ---------- Quizzes: several on one page, each redraws only its own box (so a playing video keeps playing) ----------
+const Q = {};   // key -> { test, title, intro, make(), qs, idx, ans, done, saved }
+const tag = (q, v, extra) => ({ ...q, uid: `${v.id}:${q.id}`, video: v.titel, ...extra });
+function wrongIds() {   // questions whose newest answer was wrong; attempts are newest first
+  const last = {};
+  for (const a of attempts) for (const x of a.answers || []) if (!(x.qid in last)) last[x.qid] = x.correct;
+  return new Set(Object.keys(last).filter(k => !last[k]));
+}
+// n questions per category, earlier mistakes first, the rest at random
+function pick(pool, quota) {
+  const wrong = wrongIds(), c = shuffle(pool).sort((a, b) => wrong.has(b.uid) - wrong.has(a.uid));
+  return Object.entries(quota).flatMap(([cat, n]) => c.filter(q => q.cat === cat).slice(0, n));
+}
+const partQs = v => v.delen.flatMap(d => d.toets.map(q => tag(q, v, { deel: d.nr })));
+function setup() {
+  if (item) {
+    for (const d of item.delen) Q[d.nr] = { test: `${item.id}:${d.nr}`, title: `Bölüm ${d.nr} testi`, intro: "5 soru: anlama, kelime, deyim ve gramer.", make: () => d.toets.map(q => tag(q, item)) };
+    Q.final = { test: item.id, title: "Bütün videonun testi", intro: "20 soru: 12'si videonun geneli, 8'i bölümlerden tekrar. Önce yanlış yaptıkların gelir.",
+      make: () => [...item.toets.map(q => tag(q, item)), ...pick(partQs(item), D.opbouw.herhaling).map(q => ({ ...q, herhaling: true }))] };
+  }
+  if (mix) Q.mix = { test: mix.id, title: mix.titel, intro: "20 soru, bu videoların hepsinden. Önce yanlış yaptıkların gelir.",
+    make: () => pick(D.items.filter(v => v.nr <= mix.tot).flatMap(v => [...v.toets.map(q => tag(q, v)), ...partQs(v)]), D.opbouw.mix) };
+}
+function start(z, only) {
+  const qs = only || shuffle(z.make()).sort((a, b) => RANK[a.niveau] - RANK[b.niveau]);   // easier questions first
+  Object.assign(z, { qs: qs.map(q => ({ q, order: q.type === "tf" ? [0, 1] : shuffle(q.opties.map((_, i) => i)) })), idx: 0, ans: [], done: false, saved: "", started: new Date().toISOString() });
+}
+function vQuiz(z) {
+  if (!z.qs) return `<div class="sectionhead"><h4 style="margin:0">${esc(z.title)}</h4>${scoreChip(z.test)}</div><p class="muted" style="margin:0 0 12px">${esc(z.intro)}</p><button class="btn primary" data-act="qstart">Teste başla</button>`;
+  if (z.done) {
+    const wrong = z.qs.filter((x, i) => z.ans[i] !== x.q.juist), n = z.qs.length, p = Math.round(100 * (n - wrong.length) / n);
+    return `<div class="sectionhead"><h4 style="margin:0">${esc(z.title)} · sonuç</h4><span class="muted">${esc(z.saved)}</span></div>
+      <div class="row" style="gap:18px;align-items:flex-end;margin-bottom:14px"><div class="bigscore num" style="color:var(--${p >= 80 ? "ok" : p >= 60 ? "warn" : "bad"})">%${p}</div><div class="muted num">${n - wrong.length} / ${n} doğru</div></div>
+      <div class="row">${wrong.length ? `<button class="btn primary" data-act="qretry">Yanlışları tekrar çöz (${wrong.length})</button>` : ""}<button class="btn" data-act="qstart">Baştan başla</button></div>
+      ${wrong.map(x => `<div class="idiom"><span lang="nl">${rich(x.q.vraag)}</span><span>Doğru cevap: <b lang="nl">${esc(x.q.opties[x.q.juist])}</b></span><span class="muted">${esc(x.q.uitleg)}</span></div>`).join("")}`;
+  }
+  const x = z.qs[z.idx], q = x.q, a = z.ans[z.idx], answered = a !== undefined;
+  const text = q.type !== "gap" ? rich(q.vraag) : rich(q.vraag).replace("___", answered ? `<span class="gapb ${a === q.juist ? "ok" : "no"}">${esc(q.opties[q.juist])}</span>` : `<span class="gapb">&nbsp;</span>`);
+  return `<div class="qcard" aria-live="polite"><span class="eyebrow">${esc(z.title)}</span><div class="progress"><i style="width:${Math.round(100 * z.idx / z.qs.length)}%"></i></div>
+    <div class="qmeta"><span class="chip num">${z.idx + 1} / ${z.qs.length}</span>${lvlChip(q.niveau)}<span class="chip blue">${CATS[q.cat]}</span>${q.herhaling ? `<span class="chip warn">Bölüm ${q.deel} tekrarı</span>` : ""}${mix ? `<span class="chip" lang="nl">${esc(q.video)}</span>` : ""}</div>
+    <p class="qq" lang="nl">${text}</p>
+    <div class="opts" style="margin-top:4px">${x.order.map((o, k) => `<button class="opt ${!answered ? "" : o === q.juist ? "right" : o === a ? "wrongpick" : ""}" data-act="qans" data-o="${o}" ${answered ? "disabled" : ""}><span class="mark">${k + 1}</span><span lang="nl">${esc(q.opties[o])}</span></button>`).join("")}</div>
+    ${answered ? `<div class="why"><b>${a === q.juist ? "Doğru!" : "Yanlış."}</b> ${esc(q.uitleg)}</div>` : ""}
+    <div class="qfoot"><button class="btn ghost" data-act="qquit">Çık</button>${answered ? `<button class="btn primary" data-act="qnext">${z.idx === z.qs.length - 1 ? "Sonucu gör" : "Sonraki →"}</button>` : ""}</div></div>`;
+}
+const draw = key => { $("q-" + key).innerHTML = vQuiz(Q[key]); };
+async function finish(key) {
+  const z = Q[key]; z.done = true; z.saved = "kaydediliyor…"; draw(key);
+  const answers = z.qs.map((x, i) => ({ qid: x.q.uid, chosen: String(z.ans[i]), correct: z.ans[i] === x.q.juist }));
+  // A retry of only the mistakes is practice: it is not saved, otherwise 1 out of 1 would count as a 100% test
+  if (z.retry) { z.saved = "alıştırma turu, puana sayılmaz"; return draw(key); }
+  const attempt = { kind: key === "mix" ? "toets" : "quiz", test: z.test, level: "all", title: item ? `${item.titel} · ${z.title}` : z.title, started_at: z.started, finished_at: new Date().toISOString(),
+    duration_s: Math.round((Date.now() - new Date(z.started)) / 1000), score: answers.filter(a => a.correct).length, total: answers.length, answers };
+  try { await saveAttempt(user.uid, "loep", attempt); attempts.unshift(attempt); z.saved = "kaydedildi"; }
+  catch (e) { console.warn(e); z.saved = "kaydedilemedi"; }
+  draw(key);
+  if (item) { $("nav").innerHTML = navHtml(); if ($("s-" + key)) $("s-" + key).innerHTML = scoreChip(z.test); }
+}
+
+// ---------- Start & events ----------
+setup();
+app.innerHTML = item ? vItem() : mix ? `<p style="margin:0"><a href="./">← Tüm videolar</a></p><section class="panel"><div id="q-mix"></div></section>` : vList();
+Object.keys(Q).forEach(draw);
+if (item || mix) markSeen(user.uid, "loep:" + (item || mix).id);
+if (params.get("deel") && item) $("deel-" + params.get("deel"))?.scrollIntoView();
+
+app.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const box = el.closest('[id^="q-"]'), key = box?.id.slice(2), z = Q[key];
+  switch (el.dataset.act) {
+    case "play": play(el.parentElement); break;
+    case "go": { const t = el.dataset.d === "final" ? $("final") : $("deel-" + el.dataset.d); if (t.tagName === "DETAILS") t.open = true; t.scrollIntoView({ behavior: "smooth" }); break; }
+    case "level": { level = el.dataset.l; try { localStorage.setItem(PREF, level); } catch (e) {}
+      $("nav").innerHTML = navHtml(); item.delen.forEach(d => { $("t-" + d.nr).innerHTML = vText(d); }); break; }
+    case "speak": speak(plain(item.delen[el.dataset.d - 1][level]), level === "a0" ? .75 : level[0] === "a" ? .85 : .95); break;
+    case "say": speak(el.dataset.t, .9); break;
+    case "qstart": z.retry = false; start(z); draw(key); break;
+    case "qretry": { const only = z.qs.filter((x, i) => z.ans[i] !== x.q.juist).map(x => x.q); z.retry = true; start(z, only); draw(key); break; }
+    case "qquit": z.qs = null; draw(key); break;
+    case "qans": if (z.ans[z.idx] === undefined) { z.ans[z.idx] = +el.dataset.o; draw(key); box.querySelector("[data-act=qnext]").focus({ preventScroll: true }); } break;
+    case "qnext": if (z.idx < z.qs.length - 1) { z.idx++; draw(key); } else finish(key); box.scrollIntoView({ block: "nearest" }); break;
+  }
+});
+</script>
+</body>
+</html>

@@ -136,11 +136,10 @@
    {"tr": "ayrılmış para, kumbara", "voorbeelden": [["Met de nieuwe regels heeft iedereen een eigen potje met het geld dat hij zelf heeft gespaard.", "Yeni kurallarla herkesin kendi biriktirdiği parayla kendi kumbarası oluyor."]]},
    {"tr": "bir el, bir oyun", "kalip": [["een potje voetbal", "bir maçlık futbol"]]}
   ]},
- "prijs": {"lid": "de", "mv": "prijzen", "niveau": "A1", "kort": "fiyat; ödül", "kaliplar": [["iets op prijs stellen", "bir şeyi takdir etmek, memnuniyetle karşılamak"]],
-  "anlamlar": [
+ "prijs": {"lid": "de", "mv": "prijzen", "niveau": "A1", "kort": "fiyat; ödül", "kaliplar": [["iets op prijs stellen", "bir şeyi takdir etmek, memnuniyetle karşılamak"]], "anlamlar": [
    {"tr": "fiyat", "voorbeelden": [["De prijs gaat omhoog.", "Fiyat yükseliyor."], ["De lesboeken zitten niet in de prijs van de cursus.", "Ders kitapları kurs fiyatına dahil değil."], ["De prijs verandert elke maand.", "Fiyat her ay değişiyor."], ["Voor cursisten die nu al een cursus bij ons volgen, is de prijs € 60.", "Şu anda bizde kurs alan kursiyerler için fiyat 60 €."], ["Ik vind de prijs ook belangrijk.", "Fiyatı da önemli buluyorum."]]},
-   {"tr": "ödül", "kalip": [["een prijs winnen", "ödül kazanmak"]]}
-  ]},
+   {"tr": "ödül", "kalip": [["een prijs winnen", "ödül kazanmak"]]},
+   {"tr": "(ayrılabilen fiil) prijsgeven: açık etmek, ele vermek", "voorbeelden": [["In een straatinterview geven mensen zonder blikken of blozen hun wachtwoord prijs.", "Bir sokak röportajında insanlar hiç sıkılmadan şifrelerini açık ediyor."]]}]},
  "raket": {"lid": "de / het", "mv": "raketten", "niveau": "A1", "kort": "roket; raket",
   "anlamlar": [
    {"tr": "roket", "voorbeelden": [["De raket gaat naar de maan.", "Roket aya gidiyor."]]},

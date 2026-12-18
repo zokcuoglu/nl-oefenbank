@@ -23,7 +23,7 @@
     },
     "media": {
       "title": "Okuma ve izleme",
-      "desc": "Haftada bir kısa video ve aynı haber A0'dan C1'e altı seviyede."
+      "desc": "Haftalık kısa haberler ve bölüm bölüm uzun videolar, A0'dan C1'e altı seviyede."
     }
   },
   "groups": {
@@ -100,6 +100,14 @@
       "title": "Nieuws in niveaus",
       "desc": "Haftada bir kısa video, aynı haber altı seviyede (A0–C1), günlük deyimler, gramer ve quiz. 3. haberden itibaren her haberle bir karma sınav.",
       "href": "nieuws/",
+      "status": "ready"
+    },
+    {
+      "id": "loep",
+      "area": "media",
+      "title": "Onder de loep",
+      "desc": "Uzun videolar bölüm bölüm: her bölümün kendi videosu, A0–C1 metni, kelimeleri ve kısa testi; en altta bütün videonun testi.",
+      "href": "loep/",
       "status": "ready"
     },
     {
