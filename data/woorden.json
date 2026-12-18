@@ -44572,6 +44572,30 @@
 "voorbeeld_door": "claude"
 },
 {
+"id": "k920",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "toevallig",
+"soort": "woord",
+"tr": "tesadüfen; (soruda) acaba",
+"niveau": "A2",
+"groep": "5",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "bw",
+"voorbeeld": "Ik kwam haar toevallig tegen in de supermarkt.",
+"voorbeeld_tr": "Onu süpermarkette tesadüfen gördüm. (anlam 1: tesadüfen)",
+"uitleg": "İki anlam: 1) tesadüfen: Ik zag het toevallig. 2) soruda 'acaba': Heb je toevallig een pen? Kalıp: toevallig genoeg kullanılmaz, sadece toevallig.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "niet gepland; (in een vraag) misschien",
+"voorbeeld_door": "claude",
+"woordsoort": "bw"
+},
+{
 "id": "b008",
 "bron": "basis",
 "bronnen": [
@@ -52686,7 +52710,7 @@
 "meer": [
 {
 "nl": "Ik had het van tevoren niet gezien.",
-"tr": "Bunu önceden görmemiştim."
+"tr": "Bunu önceden görmemiştim. Sık kullanımlar: 24 uur van tevoren (24 saat önceden), ruim van tevoren (bolca önceden), laat het me van tevoren weten (önceden haber ver). Yazım: tevoren bitişik (van te voren eski yazım)."
 }
 ],
 "in_nieuws": [],
@@ -56590,6 +56614,195 @@
 "meer": [],
 "in_nieuws": [],
 "definitie": "als er plotseling grote problemen of chaos komen",
+"voorbeeld_door": "claude"
+},
+{
+"id": "u127",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "jammer genoeg",
+"soort": "uitdrukking",
+"tr": "ne yazık ki, maalesef",
+"niveau": "A2",
+"groep": "5",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Jammer genoeg kan ik zaterdag niet komen.",
+"voorbeeld_tr": "Ne yazık ki cumartesi gelemiyorum.",
+"uitleg": "Cümle başındaysa fiil hemen arkasından gelir: Jammer genoeg kan ik … Daha resmî: helaas. Kısa tepki: Jammer! / Wat jammer! Belçika'da sık: spijtig genoeg.",
+"meer": [
+{
+"nl": "Het is jammer dat je niet kunt komen.",
+"tr": "Gelememen yazık."
+}
+],
+"in_nieuws": [],
+"definitie": "helaas; het is spijtig dat",
+"voorbeeld_door": "claude"
+},
+{
+"id": "u128",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "gek genoeg",
+"soort": "uitdrukking",
+"tr": "tuhaftır ki, garip bir şekilde",
+"niveau": "B1",
+"groep": "6",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Gek genoeg was ik helemaal niet moe.",
+"voorbeeld_tr": "Tuhaftır ki hiç yorgun değildim.",
+"uitleg": "Günlük konuşmada en sık duyulan '… genoeg' yorumu. gek = tuhaf (burada 'deli' değil). Aynı anlamda: raar genoeg, vreemd genoeg.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "het is vreemd, maar het is zo",
+"voorbeeld_door": "claude"
+},
+{
+"id": "u129",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "raar genoeg",
+"soort": "uitdrukking",
+"tr": "garip ki, tuhaf bir şekilde",
+"niveau": "B1",
+"groep": "6",
+"thema": "algemeen",
+"subthema": "",
+"register": "informeel",
+"tur": "vaste_comb",
+"voorbeeld": "Raar genoeg heeft niemand het gemerkt.",
+"voorbeeld_tr": "Garip ki kimse fark etmedi.",
+"uitleg": "gek genoeg ile aynı; konuşmada sık, resmî yazıda az.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "het is vreemd, maar het is zo",
+"voorbeeld_door": "claude"
+},
+{
+"id": "u130",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "vreemd genoeg",
+"soort": "uitdrukking",
+"tr": "garip bir şekilde, tuhaftır ki",
+"niveau": "B1",
+"groep": "7",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Vreemd genoeg stond de deur open.",
+"voorbeeld_tr": "Garip bir şekilde kapı açıktı.",
+"uitleg": "gek/raar genoeg ile aynı anlam, biraz daha düzgün: haberde ve yazıda da kullanılır.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "het is vreemd, maar het is zo",
+"voorbeeld_door": "claude"
+},
+{
+"id": "u131",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "grappig genoeg",
+"soort": "uitdrukking",
+"tr": "işin komik yanı, ilginçtir ki",
+"niveau": "B1",
+"groep": "7",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Grappig genoeg kende ik haar al van school.",
+"voorbeeld_tr": "İşin komik yanı, onu zaten okuldan tanıyordum.",
+"uitleg": "Şaşırtıcı ve biraz eğlenceli bir tesadüf. grap = şaka, grappig = komik; burada 'gülünç' değil, 'ne tesadüf' tonu.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "het is verrassend en een beetje leuk",
+"voorbeeld_door": "claude"
+},
+{
+"id": "u132",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "opvallend genoeg",
+"soort": "uitdrukking",
+"tr": "dikkat çekici şekilde",
+"niveau": "B2",
+"groep": "vo",
+"thema": "maatschappij",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Opvallend genoeg waren er dit jaar minder klachten.",
+"voorbeeld_tr": "Dikkat çekici şekilde bu yıl daha az şikâyet vardı.",
+"uitleg": "Nötr; haberde, raporda ve toplantıda sık. Duygu değil, gözlem bildirir.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "het valt op, je verwacht het niet",
+"voorbeeld_door": "claude"
+},
+{
+"id": "u133",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "interessant genoeg",
+"soort": "uitdrukking",
+"tr": "ilginç bir şekilde, ilginçtir ki",
+"niveau": "B1",
+"groep": "8",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "vaste_comb",
+"voorbeeld": "Interessant genoeg kiezen steeds meer mensen voor de trein.",
+"voorbeeld_tr": "İlginçtir ki gittikçe daha çok insan treni seçiyor.",
+"uitleg": "opvallend genoeg'a yakın; biraz daha kişisel ilgi katar.",
+"meer": [],
+"in_nieuws": [],
+"definitie": "het is interessant dat het zo is",
+"voorbeeld_door": "claude"
+},
+{
+"id": "u134",
+"bron": "bekleme",
+"bronnen": [
+"bekleme"
+],
+"nl": "Heb je toevallig …?",
+"soort": "zin",
+"tr": "acaba … var mı?",
+"niveau": "A2",
+"groep": "5",
+"thema": "algemeen",
+"subthema": "",
+"register": "neutraal",
+"tur": "zin",
+"voorbeeld": "Heb je toevallig een pen voor me?",
+"voorbeeld_tr": "Acaba bana bir kalemin var mı?",
+"uitleg": "toevallig burada 'acaba' gibi soruyu yumuşatır. Aynı kalıp: Weet jij toevallig hoe laat de training begint? = Antrenmanın kaçta başladığını acaba biliyor musun?",
+"meer": [],
+"in_nieuws": [],
+"definitie": "beleefd vragen of iemand iets heeft of weet",
 "voorbeeld_door": "claude"
 }
 ]

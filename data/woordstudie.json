@@ -9245,6 +9245,318 @@
     "Wiktionary: griep (borrowed from French grippe, from gripper)",
     "Etymonline: grippe, grip, gripe"
    ]
+  },
+  {
+   "id": "jammer-genoeg",
+   "soort": "kalip",
+   "datum": "2027-03-16",
+   "woord": "jammer genoeg / gek genoeg: … genoeg",
+   "woorden": [
+    "u127",
+    "u128",
+    "u129",
+    "u130",
+    "u131",
+    "u132",
+    "u133",
+    "u134",
+    "k920"
+   ],
+   "lidwoord": "",
+   "niveau": "B1",
+   "thema": "gesprek",
+   "tr": "ne yazık ki / tuhaftır ki / işin komik yanı …",
+   "definitie": "Met 'bijvoeglijk naamwoord + genoeg' zeg je wat je van een feit vindt: jammer, gek, grappig.",
+   "kort": "Burada genoeg 'yeterince' demek değil. Sıfat + genoeg, cümleye senin yorumunu ekler: Jammer genoeg … (ne yazık ki), Gek genoeg … (tuhaftır ki), Grappig genoeg … (işin komik yanı). Cümle başına gelince fiil hemen arkasından gelir.",
+   "betekenissen": [
+    {
+     "titel": "Üzücü: jammer genoeg",
+     "tekst": "En sık kullanılan. helaas ile aynı anlam; helaas biraz daha resmî, jammer genoeg daha konuşma dili.",
+     "voorbeelden": [
+      {
+       "nl": "Jammer genoeg kan ik zaterdag niet komen.",
+       "tr": "Ne yazık ki cumartesi gelemiyorum."
+      },
+      {
+       "nl": "De training gaat jammer genoeg niet door.",
+       "tr": "Antrenman ne yazık ki yapılmıyor."
+      },
+      {
+       "nl": "Helaas is de winkel vandaag dicht.",
+       "tr": "Maalesef mağaza bugün kapalı. (helaas = resmî ton)"
+      }
+     ]
+    },
+    {
+     "titel": "Şaşırtıcı: gek / raar / vreemd genoeg",
+     "tekst": "Beklemediğin bir şey oldu. gek genoeg konuşmada en sık; raar samimi; vreemd biraz daha düzgün.",
+     "voorbeelden": [
+      {
+       "nl": "Gek genoeg was ik helemaal niet moe.",
+       "tr": "Tuhaftır ki hiç yorgun değildim."
+      },
+      {
+       "nl": "Raar genoeg heeft niemand het gemerkt.",
+       "tr": "Garip ki kimse fark etmedi."
+      },
+      {
+       "nl": "Vreemd genoeg stond de deur open.",
+       "tr": "Garip bir şekilde kapı açıktı."
+      }
+     ]
+    },
+    {
+     "titel": "Hoş bir tesadüf: grappig genoeg",
+     "tekst": "Şaşırtıcı ama biraz eğlenceli. 'Komik' değil, 'ne tesadüf' tonunda.",
+     "voorbeelden": [
+      {
+       "nl": "Grappig genoeg kende ik haar al van school.",
+       "tr": "İşin komik yanı, onu zaten okuldan tanıyordum."
+      },
+      {
+       "nl": "Grappig genoeg woont hij twee straten verderop.",
+       "tr": "Ne tesadüf, iki sokak ötede oturuyor."
+      }
+     ]
+    },
+    {
+     "titel": "Gözlem: opvallend / interessant genoeg",
+     "tekst": "Duygudan çok gözlem. Haberde, raporda, toplantıda sık. Lezen metinlerinde karşına çıkabilir.",
+     "voorbeelden": [
+      {
+       "nl": "Opvallend genoeg waren er dit jaar minder klachten.",
+       "tr": "Dikkat çekici şekilde bu yıl daha az şikâyet vardı."
+      },
+      {
+       "nl": "Interessant genoeg kiezen steeds meer mensen voor de trein.",
+       "tr": "İlginçtir ki gittikçe daha çok insan treni seçiyor."
+      }
+     ]
+    }
+   ],
+   "opbouw": [
+    {
+     "deel": "sıfat",
+     "uitleg": "yorumun kendisi: jammer (yazık), gek (tuhaf), grappig (komik)"
+    },
+    {
+     "deel": "genoeg",
+     "uitleg": "burada 'yeterince' değil; sıfatı cümleye yorum olarak bağlar (İngilizce: funnily enough, strangely enough)"
+    },
+    {
+     "deel": "fiil",
+     "uitleg": "cümle başındaysa hemen arkasından fiil gelir: Gek genoeg was ik …"
+    }
+   ],
+   "geschiedenis": [
+    "genoeg: Ortaçağ Hollandacası genuch, Eski Hollandaca ginuog; Proto-Germence *ganōg- 'yeterli'. Aynı kökten İngilizce enough ve Almanca genug.",
+    "jammer: eskiden 'acı, keder, sızlanma' demekti. Almanca Jammer (sızlanma, sefalet) ve Eski Saksonca jāmar (üzgün) ile akraba. Bugün Hollandacada sadece 'yazık' anlamında.",
+    "grappig: grap (şaka) + -ig. grap kelimesi 18. yüzyıldan beri yazıda görülüyor; kökeni tam bilinmiyor, grijpen/grabbelen (kapmak) ile bağ kuran görüş var."
+   ],
+   "verwant": [
+    {
+     "taal": "İngilizce",
+     "woord": "enough",
+     "uitleg": "genoeg ile aynı kök; strangely enough = vreemd genoeg"
+    },
+    {
+     "taal": "Almanca",
+     "woord": "genug / Jammer",
+     "uitleg": "genug = yeterli; Jammer = sızlanma, keder; 'ne yazık ki' Almancada leider (= helaas)"
+    }
+   ],
+   "familie": [
+    {
+     "nl": "helaas",
+     "tr": "maalesef (biraz resmî)"
+    },
+    {
+     "nl": "gelukkig",
+     "tr": "neyse ki (genoeg almadan): Gelukkig was er nog plek."
+    },
+    {
+     "nl": "toevallig",
+     "tr": "tesadüfen; soruda 'acaba': Heb je toevallig een pen?"
+    },
+    {
+     "nl": "Wat jammer! / Wat zonde!",
+     "tr": "Ne yazık! (zonde: boşa gitmiş bir şey için)"
+    },
+    {
+     "nl": "spijtig genoeg",
+     "tr": "ne yazık ki (özellikle Belçika'da)"
+    },
+    {
+     "nl": "er genoeg van hebben",
+     "tr": "bıkmak (genoeg'un 'yeterince' anlamı, bak: deyim sayfası)"
+    }
+   ],
+   "schaal": {
+    "titel": "Sevindiriciden üzücüye",
+    "uitleg": "Hangi yorumu yaptığını gösterir. Hepsi cümle başında: + fiil.",
+    "laag": "sevindirici",
+    "hoog": "üzücü",
+    "treden": [
+     {
+      "sterkte": 1,
+      "nl": "gelukkig",
+      "tr": "neyse ki",
+      "waar": "her yerde"
+     },
+     {
+      "sterkte": 2,
+      "nl": "grappig genoeg",
+      "tr": "işin komik yanı",
+      "waar": "konuşmada"
+     },
+     {
+      "sterkte": 3,
+      "nl": "opvallend / interessant genoeg",
+      "tr": "dikkat çekici / ilginç şekilde",
+      "waar": "haber, rapor, toplantı"
+     },
+     {
+      "sterkte": 4,
+      "nl": "gek / raar / vreemd genoeg",
+      "tr": "tuhaftır ki",
+      "waar": "konuşmada (vreemd yazıda da)"
+     },
+     {
+      "sterkte": 5,
+      "nl": "jammer genoeg / helaas",
+      "tr": "ne yazık ki / maalesef",
+      "waar": "her yerde (helaas daha resmî)"
+     }
+    ]
+   },
+   "dialoog": [
+    {
+     "nl": "A: Kom je zaterdag naar de wedstrijd?",
+     "tr": "A: Cumartesi maça geliyor musun?"
+    },
+    {
+     "nl": "B: Jammer genoeg niet, ik moet werken.",
+     "tr": "B: Ne yazık ki hayır, çalışmam gerekiyor."
+    },
+    {
+     "nl": "A: Balen! Heb je toevallig het nummer van de trainer?",
+     "tr": "A: Hay aksi! Acaba antrenörün numarası sende var mı?"
+    },
+    {
+     "nl": "B: Ja. Grappig genoeg woont hij bij mij in de straat.",
+     "tr": "B: Evet. İşin komik yanı, benim sokağımda oturuyor."
+    }
+   ],
+   "voorbeelden": [
+    {
+     "nl": "Het regende de hele dag, maar gek genoeg was het druk in het park.",
+     "tr": "Bütün gün yağmur yağdı ama tuhaftır ki park kalabalıktı."
+    },
+    {
+     "nl": "Ik heb jammer genoeg geen tijd.",
+     "tr": "Ne yazık ki vaktim yok. (cümle ortasında: fiilden sonra)"
+    },
+    {
+     "nl": "Weet jij toevallig hoe laat de bus gaat?",
+     "tr": "Acaba otobüsün kaçta kalktığını biliyor musun?"
+    }
+   ],
+   "gramer": {
+    "titel": "Cümle başında: + fiil (inversie)",
+    "tekst": "… genoeg cümlenin başındaysa ilk yer dolar; fiil ikinci sıraya, özne fiilden sonraya geçer. Yanlış: Jammer genoeg ik heb geen tijd. Doğru: Jammer genoeg heb ik geen tijd. Ortada da olabilir: Ik heb jammer genoeg geen tijd.",
+    "voorbeelden": [
+     {
+      "nl": "Jammer genoeg heb ik geen tijd.",
+      "tr": "Ne yazık ki vaktim yok."
+     },
+     {
+      "nl": "Gek genoeg werkt de printer weer.",
+      "tr": "Tuhaftır ki yazıcı yine çalışıyor."
+     }
+    ]
+   },
+   "anders": {
+    "titel": "Karıştırma: genoeg = yeterince",
+    "tekst": "Sıfattan önce gelen genoeg değil, sıfattan sonra gelen genoeg yorumdur. Ama 'Is het groot genoeg?' (yeterince büyük mü?) gerçekten 'yeterince' demektir. Fark: yorum hep cümlenin başında ya da fiilden hemen sonra durur ve tüm cümleyi yorumlar.",
+    "voorbeelden": [
+     {
+      "nl": "Is de kamer groot genoeg?",
+      "tr": "Oda yeterince büyük mü? (genoeg = yeterince)"
+     },
+     {
+      "nl": "Gek genoeg was de kamer heel groot.",
+      "tr": "Tuhaftır ki oda çok büyüktü. (yorum)"
+     }
+    ]
+   },
+   "weetje": "Hollandalılar kötü bir haberi çoğu zaman jammer genoeg ya da helaas ile yumuşatır, sonra hemen bir çözüm ekler: Jammer genoeg kan ik niet, maar volgende week wel! Kibarca hayır demenin en doğal yolu budur.",
+   "vragen": [
+    {
+     "id": "kp-jg1",
+     "type": "mc",
+     "vraag": "“Jammer genoeg kan ik niet komen.” ne demek?",
+     "opties": [
+      "Ne yazık ki gelemiyorum.",
+      "Yeterince gelemiyorum.",
+      "Gelmek istemiyorum."
+     ],
+     "juist": 0,
+     "uitleg": "jammer genoeg = ne yazık ki; genoeg burada 'yeterince' değil."
+    },
+    {
+     "id": "kp-jg2",
+     "type": "mc",
+     "vraag": "Hangisi doğru?",
+     "opties": [
+      "Gek genoeg ik was niet moe.",
+      "Gek genoeg was ik niet moe."
+     ],
+     "juist": 1,
+     "uitleg": "Cümle başında … genoeg varsa fiil hemen arkasından gelir."
+    },
+    {
+     "id": "kp-jg3",
+     "type": "mc",
+     "vraag": "Beklemediğin hoş bir tesadüfü anlatıyorsun. Hangisi uyar?",
+     "opties": [
+      "Grappig genoeg …",
+      "Jammer genoeg …",
+      "Helaas …"
+     ],
+     "juist": 0,
+     "uitleg": "grappig genoeg = işin komik yanı, ne tesadüf."
+    },
+    {
+     "id": "kp-jg4",
+     "type": "mc",
+     "vraag": "“Heb je toevallig een pen?” ne demek?",
+     "opties": [
+      "Tesadüfen kalem buldun mu?",
+      "Acaba kalemin var mı?",
+      "Kalemi kim aldı?"
+     ],
+     "juist": 1,
+     "uitleg": "Soruda toevallig = acaba (kibar)."
+    },
+    {
+     "id": "kp-jg5",
+     "type": "type",
+     "tr": "Ne yazık ki vaktim yok.",
+     "antwoorden": [
+      "Jammer genoeg heb ik geen tijd",
+      "Ik heb jammer genoeg geen tijd",
+      "Helaas heb ik geen tijd",
+      "Ik heb helaas geen tijd"
+     ],
+     "uitleg": "Başta: Jammer genoeg heb ik …; ortada: Ik heb jammer genoeg …"
+    }
+   ],
+   "bronnen": [
+    "genoeg: Wiktionary / kaikki.org (Middelnederlands genuch, Oudnederlands *ginuog); Etymonline: enow / enough (Proto-Germaans *ganog)",
+    "jammer: Etymonline: yammer (Oudsaksisch jamar, Duits Jammer)",
+    "grap: Wiktionary / kaikki.org (eerst geattesteerd in de 18e eeuw, verwant aan grijpen); Taal en Tongval / dbnl (Franck-van Wijk: herkomst onbekend, mogelijk grabben)",
+    "Betekenis en gebruik: Zana'nın paylaştığı notlar + genel dil bilgisi"
+   ]
   }
  ]
 }
