@@ -20,13 +20,14 @@
         { "t": "Kartlar, eşleştirme ve test", "d": "Hafıza kartları, eşleştirme ve kelime testi", "href": "kids/woordkaarten.html?thema=werkdag" },
         { "t": "Kelime listesi ve test", "d": "van tevoren, achteraf, tussendoor, in de tussentijd…", "href": "woorden/?thema=werkdag" }
       ] },
-    { "id": "voetbal", "modules": ["voetbal", "voetbal-kids", "slimspel-kruiswoord-voetbal"], "icon": "⚽", "nl": "Voetbal", "tr": "Futbol", "bron": "Çocuk futbolu, maç yorumu, deyimler", "groups": ["groep5", "groep6", "groep7", "groep8"],
+    { "id": "voetbal", "modules": ["voetbal", "voetbal-kids", "slimspel-kruiswoord-voetbal", "slimspel-woordzoeker-voetbal"], "icon": "⚽", "nl": "Voetbal", "tr": "Futbol", "bron": "Çocuk futbolu, maç yorumu, deyimler", "groups": ["groep5", "groep6", "groep7", "groep8"],
       "count": { "thema": "voetbal" }, "band": "linear-gradient(135deg,#2e8b4b,#7cc27a)",
       "links": [
         { "t": "Bölümler, kartlar ve eşleştirme", "d": "Kurallar, mevkiler, maç anları, spiker dili", "href": "voetbal/" },
         { "t": "Maç yorumu metinleri", "d": "Kısa metinler, kelimeler tıklanınca açılır", "href": "voetbal/?s=verslag", "adults": true },
         { "t": "Voetbal testi", "d": "Üç seviye, cümle içinde doğru kelime", "href": "voetbal/?s=toets" },
-        { "t": "Kruiswoord", "d": "Futbol kelimeleriyle her gün yeni bulmaca", "href": "slimspel/kruiswoord/?thema=voetbal" }
+        { "t": "Kruiswoord", "d": "Futbol kelimeleriyle her gün yeni bulmaca", "href": "slimspel/kruiswoord/?thema=voetbal" },
+        { "t": "Woordzoeker", "d": "Futbol kelime avı, her gün yeni", "href": "slimspel/woordzoeker/?thema=voetbal", "adults": true }
       ] }
   ]
 }

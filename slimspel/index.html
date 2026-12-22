@@ -62,6 +62,16 @@ setTimeout(() => {
       <h3>Paspuzzel</h3>
       <p>Zoals in een puzzelboekje, met een oplossingswoord.</p>
     </a>
+    <a class="card" href="kriskras/" data-daily="kriskras">
+      <span class="ico">✚</span>
+      <h3>Kriskras</h3>
+      <p>Zet de woorden uit de lijst op de goede plek.</p>
+    </a>
+    <a class="card" href="woordzoeker/" data-daily="woordzoeker">
+      <span class="ico">A</span>
+      <h3>Woordzoeker</h3>
+      <p>Vind alle woorden in het rooster.</p>
+    </a>
     <a class="card" href="woordle/" data-daily="woordle">
       <span class="ico">W</span>
       <h3>Woordle</h3>
@@ -114,7 +124,7 @@ setTimeout(() => {
 </main>
 <script type="module">
 // Only approved accounts get past this line; then show who is logged in
-import { gate, userBox, loadAttempts, today, groepNr } from "./js/core.js";
+import { gate, userBox, loadAttempts, today, groepNr, olderChild } from "./js/core.js";
 const { user, profile } = await gate();
 document.getElementById("user").innerHTML = userBox(user, profile);
 
@@ -129,10 +139,16 @@ if (profile.role !== "admin") {
   } catch {}
 }
 
-// How many daily puzzles there are per game today: children see 2 levels, adults 3; sudoku: 2 sizes x 2 levels;
+// How many daily puzzles there are per game today: children see 2 levels, adults 3; sudoku: children 2 sizes x 2 levels, adults 3 x 3;
 // Taalpuzzel: groep 1-4 see one group
 const levels = profile.type === "child" ? 2 : 3;
-const perGame = { sudoku: 4, "kruiswoord-school": profile.type !== "child" ? 3 : groepNr(profile) && groepNr(profile) <= 4 ? 1 : 2, kruiswoord: levels, paspuzzel: levels, blokjes: levels, woordle: 1 };   // Woordle: only 5 letters for now
+const perGame = { sudoku: profile.type === "child" ? 4 : 9, "kruiswoord-school": profile.type !== "child" ? 3 : groepNr(profile) && groepNr(profile) <= 4 ? 1 : 2, kruiswoord: levels, paspuzzel: levels, kriskras: levels, woordzoeker: levels, blokjes: levels, woordle: 1 };   // Woordle: only 5 letters for now
+
+// Kriskras and woordzoeker are not for groep 5 and up (not educational enough)
+if (olderChild(profile)) for (const g of ["kriskras", "woordzoeker"]) {
+  delete perGame[g];
+  document.querySelector(`[data-daily="${g}"]`).remove();
+}
 
 // Put a "today" label on each daily puzzle card: how many of today's puzzles he solved
 const day = today();

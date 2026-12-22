@@ -106,20 +106,20 @@ setTimeout(() => {
 </main>
 
 <script type="module">
-import { gate, userBox, saveAttempt, loadAttempts, flash, loadLocal, saveLocal, postScore, loadBoard, boardHtml, today, groepNr } from "../js/core.js";
+import { gate, userBox, saveAttempt, loadAttempts, flash, loadLocal, saveLocal, postScore, loadBoard, boardHtml, today, olderChild } from "../js/core.js";
 import { BOX, makePuzzle, conflicts, peers, units, seededRandom } from "./engine.js";
 
 const MODULE = "slimspel-sudoku";
-const LEVELS = { makkelijk: "Makkelijk", normaal: "Normaal" };
+const LEVELS = { makkelijk: "Makkelijk", normaal: "Normaal", moeilijk: "Moeilijk" };
 const $ = id => document.getElementById(id);
 
 const { user, profile } = await gate({ seen: MODULE });
 $("user").innerHTML = userBox(user, profile);
 
-// Two levels for everyone. The small 4x4 is only for groep 1-4; from groep 5 on (and for adults): 6x6 and 9x9.
-const levels = Object.keys(LEVELS);
-const SIZES = profile.type === "child" && groepNr(profile) && groepNr(profile) <= 4 ? [4, 6] : [6, 9];
-
+// Children: two levels; groep 1-4 plays 4x4 and 6x6, from groep 5 on 6x6 and 9x9. Adults get everything.
+const child = profile.type === "child";
+const levels = child ? ["makkelijk", "normaal"] : Object.keys(LEVELS);
+const SIZES = olderChild(profile) ? [6, 9] : child ? [4, 6] : [4, 6, 9];
 
 // Earlier solved puzzles: for "already done today" and the records.
 // We wait for them, otherwise he could start a puzzle he already solved today.

@@ -214,8 +214,10 @@ function renderMenu() {
   $("secs").innerHTML = SECS.map(s => `<button class="sec" data-s="${s.id}"><span class="ic">${s.icon}</span><h3 lang="nl">${esc(s.nl)}</h3>
       <span class="tr">${esc(s.tr)}</span><span class="n">${words(s).length} kelime · ${statusLine(words(s))}</span></button>`).join("")
     + (quizAvailable(TOETSEN, themeWords()) ? `<button class="sec toets" data-s="toets"><span class="ic">🏆</span><h3 lang="nl">De toets</h3><span class="tr">Cümle testi: 3 seviye, kayıtlı sonuçlar</span><span class="n">anlam · cümle · zor kalıplar</span></button>` : "")
-    // Puzzles with the football words: the Slimspel crossword in football mode (?thema=voetbal)
+    // Puzzles with the football words: the Slimspel crossword and word search in football mode (?thema=voetbal).
+    // The word search is not for children: this theme is for groep 5-8, and there it is not educational enough
     + `<a class="sec puzzel" href="../slimspel/kruiswoord/?thema=voetbal"><span class="ic">✏️</span><h3 lang="nl">Kruiswoord</h3><span class="tr">Futbol çengel bulmacası, her gün yeni</span><span class="n">ipucu: Hollandaca açıklama</span></a>`
+    + (isChild ? "" : `<a class="sec puzzel" href="../slimspel/woordzoeker/?thema=voetbal"><span class="ic">🔍</span><h3 lang="nl">Woordzoeker</h3><span class="tr">Futbol kelime avı, her gün yeni</span><span class="n">harf tablosunda kelimeleri bul</span></a>`)
     + `<button class="sec mix" data-s="alles"><span class="ic">🔀</span><h3 lang="nl">Alles door elkaar</h3><span class="tr">Bütün bölümlerden karışık 20 kelime</span><span class="n">${all.length} kelime</span></button>`;
   $("secs").querySelectorAll("[data-s]").forEach(b => b.onclick = () => b.dataset.s === "alles" ? startCards(byStatus(all).slice(0, 20), null) : b.dataset.s === "toets" ? openQuiz() : openSection(b.dataset.s));
   drawSide();

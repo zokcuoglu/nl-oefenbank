@@ -229,6 +229,9 @@ function showWaiting(user, profile) {
 // The child's groep as a number (1-8), or null if unknown. Moves up every August (nl-oefenbank mailer).
 export const groepNr = profile => /^groep([1-8])$/.test(profile?.groep || "") ? Number(profile.groep.slice(5)) : null;
 
+// A child in groep 5 or higher (or with an unknown groep). Some games are only for the younger ones and for adults.
+export const olderChild = profile => profile?.type === "child" && (groepNr(profile) || 9) >= 5;
+
 // Multiplication tables a player gets in the games: from groep 5 on, children skip 1, 2 and 10 (too easy).
 // Groep 1-4, unknown groep and adults: 1-10. Same rule as the tafels page.
 export const tablesFor = profile => {

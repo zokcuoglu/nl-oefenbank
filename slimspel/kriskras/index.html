@@ -2,8 +2,6 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<!-- Switched off since 2026-12-22 (Zana: not educational enough). To bring it back: remove this line, see docs/yapilacaklar.md -->
-<script>location.replace("../");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kriskras · Slimspel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -113,7 +111,7 @@ setTimeout(() => {
 </main>
 
 <script type="module">
-import { gate, userBox, saveAttempt, loadAttempts, flash, loadLocal, saveLocal, postScore, loadBoard, boardHtml, today } from "../js/core.js";
+import { gate, userBox, saveAttempt, loadAttempts, flash, loadLocal, saveLocal, postScore, loadBoard, boardHtml, today, olderChild } from "../js/core.js";
 // Same generator and word bank as the kruiswoord, with its own daily seed
 import { makePuzzle, seededRandom } from "../kruiswoord/engine.js";
 import { judge } from "../js/plaatsen.js";
@@ -129,6 +127,8 @@ const GIVEN = { makkelijk: 2, normaal: 1, moeilijk: 1 }; // how many words start
 const $ = id => document.getElementById(id);
 
 const { user, profile } = await gate({ seen: MODULE });
+// Not for groep 5 and up: an old link goes to the games page
+if (olderChild(profile)) { location.replace("../"); await new Promise(() => {}); }
 $("user").innerHTML = userBox(user, profile);
 
 const levels = profile.type === "child" ? ["makkelijk", "normaal"] : Object.keys(LEVELS);

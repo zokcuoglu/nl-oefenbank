@@ -153,6 +153,8 @@ let topicOpen = {};
 try { const sn = await getDoc(doc(db, "settings", "rekenen")); if (sn.exists()) topicOpen = sn.data().open || {}; } catch (e) {}
 const realAdmin = profile.role === "admin" && !profile._view;
 const gameOn = m => realAdmin || topicOpen["game:" + m.id] !== false;
+// max_groep in the catalog: children above that groep do not get the game (Zana: not educational enough from groep 5 on)
+const groepOk = m => profile.type !== "child" || !m.max_groep || Number((profile.groep || "").replace("groep", "") || 9) <= m.max_groep;
 const cardShown = m => !m.open_any || (profile.role === "admin" && !profile._view) || m.open_any.some(id => topicOpen[id] === true);
 
 function kidsSection() {
@@ -206,7 +208,7 @@ const byId = Object.fromEntries(cat.modules.map(m => [m.id, m]));
 const recent = [];
 for (const a of attempts) {
   const m = byId[a.module];
-  const allowed = m && m.status === "ready" && !m.href.startsWith("#") && !(isChild && ["nt2", "media", "dersler"].includes(m.area));
+  const allowed = m && m.status === "ready" && groepOk(m) && !m.href.startsWith("#") && !(isChild && ["nt2", "media", "dersler"].includes(m.area));
   if (allowed && !recent.includes(m)) recent.push(m);
   if (recent.length === 3) break;
 }
@@ -219,7 +221,7 @@ const reviewRow = rev.due.length ? `<a class="panel" href="${ROOT}dersler/?tekra
   <span style="flex:1;min-width:200px"><span class="eyebrow">Bugünkü tekrarın</span><br><b>${rev.due.length} soru seni bekliyor</b>
   <span class="muted" style="display:block;font-size:14px">Derslerde yanlış yaptığın sorular. ${Math.min(rev.due.length, REVIEW_SIZE)} soruluk tur yaklaşık 5 dakika.</span></span>
   <span class="btn primary">Tekrara başla</span></a>` : "";
-const slim = cat.modules.filter(m => m.area === "slimspel" && m.home !== false);
+const slim = cat.modules.filter(m => m.area === "slimspel" && m.home !== false && groepOk(m));
 // Adults get the games as a short list of links; children keep the big cards
 const slimBody = isChild
   ? `<section class="cards">${slim.map(card).join("")}</section>`
@@ -260,7 +262,7 @@ function studentHome() {
   const g = profile.groep;
   if (!g) return `<div class="notice">Grubun henüz ayarlanmamış. Yöneticiden profiline grubunu eklemesini iste.</div>`;
   const mine = cat.modules.filter(m => m.status === "ready" && m.home !== false && m.vak && (
-    m.area === "kids" ? [].concat(m.group).includes(g) && cardShown(m) : m.area === "slimspel" && gameOn(m)));
+    m.area === "kids" ? [].concat(m.group).includes(g) && cardShown(m) : m.area === "slimspel" && gameOn(m) && groepOk(m)));
   const blocks = VAKKEN.map(v => { const ms = mine.filter(m => m.vak === v.id); return ms.length ? `<section class="vak${ms.length > 2 ? " wide" : ""}" style="--c:${v.c}">
     <h2><span class="vi" aria-hidden="true">${v.i}</span>${esc(v.nl)} <span class="muted">· ${esc(v.tr)}</span></h2><div class="kcards">${ms.map(m => kidCard(m, v.c)).join("")}</div></section>` : ""; }).join("");
   const verder = recent.length ? `<section class="verder"><h2><span class="vi" aria-hidden="true">⏯️</span>Verder <span class="muted">· kaldığın yerden devam et</span></h2><div class="kcards">${recent.map(m => kidCard(m, (VAKKEN.find(v => v.id === m.vak) || {}).c || "#5D6577")).join("")}</div></section>` : "";
