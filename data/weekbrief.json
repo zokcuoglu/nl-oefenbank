@@ -110,6 +110,7 @@
     { "datum": "2026-12-14", "tekst": "Öğrencilere yeni bölüm: Vreemde talen. İngilizce, İspanyolca ve Almanca A0–A1 kelimeler (7 konu), sesli kartlar, eşleştirme ve kısa test; anlamlar Hollandaca ve Türkçe.", "href": "talen/" },
     { "datum": "2026-12-14", "tekst": "Çocuk ana sayfası daha canlı: renkli karşılama şeridi, en üstte güncel okul teması (şimdi Nacht) ve her dersin simgeli başlığı.", "href": "" },
     { "datum": "2026-12-14", "tekst": "Yetişkin ana sayfası sadeleşti: Hollandaca sekmesinde sadece Dersler, Okuma ve izleme, Kelimeler; okul alıştırmaları ve Slimspel oyunları yeni “Okul ve Slimspel” sekmesinde.", "href": "#okul" },
-    { "datum": "2026-12-18", "tekst": "Yeni bölüm: Onder de loep. Uzun videoları bölüm bölüm izle, A0–C1 metinlerini oku, her bölümün kısa testini ve en altta genel testi çöz. İlk video: hibrit savaş (LUBACH).", "href": "loep/" }
+    { "datum": "2026-12-18", "tekst": "Yeni bölüm: Onder de loep. Uzun videoları bölüm bölüm izle, A0–C1 metinlerini oku, her bölümün kısa testini ve en altta genel testi çöz. İlk video: hibrit savaş (LUBACH).", "href": "loep/" },
+    { "datum": "2026-12-22", "tekst": "Kriskras ve Paspuzzel: listedeki bir kelimeyi yanlış yere yazınca oyun artık söylüyor, harfleri değiştirip devam edebiliyorsun.", "href": "slimspel/kriskras/" }
   ]
 }
