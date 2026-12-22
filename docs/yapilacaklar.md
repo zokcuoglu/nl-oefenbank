@@ -45,6 +45,7 @@ Son güncelleme: 2026-12-22
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-12-22 | Taalpuzzel: çocuklar için NL-NL bulmaca (`slimspel/kruiswoord/?thema=school`, kelimeler `build_taalpuzzel.py` ile havuzdan); sudoku groep 5+ için 6×6 ve 9×9, kolay ve orta | #86 |
 | 2026-12-22 | Kriskras ve Woordzoeker (futbol dahil) şimdilik kapatıldı: öğretici değil. Kod duruyor; geri açmak için sayfadaki yönlendirme satırı silinir, `catalog.json`’da `status: ready`, kart `slimspel/index.html`’e geri konur | #85 |
 | 2026-12-22 | Paspuzzel: yanlış yere yazılan liste kelimesi artık yeşil olup kilitlenmiyor (`slimspel/js/plaatsen.js`) | #84 |
 | 2026-12-14 | Yetişkin ana sayfası sade: hoş geldin kutusu ve hızlı linkler kalktı; öğrenci bölümü ve Slimspel ayrı “Okul ve Slimspel” sekmesinde (`#okul`) | #81 |

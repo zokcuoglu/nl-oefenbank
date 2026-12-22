@@ -47,6 +47,11 @@ setTimeout(() => {
       <h3>Sudoku</h3>
       <p>Elk getal één keer in elke rij, kolom en blok.</p>
     </a>
+    <a class="card" href="kruiswoord/?thema=school" data-daily="kruiswoord-school">
+      <span class="ico">T</span>
+      <h3>Taalpuzzel</h3>
+      <p>Lees de uitleg en de zin, vind het woord.</p>
+    </a>
     <a class="card" href="kruiswoord/" data-daily="kruiswoord">
       <span class="ico">#</span>
       <h3>Kruiswoord</h3>
@@ -109,7 +114,7 @@ setTimeout(() => {
 </main>
 <script type="module">
 // Only approved accounts get past this line; then show who is logged in
-import { gate, userBox, loadAttempts, today } from "./js/core.js";
+import { gate, userBox, loadAttempts, today, groepNr } from "./js/core.js";
 const { user, profile } = await gate();
 document.getElementById("user").innerHTML = userBox(user, profile);
 
@@ -120,13 +125,14 @@ if (profile.role !== "admin") {
     const { getFirestore, doc, getDoc } = await import("https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js");
     const sn = await getDoc(doc(getFirestore(), "settings", "rekenen"));
     const open = sn.exists() ? sn.data().open || {} : {};
-    document.querySelectorAll("a.card").forEach(c => { if (open["game:slimspel-" + c.getAttribute("href").replace(/\/$/, "")] === false) c.style.display = "none"; });
+    document.querySelectorAll("a.card").forEach(c => { if (open["game:slimspel-" + (c.dataset.daily || c.getAttribute("href")).replace(/\/$/, "")] === false) c.style.display = "none"; });
   } catch {}
 }
 
-// How many daily puzzles there are per game today: children see 2 levels, adults 3; sudoku has 2 sizes per level
+// How many daily puzzles there are per game today: children see 2 levels, adults 3; sudoku: 2 sizes x 2 levels;
+// Taalpuzzel: groep 1-4 see one group
 const levels = profile.type === "child" ? 2 : 3;
-const perGame = { sudoku: 2 * levels, kruiswoord: levels, paspuzzel: levels, blokjes: levels, woordle: 1 };   // Woordle: only 5 letters for now
+const perGame = { sudoku: 4, "kruiswoord-school": profile.type !== "child" ? 3 : groepNr(profile) && groepNr(profile) <= 4 ? 1 : 2, kruiswoord: levels, paspuzzel: levels, blokjes: levels, woordle: 1 };   // Woordle: only 5 letters for now
 
 // Put a "today" label on each daily puzzle card: how many of today's puzzles he solved
 const day = today();

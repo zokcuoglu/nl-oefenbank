@@ -1,8 +1,8 @@
 // Sudoku engine: makes puzzles and checks them. No screen code here, so it can be tested alone.
 // A grid is a flat array of size*size numbers, 0 = empty, read row by row.
-// size 4 -> boxes of 2 rows x 2 columns, size 6 -> boxes of 2 rows x 3 columns.
+// size 4 -> boxes of 2 rows x 2 columns, size 6 -> boxes of 2 rows x 3 columns, size 9 -> boxes of 3 x 3.
 
-export const BOX = { 4: [2, 2], 6: [2, 3] }; // [rows per box, columns per box]
+export const BOX = { 4: [2, 2], 6: [2, 3], 9: [3, 3] }; // [rows per box, columns per box]
 
 // Cells that "see" each other: same row, same column or same box
 export function peers(size, i) {
@@ -87,7 +87,8 @@ function fullGrid(size, rnd) {
 // Given numbers we aim for per level. "moeilijk" = remove as many as possible.
 export const TARGET = {
   4: { makkelijk: 10, normaal: 7, moeilijk: 0 },
-  6: { makkelijk: 22, normaal: 16, moeilijk: 0 }
+  6: { makkelijk: 22, normaal: 16, moeilijk: 0 },
+  9: { makkelijk: 42, normaal: 34 }
 };
 
 /**

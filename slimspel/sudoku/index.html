@@ -17,6 +17,9 @@
 /* The grid: thick lines between boxes, thin lines inside a box */
 .board{--n:4;display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(100%,420px);aspect-ratio:1;margin:0 auto;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--card)}
 .cell{display:grid;place-items:center;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);font-family:var(--f-display);font-weight:600;font-size:clamp(24px,7vw,38px);color:var(--ink);padding:0;font-variant-numeric:tabular-nums}
+.board.n9{width:min(100%,500px)}
+.board.n9 .cell{font-size:clamp(17px,4.6vw,28px)}
+.pad.n9{width:min(100%,500px);gap:5px}
 .cell.br{border-right:3px solid var(--ink)}   /* right edge of a box */
 .cell.bb{border-bottom:3px solid var(--ink)}  /* bottom edge of a box */
 .cell.given{background:var(--paper);font-weight:700}
@@ -103,18 +106,19 @@ setTimeout(() => {
 </main>
 
 <script type="module">
-import { gate, userBox, saveAttempt, loadAttempts, flash, loadLocal, saveLocal, postScore, loadBoard, boardHtml, today } from "../js/core.js";
-import { makePuzzle, conflicts, peers, units, seededRandom } from "./engine.js";
+import { gate, userBox, saveAttempt, loadAttempts, flash, loadLocal, saveLocal, postScore, loadBoard, boardHtml, today, groepNr } from "../js/core.js";
+import { BOX, makePuzzle, conflicts, peers, units, seededRandom } from "./engine.js";
 
 const MODULE = "slimspel-sudoku";
-const LEVELS = { makkelijk: "Makkelijk", normaal: "Normaal", moeilijk: "Moeilijk" };
+const LEVELS = { makkelijk: "Makkelijk", normaal: "Normaal" };
 const $ = id => document.getElementById(id);
 
 const { user, profile } = await gate({ seen: MODULE });
 $("user").innerHTML = userBox(user, profile);
 
-// Children see two levels, adults all three
-const levels = profile.type === "child" ? ["makkelijk", "normaal"] : Object.keys(LEVELS);
+// Two levels for everyone. The small 4x4 is only for groep 1-4; from groep 5 on (and for adults): 6x6 and 9x9.
+const levels = Object.keys(LEVELS);
+const SIZES = profile.type === "child" && groepNr(profile) && groepNr(profile) <= 4 ? [4, 6] : [6, 9];
 
 
 // Earlier solved puzzles: for "already done today" and the records.
@@ -122,7 +126,8 @@ const levels = profile.type === "child" ? ["makkelijk", "normaal"] : Object.keys
 let history = [];
 try { history = await loadAttempts(user.uid, MODULE); } catch {}
 
-let size = loadLocal("sudoku:size", 4);
+let size = loadLocal("sudoku:size", SIZES[0]);
+if (!SIZES.includes(size)) size = SIZES[0];
 let level = loadLocal("sudoku:level", "makkelijk");
 if (!levels.includes(level)) level = "makkelijk";
 let S = null; // the puzzle being played
@@ -148,7 +153,7 @@ function drawSetup() {
   // ✓ = today's puzzle of that size/level is already solved
   const doneMark = (sz, lv) => solvedToday(testOf(sz, lv)) ? " ✓" : "";
   const sizeDone = sz => levels.every(lv => solvedToday(testOf(sz, lv))) ? " ✓" : "";
-  chips($("sizes"), [[4, "4 × 4" + sizeDone(4)], [6, "6 × 6" + sizeDone(6)]], size, v => { size = Number(v); saveLocal("sudoku:size", size); drawSetup(); });
+  chips($("sizes"), SIZES.map(z => [z, `${z} × ${z}${sizeDone(z)}`]), size, v => { size = Number(v); saveLocal("sudoku:size", size); drawSetup(); });
   chips($("levels"), levels.map(l => [l, LEVELS[l] + doneMark(size, l)]), level, v => { level = v; saveLocal("sudoku:level", level); drawSetup(); });
 
   const done = solvedToday(testOf(size, level));
@@ -199,7 +204,9 @@ function start() {
   tick();
   $("what").textContent = `${size} × ${size} · ${LEVELS[level]}`;
   // Build the cells once; draw() only changes their classes and text
-  const [br, bc] = size === 4 ? [2, 2] : [2, 3];
+  const [br, bc] = BOX[size];
+  $("board").classList.toggle("n9", size === 9);
+  $("pad").classList.toggle("n9", size === 9);
   $("board").style.setProperty("--n", size);
   $("pad").style.setProperty("--n", size);
   $("board").innerHTML = puzzle.map((_, i) => {

@@ -26,7 +26,7 @@
   {"id": "verbanden", "titel": "Uitdaging van de dag: Bağlantılar", "href": "#oyunlar/verbanden",
    "tekst": "16 Hollandaca kelimeyi 4'lü gruplara ayırıyorsun: aynı temadan, aynı sesle biten ya da başka bir ortak noktası olan kelimeler. 4 yanlış hakkın var."},
   {"id": "slimspel-sudoku", "titel": "Slimspel: Sudoku", "href": "slimspel/sudoku/",
-   "tekst": "4×4 ve 6×6 günlük sudoku; her gün her seviyeden bir tane, herkes için aynı. Hollandaca kelime yok, sadece mola için."},
+   "tekst": "6×6 ve 9×9 günlük sudoku (küçük sınıflara 4×4); her gün kolay ve orta birer tane, herkes için aynı. Hollandaca kelime yok, sadece mola için."},
   {"id": "dehet", "titel": "Uitdaging van de dag: de / het", "href": "#oyunlar/dehet",
    "tekst": "Her gün 10 isim: de mi, het mi? Kelimeler sitenin kelime havuzundan. Bitirince kelimeye tıkla: anlamı, örnekleri ve sitede geçtiği yerler açılır."},
   {"id": "school-weer", "titel": "Çocuklar için: Thema Weer", "href": "kids/woordkaarten.html?lijst=weer",
