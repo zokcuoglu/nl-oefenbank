@@ -7,7 +7,8 @@ Which words: single words of groep 1-8 (never "vo") with a Dutch definition, let
 (Dutch puzzles sometimes write IJ as one letter). Left out: small grammar words (a crossword clue for "omdat" teaches
 nothing), adult topics, and words whose definition gives the answer away.
 Three groups: g34 = groep 1-4, g56 = groep 5-6, g78 = groep 7-8.
-The gap sentence is only a clue when the exact word is in it; otherwise the sentence is shown afterwards (v).
+Every word needs a gap sentence with the exact word in it: from the pool when the example there fits, otherwise
+our own sentence in taalpuzzel_zinnen.txt. New pool words without one still work (clue = explanation only) and are listed.
 """
 import json, re
 from pathlib import Path
@@ -23,6 +24,16 @@ min willen kunnen moeten mogen hoeven doen maken staan klaar volgend vorig geled
 daardoor daarmee daarvan doordat ervoor hierover waarin waarmee waarop zodat zolang nadat hiervoor daarvoor enig enkele via
 aannemen aanhouden schuld werkgever uitkering gelden pensioen salaris storten aflossen aanvragen opnemen oppakken kloppen
 eruitzien dag goed hacker gevangene sportief var""".split())
+
+own = {}
+for line in (ROOT / "scripts/content/taalpuzzel_zinnen.txt").read_text(encoding="utf-8").splitlines():
+    if line.strip() and not line.startswith("#"):
+        word, sentence = line.split("|", 1)
+        if len(re.findall(rf"\b{word}\b", sentence, flags=re.I)) != 1:
+            raise SystemExit(f"taalpuzzel_zinnen.txt: '{word}' must be in its sentence exactly once: {sentence}")
+        if word in own:
+            raise SystemExit(f"taalpuzzel_zinnen.txt: '{word}' is in the file twice")
+        own[word] = sentence.strip()
 
 out = {"g34": [], "g56": [], "g78": []}
 seen = set()
@@ -45,6 +56,8 @@ for x in pool:
     seen.add(w)
     item = {"w": w.upper(), "c": clue}
     vb = x.get("voorbeeld") or ""
+    if not re.search(rf"\b{w}\b", vb, flags=re.I):
+        vb = own.get(w, vb)
     if vb:
         gap, n = re.subn(rf"\b{w}\b", "___", vb, flags=re.I)
         item["v"] = vb
@@ -63,3 +76,8 @@ if not path.exists() or path.read_text(encoding="utf-8") != text:
     path.write_text(text, encoding="utf-8")
     print(f"updated {path.relative_to(ROOT)}")
 print("taalpuzzel words:", {g: len(v) for g, v in out.items()})
+missing = [i["w"].lower() for v in out.values() for i in v if "z" not in i]
+print("without a gap sentence:", ", ".join(missing) or "none")
+unused = set(own) - {i["w"].lower() for v in out.values() for i in v}
+if unused:
+    print("sentences not used:", ", ".join(sorted(unused)))
