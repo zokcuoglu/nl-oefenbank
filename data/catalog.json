@@ -428,12 +428,23 @@
       "id": "slimspel-sudoku",
       "area": "slimspel",
       "title": "Sudoku",
-      "desc": "Günün bulmacası: her gün her seviyeden bir tane, herkes için aynı. 4×4 ve 6×6.",
+      "desc": "Günün bulmacası: her gün her seviyeden bir tane, herkes için aynı. groep 5'ten itibaren 6×6 ve 9×9, kolay ve orta.",
       "href": "slimspel/sudoku/",
       "status": "ready",
       "vak": "spel",
       "kort": "Günün sayı bulmacası.",
       "icon": "🔢"
+    },
+    {
+      "id": "slimspel-kruiswoord-school",
+      "area": "slimspel",
+      "title": "Taalpuzzel",
+      "desc": "NT2 Bulmaca'nın çocuklar için olanı: ipucu Hollandaca açıklama ve boşluklu cümle. Her gün groep 3-4, 5-6 ve 7-8 için birer tane.",
+      "href": "slimspel/kruiswoord/?thema=school",
+      "status": "ready",
+      "vak": "taal",
+      "kort": "Hollandaca açıklamadan kelimeyi bul.",
+      "icon": "🧩"
     },
     {
       "id": "slimspel-kruiswoord",
