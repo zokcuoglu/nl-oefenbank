@@ -16,7 +16,9 @@
    },
    {
     "w": "ADRES",
-    "c": "Straat, huisnummer en plaats waar iemand woont."
+    "c": "Straat, huisnummer en plaats waar iemand woont.",
+    "v": "Schrijf je naam en je adres op de envelop.",
+    "z": "Schrijf je naam en je ___ op de envelop."
    },
    {
     "w": "AFKOELEN",
@@ -27,7 +29,8 @@
    {
     "w": "AFMAKEN",
     "c": "Iets helemaal klaar maken.",
-    "v": "Ik maak dit eerst af."
+    "v": "Ik moet eerst mijn huiswerk afmaken.",
+    "z": "Ik moet eerst mijn huiswerk ___."
    },
    {
     "w": "AFSPRAAK",
@@ -37,15 +40,21 @@
    },
    {
     "w": "ALLEMAAL",
-    "c": "Alle mensen of dingen samen."
+    "c": "Alle mensen of dingen samen.",
+    "v": "We gaan allemaal mee op schoolreis.",
+    "z": "We gaan ___ mee op schoolreis."
    },
    {
     "w": "ANTWOORD",
-    "c": "Wat je zegt of schrijft op een vraag."
+    "c": "Wat je zegt of schrijft op een vraag.",
+    "v": "Weet jij het antwoord op deze vraag?",
+    "z": "Weet jij het ___ op deze vraag?"
    },
    {
     "w": "AUGUSTUS",
-    "c": "De achtste maand van het jaar."
+    "c": "De achtste maand van het jaar.",
+    "v": "Na juli komt augustus.",
+    "z": "Na juli komt ___."
    },
    {
     "w": "AUTO",
@@ -56,7 +65,8 @@
    {
     "w": "AVOND",
     "c": "Deel van de dag tussen ongeveer 18.00 en 24.00 uur.",
-    "v": "'s Avonds kijk ik tv."
+    "v": "Elke avond poets ik mijn tanden voor het slapen.",
+    "z": "Elke ___ poets ik mijn tanden voor het slapen."
    },
    {
     "w": "BAL",
@@ -66,21 +76,27 @@
    },
    {
     "w": "BANK",
-    "c": "Bedrijf dat je geld bewaart; ook: zitmeubel voor meer personen."
+    "c": "Bedrijf dat je geld bewaart; ook: zitmeubel voor meer personen.",
+    "v": "We zitten samen op de bank en kijken een film.",
+    "z": "We zitten samen op de ___ en kijken een film."
    },
    {
     "w": "BEGIN",
-    "c": "Het eerste deel van iets."
+    "c": "Het eerste deel van iets.",
+    "v": "Aan het begin van het boek is de draak nog klein.",
+    "z": "Aan het ___ van het boek is de draak nog klein."
    },
    {
     "w": "BEGINNEN",
     "c": "Het eerste deel van iets gaan doen; starten.",
-    "v": "De les begint om negen uur."
+    "v": "Is iedereen er? Dan kunnen we beginnen.",
+    "z": "Is iedereen er? Dan kunnen we ___."
    },
    {
     "w": "BESTELLEN",
     "c": "Vragen of iemand iets levert.",
-    "v": "Ik bestel een pizza."
+    "v": "Zullen we vanavond een pizza bestellen?",
+    "z": "Zullen we vanavond een pizza ___?"
    },
    {
     "w": "BETALEN",
@@ -96,7 +112,9 @@
    },
    {
     "w": "BLAFFEN",
-    "c": "Het geluid maken van een hond."
+    "c": "Het geluid maken van een hond.",
+    "v": "Onze honden blaffen als de bel gaat.",
+    "z": "Onze honden ___ als de bel gaat."
    },
    {
     "w": "BLAUW",
@@ -130,11 +148,15 @@
    },
    {
     "w": "BRENGEN",
-    "c": "Iets of iemand naar een plaats meenemen."
+    "c": "Iets of iemand naar een plaats meenemen.",
+    "v": "Kun jij dit boek naar de juf brengen?",
+    "z": "Kun jij dit boek naar de juf ___?"
    },
    {
     "w": "BRIEF",
-    "c": "Geschreven bericht dat je per post stuurt."
+    "c": "Geschreven bericht dat je per post stuurt.",
+    "v": "Ik schrijf een brief aan Sinterklaas.",
+    "z": "Ik schrijf een ___ aan Sinterklaas."
    },
    {
     "w": "BROOD",
@@ -156,7 +178,9 @@
    },
    {
     "w": "BUUR",
-    "c": "Iemand die naast of dicht bij je woont."
+    "c": "Iemand die naast of dicht bij je woont.",
+    "v": "Een goede buur geeft de planten water als je weg bent.",
+    "z": "Een goede ___ geeft de planten water als je weg bent."
    },
    {
     "w": "BUURMAN",
@@ -166,15 +190,21 @@
    },
    {
     "w": "BUURVROUW",
-    "c": "Vrouw die naast je woont."
+    "c": "Vrouw die naast je woont.",
+    "v": "De buurvrouw past op onze kat.",
+    "z": "De ___ past op onze kat."
    },
    {
     "w": "CENT",
-    "c": "Honderdste deel van een euro."
+    "c": "Honderdste deel van een euro.",
+    "v": "Ik heb geen cent meer in mijn spaarpot.",
+    "z": "Ik heb geen ___ meer in mijn spaarpot."
    },
    {
     "w": "CENTRUM",
-    "c": "Het midden van een stad."
+    "c": "Het midden van een stad.",
+    "v": "In het centrum van de stad zijn veel winkels.",
+    "z": "In het ___ van de stad zijn veel winkels."
    },
    {
     "w": "CLUB",
@@ -190,7 +220,9 @@
    },
    {
     "w": "DAK",
-    "c": "Bovenkant van een huis of gebouw."
+    "c": "Bovenkant van een huis of gebouw.",
+    "v": "Er zit een vogel op het dak van ons huis.",
+    "z": "Er zit een vogel op het ___ van ons huis."
    },
    {
     "w": "DANSEN",
@@ -200,7 +232,9 @@
    },
    {
     "w": "DATUM",
-    "c": "Dag, maand en jaar."
+    "c": "Dag, maand en jaar.",
+    "v": "Schrijf de datum van vandaag boven je werk.",
+    "z": "Schrijf de ___ van vandaag boven je werk."
    },
    {
     "w": "DECEMBER",
@@ -217,7 +251,8 @@
    {
     "w": "DENKEN",
     "c": "Je verstand gebruiken; ook: een mening hebben.",
-    "v": "Ik denk dat het regent."
+    "v": "Je moet eerst goed denken en dan pas schrijven.",
+    "z": "Je moet eerst goed ___ en dan pas schrijven."
    },
    {
     "w": "DERTIG",
@@ -263,12 +298,15 @@
    },
    {
     "w": "DOUCHE",
-    "c": "Plek waar je je wast met water van boven."
+    "c": "Plek waar je je wast met water van boven.",
+    "v": "Na het voetballen ga ik onder de douche.",
+    "z": "Na het voetballen ga ik onder de ___."
    },
    {
     "w": "DRAAIEN",
     "c": "Rond laten gaan.",
-    "v": "Je draait aan het wiel."
+    "v": "Je moet aan de knop draaien, dan gaat hij open.",
+    "z": "Je moet aan de knop ___, dan gaat hij open."
    },
    {
     "w": "DRIE",
@@ -279,7 +317,8 @@
    {
     "w": "DRINKEN",
     "c": "Vloeistof doorslikken, bijvoorbeeld water of koffie.",
-    "v": "Ik drink melk."
+    "v": "Mag ik een glas water drinken?",
+    "z": "Mag ik een glas water ___?"
    },
    {
     "w": "DROOM",
@@ -289,7 +328,9 @@
    },
    {
     "w": "DRUK",
-    "c": "Met veel werk of veel mensen."
+    "c": "Met veel werk of veel mensen.",
+    "v": "Op zaterdag is het heel druk in de supermarkt.",
+    "z": "Op zaterdag is het heel ___ in de supermarkt."
    },
    {
     "w": "DRUPPEL",
@@ -305,7 +346,9 @@
    },
    {
     "w": "EINDE",
-    "c": "Het laatste deel van iets."
+    "c": "Het laatste deel van iets.",
+    "v": "Aan het einde van de film ging iedereen klappen.",
+    "z": "Aan het ___ van de film ging iedereen klappen."
    },
    {
     "w": "ETEN",
@@ -321,7 +364,9 @@
    },
    {
     "w": "FEBRUARI",
-    "c": "De tweede maand van het jaar."
+    "c": "De tweede maand van het jaar.",
+    "v": "De maand februari heeft meestal 28 dagen.",
+    "z": "De maand ___ heeft meestal 28 dagen."
    },
    {
     "w": "FEEST",
@@ -337,12 +382,15 @@
    },
    {
     "w": "FRUIT",
-    "c": "Appels, peren, bananen en dergelijke."
+    "c": "Appels, peren, bananen en dergelijke.",
+    "v": "Eet elke dag genoeg fruit, zoals een appel of een peer.",
+    "z": "Eet elke dag genoeg ___, zoals een appel of een peer."
    },
    {
     "w": "GAAN",
     "c": "Zich naar een andere plaats bewegen.",
-    "v": "Ik ga naar huis."
+    "v": "Morgen gaan we naar opa en oma.",
+    "z": "Morgen ___ we naar opa en oma."
    },
    {
     "w": "GAATJE",
@@ -352,7 +400,9 @@
    },
    {
     "w": "GEBRUIKEN",
-    "c": "Iets doen met iets voor een doel."
+    "c": "Iets doen met iets voor een doel.",
+    "v": "Mag ik jouw gum even gebruiken?",
+    "z": "Mag ik jouw gum even ___?"
    },
    {
     "w": "GEDULD",
@@ -374,12 +424,15 @@
    },
    {
     "w": "GESLOTEN",
-    "c": "Niet open."
+    "c": "Niet open.",
+    "v": "Op zondag is de bibliotheek gesloten.",
+    "z": "Op zondag is de bibliotheek ___."
    },
    {
     "w": "GEVEN",
     "c": "Iets aan iemand overhandigen zodat hij het krijgt.",
-    "v": "Geef mij de bal."
+    "v": "Wil je mij de bal geven?",
+    "z": "Wil je mij de bal ___?"
    },
    {
     "w": "GEZIN",
@@ -389,7 +442,9 @@
    },
    {
     "w": "GRATIS",
-    "c": "Zonder dat je hoeft te betalen."
+    "c": "Zonder dat je hoeft te betalen.",
+    "v": "Je hoeft niets te betalen, het ijsje is gratis.",
+    "z": "Je hoeft niets te betalen, het ijsje is ___."
    },
    {
     "w": "GROEN",
@@ -399,11 +454,15 @@
    },
    {
     "w": "GROEP",
-    "c": "Een aantal mensen bij elkaar; op de basisschool: de klas."
+    "c": "Een aantal mensen bij elkaar; op de basisschool: de klas.",
+    "v": "Mijn zusje zit in groep drie.",
+    "z": "Mijn zusje zit in ___ drie."
    },
    {
     "w": "HALEN",
-    "c": "Ergens heen gaan en iets of iemand meenemen."
+    "c": "Ergens heen gaan en iets of iemand meenemen.",
+    "v": "Ik ga even brood halen bij de bakker.",
+    "z": "Ik ga even brood ___ bij de bakker."
    },
    {
     "w": "HALF",
@@ -419,15 +478,21 @@
    },
    {
     "w": "HANDDOEK",
-    "c": "Doek om je mee af te drogen."
+    "c": "Doek om je mee af te drogen.",
+    "v": "Neem een handdoek mee naar het zwembad.",
+    "z": "Neem een ___ mee naar het zwembad."
    },
    {
     "w": "HELEMAAL",
-    "c": "Voor honderd procent."
+    "c": "Voor honderd procent.",
+    "v": "Mijn bord is helemaal leeg.",
+    "z": "Mijn bord is ___ leeg."
    },
    {
     "w": "HELFT",
-    "c": "Een van twee gelijke delen."
+    "c": "Een van twee gelijke delen.",
+    "v": "Jij krijgt de ene helft van de koek en ik de andere.",
+    "z": "Jij krijgt de ene ___ van de koek en ik de andere."
    },
    {
     "w": "HELPEN",
@@ -449,11 +514,15 @@
    },
    {
     "w": "HUISDIER",
-    "c": "Dier dat je in huis houdt, zoals een kat of hond."
+    "c": "Dier dat je in huis houdt, zoals een kat of hond.",
+    "v": "Mijn vriend heeft een konijn als huisdier.",
+    "z": "Mijn vriend heeft een konijn als ___."
    },
    {
     "w": "HULP",
-    "c": "Het helpen."
+    "c": "Het helpen.",
+    "v": "Kan ik dit alleen, of heb ik hulp nodig?",
+    "z": "Kan ik dit alleen, of heb ik ___ nodig?"
    },
    {
     "w": "JAAR",
@@ -463,7 +532,9 @@
    },
    {
     "w": "JUDO",
-    "c": "Japanse vechtsport."
+    "c": "Japanse vechtsport.",
+    "v": "Bij judo draag je een wit pak met een band.",
+    "z": "Bij ___ draag je een wit pak met een band."
    },
    {
     "w": "JULI",
@@ -473,7 +544,9 @@
    },
    {
     "w": "JUNI",
-    "c": "De zesde maand van het jaar."
+    "c": "De zesde maand van het jaar.",
+    "v": "Na mei komt juni.",
+    "z": "Na mei komt ___."
    },
    {
     "w": "KAARTJE",
@@ -489,11 +562,15 @@
    },
    {
     "w": "KANTOOR",
-    "c": "Ruimte of gebouw waar mensen aan een bureau werken."
+    "c": "Ruimte of gebouw waar mensen aan een bureau werken.",
+    "v": "Mijn moeder werkt op een kantoor met veel computers.",
+    "z": "Mijn moeder werkt op een ___ met veel computers."
    },
    {
     "w": "KAPOT",
-    "c": "Wat niet meer werkt of gebroken is."
+    "c": "Wat niet meer werkt of gebroken is.",
+    "v": "Mijn fiets is kapot, dus ik moet lopen.",
+    "z": "Mijn fiets is ___, dus ik moet lopen."
    },
    {
     "w": "KARTON",
@@ -521,7 +598,9 @@
    },
    {
     "w": "KIEZEN",
-    "c": "Één van meerdere mogelijkheden nemen."
+    "c": "Één van meerdere mogelijkheden nemen.",
+    "v": "Je mag één ijsje kiezen.",
+    "z": "Je mag één ijsje ___."
    },
    {
     "w": "KIND",
@@ -538,26 +617,32 @@
    {
     "w": "KLEINKIND",
     "c": "Kind van je zoon of dochter.",
-    "v": "Oma past op haar kleinkinderen."
+    "v": "Oma is blij, want ze heeft een nieuw kleinkind.",
+    "z": "Oma is blij, want ze heeft een nieuw ___."
    },
    {
     "w": "KNAPPERIG",
     "c": "Lekker krokant, het kraakt als je bijt.",
-    "v": "Vers brood heeft een knapperige korst."
+    "v": "De chips zijn vers en lekker knapperig.",
+    "z": "De chips zijn vers en lekker ___."
    },
    {
     "w": "KOPEN",
     "c": "Iets krijgen doordat je ervoor betaalt.",
-    "v": "Ik koop een brood."
+    "v": "Voor mijn verjaardag gaan we een nieuwe fiets kopen.",
+    "z": "Voor mijn verjaardag gaan we een nieuwe fiets ___."
    },
    {
     "w": "KOSTEN",
     "c": "Een bepaalde prijs hebben.",
-    "v": "Wat kost dat?"
+    "v": "Deze schoenen kosten veertig euro.",
+    "z": "Deze schoenen ___ veertig euro."
    },
    {
     "w": "KRAAN",
-    "c": "Ding waar water uit komt."
+    "c": "Ding waar water uit komt.",
+    "v": "Doe de kraan dicht, het water loopt nog!",
+    "z": "Doe de ___ dicht, het water loopt nog!"
    },
    {
     "w": "KRAT",
@@ -579,7 +664,9 @@
    },
    {
     "w": "LAAG",
-    "c": "Niet hoog."
+    "c": "Niet hoog.",
+    "v": "De tafel is zo laag dat de baby erbij kan.",
+    "z": "De tafel is zo ___ dat de baby erbij kan."
    },
    {
     "w": "LANG",
@@ -602,11 +689,14 @@
    {
     "w": "LEREN",
     "c": "Kennis of vaardigheid krijgen; ook: les geven.",
-    "v": "Ik leer Nederlands."
+    "v": "Op school leren we lezen en schrijven.",
+    "z": "Op school ___ we lezen en schrijven."
    },
    {
     "w": "LES",
-    "c": "Tijd waarin een leraar iets uitlegt aan leerlingen."
+    "c": "Tijd waarin een leraar iets uitlegt aan leerlingen.",
+    "v": "Tijdens de les moet je telefoon uit.",
+    "z": "Tijdens de ___ moet je telefoon uit."
    },
    {
     "w": "LEUK",
@@ -616,7 +706,9 @@
    },
    {
     "w": "LIFT",
-    "c": "Machine die je naar een andere verdieping brengt."
+    "c": "Machine die je naar een andere verdieping brengt.",
+    "v": "We nemen de lift naar de tiende verdieping.",
+    "z": "We nemen de ___ naar de tiende verdieping."
    },
    {
     "w": "LOPEN",
@@ -633,7 +725,8 @@
    {
     "w": "LUIS",
     "c": "Heel klein diertje dat op mensen of dieren leeft.",
-    "v": "Er zitten luizen in het haar van de kinderen."
+    "v": "De juf zag een luis in mijn haar.",
+    "z": "De juf zag een ___ in mijn haar."
    },
    {
     "w": "MAAND",
@@ -655,27 +748,39 @@
    },
    {
     "w": "MEEDOEN",
-    "c": "Samen met anderen aan iets deelnemen."
+    "c": "Samen met anderen aan iets deelnemen.",
+    "v": "Mag ik meedoen met jullie spel?",
+    "z": "Mag ik ___ met jullie spel?"
    },
    {
     "w": "MEI",
-    "c": "De vijfde maand van het jaar."
+    "c": "De vijfde maand van het jaar.",
+    "v": "Na april komt mei.",
+    "z": "Na april komt ___."
    },
    {
     "w": "MENS",
-    "c": "Persoon, man of vrouw."
+    "c": "Persoon, man of vrouw.",
+    "v": "Een aap lijkt een beetje op een mens.",
+    "z": "Een aap lijkt een beetje op een ___."
    },
    {
     "w": "MEVROUW",
-    "c": "Beleefd woord voor een vrouw."
+    "c": "Beleefd woord voor een vrouw.",
+    "v": "Dag mevrouw, mag ik u iets vragen?",
+    "z": "Dag ___, mag ik u iets vragen?"
    },
    {
     "w": "MINUUT",
-    "c": "Periode van zestig seconden."
+    "c": "Periode van zestig seconden.",
+    "v": "Je ei is over één minuut klaar.",
+    "z": "Je ei is over één ___ klaar."
    },
    {
     "w": "MISSCHIEN",
-    "c": "Het kan zo zijn, maar het is niet zeker."
+    "c": "Het kan zo zijn, maar het is niet zeker.",
+    "v": "Ik weet het nog niet zeker, misschien kom ik.",
+    "z": "Ik weet het nog niet zeker, ___ kom ik."
    },
    {
     "w": "MOE",
@@ -703,7 +808,9 @@
    },
    {
     "w": "NAAM",
-    "c": "Hoe iemand of iets heet."
+    "c": "Hoe iemand of iets heet.",
+    "v": "Mijn naam is Sam, en hoe heet jij?",
+    "z": "Mijn ___ is Sam, en hoe heet jij?"
    },
    {
     "w": "NEP",
@@ -714,15 +821,20 @@
    {
     "w": "NIEUW",
     "c": "Pas gemaakt of gekocht; niet oud.",
-    "v": "Ik heb nieuwe schoenen."
+    "v": "Mijn horloge is nieuw, ik heb het gisteren gekregen.",
+    "z": "Mijn horloge is ___, ik heb het gisteren gekregen."
    },
    {
     "w": "NOOIT",
-    "c": "Op geen enkel moment."
+    "c": "Op geen enkel moment.",
+    "v": "Hij heeft nog nooit in een vliegtuig gezeten.",
+    "z": "Hij heeft nog ___ in een vliegtuig gezeten."
    },
    {
     "w": "NOVEMBER",
-    "c": "De elfde maand van het jaar."
+    "c": "De elfde maand van het jaar.",
+    "v": "Op 11 november is het Sint-Maarten.",
+    "z": "Op 11 ___ is het Sint-Maarten."
    },
    {
     "w": "OBER",
@@ -732,11 +844,15 @@
    },
    {
     "w": "OEFENEN",
-    "c": "Iets vaak doen om het beter te leren."
+    "c": "Iets vaak doen om het beter te leren.",
+    "v": "Je moet elke dag oefenen op de piano.",
+    "z": "Je moet elke dag ___ op de piano."
    },
    {
     "w": "OKTOBER",
-    "c": "De tiende maand van het jaar."
+    "c": "De tiende maand van het jaar.",
+    "v": "Na september komt oktober.",
+    "z": "Na september komt ___."
    },
    {
     "w": "OPEN",
@@ -753,7 +869,8 @@
    {
     "w": "OPRUIMEN",
     "c": "Spullen op hun plaats leggen zodat het netjes is.",
-    "v": "Ruim je werkplek voor vrijdag op."
+    "v": "Ik moet mijn kamer opruimen, want overal ligt speelgoed.",
+    "z": "Ik moet mijn kamer ___, want overal ligt speelgoed."
    },
    {
     "w": "ORANJE",
@@ -769,19 +886,27 @@
    },
    {
     "w": "OUDERS",
-    "c": "Vader en moeder."
+    "c": "Vader en moeder.",
+    "v": "Mijn ouders komen vanavond op school praten met de juf.",
+    "z": "Mijn ___ komen vanavond op school praten met de juf."
    },
    {
     "w": "PAGINA",
-    "c": "Bladzijde in een boek of op internet."
+    "c": "Bladzijde in een boek of op internet.",
+    "v": "Sla je boek open op pagina twaalf.",
+    "z": "Sla je boek open op ___ twaalf."
    },
    {
     "w": "PAPIER",
-    "c": "Materiaal om op te schrijven."
+    "c": "Materiaal om op te schrijven.",
+    "v": "Teken een huis op een wit vel papier.",
+    "z": "Teken een huis op een wit vel ___."
    },
    {
     "w": "PAUZE",
-    "c": "Korte tijd van rust tijdens werk of les."
+    "c": "Korte tijd van rust tijdens werk of les.",
+    "v": "In de pauze spelen we op het plein.",
+    "z": "In de ___ spelen we op het plein."
    },
    {
     "w": "PLAT",
@@ -791,11 +916,15 @@
    },
    {
     "w": "PLEK",
-    "c": "Plaats."
+    "c": "Plaats.",
+    "v": "Dit is een mooie plek om te picknicken.",
+    "z": "Dit is een mooie ___ om te picknicken."
    },
    {
     "w": "PLEZIER",
-    "c": "Blij gevoel als je iets leuk vindt."
+    "c": "Blij gevoel als je iets leuk vindt.",
+    "v": "We hadden veel plezier in de speeltuin.",
+    "z": "We hadden veel ___ in de speeltuin."
    },
    {
     "w": "POLITIE",
@@ -811,55 +940,75 @@
    },
    {
     "w": "PROBEREN",
-    "c": "Kijken of iets lukt."
+    "c": "Kijken of iets lukt.",
+    "v": "Lukt het niet? Dan moet je het nog een keer proberen.",
+    "z": "Lukt het niet? Dan moet je het nog een keer ___."
    },
    {
     "w": "PROBLEEM",
-    "c": "Iets wat moeilijk is of niet goed gaat."
+    "c": "Iets wat moeilijk is of niet goed gaat.",
+    "v": "Geen probleem, ik help je wel.",
+    "z": "Geen ___, ik help je wel."
    },
    {
     "w": "RAPPORT",
-    "c": "Lijst met cijfers van een leerling; ook: verslag."
+    "c": "Lijst met cijfers van een leerling; ook: verslag.",
+    "v": "Op mijn rapport staat een acht voor taal.",
+    "z": "Op mijn ___ staat een acht voor taal."
    },
    {
     "w": "REGEL",
     "c": "Afspraak over wat mag en wat moet.",
-    "v": "Er komen nieuwe regels."
+    "v": "De belangrijkste regel in de gang is: niet rennen.",
+    "z": "De belangrijkste ___ in de gang is: niet rennen."
    },
    {
     "w": "REGENJAS",
-    "c": "Jas tegen de regen."
+    "c": "Jas tegen de regen.",
+    "v": "Het giet buiten, dus trek je regenjas aan.",
+    "z": "Het giet buiten, dus trek je ___ aan."
    },
    {
     "w": "REIZEN",
     "c": "Naar andere plaatsen of landen gaan.",
-    "v": "Mijn moeder reist graag."
+    "v": "Later wil ik over de hele wereld reizen.",
+    "z": "Later wil ik over de hele wereld ___."
    },
    {
     "w": "REKENEN",
-    "c": "Met getallen werken."
+    "c": "Met getallen werken.",
+    "v": "Bij rekenen leren we de tafel van zeven.",
+    "z": "Bij ___ leren we de tafel van zeven."
    },
    {
     "w": "RENNEN",
     "c": "Heel snel lopen.",
-    "v": "De hond rent snel."
+    "v": "In de gang mag je niet rennen, alleen lopen.",
+    "z": "In de gang mag je niet ___, alleen lopen."
    },
    {
     "w": "RUSTIG",
-    "c": "Zonder lawaai of haast."
+    "c": "Zonder lawaai of haast.",
+    "v": "In de bibliotheek is het lekker rustig.",
+    "z": "In de bibliotheek is het lekker ___."
    },
    {
     "w": "SALADE",
-    "c": "Koud gerecht met sla en groenten."
+    "c": "Koud gerecht met sla en groenten.",
+    "v": "Doe jij de tomaten in de salade?",
+    "z": "Doe jij de tomaten in de ___?"
    },
    {
     "w": "SAMEN",
-    "c": "Met elkaar."
+    "c": "Met elkaar.",
+    "v": "Zullen we samen spelen?",
+    "z": "Zullen we ___ spelen?"
    },
    {
     "w": "SCHIETEN",
     "c": "De bal hard wegtrappen, vaak naar het doel.",
-    "v": "Hij schiet op doel, maar de keeper houdt hem."
+    "v": "De spits wil op het doel schieten.",
+    "z": "De spits wil op het doel ___."
    },
    {
     "w": "SCHOOL",
@@ -876,11 +1025,14 @@
    {
     "w": "SCOREN",
     "c": "Een doelpunt maken.",
-    "v": "Wie heeft er gescoord?"
+    "v": "Onze spits kan met links en met rechts scoren.",
+    "z": "Onze spits kan met links en met rechts ___."
    },
    {
     "w": "SEPTEMBER",
-    "c": "De negende maand van het jaar."
+    "c": "De negende maand van het jaar.",
+    "v": "Na augustus komt september.",
+    "z": "Na augustus komt ___."
    },
    {
     "w": "SHIRT",
@@ -896,11 +1048,15 @@
    },
    {
     "w": "SLECHT",
-    "c": "Niet goed."
+    "c": "Niet goed.",
+    "v": "Te veel snoep is slecht voor je tanden.",
+    "z": "Te veel snoep is ___ voor je tanden."
    },
    {
     "w": "SLEUTEL",
-    "c": "Ding waarmee je een slot opent."
+    "c": "Ding waarmee je een slot opent.",
+    "v": "Ik kan niet naar binnen, want ik ben mijn sleutel kwijt.",
+    "z": "Ik kan niet naar binnen, want ik ben mijn ___ kwijt."
    },
    {
     "w": "SNEL",
@@ -910,16 +1066,21 @@
    },
    {
     "w": "SOMS",
-    "c": "Niet altijd, maar af en toe."
+    "c": "Niet altijd, maar af en toe.",
+    "v": "Meestal fiets ik, maar soms ga ik met de bus.",
+    "z": "Meestal fiets ik, maar ___ ga ik met de bus."
    },
    {
     "w": "SPAREN",
     "c": "Geld bewaren en niet uitgeven.",
-    "v": "Ik spaar voor een nieuwe auto."
+    "v": "Ik wil geld sparen voor een skateboard.",
+    "z": "Ik wil geld ___ voor een skateboard."
    },
    {
     "w": "SPULLEN",
-    "c": "Dingen die je hebt of meeneemt."
+    "c": "Dingen die je hebt of meeneemt.",
+    "v": "Pak je spullen in, we gaan naar huis.",
+    "z": "Pak je ___ in, we gaan naar huis."
    },
    {
     "w": "STADION",
@@ -936,7 +1097,8 @@
    {
     "w": "STOPPEN",
     "c": "Ophouden met iets.",
-    "v": "De bus stopt hier."
+    "v": "Bij een rood licht moet je stoppen.",
+    "z": "Bij een rood licht moet je ___."
    },
    {
     "w": "STRAAT",
@@ -952,11 +1114,15 @@
    },
    {
     "w": "STUREN",
-    "c": "Iets naar iemand laten gaan, bijvoorbeeld een brief of een e-mail."
+    "c": "Iets naar iemand laten gaan, bijvoorbeeld een brief of een e-mail.",
+    "v": "Ik ga oma een kaart sturen.",
+    "z": "Ik ga oma een kaart ___."
    },
    {
     "w": "TAART",
-    "c": "Groot zoet gebak."
+    "c": "Groot zoet gebak.",
+    "v": "Op de taart staan negen kaarsjes.",
+    "z": "Op de ___ staan negen kaarsjes."
    },
    {
     "w": "TAFEL",
@@ -966,19 +1132,27 @@
    },
    {
     "w": "TANDARTS",
-    "c": "Arts voor je tanden."
+    "c": "Arts voor je tanden.",
+    "v": "De tandarts kijkt of ik gaatjes heb.",
+    "z": "De ___ kijkt of ik gaatjes heb."
    },
    {
     "w": "TEKST",
-    "c": "Geschreven stuk."
+    "c": "Geschreven stuk.",
+    "v": "Lees eerst de tekst en maak daarna de vragen.",
+    "z": "Lees eerst de ___ en maak daarna de vragen."
    },
    {
     "w": "TELEFOON",
-    "c": "Apparaat om mee te bellen."
+    "c": "Apparaat om mee te bellen.",
+    "v": "De telefoon gaat, neem jij op?",
+    "z": "De ___ gaat, neem jij op?"
    },
    {
     "w": "THUIS",
-    "c": "In je eigen huis."
+    "c": "In je eigen huis.",
+    "v": "Ik ben ziek, dus ik blijf vandaag thuis.",
+    "z": "Ik ben ziek, dus ik blijf vandaag ___."
    },
    {
     "w": "TIEN",
@@ -994,7 +1168,9 @@
    },
    {
     "w": "TUIN",
-    "c": "Stuk grond bij een huis met gras of planten."
+    "c": "Stuk grond bij een huis met gras of planten.",
+    "v": "In onze tuin staat een appelboom.",
+    "z": "In onze ___ staat een appelboom."
    },
    {
     "w": "TWAALF",
@@ -1022,7 +1198,9 @@
    },
    {
     "w": "VAAK",
-    "c": "Veel keren."
+    "c": "Veel keren.",
+    "v": "Wij gaan vaak naar het bos, bijna elke week.",
+    "z": "Wij gaan ___ naar het bos, bijna elke week."
    },
    {
     "w": "VAKANTIE",
@@ -1032,7 +1210,9 @@
    },
    {
     "w": "VANAVOND",
-    "c": "De avond van vandaag."
+    "c": "De avond van vandaag.",
+    "v": "Overdag moet ik naar school, maar vanavond kijken we een film.",
+    "z": "Overdag moet ik naar school, maar ___ kijken we een film."
    },
    {
     "w": "VELD",
@@ -1055,12 +1235,14 @@
    {
     "w": "VERLIEZEN",
     "c": "Niet winnen.",
-    "v": "Jammer, we hebben verloren."
+    "v": "Tegen mijn zus schaken is moeilijk: ik blijf maar verliezen.",
+    "z": "Tegen mijn zus schaken is moeilijk: ik blijf maar ___."
    },
    {
     "w": "VERTELLEN",
     "c": "Met woorden aan iemand laten weten wat er gebeurd is.",
-    "v": "Vertel eens, hoe was je vakantie?"
+    "v": "Opa kan mooie verhalen vertellen.",
+    "z": "Opa kan mooie verhalen ___."
    },
    {
     "w": "VIER",
@@ -1077,7 +1259,8 @@
    {
     "w": "VINDEN",
     "c": "Iets ontdekken wat je zocht; ook: een mening hebben.",
-    "v": "Ik vind het leuk."
+    "v": "Ik kan mijn andere sok niet vinden.",
+    "z": "Ik kan mijn andere sok niet ___."
    },
    {
     "w": "VIS",
@@ -1087,16 +1270,21 @@
    },
    {
     "w": "VLOER",
-    "c": "De grond in een kamer."
+    "c": "De grond in een kamer.",
+    "v": "De kat slaapt op de vloer van de keuken.",
+    "z": "De kat slaapt op de ___ van de keuken."
    },
    {
     "w": "VOELEN",
     "c": "Met je handen merken.",
-    "v": "Voel eens hoe zacht dit is."
+    "v": "Mag ik eens voelen hoe zacht je trui is?",
+    "z": "Mag ik eens ___ hoe zacht je trui is?"
    },
    {
     "w": "VOETBAL",
-    "c": "Sport met twee teams en een bal."
+    "c": "Sport met twee teams en een bal.",
+    "v": "Bij voetbal mag alleen de keeper de bal met zijn handen pakken.",
+    "z": "Bij ___ mag alleen de keeper de bal met zijn handen pakken."
    },
    {
     "w": "VOL",
@@ -1106,24 +1294,33 @@
    },
    {
     "w": "VOORBEELD",
-    "c": "Iets wat laat zien hoe iets is of moet."
+    "c": "Iets wat laat zien hoe iets is of moet.",
+    "v": "Ik snap het niet, kun je een voorbeeld geven?",
+    "z": "Ik snap het niet, kun je een ___ geven?"
    },
    {
     "w": "VOORDEUR",
-    "c": "Deur aan de voorkant van een huis."
+    "c": "Deur aan de voorkant van een huis.",
+    "v": "Er staat iemand voor de voordeur, doe jij open?",
+    "z": "Er staat iemand voor de ___, doe jij open?"
    },
    {
     "w": "VOORLEZEN",
-    "c": "Hardop lezen voor iemand anders."
+    "c": "Hardop lezen voor iemand anders.",
+    "v": "Wil je mij een verhaaltje voorlezen voor het slapen?",
+    "z": "Wil je mij een verhaaltje ___ voor het slapen?"
    },
    {
     "w": "VOUWEN",
     "c": "Papier of karton dubbel buigen.",
-    "v": "Vouw het papier in twee."
+    "v": "Van dit papier kun je een vliegtuigje vouwen.",
+    "z": "Van dit papier kun je een vliegtuigje ___."
    },
    {
     "w": "VRAAG",
-    "c": "Wat je zegt als je iets wilt weten."
+    "c": "Wat je zegt als je iets wilt weten.",
+    "v": "Steek je vinger op als je een vraag hebt.",
+    "z": "Steek je vinger op als je een ___ hebt."
    },
    {
     "w": "VRAGEN",
@@ -1134,7 +1331,8 @@
    {
     "w": "WACHTEN",
     "c": "Blijven tot iets gebeurt of iemand komt.",
-    "v": "Wacht even."
+    "v": "We moeten tien minuten wachten op de bus.",
+    "z": "We moeten tien minuten ___ op de bus."
    },
    {
     "w": "WANDELEN",
@@ -1156,7 +1354,9 @@
    },
    {
     "w": "WEEKEND",
-    "c": "Zaterdag en zondag."
+    "c": "Zaterdag en zondag.",
+    "v": "In het weekend hoef ik niet naar school.",
+    "z": "In het ___ hoef ik niet naar school."
    },
    {
     "w": "WEER",
@@ -1167,11 +1367,14 @@
    {
     "w": "WEGRENNEN",
     "c": "Snel weglopen.",
-    "v": "De kat rent weg voor de hond."
+    "v": "Als je de deur openlaat, kan de hond wegrennen.",
+    "z": "Als je de deur openlaat, kan de hond ___."
    },
    {
     "w": "WELKOM",
-    "c": "Groet aan iemand die aankomt."
+    "c": "Groet aan iemand die aankomt.",
+    "v": "Hallo allemaal, welkom op mijn feestje!",
+    "z": "Hallo allemaal, ___ op mijn feestje!"
    },
    {
     "w": "WERK",
@@ -1181,12 +1384,15 @@
    },
    {
     "w": "WERKBOEK",
-    "c": "Boek met oefeningen."
+    "c": "Boek met oefeningen.",
+    "v": "Maak de sommen in je werkboek.",
+    "z": "Maak de sommen in je ___."
    },
    {
     "w": "WETEN",
     "c": "Kennis hebben van iets.",
-    "v": "Ik weet het niet."
+    "v": "Wil je weten hoe het verhaal afloopt?",
+    "z": "Wil je ___ hoe het verhaal afloopt?"
    },
    {
     "w": "WINKEL",
@@ -1197,7 +1403,8 @@
    {
     "w": "WINNEN",
     "c": "Als beste eindigen in een wedstrijd.",
-    "v": "We hebben met 3-1 gewonnen."
+    "v": "Als we nog één keer scoren, dan winnen we.",
+    "z": "Als we nog één keer scoren, dan ___ we."
    },
    {
     "w": "WINTER",
@@ -1220,7 +1427,8 @@
    {
     "w": "WOLF",
     "c": "Wild dier dat op een grote hond lijkt.",
-    "v": "In Nederland leven weer wolven."
+    "v": "In het sprookje blaast de wolf het huisje om.",
+    "z": "In het sprookje blaast de ___ het huisje om."
    },
    {
     "w": "WOLK",
@@ -1231,7 +1439,8 @@
    {
     "w": "WONEN",
     "c": "Je huis hebben op een plaats.",
-    "v": "Ik woon in Leiden."
+    "v": "Mijn opa en oma wonen in een klein dorp.",
+    "z": "Mijn opa en oma ___ in een klein dorp."
    },
    {
     "w": "ZAKLAMP",
@@ -1254,7 +1463,8 @@
    {
     "w": "ZEGGEN",
     "c": "Met woorden iets laten weten.",
-    "v": "Wat zeg je?"
+    "v": "Je moet sorry zeggen als je iemand pijn doet.",
+    "z": "Je moet sorry ___ als je iemand pijn doet."
    },
    {
     "w": "ZES",
@@ -1271,17 +1481,20 @@
    {
     "w": "ZIEN",
     "c": "Met je ogen waarnemen.",
-    "v": "Ik zie een vogel."
+    "v": "Zonder bril kan ik het bord niet goed zien.",
+    "z": "Zonder bril kan ik het bord niet goed ___."
    },
    {
     "w": "ZITTEN",
     "c": "Met je billen op een stoel of op de grond rusten.",
-    "v": "Ik zit op de bank."
+    "v": "Ga maar op je stoel zitten.",
+    "z": "Ga maar op je stoel ___."
    },
    {
     "w": "ZOEKEN",
     "c": "Proberen iets te vinden.",
-    "v": "Ik zoek mijn sleutel."
+    "v": "Help je mee mijn verloren knuffel zoeken?",
+    "z": "Help je mee mijn verloren knuffel ___?"
    },
    {
     "w": "ZOMER",
@@ -1303,7 +1516,9 @@
    },
    {
     "w": "ZWEMBAD",
-    "c": "Bad om in te zwemmen."
+    "c": "Bad om in te zwemmen.",
+    "v": "In het zwembad is een lange glijbaan.",
+    "z": "In het ___ is een lange glijbaan."
    },
    {
     "w": "ZWEMMEN",
@@ -1316,11 +1531,14 @@
    {
     "w": "AANPASSEN",
     "c": "Iets zo veranderen dat het beter past.",
-    "v": "Ik pas het script nog even aan."
+    "v": "Het plan werkt niet, dus we moeten het aanpassen.",
+    "z": "Het plan werkt niet, dus we moeten het ___."
    },
    {
     "w": "AANTAL",
-    "c": "Hoeveel er van iets zijn."
+    "c": "Hoeveel er van iets zijn.",
+    "v": "Tel het aantal stoelen in de klas.",
+    "z": "Tel het ___ stoelen in de klas."
    },
    {
     "w": "AANVAL",
@@ -1342,7 +1560,9 @@
    },
    {
     "w": "ADVIES",
-    "c": "Wat iemand je aanraadt om te doen."
+    "c": "Wat iemand je aanraadt om te doen.",
+    "v": "De dokter gaf mij het advies om veel te drinken.",
+    "z": "De dokter gaf mij het ___ om veel te drinken."
    },
    {
     "w": "AFGELOPEN",
@@ -1358,7 +1578,9 @@
    },
    {
     "w": "AFVAL",
-    "c": "Dingen die je weggooit."
+    "c": "Dingen die je weggooit.",
+    "v": "Gooi je afval in de prullenbak.",
+    "z": "Gooi je ___ in de prullenbak."
    },
    {
     "w": "AMPER",
@@ -1368,41 +1590,57 @@
    },
    {
     "w": "APP",
-    "c": "Programma op je telefoon of tablet."
+    "c": "Programma op je telefoon of tablet.",
+    "v": "Met deze app op mijn telefoon leer ik Engels.",
+    "z": "Met deze ___ op mijn telefoon leer ik Engels."
    },
    {
     "w": "ARTS",
-    "c": "Dokter."
+    "c": "Dokter.",
+    "v": "De arts in het ziekenhuis keek naar mijn been.",
+    "z": "De ___ in het ziekenhuis keek naar mijn been."
    },
    {
     "w": "BAAN",
-    "c": "Werk waarvoor je betaald krijgt; ook: weg of strook."
+    "c": "Werk waarvoor je betaald krijgt; ook: weg of strook.",
+    "v": "Mijn vader heeft een nieuwe baan als kok.",
+    "z": "Mijn vader heeft een nieuwe ___ als kok."
    },
    {
     "w": "BEDENKEN",
     "c": "Een idee of plan maken.",
-    "v": "Wie heeft dit spel bedacht?"
+    "v": "We moeten een naam voor ons team bedenken.",
+    "z": "We moeten een naam voor ons team ___."
    },
    {
     "w": "BEDOELEN",
-    "c": "Iets willen zeggen."
+    "c": "Iets willen zeggen.",
+    "v": "Ik snap niet wat jullie bedoelen.",
+    "z": "Ik snap niet wat jullie ___."
    },
    {
     "w": "BESEFFEN",
     "c": "Iets begrijpen of inzien.",
-    "v": "Toen besefte ik dat mijn tas nog in de bus lag."
+    "v": "Kleine kinderen beseffen niet dat vuur gevaarlijk is.",
+    "z": "Kleine kinderen ___ niet dat vuur gevaarlijk is."
    },
    {
     "w": "BESTAAN",
-    "c": "Er zijn, echt zijn."
+    "c": "Er zijn, echt zijn.",
+    "v": "Denk jij dat draken echt bestaan?",
+    "z": "Denk jij dat draken echt ___?"
    },
    {
     "w": "BEURT",
-    "c": "Het moment dat jij iets mag of moet doen."
+    "c": "Het moment dat jij iets mag of moet doen.",
+    "v": "Wacht even, het is mijn beurt om te gooien.",
+    "z": "Wacht even, het is mijn ___ om te gooien."
    },
    {
     "w": "BEZOEKEN",
-    "c": "Naar iemand of een plaats toe gaan."
+    "c": "Naar iemand of een plaats toe gaan.",
+    "v": "In Amsterdam willen we een museum bezoeken.",
+    "z": "In Amsterdam willen we een museum ___."
    },
    {
     "w": "BOUILLON",
@@ -1424,28 +1662,39 @@
    },
    {
     "w": "CONTACT",
-    "c": "Het met elkaar praten, schrijven of elkaar zien."
+    "c": "Het met elkaar praten, schrijven of elkaar zien.",
+    "v": "Ik heb nog steeds contact met mijn vriendin in Turkije.",
+    "z": "Ik heb nog steeds ___ met mijn vriendin in Turkije."
    },
    {
     "w": "CONTROLE",
-    "c": "Het nakijken of iets goed is."
+    "c": "Het nakijken of iets goed is.",
+    "v": "Bij de controle in de trein moet je je kaartje laten zien.",
+    "z": "Bij de ___ in de trein moet je je kaartje laten zien."
    },
    {
     "w": "CURSUS",
-    "c": "Reeks lessen over één onderwerp."
+    "c": "Reeks lessen over één onderwerp.",
+    "v": "Mijn tante volgt een cursus Spaans.",
+    "z": "Mijn tante volgt een ___ Spaans."
    },
    {
     "w": "DEEL",
-    "c": "Stuk van een geheel."
+    "c": "Stuk van een geheel.",
+    "v": "Ik heb het eerste deel van het boek al uit.",
+    "z": "Ik heb het eerste ___ van het boek al uit."
    },
    {
     "w": "DIMMEN",
     "c": "Licht minder fel maken.",
-    "v": "Papa dimt het licht als de film begint."
+    "v": "Kun je de lamp dimmen? Het licht is te fel.",
+    "z": "Kun je de lamp ___? Het licht is te fel."
    },
    {
     "w": "DIRECT",
-    "c": "Meteen, zonder te wachten."
+    "c": "Meteen, zonder te wachten.",
+    "v": "Bel mij direct als je thuis bent.",
+    "z": "Bel mij ___ als je thuis bent."
    },
    {
     "w": "DOELTRAP",
@@ -1462,25 +1711,32 @@
    {
     "w": "DOVEN",
     "c": "Licht of vuur uitdoen.",
-    "v": "De brandweer dooft het vuur."
+    "v": "De brandweer moet het vuur doven.",
+    "z": "De brandweer moet het vuur ___."
    },
    {
     "w": "DRUKKEN",
     "c": "Tekst of plaatjes op papier zetten.",
-    "v": "De folders worden morgen gedrukt."
+    "v": "In deze fabriek drukken ze kranten.",
+    "z": "In deze fabriek ___ ze kranten."
    },
    {
     "w": "DURVEN",
-    "c": "Niet bang zijn om iets te doen."
+    "c": "Niet bang zijn om iets te doen.",
+    "v": "Wij durven niet in die enge achtbaan.",
+    "z": "Wij ___ niet in die enge achtbaan."
    },
    {
     "w": "EERDER",
-    "c": "Vroeger dan een ander moment."
+    "c": "Vroeger dan een ander moment.",
+    "v": "Ik ben vandaag eerder thuis dan gisteren.",
+    "z": "Ik ben vandaag ___ thuis dan gisteren."
    },
    {
     "w": "EINDIGEN",
     "c": "Ophouden, tot een einde komen.",
-    "v": "De vergadering eindigt om vijf uur."
+    "v": "Hoe zal dit spannende verhaal eindigen?",
+    "z": "Hoe zal dit spannende verhaal ___?"
    },
    {
     "w": "EIWIT",
@@ -1490,20 +1746,27 @@
    },
    {
     "w": "EXTRA",
-    "c": "Meer dan normaal."
+    "c": "Meer dan normaal.",
+    "v": "Het is koud, dus neem een extra trui mee.",
+    "z": "Het is koud, dus neem een ___ trui mee."
    },
    {
     "w": "FLAT",
-    "c": "Hoog gebouw met veel woningen."
+    "c": "Hoog gebouw met veel woningen.",
+    "v": "Wij wonen op de zesde verdieping van een flat.",
+    "z": "Wij wonen op de zesde verdieping van een ___."
    },
    {
     "w": "FLAUW",
     "c": "Niet grappig; ook: met weinig smaak.",
-    "v": "Wat een flauwe grap!"
+    "v": "Niemand lachte, want het was een flauw grapje.",
+    "z": "Niemand lachte, want het was een ___ grapje."
    },
    {
     "w": "FORMULIER",
-    "c": "Papier of webpagina met vragen die je moet invullen."
+    "c": "Papier of webpagina met vragen die je moet invullen.",
+    "v": "Vul je naam en adres in op het formulier.",
+    "z": "Vul je naam en adres in op het ___."
    },
    {
     "w": "FOSSIEL",
@@ -1513,11 +1776,15 @@
    },
    {
     "w": "GEBEUREN",
-    "c": "Plaatsvinden, voorkomen."
+    "c": "Plaatsvinden, voorkomen.",
+    "v": "Pas op, zo kan er een ongeluk gebeuren!",
+    "z": "Pas op, zo kan er een ongeluk ___!"
    },
    {
     "w": "GELUKKIG",
-    "c": "Heel blij en tevreden."
+    "c": "Heel blij en tevreden.",
+    "v": "Ze leefden nog lang en gelukkig.",
+    "z": "Ze leefden nog lang en ___."
    },
    {
     "w": "GEMEENTE",
@@ -1527,11 +1794,15 @@
    },
    {
     "w": "GESPREK",
-    "c": "Het praten van twee of meer mensen met elkaar."
+    "c": "Het praten van twee of meer mensen met elkaar.",
+    "v": "De meester heeft een gesprek met mijn ouders.",
+    "z": "De meester heeft een ___ met mijn ouders."
    },
    {
     "w": "GEVOEL",
-    "c": "Wat je voelt (blij, bang…); ook: idee."
+    "c": "Wat je voelt (blij, bang…); ook: idee.",
+    "v": "Ik heb het gevoel dat er iets leuks gaat gebeuren.",
+    "z": "Ik heb het ___ dat er iets leuks gaat gebeuren."
    },
    {
     "w": "GLUTEN",
@@ -1553,7 +1824,9 @@
    },
    {
     "w": "HARDLOPEN",
-    "c": "Als sport snel lopen."
+    "c": "Als sport snel lopen.",
+    "v": "Mijn moeder gaat elke ochtend hardlopen in het park.",
+    "z": "Mijn moeder gaat elke ochtend ___ in het park."
    },
    {
     "w": "HEFTIG",
@@ -1563,11 +1836,15 @@
    },
    {
     "w": "HELAAS",
-    "c": "Jammer genoeg."
+    "c": "Jammer genoeg.",
+    "v": "We hebben helaas verloren met 2-1.",
+    "z": "We hebben ___ verloren met 2-1."
    },
    {
     "w": "HELM",
-    "c": "Harde hoed die je hoofd beschermt."
+    "c": "Harde hoed die je hoofd beschermt.",
+    "v": "Op een scooter moet je een helm dragen.",
+    "z": "Op een scooter moet je een ___ dragen."
    },
    {
     "w": "HITTEGOLF",
@@ -1583,11 +1860,15 @@
    },
    {
     "w": "HUISARTS",
-    "c": "Dokter bij wie je eerst komt als je ziek bent."
+    "c": "Dokter bij wie je eerst komt als je ziek bent.",
+    "v": "Ik heb al een week koorts, dus we gaan naar de huisarts.",
+    "z": "Ik heb al een week koorts, dus we gaan naar de ___."
    },
    {
     "w": "HUUR",
-    "c": "Geld dat je elke maand betaalt om in een woning te wonen."
+    "c": "Geld dat je elke maand betaalt om in een woning te wonen.",
+    "v": "Mijn ouders betalen elke maand de huur van ons huis.",
+    "z": "Mijn ouders betalen elke maand de ___ van ons huis."
    },
    {
     "w": "INDRUKKEN",
@@ -1604,11 +1885,14 @@
    {
     "w": "INSLAAN",
     "c": "Ergens met een klap of veel kracht in doordringen.",
-    "v": "De bliksem sloeg in de boom in."
+    "v": "De bliksem kan in een hoge boom inslaan.",
+    "z": "De bliksem kan in een hoge boom ___."
    },
    {
     "w": "INVULLEN",
-    "c": "De gevraagde gegevens op een formulier schrijven."
+    "c": "De gevraagde gegevens op een formulier schrijven.",
+    "v": "Je moet hier je naam en je leeftijd invullen.",
+    "z": "Je moet hier je naam en je leeftijd ___."
    },
    {
     "w": "KAMPIOEN",
@@ -1618,7 +1902,9 @@
    },
    {
     "w": "KANS",
-    "c": "Mogelijkheid dat iets gebeurt; ook: gelegenheid."
+    "c": "Mogelijkheid dat iets gebeurt; ook: gelegenheid.",
+    "v": "Er is een kleine kans dat het morgen sneeuwt.",
+    "z": "Er is een kleine ___ dat het morgen sneeuwt."
    },
    {
     "w": "KETEL",
@@ -1628,22 +1914,27 @@
    },
    {
     "w": "KLANT",
-    "c": "Iemand die iets koopt of een dienst gebruikt."
+    "c": "Iemand die iets koopt of een dienst gebruikt.",
+    "v": "De bakker helpt de volgende klant.",
+    "z": "De bakker helpt de volgende ___."
    },
    {
     "w": "KLEVEN",
     "c": "Vastplakken.",
-    "v": "De rijst kleeft aan de pan."
+    "v": "Door de stroop kleven mijn vingers aan elkaar.",
+    "z": "Door de stroop ___ mijn vingers aan elkaar."
    },
    {
     "w": "KLIMAAT",
     "c": "Al het weer bekeken over een langere tijd.",
-    "v": "Nederland heeft een zeeklimaat."
+    "v": "In Spanje is het klimaat warmer dan in Nederland.",
+    "z": "In Spanje is het ___ warmer dan in Nederland."
    },
    {
     "w": "KNEDEN",
     "c": "Deeg steeds met je handen drukken en vouwen.",
-    "v": "Kneed het deeg tien minuten."
+    "v": "De bakker moet het deeg goed kneden.",
+    "z": "De bakker moet het deeg goed ___."
    },
    {
     "w": "KOELCEL",
@@ -1660,11 +1951,14 @@
    {
     "w": "KOPPEN",
     "c": "De bal met je hoofd spelen.",
-    "v": "Hij kopt de bal in het doel."
+    "v": "Een lange verdediger kan de bal goed koppen.",
+    "z": "Een lange verdediger kan de bal goed ___."
    },
    {
     "w": "KORTING",
-    "c": "Bedrag dat van de prijs af gaat."
+    "c": "Bedrag dat van de prijs af gaat.",
+    "v": "Met korting kost de trui geen dertig maar twintig euro.",
+    "z": "Met ___ kost de trui geen dertig maar twintig euro."
    },
    {
     "w": "KUILTJE",
@@ -1681,53 +1975,74 @@
    {
     "w": "LEEGLOPEN",
     "c": "Leeg raken (lucht, water).",
-    "v": "Mijn fietsband loopt leeg."
+    "v": "Een spijker in je band? Dan zal hij snel leeglopen.",
+    "z": "Een spijker in je band? Dan zal hij snel ___."
    },
    {
     "w": "LENEN",
-    "c": "Iets voor een tijdje gebruiken en het daarna teruggeven."
+    "c": "Iets voor een tijdje gebruiken en het daarna teruggeven.",
+    "v": "Bij de bibliotheek kun je boeken lenen.",
+    "z": "Bij de bibliotheek kun je boeken ___."
    },
    {
     "w": "LEVEREN",
     "c": "Spullen naar de koper brengen.",
-    "v": "Het gebak wordt elke ochtend aan de winkels geleverd."
+    "v": "De winkel kan de kast morgen aan huis leveren.",
+    "z": "De winkel kan de kast morgen aan huis ___."
    },
    {
     "w": "LID",
-    "c": "Iemand die bij een club of vereniging hoort."
+    "c": "Iemand die bij een club of vereniging hoort.",
+    "v": "Ik ben lid van een zwemclub.",
+    "z": "Ik ben ___ van een zwemclub."
    },
    {
     "w": "LOGEREN",
-    "c": "Een of meer nachten bij iemand anders slapen."
+    "c": "Een of meer nachten bij iemand anders slapen.",
+    "v": "In de vakantie mag ik een week bij oma logeren.",
+    "z": "In de vakantie mag ik een week bij oma ___."
    },
    {
     "w": "LUKKEN",
-    "c": "Goed gaan."
+    "c": "Goed gaan.",
+    "v": "Als je goed oefent, zal het zeker lukken.",
+    "z": "Als je goed oefent, zal het zeker ___."
    },
    {
     "w": "MANIER",
-    "c": "Hoe je iets doet."
+    "c": "Hoe je iets doet.",
+    "v": "Op welke manier heb jij deze som uitgerekend?",
+    "z": "Op welke ___ heb jij deze som uitgerekend?"
    },
    {
     "w": "MEESTAL",
-    "c": "Bijna altijd."
+    "c": "Bijna altijd.",
+    "v": "Ik ga meestal op de fiets naar school, maar vandaag niet.",
+    "z": "Ik ga ___ op de fiets naar school, maar vandaag niet."
    },
    {
     "w": "METEEN",
-    "c": "Direct, zonder te wachten."
+    "c": "Direct, zonder te wachten.",
+    "v": "Kom meteen naar huis, het eten staat al op tafel!",
+    "z": "Kom ___ naar huis, het eten staat al op tafel!"
    },
    {
     "w": "MIEZEREN",
     "c": "Zachtjes regenen.",
-    "v": "Het miezert al de hele ochtend."
+    "v": "Je wordt maar een beetje nat, want het begint te miezeren.",
+    "z": "Je wordt maar een beetje nat, want het begint te ___."
    },
    {
     "w": "MINSTENS",
-    "c": "Niet minder dan."
+    "c": "Niet minder dan.",
+    "v": "Je moet minstens 1 meter 20 zijn voor deze achtbaan.",
+    "z": "Je moet ___ 1 meter 20 zijn voor deze achtbaan."
    },
    {
     "w": "MOMENT",
-    "c": "Heel kort stuk tijd; tijdstip."
+    "c": "Heel kort stuk tijd; tijdstip.",
+    "v": "Wacht een moment, ik kom er zo aan.",
+    "z": "Wacht een ___, ik kom er zo aan."
    },
    {
     "w": "MOTREGEN",
@@ -1737,7 +2052,9 @@
    },
    {
     "w": "MUNT",
-    "c": "Geld van metaal; ook: plant met een frisse smaak."
+    "c": "Geld van metaal; ook: plant met een frisse smaak.",
+    "v": "Je hebt een munt van één euro nodig voor het karretje.",
+    "z": "Je hebt een ___ van één euro nodig voor het karretje."
    },
    {
     "w": "NEERSLAG",
@@ -1753,12 +2070,15 @@
    },
    {
     "w": "ONTDEKKEN",
-    "c": "Iets vinden of te weten komen wat nieuw is."
+    "c": "Iets vinden of te weten komen wat nieuw is.",
+    "v": "Wetenschappers willen nieuwe planeten ontdekken.",
+    "z": "Wetenschappers willen nieuwe planeten ___."
    },
    {
     "w": "ONTSTAAN",
     "c": "Beginnen te bestaan.",
-    "v": "Zo ontstaat een wolk."
+    "v": "Als het hard regent, ontstaan er plassen op straat.",
+    "z": "Als het hard regent, ___ er plassen op straat."
    },
    {
     "w": "OORLOG",
@@ -1774,7 +2094,9 @@
    },
    {
     "w": "OPHALEN",
-    "c": "Iets of iemand ergens gaan halen."
+    "c": "Iets of iemand ergens gaan halen.",
+    "v": "Papa komt mij om drie uur van school ophalen.",
+    "z": "Papa komt mij om drie uur van school ___."
    },
    {
     "w": "OPLADEN",
@@ -1784,48 +2106,63 @@
    },
    {
     "w": "OPLOSSEN",
-    "c": "Een antwoord of uitweg vinden voor een probleem."
+    "c": "Een antwoord of uitweg vinden voor een probleem.",
+    "v": "Kun jij dit raadsel oplossen?",
+    "z": "Kun jij dit raadsel ___?"
    },
    {
     "w": "OPLOSSING",
-    "c": "Manier om een probleem op te lossen."
+    "c": "Manier om een probleem op te lossen.",
+    "v": "Het was een moeilijke puzzel, maar ik weet de oplossing.",
+    "z": "Het was een moeilijke puzzel, maar ik weet de ___."
    },
    {
     "w": "OPMAKEN",
     "c": "Alles gebruiken of opeten.",
-    "v": "Wie heeft de koekjes opgemaakt?"
+    "v": "Je moet niet al je zakgeld in één keer opmaken.",
+    "z": "Je moet niet al je zakgeld in één keer ___."
    },
    {
     "w": "OPPASSEN",
-    "c": "Voorzichtig zijn; ook: op kinderen passen."
+    "c": "Voorzichtig zijn; ook: op kinderen passen.",
+    "v": "Je moet goed oppassen als je oversteekt.",
+    "z": "Je moet goed ___ als je oversteekt."
    },
    {
     "w": "OPSTARTEN",
     "c": "Een computer of machine (weer) laten werken.",
-    "v": "Start je computer opnieuw op."
+    "v": "Mijn laptop is traag, het opstarten duurt heel lang.",
+    "z": "Mijn laptop is traag, het ___ duurt heel lang."
    },
    {
     "w": "OPVANG",
     "c": "Plek waar mensen of dieren tijdelijk zorg krijgen.",
-    "v": "De kat zit in de dierenopvang."
+    "v": "Na school gaat mijn broertje naar de opvang.",
+    "z": "Na school gaat mijn broertje naar de ___."
    },
    {
     "w": "OPVANGEN",
     "c": "(dieren of mensen) tijdelijk onderdak en zorg geven.",
-    "v": "Het centrum vangt jonge zeehonden op."
+    "v": "In dit centrum kunnen ze zieke egels opvangen.",
+    "z": "In dit centrum kunnen ze zieke egels ___."
    },
    {
     "w": "OPWARMEN",
     "c": "Warmer worden.",
-    "v": "De aarde warmt langzaam op."
+    "v": "Ik ga de soep van gisteren opwarmen.",
+    "z": "Ik ga de soep van gisteren ___."
    },
    {
     "w": "OVERAL",
-    "c": "Op alle plaatsen."
+    "c": "Op alle plaatsen.",
+    "v": "Na het feest lagen er overal ballonnen.",
+    "z": "Na het feest lagen er ___ ballonnen."
    },
    {
     "w": "OVERDAG",
-    "c": "Tijdens de dag, als het licht is."
+    "c": "Tijdens de dag, als het licht is.",
+    "v": "Een uil slaapt overdag en jaagt in de nacht.",
+    "z": "Een uil slaapt ___ en jaagt in de nacht."
    },
    {
     "w": "PAAL",
@@ -1835,7 +2172,9 @@
    },
    {
     "w": "PARKEREN",
-    "c": "Een auto of fiets ergens neerzetten."
+    "c": "Een auto of fiets ergens neerzetten.",
+    "v": "Papa zoekt een plek om de auto te parkeren.",
+    "z": "Papa zoekt een plek om de auto te ___."
    },
    {
     "w": "PERIODE",
@@ -1846,20 +2185,26 @@
    {
     "w": "PERSEN",
     "c": "Hard ergens op drukken om het een vorm te geven.",
-    "v": "De machine perst de ragout in staafjes."
+    "v": "Ik ga sinaasappels persen voor een glas sap.",
+    "z": "Ik ga sinaasappels ___ voor een glas sap."
    },
    {
     "w": "PERSOON",
-    "c": "Mens, iemand."
+    "c": "Mens, iemand.",
+    "v": "In deze lift mag maar één persoon tegelijk.",
+    "z": "In deze lift mag maar één ___ tegelijk."
    },
    {
     "w": "PLAN",
-    "c": "Idee over wat je wilt gaan doen."
+    "c": "Idee over wat je wilt gaan doen.",
+    "v": "Ik heb een plan: we bouwen een boomhut!",
+    "z": "Ik heb een ___: we bouwen een boomhut!"
    },
    {
     "w": "PLENZEN",
     "c": "Heel hard regenen.",
-    "v": "Het plensde toen we naar school fietsten."
+    "v": "Ren naar binnen, het begint te plenzen!",
+    "z": "Ren naar binnen, het begint te ___!"
    },
    {
     "w": "PLOEG",
@@ -1875,7 +2220,9 @@
    },
    {
     "w": "PRECIES",
-    "c": "Helemaal juist, niet meer en niet minder."
+    "c": "Helemaal juist, niet meer en niet minder.",
+    "v": "De film begint om precies acht uur, geen minuut later.",
+    "z": "De film begint om ___ acht uur, geen minuut later."
    },
    {
     "w": "PROEFJE",
@@ -1891,7 +2238,9 @@
    },
    {
     "w": "RADEN",
-    "c": "Een antwoord geven zonder het zeker te weten."
+    "c": "Een antwoord geven zonder het zeker te weten.",
+    "v": "Je mag drie keer raden wat er in de doos zit.",
+    "z": "Je mag drie keer ___ wat er in de doos zit."
    },
    {
     "w": "RAGOUT",
@@ -1901,12 +2250,15 @@
    },
    {
     "w": "REAGEREN",
-    "c": "Iets doen of zeggen als antwoord op iets."
+    "c": "Iets doen of zeggen als antwoord op iets.",
+    "v": "Ik stuurde een bericht, maar mijn vrienden reageren niet.",
+    "z": "Ik stuurde een bericht, maar mijn vrienden ___ niet."
    },
    {
     "w": "REDDEN",
     "c": "Iemand uit gevaar halen.",
-    "v": "De brandweer redt de kat."
+    "v": "De brandweer kon de kat uit de boom redden.",
+    "z": "De brandweer kon de kat uit de boom ___."
    },
    {
     "w": "REDDING",
@@ -1916,11 +2268,15 @@
    },
    {
     "w": "REDEN",
-    "c": "Waarom iets gebeurt."
+    "c": "Waarom iets gebeurt.",
+    "v": "Wat is de reden dat je te laat bent?",
+    "z": "Wat is de ___ dat je te laat bent?"
    },
    {
     "w": "REPARATIE",
-    "c": "Het maken van iets wat kapot is."
+    "c": "Het maken van iets wat kapot is.",
+    "v": "Mijn fiets is bij de fietsenmaker voor een reparatie.",
+    "z": "Mijn fiets is bij de fietsenmaker voor een ___."
    },
    {
     "w": "RISICO",
@@ -1943,7 +2299,8 @@
    {
     "w": "ROMMELEN",
     "c": "Een dof rollend geluid maken.",
-    "v": "In de verte rommelde de donder."
+    "v": "Hoor je het onweer in de verte rommelen?",
+    "z": "Hoor je het onweer in de verte ___?"
    },
    {
     "w": "ROOFDIER",
@@ -1953,7 +2310,9 @@
    },
    {
     "w": "ROOSTER",
-    "c": "Lijst met tijden van lessen of werk."
+    "c": "Lijst met tijden van lessen of werk.",
+    "v": "Op het rooster staat dat we om tien uur gym hebben.",
+    "z": "Op het ___ staat dat we om tien uur gym hebben."
    },
    {
     "w": "RUST",
@@ -1963,7 +2322,9 @@
    },
    {
     "w": "RUZIE",
-    "c": "Boos met elkaar praten of vechten."
+    "c": "Boos met elkaar praten of vechten.",
+    "v": "Mijn broers hebben ruzie over de afstandsbediening.",
+    "z": "Mijn broers hebben ___ over de afstandsbediening."
    },
    {
     "w": "SCHAP",
@@ -1997,19 +2358,27 @@
    },
    {
     "w": "SLOT",
-    "c": "Ding op een deur dat je met een sleutel dichtdoet; ook: einde."
+    "c": "Ding op een deur dat je met een sleutel dichtdoet; ook: einde.",
+    "v": "Zet je fiets altijd op slot.",
+    "z": "Zet je fiets altijd op ___."
    },
    {
     "w": "SMAAK",
-    "c": "Hoe iets in je mond proeft; ook: wat je mooi vindt."
+    "c": "Hoe iets in je mond proeft; ook: wat je mooi vindt.",
+    "v": "Welke smaak ijs wil je: vanille of aardbei?",
+    "z": "Welke ___ ijs wil je: vanille of aardbei?"
    },
    {
     "w": "SOORT",
-    "c": "Groep dingen die op elkaar lijken."
+    "c": "Groep dingen die op elkaar lijken.",
+    "v": "Een mus is een soort vogel.",
+    "z": "Een mus is een ___ vogel."
    },
    {
     "w": "SPECIAAL",
-    "c": "Niet gewoon; alleen voor één doel."
+    "c": "Niet gewoon; alleen voor één doel.",
+    "v": "Deze taart is speciaal voor jou gemaakt.",
+    "z": "Deze taart is ___ voor jou gemaakt."
    },
    {
     "w": "SPEKGLAD",
@@ -2043,11 +2412,15 @@
    },
    {
     "w": "START",
-    "c": "Begin."
+    "c": "Begin.",
+    "v": "Bij de start van de race staan alle renners klaar.",
+    "z": "Bij de ___ van de race staan alle renners klaar."
    },
    {
     "w": "STARTEN",
-    "c": "Beginnen."
+    "c": "Beginnen.",
+    "v": "De auto wil niet starten.",
+    "z": "De auto wil niet ___."
    },
    {
     "w": "STEVIG",
@@ -2069,12 +2442,15 @@
    },
    {
     "w": "STROOM",
-    "c": "Elektriciteit; ook: water dat beweegt."
+    "c": "Elektriciteit; ook: water dat beweegt.",
+    "v": "Zonder stroom doet de lamp het niet.",
+    "z": "Zonder ___ doet de lamp het niet."
    },
    {
     "w": "SUPPORTER",
     "c": "Iemand die fan is van een club.",
-    "v": "De supporters zingen in het stadion."
+    "v": "Mijn vader is een echte supporter van Ajax.",
+    "z": "Mijn vader is een echte ___ van Ajax."
    },
    {
     "w": "TAAI",
@@ -2084,28 +2460,39 @@
    },
    {
     "w": "TAAK",
-    "c": "Werk dat je moet doen."
+    "c": "Werk dat je moet doen.",
+    "v": "Het is mijn taak om de tafel te dekken.",
+    "z": "Het is mijn ___ om de tafel te dekken."
    },
    {
     "w": "TEAM",
-    "c": "Groep mensen die samen werkt."
+    "c": "Groep mensen die samen werkt.",
+    "v": "Ons team speelt in rode shirts.",
+    "z": "Ons ___ speelt in rode shirts."
    },
    {
     "w": "TERECHT",
     "c": "Met een goede reden; juist.",
-    "v": "Dat is een terechte opmerking."
+    "v": "Jij was eerst aan de beurt, dus je bent terecht boos.",
+    "z": "Jij was eerst aan de beurt, dus je bent ___ boos."
    },
    {
     "w": "TEVREDEN",
-    "c": "Blij omdat iets goed is."
+    "c": "Blij omdat iets goed is.",
+    "v": "De juf is tevreden over mijn werk.",
+    "z": "De juf is ___ over mijn werk."
    },
    {
     "w": "TIP",
-    "c": "Kort nuttig advies."
+    "c": "Kort nuttig advies.",
+    "v": "Ik geef je een tip: begin met de makkelijke sommen.",
+    "z": "Ik geef je een ___: begin met de makkelijke sommen."
    },
    {
     "w": "TOEKOMST",
-    "c": "De tijd die nog komt."
+    "c": "De tijd die nog komt.",
+    "v": "In de toekomst rijden er misschien auto's zonder stuur.",
+    "z": "In de ___ rijden er misschien auto's zonder stuur."
    },
    {
     "w": "TOEVALLIG",
@@ -2115,7 +2502,9 @@
    },
    {
     "w": "TRAINING",
-    "c": "Oefening om iets beter te kunnen."
+    "c": "Oefening om iets beter te kunnen.",
+    "v": "Op woensdag heb ik training en op zaterdag een wedstrijd.",
+    "z": "Op woensdag heb ik ___ en op zaterdag een wedstrijd."
    },
    {
     "w": "TRECHTER",
@@ -2126,7 +2515,8 @@
    {
     "w": "TROOSTEN",
     "c": "Iemand die verdrietig is weer een beetje blij maken.",
-    "v": "Ze troostte haar dochter na de wedstrijd."
+    "v": "Mijn zusje huilt, ik ga haar troosten.",
+    "z": "Mijn zusje huilt, ik ga haar ___."
    },
    {
     "w": "TWINKELEN",
@@ -2143,12 +2533,14 @@
    {
     "w": "UITGEVEN",
     "c": "Geld gebruiken om iets te kopen.",
-    "v": "Ze geeft veel geld uit aan kleding."
+    "v": "Ik wil mijn zakgeld niet aan snoep uitgeven.",
+    "z": "Ik wil mijn zakgeld niet aan snoep ___."
    },
    {
     "w": "UITJE",
     "c": "Een leuk dagje of middagje weg.",
-    "v": "Vrijdag hebben we een bedrijfsuitje naar het strand."
+    "v": "Ons uitje naar de dierentuin was heel leuk.",
+    "z": "Ons ___ naar de dierentuin was heel leuk."
    },
    {
     "w": "UITLACHEN",
@@ -2158,7 +2550,9 @@
    },
    {
     "w": "UITLEGGEN",
-    "c": "Zo vertellen dat iemand het begrijpt."
+    "c": "Zo vertellen dat iemand het begrijpt.",
+    "v": "Kunt u de som nog een keer uitleggen, juf?",
+    "z": "Kunt u de som nog een keer ___, juf?"
    },
    {
     "w": "UITREKKEN",
@@ -2186,7 +2580,9 @@
    },
    {
     "w": "VERKEERD",
-    "c": "Niet goed, fout."
+    "c": "Niet goed, fout.",
+    "v": "Mijn antwoord was verkeerd, dus ik deed het over.",
+    "z": "Mijn antwoord was ___, dus ik deed het over."
    },
    {
     "w": "VERLICHT",
@@ -2196,12 +2592,15 @@
    },
    {
     "w": "VERSCHIL",
-    "c": "Wat anders is tussen twee dingen."
+    "c": "Wat anders is tussen twee dingen.",
+    "v": "Zie jij het verschil tussen deze twee plaatjes?",
+    "z": "Zie jij het ___ tussen deze twee plaatjes?"
    },
    {
     "w": "VERZORGEN",
     "c": "Zorgen voor iemand die hulp nodig heeft.",
-    "v": "De dierenarts verzorgt de zeehond."
+    "v": "Wie gaat het konijn verzorgen als we op vakantie zijn?",
+    "z": "Wie gaat het konijn ___ als we op vakantie zijn?"
    },
    {
     "w": "VLOEIBAAR",
@@ -2211,7 +2610,9 @@
    },
    {
     "w": "VOLGEN",
-    "c": "Achter iemand aan gaan; ook: een cursus of opleiding doen."
+    "c": "Achter iemand aan gaan; ook: een cursus of opleiding doen.",
+    "v": "De eendjes volgen hun moeder naar het water.",
+    "z": "De eendjes ___ hun moeder naar het water."
    },
    {
     "w": "VOLLEDIG",
@@ -2233,7 +2634,9 @@
    },
    {
     "w": "VOORUIT",
-    "c": "Naar voren."
+    "c": "Naar voren.",
+    "v": "De auto kan niet vooruit, want er staat een hek voor.",
+    "z": "De auto kan niet ___, want er staat een hek voor."
    },
    {
     "w": "VREEMD",
@@ -2243,7 +2646,9 @@
    },
    {
     "w": "VROEGER",
-    "c": "In een tijd die voorbij is."
+    "c": "In een tijd die voorbij is.",
+    "v": "Opa vertelt dat er vroeger geen computers waren.",
+    "z": "Opa vertelt dat er ___ geen computers waren."
    },
    {
     "w": "VULLING",
@@ -2254,7 +2659,8 @@
    {
     "w": "WAKEN",
     "c": "De wacht houden.",
-    "v": "Mama waakt bij het bed van de zieke baby."
+    "v": "Twee ridders waken de hele nacht bij de poort.",
+    "z": "Twee ridders ___ de hele nacht bij de poort."
    },
    {
     "w": "WATERDAMP",
@@ -2264,21 +2670,27 @@
    },
    {
     "w": "WEBSITE",
-    "c": "Pagina's op internet van een persoon of organisatie."
+    "c": "Pagina's op internet van een persoon of organisatie.",
+    "v": "Op de website van het museum staan de openingstijden.",
+    "z": "Op de ___ van het museum staan de openingstijden."
    },
    {
     "w": "WEGHALEN",
-    "c": "Iets van een plek meenemen."
+    "c": "Iets van een plek meenemen.",
+    "v": "Je mag de pleister er nu weghalen.",
+    "z": "Je mag de pleister er nu ___."
    },
    {
     "w": "WEGWERKER",
     "c": "Iemand die een weg maakt.",
-    "v": "De wegwerkers maken 's nachts de snelweg."
+    "v": "De wegwerker draagt een oranje jas en maakt het asfalt.",
+    "z": "De ___ draagt een oranje jas en maakt het asfalt."
    },
    {
     "w": "WENKBRAUW",
     "c": "Haartjes boven je oog.",
-    "v": "Ze trok haar wenkbrauwen omhoog."
+    "v": "Ze trok één wenkbrauw omhoog, want ze geloofde mij niet.",
+    "z": "Ze trok één ___ omhoog, want ze geloofde mij niet."
    },
    {
     "w": "WISSEL",
@@ -2300,11 +2712,15 @@
    },
    {
     "w": "ZAAL",
-    "c": "Grote ruimte voor veel mensen."
+    "c": "Grote ruimte voor veel mensen.",
+    "v": "De zaal zat vol met mensen die de musical wilden zien.",
+    "z": "De ___ zat vol met mensen die de musical wilden zien."
    },
    {
     "w": "ZEKER",
-    "c": "Zonder twijfel."
+    "c": "Zonder twijfel.",
+    "v": "Weet je zeker dat de deur op slot is?",
+    "z": "Weet je ___ dat de deur op slot is?"
    },
    {
     "w": "ZELDEN",
@@ -2315,22 +2731,28 @@
    {
     "w": "ZUIGEN",
     "c": "Met je mond iets naar binnen trekken.",
-    "v": "De luis zuigt bloed."
+    "v": "Baby's zuigen graag op een speen.",
+    "z": "Baby's ___ graag op een speen."
    }
   ],
   "g78": [
    {
     "w": "AANDACHT",
-    "c": "Het goed letten op iets of iemand."
+    "c": "Het goed letten op iets of iemand.",
+    "v": "De meester vraagt aandacht, want hij gaat iets uitleggen.",
+    "z": "De meester vraagt ___, want hij gaat iets uitleggen."
    },
    {
     "w": "ADVISEREN",
-    "c": "Zeggen wat iemand het beste kan doen."
+    "c": "Zeggen wat iemand het beste kan doen.",
+    "v": "De tandarts zal je adviseren om twee keer per dag te poetsen.",
+    "z": "De tandarts zal je ___ om twee keer per dag te poetsen."
    },
    {
     "w": "AFLOPEN",
     "c": "Stoppen omdat de tijd voorbij is; ook: een bepaald einde hebben.",
-    "v": "Mijn contract loopt eind december af."
+    "v": "Hoe zal deze spannende film aflopen?",
+    "z": "Hoe zal deze spannende film ___?"
    },
    {
     "w": "AFMELDEN",
@@ -2340,11 +2762,15 @@
    },
    {
     "w": "AFWEZIG",
-    "c": "Er niet zijn."
+    "c": "Er niet zijn.",
+    "v": "Drie kinderen zijn vandaag afwezig, want ze hebben griep.",
+    "z": "Drie kinderen zijn vandaag ___, want ze hebben griep."
    },
    {
     "w": "ALGEMEEN",
-    "c": "Voor iedereen of alles; niet speciaal."
+    "c": "Voor iedereen of alles; niet speciaal.",
+    "v": "Over het algemeen zijn honden trouwe dieren.",
+    "z": "Over het ___ zijn honden trouwe dieren."
    },
    {
     "w": "AMBACHT",
@@ -2354,7 +2780,9 @@
    },
    {
     "w": "BASIS",
-    "c": "Het begin of de grond waarop iets rust."
+    "c": "Het begin of de grond waarop iets rust.",
+    "v": "Meel en water zijn de basis van brood.",
+    "z": "Meel en water zijn de ___ van brood."
    },
    {
     "w": "BEDRAG",
@@ -2365,7 +2793,8 @@
    {
     "w": "BEHOUDEN",
     "c": "Bewaren, niet laten verdwijnen.",
-    "v": "Je behoudt je toegang tot het einde van het project."
+    "v": "De oude molen wordt niet afgebroken, het dorp wil hem behouden.",
+    "z": "De oude molen wordt niet afgebroken, het dorp wil hem ___."
    },
    {
     "w": "BELTEGOED",
@@ -2375,32 +2804,45 @@
    },
    {
     "w": "BEPALEN",
-    "c": "Beslissen hoe iets wordt; ook: precies vaststellen."
+    "c": "Beslissen hoe iets wordt; ook: precies vaststellen.",
+    "v": "Je mag zelf bepalen welk boek je leest.",
+    "z": "Je mag zelf ___ welk boek je leest."
    },
    {
     "w": "BEREIKEN",
-    "c": "Ergens aankomen; ook: een doel halen; iemand kunnen spreken."
+    "c": "Ergens aankomen; ook: een doel halen; iemand kunnen spreken.",
+    "v": "We willen de top van de berg voor de middag bereiken.",
+    "z": "We willen de top van de berg voor de middag ___."
    },
    {
     "w": "BEROEP",
-    "c": "Werk dat je hebt geleerd en waarmee je geld verdient."
+    "c": "Werk dat je hebt geleerd en waarmee je geld verdient.",
+    "v": "Welk beroep wil jij later: piloot, kok of dokter?",
+    "z": "Welk ___ wil jij later: piloot, kok of dokter?"
    },
    {
     "w": "BESPAREN",
-    "c": "Minder geld, tijd of energie gebruiken."
+    "c": "Minder geld, tijd of energie gebruiken.",
+    "v": "Doe het licht uit, zo kun je energie besparen.",
+    "z": "Doe het licht uit, zo kun je energie ___."
    },
    {
     "w": "BESPREKEN",
-    "c": "Met elkaar praten over een onderwerp."
+    "c": "Met elkaar praten over een onderwerp.",
+    "v": "We gaan in de kring bespreken wat er is gebeurd.",
+    "z": "We gaan in de kring ___ wat er is gebeurd."
    },
    {
     "w": "BEWAKEN",
     "c": "Goed opletten dat er niets misgaat.",
-    "v": "Wie bewaakt de kwaliteit?"
+    "v": "Twee honden bewaken het gebouw in de nacht.",
+    "z": "Twee honden ___ het gebouw in de nacht."
    },
    {
     "w": "BEZORGD",
-    "c": "Ongerust, bang dat er iets mis is."
+    "c": "Ongerust, bang dat er iets mis is.",
+    "v": "Je bent zo laat, ik was bezorgd!",
+    "z": "Je bent zo laat, ik was ___!"
    },
    {
     "w": "BLAASBALG",
@@ -2416,7 +2858,9 @@
    },
    {
     "w": "BLIK",
-    "c": "Het kort kijken; ook: metalen bus voor eten."
+    "c": "Het kort kijken; ook: metalen bus voor eten.",
+    "v": "Met één blik zag de juf dat er iets mis was.",
+    "z": "Met één ___ zag de juf dat er iets mis was."
    },
    {
     "w": "BRILSTAND",
@@ -2427,12 +2871,14 @@
    {
     "w": "BUITMAKEN",
     "c": "Stelen, als buit meenemen.",
-    "v": "De dieven maakten veel geld buit."
+    "v": "De inbrekers konden niets buitmaken, want de kluis was leeg.",
+    "z": "De inbrekers konden niets ___, want de kluis was leeg."
    },
    {
     "w": "DEELNEMER",
     "c": "Iemand die meedoet.",
-    "v": "De cursus heeft twaalf deelnemers."
+    "v": "Elke deelnemer aan de hardloopwedstrijd krijgt een nummer.",
+    "z": "Elke ___ aan de hardloopwedstrijd krijgt een nummer."
    },
    {
     "w": "DIGITAAL",
@@ -2442,15 +2888,21 @@
    },
    {
     "w": "DIPLOMA",
-    "c": "Papier dat laat zien dat je geslaagd bent."
+    "c": "Papier dat laat zien dat je geslaagd bent.",
+    "v": "Als je kunt zwemmen, krijg je een diploma.",
+    "z": "Als je kunt zwemmen, krijg je een ___."
    },
    {
     "w": "DOCENT",
-    "c": "Iemand die les geeft, vooral aan oudere leerlingen of volwassenen."
+    "c": "Iemand die les geeft, vooral aan oudere leerlingen of volwassenen.",
+    "v": "Op de middelbare school heb je voor elk vak een andere docent.",
+    "z": "Op de middelbare school heb je voor elk vak een andere ___."
    },
    {
     "w": "DOEL",
-    "c": "Wat je wilt bereiken."
+    "c": "Wat je wilt bereiken.",
+    "v": "Mijn doel is om dit jaar twintig boeken te lezen.",
+    "z": "Mijn ___ is om dit jaar twintig boeken te lezen."
    },
    {
     "w": "DOELWIT",
@@ -2472,7 +2924,9 @@
    },
    {
     "w": "EENVOUDIG",
-    "c": "Simpel, makkelijk."
+    "c": "Simpel, makkelijk.",
+    "v": "Dit recept is zo eenvoudig dat iedereen het kan maken.",
+    "z": "Dit recept is zo ___ dat iedereen het kan maken."
    },
    {
     "w": "ERFGOED",
@@ -2482,11 +2936,15 @@
    },
    {
     "w": "ERNSTIG",
-    "c": "Erg, gevaarlijk; niet grappig."
+    "c": "Erg, gevaarlijk; niet grappig.",
+    "v": "Het ongeluk was gelukkig niet ernstig.",
+    "z": "Het ongeluk was gelukkig niet ___."
    },
    {
     "w": "ERVARING",
-    "c": "Wat je hebt geleerd door iets vaak te doen of mee te maken."
+    "c": "Wat je hebt geleerd door iets vaak te doen of mee te maken.",
+    "v": "Zij heeft veel ervaring met paarden, ze rijdt al tien jaar.",
+    "z": "Zij heeft veel ___ met paarden, ze rijdt al tien jaar."
    },
    {
     "w": "ETMAAL",
@@ -2496,7 +2954,9 @@
    },
    {
     "w": "EXAMEN",
-    "c": "Toets om te laten zien wat je kunt."
+    "c": "Toets om te laten zien wat je kunt.",
+    "v": "Mijn zus leert hard, want morgen heeft ze examen.",
+    "z": "Mijn zus leert hard, want morgen heeft ze ___."
    },
    {
     "w": "FLANK",
@@ -2512,19 +2972,27 @@
    },
    {
     "w": "GEDULDIG",
-    "c": "Rustig kunnen wachten."
+    "c": "Rustig kunnen wachten.",
+    "v": "De verpleegster bleef geduldig, ook toen het lang duurde.",
+    "z": "De verpleegster bleef ___, ook toen het lang duurde."
    },
    {
     "w": "GEMIDDELD",
-    "c": "Wat normaal is als je alles bij elkaar neemt."
+    "c": "Wat normaal is als je alles bij elkaar neemt.",
+    "v": "Een kind slaapt gemiddeld tien uur per nacht.",
+    "z": "Een kind slaapt ___ tien uur per nacht."
    },
    {
     "w": "GEVAL",
-    "c": "Situatie."
+    "c": "Situatie.",
+    "v": "Neem in elk geval een jas mee.",
+    "z": "Neem in elk ___ een jas mee."
    },
    {
     "w": "GEVOLG",
-    "c": "Wat er gebeurt door iets anders."
+    "c": "Wat er gebeurt door iets anders.",
+    "v": "De straat staat blank als gevolg van de zware regen.",
+    "z": "De straat staat blank als ___ van de zware regen."
    },
    {
     "w": "GEWOONTE",
@@ -2535,21 +3003,26 @@
    {
     "w": "GRAUW",
     "c": "Somber grijs.",
-    "v": "Het is een grauwe novemberdag."
+    "v": "De lucht is grauw en de zon laat zich niet zien.",
+    "z": "De lucht is ___ en de zon laat zich niet zien."
    },
    {
     "w": "GRENS",
     "c": "De lijn waar iets ophoudt; wat je wel of niet accepteert.",
-    "v": "Je moet duidelijk je grenzen aangeven."
+    "v": "Bij de grens met Duitsland staat een blauw bord.",
+    "z": "Bij de ___ met Duitsland staat een blauw bord."
    },
    {
     "w": "INHOUD",
-    "c": "Wat erin zit; waar een tekst over gaat."
+    "c": "Wat erin zit; waar een tekst over gaat.",
+    "v": "De doos viel om en de inhoud rolde over de vloer.",
+    "z": "De doos viel om en de ___ rolde over de vloer."
    },
    {
     "w": "INVALLEN",
     "c": "Als vervanger meedoen of iemands taak tijdelijk overnemen.",
-    "v": "De spits is geblesseerd, dus een jonge speler valt in."
+    "v": "De juf is ziek, dus een andere juf komt invallen.",
+    "z": "De juf is ziek, dus een andere juf komt ___."
    },
    {
     "w": "KARWEI",
@@ -2559,11 +3032,15 @@
    },
    {
     "w": "KENNIS",
-    "c": "Wat je weet; ook: iemand die je kent."
+    "c": "Wat je weet; ook: iemand die je kent.",
+    "v": "Met deze quiz test je je kennis van dieren.",
+    "z": "Met deze quiz test je je ___ van dieren."
    },
    {
     "w": "KLACHT",
-    "c": "Het laten weten dat je ergens niet tevreden over bent."
+    "c": "Het laten weten dat je ergens niet tevreden over bent.",
+    "v": "De buren hebben een klacht over het lawaai.",
+    "z": "De buren hebben een ___ over het lawaai."
    },
    {
     "w": "KWETSBAAR",
@@ -2573,20 +3050,27 @@
    },
    {
     "w": "MAXIMAAL",
-    "c": "Niet meer dan."
+    "c": "Niet meer dan.",
+    "v": "In deze lift mogen maximaal acht mensen.",
+    "z": "In deze lift mogen ___ acht mensen."
    },
    {
     "w": "MELDEN",
     "c": "Officieel laten weten (een ziekte, een probleem).",
-    "v": "Meld het bij de politie als je iets verdachts ziet."
+    "v": "Zie je brand? Dan moet je dat meteen melden.",
+    "z": "Zie je brand? Dan moet je dat meteen ___."
    },
    {
     "w": "MENING",
-    "c": "Wat je ergens van vindt."
+    "c": "Wat je ergens van vindt.",
+    "v": "Volgens mij is het een mooi boek, maar wat is jouw mening?",
+    "z": "Volgens mij is het een mooi boek, maar wat is jouw ___?"
    },
    {
     "w": "MERKEN",
-    "c": "Zien of voelen dat iets zo is."
+    "c": "Zien of voelen dat iets zo is.",
+    "v": "Als je stil bent, zal niemand merken dat je er bent.",
+    "z": "Als je stil bent, zal niemand ___ dat je er bent."
    },
    {
     "w": "MIDDEL",
@@ -2596,7 +3080,9 @@
    },
    {
     "w": "MINIMAAL",
-    "c": "Ten minste, niet minder dan."
+    "c": "Ten minste, niet minder dan.",
+    "v": "Je moet minimaal zes jaar zijn om mee te doen, jonger mag niet.",
+    "z": "Je moet ___ zes jaar zijn om mee te doen, jonger mag niet."
    },
    {
     "w": "MONUMENT",
@@ -2606,7 +3092,9 @@
    },
    {
     "w": "NADEEL",
-    "c": "Iets wat niet goed of niet handig is."
+    "c": "Iets wat niet goed of niet handig is.",
+    "v": "Het nadeel van een grote hond is dat hij veel eet.",
+    "z": "Het ___ van een grote hond is dat hij veel eet."
    },
    {
     "w": "NEPNIEUWS",
@@ -2616,7 +3104,9 @@
    },
    {
     "w": "NIVEAU",
-    "c": "Hoogte of moeilijkheid van iets."
+    "c": "Hoogte of moeilijkheid van iets.",
+    "v": "Deze puzzel is van een hoger niveau, dus hij is moeilijker.",
+    "z": "Deze puzzel is van een hoger ___, dus hij is moeilijker."
    },
    {
     "w": "NUCHTER",
@@ -2633,7 +3123,8 @@
    {
     "w": "OMVLIEGEN",
     "c": "Heel snel voorbijgaan (tijd).",
-    "v": "De week is omgevlogen."
+    "v": "De vakantie is zo leuk dat de dagen omvliegen.",
+    "z": "De vakantie is zo leuk dat de dagen ___."
    },
    {
     "w": "ONGEZIEN",
@@ -2644,11 +3135,14 @@
    {
     "w": "ONTBREKEN",
     "c": "Er niet zijn terwijl het er wel hoort.",
-    "v": "Er ontbreekt een pagina."
+    "v": "Ik kan de puzzel niet afmaken, want er ontbreken twee stukjes.",
+    "z": "Ik kan de puzzel niet afmaken, want er ___ twee stukjes."
    },
    {
     "w": "ONTVANGEN",
-    "c": "Krijgen (een brief, een bericht, geld)."
+    "c": "Krijgen (een brief, een bericht, geld).",
+    "v": "Heb je mijn kaartje al ontvangen?",
+    "z": "Heb je mijn kaartje al ___?"
    },
    {
     "w": "ONTWERP",
@@ -2659,25 +3153,32 @@
    {
     "w": "ONTWERPEN",
     "c": "Een plan of tekening maken van iets dat nog gemaakt moet worden.",
-    "v": "Wie heeft dit huis ontworpen?"
+    "v": "Zij wil later kleding ontwerpen.",
+    "z": "Zij wil later kleding ___."
    },
    {
     "w": "OORZAAK",
-    "c": "Waardoor iets gebeurt."
+    "c": "Waardoor iets gebeurt.",
+    "v": "Een kapotte kabel was de oorzaak van de brand.",
+    "z": "Een kapotte kabel was de ___ van de brand."
    },
    {
     "w": "OPLEIDING",
-    "c": "Studie om kennis te krijgen voor een beroep."
+    "c": "Studie om kennis te krijgen voor een beroep.",
+    "v": "Na school wil hij een opleiding tot kok doen.",
+    "z": "Na school wil hij een ___ tot kok doen."
    },
    {
     "w": "OPRAKEN",
     "c": "Bijna helemaal gebruikt zijn.",
-    "v": "De melk raakt op."
+    "v": "Neem genoeg water mee, want het mag onderweg niet opraken.",
+    "z": "Neem genoeg water mee, want het mag onderweg niet ___."
    },
    {
     "w": "OPVALLEND",
     "c": "Wat je snel ziet, wat anders is.",
-    "v": "Ze droeg een opvallende jas."
+    "v": "Zijn gele hoed was heel opvallend tussen al die zwarte hoeden.",
+    "z": "Zijn gele hoed was heel ___ tussen al die zwarte hoeden."
    },
    {
     "w": "PARASIET",
@@ -2687,23 +3188,33 @@
    },
    {
     "w": "POSITIEF",
-    "c": "Goed, gunstig; met een goed gevoel."
+    "c": "Goed, gunstig; met een goed gevoel.",
+    "v": "Blijf positief, het komt vast goed!",
+    "z": "Blijf ___, het komt vast goed!"
    },
    {
     "w": "PRAKTISCH",
-    "c": "Handig om te gebruiken; ook: over het doen, niet de theorie."
+    "c": "Handig om te gebruiken; ook: over het doen, niet de theorie.",
+    "v": "Een rugzak is praktisch, want je houdt je handen vrij.",
+    "z": "Een rugzak is ___, want je houdt je handen vrij."
    },
    {
     "w": "PRETTIG",
-    "c": "Fijn, aangenaam."
+    "c": "Fijn, aangenaam.",
+    "v": "Ik wens u een prettig weekend.",
+    "z": "Ik wens u een ___ weekend."
    },
    {
     "w": "PROCENT",
-    "c": "Deel van honderd (%)."
+    "c": "Deel van honderd (%).",
+    "v": "Honderd procent betekent: helemaal alles.",
+    "z": "Honderd ___ betekent: helemaal alles."
    },
    {
     "w": "RECHT",
-    "c": "Wat je volgens de regels mag of krijgt."
+    "c": "Wat je volgens de regels mag of krijgt.",
+    "v": "Elk kind heeft recht op onderwijs.",
+    "z": "Elk kind heeft ___ op onderwijs."
    },
    {
     "w": "RESERVE",
@@ -2713,29 +3224,39 @@
    },
    {
     "w": "RESULTAAT",
-    "c": "Wat je bereikt; ook: je cijfer of uitslag."
+    "c": "Wat je bereikt; ook: je cijfer of uitslag.",
+    "v": "We hebben hard gewerkt en het resultaat is prachtig.",
+    "z": "We hebben hard gewerkt en het ___ is prachtig."
    },
    {
     "w": "RUIM",
-    "c": "Met veel plaats; ook: meer dan."
+    "c": "Met veel plaats; ook: meer dan.",
+    "v": "Ons nieuwe huis is ruim, iedereen heeft een eigen kamer.",
+    "z": "Ons nieuwe huis is ___, iedereen heeft een eigen kamer."
    },
    {
     "w": "RUIMTE",
-    "c": "Plaats, kamer."
+    "c": "Plaats, kamer.",
+    "v": "Schuif eens op, dan is er ruimte voor mij.",
+    "z": "Schuif eens op, dan is er ___ voor mij."
    },
    {
     "w": "SCHENKEN",
     "c": "(geld) geven zonder iets terug te vragen.",
-    "v": "Ze schenkt elk jaar geld aan het goede doel."
+    "v": "De winkel wil honderd boeken aan onze school schenken.",
+    "z": "De winkel wil honderd boeken aan onze school ___."
    },
    {
     "w": "SITUATIE",
-    "c": "Hoe de dingen op een moment zijn."
+    "c": "Hoe de dingen op een moment zijn.",
+    "v": "Bij brand moet je weten wat je doet in zo'n gevaarlijke situatie.",
+    "z": "Bij brand moet je weten wat je doet in zo'n gevaarlijke ___."
    },
    {
     "w": "SLOPEN",
     "c": "Een gebouw helemaal afbreken.",
-    "v": "Het oude huis wordt gesloopt."
+    "v": "Ze gaan de oude fabriek slopen en bouwen er huizen.",
+    "z": "Ze gaan de oude fabriek ___ en bouwen er huizen."
    },
    {
     "w": "SLOTFASE",
@@ -2746,7 +3267,8 @@
    {
     "w": "STRUINEN",
     "c": "Rustig rondlopen en rondkijken.",
-    "v": "We struinden over de markt."
+    "v": "Op zondag struinen we graag over het strand.",
+    "z": "Op zondag ___ we graag over het strand."
    },
    {
     "w": "TEGENGOAL",
@@ -2757,7 +3279,8 @@
    {
     "w": "TOENEMEN",
     "c": "Meer of groter worden.",
-    "v": "Het aantal klachten neemt toe."
+    "v": "De wind zal vanavond toenemen tot storm.",
+    "z": "De wind zal vanavond ___ tot storm."
    },
    {
     "w": "TREFFER",
@@ -2768,35 +3291,50 @@
    {
     "w": "UITHALEN",
     "c": "Heel hard schieten of heel boos reageren.",
-    "v": "Hij haalt uit met links en de keeper pakt de bal."
+    "v": "De spits kan met zijn linkerbeen hard uithalen.",
+    "z": "De spits kan met zijn linkerbeen hard ___."
    },
    {
     "w": "URENLANG",
-    "c": "Vele uren."
+    "c": "Vele uren.",
+    "v": "Het regende urenlang, van de ochtend tot de avond.",
+    "z": "Het regende ___, van de ochtend tot de avond."
    },
    {
     "w": "VANZELF",
-    "c": "Zonder dat iemand iets doet."
+    "c": "Zonder dat iemand iets doet.",
+    "v": "De deuren van de winkel gaan vanzelf open.",
+    "z": "De deuren van de winkel gaan ___ open."
    },
    {
     "w": "VAST",
-    "c": "Wat niet verandert."
+    "c": "Wat niet verandert.",
+    "v": "We eten altijd om zes uur, dat is een vast moment op de dag.",
+    "z": "We eten altijd om zes uur, dat is een ___ moment op de dag."
    },
    {
     "w": "VERBIEDEN",
-    "c": "Zeggen dat iets niet mag."
+    "c": "Zeggen dat iets niet mag.",
+    "v": "De school wil telefoons in de klas verbieden.",
+    "z": "De school wil telefoons in de klas ___."
    },
    {
     "w": "VERDELEN",
-    "c": "In delen geven aan meer mensen."
+    "c": "In delen geven aan meer mensen.",
+    "v": "We moeten de taart eerlijk over acht kinderen verdelen.",
+    "z": "We moeten de taart eerlijk over acht kinderen ___."
    },
    {
     "w": "VERLATEN",
-    "c": "Weggaan uit een plaats."
+    "c": "Weggaan uit een plaats.",
+    "v": "Bij een alarm moet iedereen het gebouw verlaten.",
+    "z": "Bij een alarm moet iedereen het gebouw ___."
    },
    {
     "w": "VERVANGEN",
-    "c": "Iets oud of kapot wegdoen en er iets nieuws voor in de plaats zetten."
+    "c": "Iets oud of kapot wegdoen en er iets nieuws voor in de plaats zetten.",
+    "v": "De batterij is leeg, je moet hem vervangen.",
+    "z": "De batterij is leeg, je moet hem ___."
    },
    {
     "w": "VERZADIGD",
@@ -2807,12 +3345,14 @@
    {
     "w": "VEZEL",
     "c": "Heel dunne draad in stof of papier.",
-    "v": "Katoen heeft lange vezels."
+    "v": "Aan mijn trui hangt een losse vezel van wol.",
+    "z": "Aan mijn trui hangt een losse ___ van wol."
    },
    {
     "w": "VOLHOUDEN",
     "c": "Doorgaan met iets, ook als het moeilijk is.",
-    "v": "Ik weet niet of ik dit werk nog tien jaar volhoud."
+    "v": "Nog één kilometer, je kunt het volhouden!",
+    "z": "Nog één kilometer, je kunt het ___!"
    },
    {
     "w": "VOORAF",
@@ -2822,11 +3362,15 @@
    },
    {
     "w": "VOORDEEL",
-    "c": "Iets goeds, iets wat je helpt."
+    "c": "Iets goeds, iets wat je helpt.",
+    "v": "Een voordeel van fietsen is dat het gezond is.",
+    "z": "Een ___ van fietsen is dat het gezond is."
    },
    {
     "w": "VOORSTEL",
-    "c": "Idee dat je aan anderen voorlegt."
+    "c": "Idee dat je aan anderen voorlegt.",
+    "v": "Ik heb een voorstel: we doen het samen.",
+    "z": "Ik heb een ___: we doen het samen."
    },
    {
     "w": "VOORZET",
@@ -2837,7 +3381,8 @@
    {
     "w": "WAARNEMEN",
     "c": "Zien, horen of voelen.",
-    "v": "We nemen de wolk als wit waar."
+    "v": "Met een telescoop kun je verre sterren waarnemen.",
+    "z": "Met een telescoop kun je verre sterren ___."
    },
    {
     "w": "WATERMERK",
@@ -2848,7 +3393,8 @@
    {
     "w": "WEGWERKEN",
     "c": "Iets laten verdwijnen; bij voetbal: de bal uit de gevarenzone trappen.",
-    "v": "De verdediger werkt de bal weg."
+    "v": "De schilder moet de vlekken op de muur nog wegwerken.",
+    "z": "De schilder moet de vlekken op de muur nog ___."
    },
    {
     "w": "ZETMEEL",

@@ -1,0 +1,324 @@
+# Gap sentences for the children's Taalpuzzel (build_taalpuzzel.py), written by us: word|sentence
+# Only for words whose example in the word pool does not contain the exact word. Short, for children, one clear answer.
+adres|Schrijf je naam en je adres op de envelop.
+afmaken|Ik moet eerst mijn huiswerk afmaken.
+allemaal|We gaan allemaal mee op schoolreis.
+antwoord|Weet jij het antwoord op deze vraag?
+augustus|Na juli komt augustus.
+avond|Elke avond poets ik mijn tanden voor het slapen.
+bank|We zitten samen op de bank en kijken een film.
+begin|Aan het begin van het boek is de draak nog klein.
+beginnen|Is iedereen er? Dan kunnen we beginnen.
+bestellen|Zullen we vanavond een pizza bestellen?
+blaffen|Onze honden blaffen als de bel gaat.
+brengen|Kun jij dit boek naar de juf brengen?
+brief|Ik schrijf een brief aan Sinterklaas.
+buur|Een goede buur geeft de planten water als je weg bent.
+buurvrouw|De buurvrouw past op onze kat.
+cent|Ik heb geen cent meer in mijn spaarpot.
+centrum|In het centrum van de stad zijn veel winkels.
+dak|Er zit een vogel op het dak van ons huis.
+datum|Schrijf de datum van vandaag boven je werk.
+denken|Je moet eerst goed denken en dan pas schrijven.
+douche|Na het voetballen ga ik onder de douche.
+draaien|Je moet aan de knop draaien, dan gaat hij open.
+drinken|Mag ik een glas water drinken?
+druk|Op zaterdag is het heel druk in de supermarkt.
+einde|Aan het einde van de film ging iedereen klappen.
+februari|De maand februari heeft meestal 28 dagen.
+fruit|Eet elke dag genoeg fruit, zoals een appel of een peer.
+gaan|Morgen gaan we naar opa en oma.
+gebruiken|Mag ik jouw gum even gebruiken?
+gesloten|Op zondag is de bibliotheek gesloten.
+geven|Wil je mij de bal geven?
+gratis|Je hoeft niets te betalen, het ijsje is gratis.
+groep|Mijn zusje zit in groep drie.
+halen|Ik ga even brood halen bij de bakker.
+handdoek|Neem een handdoek mee naar het zwembad.
+helemaal|Mijn bord is helemaal leeg.
+helft|Jij krijgt de ene helft van de koek en ik de andere.
+huisdier|Mijn vriend heeft een konijn als huisdier.
+hulp|Kan ik dit alleen, of heb ik hulp nodig?
+judo|Bij judo draag je een wit pak met een band.
+juni|Na mei komt juni.
+kantoor|Mijn moeder werkt op een kantoor met veel computers.
+kapot|Mijn fiets is kapot, dus ik moet lopen.
+kiezen|Je mag één ijsje kiezen.
+kleinkind|Oma is blij, want ze heeft een nieuw kleinkind.
+knapperig|De chips zijn vers en lekker knapperig.
+kopen|Voor mijn verjaardag gaan we een nieuwe fiets kopen.
+kosten|Deze schoenen kosten veertig euro.
+kraan|Doe de kraan dicht, het water loopt nog!
+laag|De tafel is zo laag dat de baby erbij kan.
+leren|Op school leren we lezen en schrijven.
+les|Tijdens de les moet je telefoon uit.
+lift|We nemen de lift naar de tiende verdieping.
+luis|De juf zag een luis in mijn haar.
+meedoen|Mag ik meedoen met jullie spel?
+mei|Na april komt mei.
+mens|Een aap lijkt een beetje op een mens.
+mevrouw|Dag mevrouw, mag ik u iets vragen?
+minuut|Je ei is over één minuut klaar.
+misschien|Ik weet het nog niet zeker, misschien kom ik.
+naam|Mijn naam is Sam, en hoe heet jij?
+nieuw|Mijn horloge is nieuw, ik heb het gisteren gekregen.
+nooit|Hij heeft nog nooit in een vliegtuig gezeten.
+november|Op 11 november is het Sint-Maarten.
+oefenen|Je moet elke dag oefenen op de piano.
+oktober|Na september komt oktober.
+opruimen|Ik moet mijn kamer opruimen, want overal ligt speelgoed.
+ouders|Mijn ouders komen vanavond op school praten met de juf.
+pagina|Sla je boek open op pagina twaalf.
+papier|Teken een huis op een wit vel papier.
+pauze|In de pauze spelen we op het plein.
+plek|Dit is een mooie plek om te picknicken.
+plezier|We hadden veel plezier in de speeltuin.
+proberen|Lukt het niet? Dan moet je het nog een keer proberen.
+probleem|Geen probleem, ik help je wel.
+rapport|Op mijn rapport staat een acht voor taal.
+regel|De belangrijkste regel in de gang is: niet rennen.
+regenjas|Het giet buiten, dus trek je regenjas aan.
+reizen|Later wil ik over de hele wereld reizen.
+rekenen|Bij rekenen leren we de tafel van zeven.
+rennen|In de gang mag je niet rennen, alleen lopen.
+rustig|In de bibliotheek is het lekker rustig.
+salade|Doe jij de tomaten in de salade?
+samen|Zullen we samen spelen?
+schieten|De spits wil op het doel schieten.
+scoren|Onze spits kan met links en met rechts scoren.
+september|Na augustus komt september.
+slecht|Te veel snoep is slecht voor je tanden.
+sleutel|Ik kan niet naar binnen, want ik ben mijn sleutel kwijt.
+soms|Meestal fiets ik, maar soms ga ik met de bus.
+sparen|Ik wil geld sparen voor een skateboard.
+spullen|Pak je spullen in, we gaan naar huis.
+stoppen|Bij een rood licht moet je stoppen.
+sturen|Ik ga oma een kaart sturen.
+taart|Op de taart staan negen kaarsjes.
+tandarts|De tandarts kijkt of ik gaatjes heb.
+tekst|Lees eerst de tekst en maak daarna de vragen.
+telefoon|De telefoon gaat, neem jij op?
+thuis|Ik ben ziek, dus ik blijf vandaag thuis.
+tuin|In onze tuin staat een appelboom.
+vaak|Wij gaan vaak naar het bos, bijna elke week.
+vanavond|Overdag moet ik naar school, maar vanavond kijken we een film.
+verliezen|Tegen mijn zus schaken is moeilijk: ik blijf maar verliezen.
+vertellen|Opa kan mooie verhalen vertellen.
+vinden|Ik kan mijn andere sok niet vinden.
+vloer|De kat slaapt op de vloer van de keuken.
+voelen|Mag ik eens voelen hoe zacht je trui is?
+voetbal|Bij voetbal mag alleen de keeper de bal met zijn handen pakken.
+voorbeeld|Ik snap het niet, kun je een voorbeeld geven?
+voordeur|Er staat iemand voor de voordeur, doe jij open?
+voorlezen|Wil je mij een verhaaltje voorlezen voor het slapen?
+vouwen|Van dit papier kun je een vliegtuigje vouwen.
+vraag|Steek je vinger op als je een vraag hebt.
+wachten|We moeten tien minuten wachten op de bus.
+weekend|In het weekend hoef ik niet naar school.
+wegrennen|Als je de deur openlaat, kan de hond wegrennen.
+welkom|Hallo allemaal, welkom op mijn feestje!
+werkboek|Maak de sommen in je werkboek.
+weten|Wil je weten hoe het verhaal afloopt?
+winnen|Als we nog één keer scoren, dan winnen we.
+wolf|In het sprookje blaast de wolf het huisje om.
+wonen|Mijn opa en oma wonen in een klein dorp.
+zeggen|Je moet sorry zeggen als je iemand pijn doet.
+zien|Zonder bril kan ik het bord niet goed zien.
+zitten|Ga maar op je stoel zitten.
+zoeken|Help je mee mijn verloren knuffel zoeken?
+zwembad|In het zwembad is een lange glijbaan.
+aanpassen|Het plan werkt niet, dus we moeten het aanpassen.
+aantal|Tel het aantal stoelen in de klas.
+advies|De dokter gaf mij het advies om veel te drinken.
+afval|Gooi je afval in de prullenbak.
+app|Met deze app op mijn telefoon leer ik Engels.
+arts|De arts in het ziekenhuis keek naar mijn been.
+baan|Mijn vader heeft een nieuwe baan als kok.
+bedenken|We moeten een naam voor ons team bedenken.
+bedoelen|Ik snap niet wat jullie bedoelen.
+beseffen|Kleine kinderen beseffen niet dat vuur gevaarlijk is.
+bestaan|Denk jij dat draken echt bestaan?
+beurt|Wacht even, het is mijn beurt om te gooien.
+bezoeken|In Amsterdam willen we een museum bezoeken.
+contact|Ik heb nog steeds contact met mijn vriendin in Turkije.
+controle|Bij de controle in de trein moet je je kaartje laten zien.
+cursus|Mijn tante volgt een cursus Spaans.
+deel|Ik heb het eerste deel van het boek al uit.
+dimmen|Kun je de lamp dimmen? Het licht is te fel.
+direct|Bel mij direct als je thuis bent.
+doven|De brandweer moet het vuur doven.
+drukken|In deze fabriek drukken ze kranten.
+durven|Wij durven niet in die enge achtbaan.
+eerder|Ik ben vandaag eerder thuis dan gisteren.
+eindigen|Hoe zal dit spannende verhaal eindigen?
+extra|Het is koud, dus neem een extra trui mee.
+flat|Wij wonen op de zesde verdieping van een flat.
+flauw|Niemand lachte, want het was een flauw grapje.
+formulier|Vul je naam en adres in op het formulier.
+gebeuren|Pas op, zo kan er een ongeluk gebeuren!
+gelukkig|Ze leefden nog lang en gelukkig.
+gesprek|De meester heeft een gesprek met mijn ouders.
+gevoel|Ik heb het gevoel dat er iets leuks gaat gebeuren.
+hardlopen|Mijn moeder gaat elke ochtend hardlopen in het park.
+helaas|We hebben helaas verloren met 2-1.
+helm|Op een scooter moet je een helm dragen.
+huisarts|Ik heb al een week koorts, dus we gaan naar de huisarts.
+huur|Mijn ouders betalen elke maand de huur van ons huis.
+inslaan|De bliksem kan in een hoge boom inslaan.
+invullen|Je moet hier je naam en je leeftijd invullen.
+kans|Er is een kleine kans dat het morgen sneeuwt.
+klant|De bakker helpt de volgende klant.
+kleven|Door de stroop kleven mijn vingers aan elkaar.
+klimaat|In Spanje is het klimaat warmer dan in Nederland.
+kneden|De bakker moet het deeg goed kneden.
+koppen|Een lange verdediger kan de bal goed koppen.
+korting|Met korting kost de trui geen dertig maar twintig euro.
+leeglopen|Een spijker in je band? Dan zal hij snel leeglopen.
+lenen|Bij de bibliotheek kun je boeken lenen.
+leveren|De winkel kan de kast morgen aan huis leveren.
+lid|Ik ben lid van een zwemclub.
+logeren|In de vakantie mag ik een week bij oma logeren.
+lukken|Als je goed oefent, zal het zeker lukken.
+manier|Op welke manier heb jij deze som uitgerekend?
+meestal|Ik ga meestal op de fiets naar school, maar vandaag niet.
+meteen|Kom meteen naar huis, het eten staat al op tafel!
+miezeren|Je wordt maar een beetje nat, want het begint te miezeren.
+minstens|Je moet minstens 1 meter 20 zijn voor deze achtbaan.
+moment|Wacht een moment, ik kom er zo aan.
+munt|Je hebt een munt van één euro nodig voor het karretje.
+ontdekken|Wetenschappers willen nieuwe planeten ontdekken.
+ontstaan|Als het hard regent, ontstaan er plassen op straat.
+ophalen|Papa komt mij om drie uur van school ophalen.
+oplossen|Kun jij dit raadsel oplossen?
+oplossing|Het was een moeilijke puzzel, maar ik weet de oplossing.
+opmaken|Je moet niet al je zakgeld in één keer opmaken.
+oppassen|Je moet goed oppassen als je oversteekt.
+opstarten|Mijn laptop is traag, het opstarten duurt heel lang.
+opvang|Na school gaat mijn broertje naar de opvang.
+opvangen|In dit centrum kunnen ze zieke egels opvangen.
+opwarmen|Ik ga de soep van gisteren opwarmen.
+overal|Na het feest lagen er overal ballonnen.
+overdag|Een uil slaapt overdag en jaagt in de nacht.
+parkeren|Papa zoekt een plek om de auto te parkeren.
+persen|Ik ga sinaasappels persen voor een glas sap.
+persoon|In deze lift mag maar één persoon tegelijk.
+plan|Ik heb een plan: we bouwen een boomhut!
+plenzen|Ren naar binnen, het begint te plenzen!
+precies|De film begint om precies acht uur, geen minuut later.
+raden|Je mag drie keer raden wat er in de doos zit.
+reageren|Ik stuurde een bericht, maar mijn vrienden reageren niet.
+redden|De brandweer kon de kat uit de boom redden.
+reden|Wat is de reden dat je te laat bent?
+reparatie|Mijn fiets is bij de fietsenmaker voor een reparatie.
+rommelen|Hoor je het onweer in de verte rommelen?
+rooster|Op het rooster staat dat we om tien uur gym hebben.
+ruzie|Mijn broers hebben ruzie over de afstandsbediening.
+slot|Zet je fiets altijd op slot.
+smaak|Welke smaak ijs wil je: vanille of aardbei?
+soort|Een mus is een soort vogel.
+speciaal|Deze taart is speciaal voor jou gemaakt.
+start|Bij de start van de race staan alle renners klaar.
+starten|De auto wil niet starten.
+stroom|Zonder stroom doet de lamp het niet.
+supporter|Mijn vader is een echte supporter van Ajax.
+taak|Het is mijn taak om de tafel te dekken.
+team|Ons team speelt in rode shirts.
+terecht|Jij was eerst aan de beurt, dus je bent terecht boos.
+tevreden|De juf is tevreden over mijn werk.
+tip|Ik geef je een tip: begin met de makkelijke sommen.
+toekomst|In de toekomst rijden er misschien auto's zonder stuur.
+training|Op woensdag heb ik training en op zaterdag een wedstrijd.
+troosten|Mijn zusje huilt, ik ga haar troosten.
+uitgeven|Ik wil mijn zakgeld niet aan snoep uitgeven.
+uitje|Ons uitje naar de dierentuin was heel leuk.
+uitleggen|Kunt u de som nog een keer uitleggen, juf?
+verkeerd|Mijn antwoord was verkeerd, dus ik deed het over.
+verschil|Zie jij het verschil tussen deze twee plaatjes?
+verzorgen|Wie gaat het konijn verzorgen als we op vakantie zijn?
+volgen|De eendjes volgen hun moeder naar het water.
+vooruit|De auto kan niet vooruit, want er staat een hek voor.
+vroeger|Opa vertelt dat er vroeger geen computers waren.
+waken|Twee ridders waken de hele nacht bij de poort.
+website|Op de website van het museum staan de openingstijden.
+weghalen|Je mag de pleister er nu weghalen.
+wegwerker|De wegwerker draagt een oranje jas en maakt het asfalt.
+wenkbrauw|Ze trok één wenkbrauw omhoog, want ze geloofde mij niet.
+zaal|De zaal zat vol met mensen die de musical wilden zien.
+zeker|Weet je zeker dat de deur op slot is?
+zuigen|Baby's zuigen graag op een speen.
+aandacht|De meester vraagt aandacht, want hij gaat iets uitleggen.
+adviseren|De tandarts zal je adviseren om twee keer per dag te poetsen.
+aflopen|Hoe zal deze spannende film aflopen?
+afwezig|Drie kinderen zijn vandaag afwezig, want ze hebben griep.
+algemeen|Over het algemeen zijn honden trouwe dieren.
+basis|Meel en water zijn de basis van brood.
+behouden|De oude molen wordt niet afgebroken, het dorp wil hem behouden.
+bepalen|Je mag zelf bepalen welk boek je leest.
+bereiken|We willen de top van de berg voor de middag bereiken.
+beroep|Welk beroep wil jij later: piloot, kok of dokter?
+besparen|Doe het licht uit, zo kun je energie besparen.
+bespreken|We gaan in de kring bespreken wat er is gebeurd.
+bewaken|Twee honden bewaken het gebouw in de nacht.
+bezorgd|Je bent zo laat, ik was bezorgd!
+blik|Met één blik zag de juf dat er iets mis was.
+buitmaken|De inbrekers konden niets buitmaken, want de kluis was leeg.
+deelnemer|Elke deelnemer aan de hardloopwedstrijd krijgt een nummer.
+diploma|Als je kunt zwemmen, krijg je een diploma.
+docent|Op de middelbare school heb je voor elk vak een andere docent.
+doel|Mijn doel is om dit jaar twintig boeken te lezen.
+eenvoudig|Dit recept is zo eenvoudig dat iedereen het kan maken.
+ernstig|Het ongeluk was gelukkig niet ernstig.
+ervaring|Zij heeft veel ervaring met paarden, ze rijdt al tien jaar.
+examen|Mijn zus leert hard, want morgen heeft ze examen.
+geduldig|De verpleegster bleef geduldig, ook toen het lang duurde.
+gemiddeld|Een kind slaapt gemiddeld tien uur per nacht.
+geval|Neem in elk geval een jas mee.
+gevolg|De straat staat blank als gevolg van de zware regen.
+grauw|De lucht is grauw en de zon laat zich niet zien.
+grens|Bij de grens met Duitsland staat een blauw bord.
+inhoud|De doos viel om en de inhoud rolde over de vloer.
+invallen|De juf is ziek, dus een andere juf komt invallen.
+kennis|Met deze quiz test je je kennis van dieren.
+klacht|De buren hebben een klacht over het lawaai.
+maximaal|In deze lift mogen maximaal acht mensen.
+melden|Zie je brand? Dan moet je dat meteen melden.
+mening|Volgens mij is het een mooi boek, maar wat is jouw mening?
+merken|Als je stil bent, zal niemand merken dat je er bent.
+minimaal|Je moet minimaal zes jaar zijn om mee te doen, jonger mag niet.
+nadeel|Het nadeel van een grote hond is dat hij veel eet.
+niveau|Deze puzzel is van een hoger niveau, dus hij is moeilijker.
+omvliegen|De vakantie is zo leuk dat de dagen omvliegen.
+ontbreken|Ik kan de puzzel niet afmaken, want er ontbreken twee stukjes.
+ontvangen|Heb je mijn kaartje al ontvangen?
+ontwerpen|Zij wil later kleding ontwerpen.
+oorzaak|Een kapotte kabel was de oorzaak van de brand.
+opleiding|Na school wil hij een opleiding tot kok doen.
+opraken|Neem genoeg water mee, want het mag onderweg niet opraken.
+opvallend|Zijn gele hoed was heel opvallend tussen al die zwarte hoeden.
+positief|Blijf positief, het komt vast goed!
+praktisch|Een rugzak is praktisch, want je houdt je handen vrij.
+prettig|Ik wens u een prettig weekend.
+procent|Honderd procent betekent: helemaal alles.
+recht|Elk kind heeft recht op onderwijs.
+resultaat|We hebben hard gewerkt en het resultaat is prachtig.
+ruim|Ons nieuwe huis is ruim, iedereen heeft een eigen kamer.
+ruimte|Schuif eens op, dan is er ruimte voor mij.
+schenken|De winkel wil honderd boeken aan onze school schenken.
+situatie|Bij brand moet je weten wat je doet in zo'n gevaarlijke situatie.
+slopen|Ze gaan de oude fabriek slopen en bouwen er huizen.
+struinen|Op zondag struinen we graag over het strand.
+toenemen|De wind zal vanavond toenemen tot storm.
+uithalen|De spits kan met zijn linkerbeen hard uithalen.
+urenlang|Het regende urenlang, van de ochtend tot de avond.
+vanzelf|De deuren van de winkel gaan vanzelf open.
+verbieden|De school wil telefoons in de klas verbieden.
+verdelen|We moeten de taart eerlijk over acht kinderen verdelen.
+verlaten|Bij een alarm moet iedereen het gebouw verlaten.
+vervangen|De batterij is leeg, je moet hem vervangen.
+vezel|Aan mijn trui hangt een losse vezel van wol.
+volhouden|Nog één kilometer, je kunt het volhouden!
+voordeel|Een voordeel van fietsen is dat het gezond is.
+voorstel|Ik heb een voorstel: we doen het samen.
+waarnemen|Met een telescoop kun je verre sterren waarnemen.
+wegwerken|De schilder moet de vlekken op de muur nog wegwerken.
+vast|We eten altijd om zes uur, dat is een vast moment op de dag.
