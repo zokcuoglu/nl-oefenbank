@@ -24,6 +24,9 @@
 .sq.word{background:color-mix(in srgb,var(--accent) 30%,var(--card))}
 .sq.sel{background:var(--accent);color:var(--accent-ink)}
 .sq.ok{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+/* a word from the list, but in the wrong place */
+.sq.mis{border:2px dashed #d9822b}
+.mismsg{min-height:1.5em;margin:12px 0 0;text-align:center;font-weight:700}
 .sq.given{color:var(--ink)}
 .sq.hint{color:var(--muted);font-style:italic}
 @keyframes good{0%,60%{background:var(--good);color:#fff}100%{}}
@@ -81,7 +84,7 @@ setTimeout(() => {
       <span class="chip" id="clock">0:00</span>
     </div>
     <div class="game">
-      <div><div class="cw" id="cw"></div></div>
+      <div><div class="cw" id="cw"></div><p class="mismsg" id="mismsg" role="status"></p></div>
       <div>
         <div class="words" id="words"></div>
         <div class="tools">
@@ -111,6 +114,7 @@ setTimeout(() => {
 import { gate, userBox, saveAttempt, loadAttempts, flash, loadLocal, saveLocal, postScore, loadBoard, boardHtml, today } from "../js/core.js";
 // Same generator and word bank as the kruiswoord, with its own daily seed
 import { makePuzzle, seededRandom } from "../kruiswoord/engine.js";
+import { judge } from "../js/plaatsen.js";
 
 const MODULE = "slimspel-kriskras";
 const LEVELS = { makkelijk: "Makkelijk", normaal: "Normaal", moeilijk: "Moeilijk" };
@@ -182,7 +186,8 @@ function start() {
   // the words to place, as a list (a word can be in it twice only if the bank had it twice, which it does not)
   S.list = P.words.map(x => x.w).sort((a, b) => a.length - b.length || a.localeCompare(b));
   S.word = 0; S.cell = firstOpen(0);
-  S.okSlots = okSlots();
+  S.okSlots = new Set(saved?.ok || []);
+  check();
   S.timer = setInterval(tick, 500); tick();
   $("what").textContent = LEVELS[level];
   $("cw").style.setProperty("--w", P.w);
@@ -198,7 +203,7 @@ const played = () => S.elapsed + Math.floor((Date.now() - S.resumedAt) / 1000);
 function tick() { $("clock").textContent = fmt(played()); }
 function saveProgress() {
   if (!S || S.done) return;
-  saveLocal(progressKey(S.day, S.level), { grid: S.grid, hinted: [...S.hinted], hintsUsed: S.hintsUsed, elapsed: played() });
+  saveLocal(progressKey(S.day, S.level), { grid: S.grid, hinted: [...S.hinted], hintsUsed: S.hintsUsed, elapsed: played(), ok: [...S.okSlots] });
 }
 addEventListener("pagehide", saveProgress);
 document.addEventListener("visibilitychange", () => { if (document.hidden) saveProgress(); });
@@ -209,17 +214,11 @@ const wordsAt = i => S.P.words.map((w, k) => k).filter(k => S.P.words[k].cells.i
 const slotText = k => S.P.words[k].cells.map(i => S.grid[i] || "").join("");
 function firstOpen(k) { const cells = S.P.words[k].cells; return cells.find(i => !S.grid?.[i]) ?? cells[0]; }
 
-// A slot is right when it holds a word from the list. Each list word may be used once
-// (other ways to place the words than our own solution also count, as long as everything fits).
-function okSlots() {
-  const left = [...S.list], ok = new Set();
-  S.P.words.forEach((x, k) => {
-    const t = slotText(k);
-    if (t.length !== x.w.length) return;
-    const j = left.indexOf(t);
-    if (j >= 0) { ok.add(k); left.splice(j, 1); }
-  });
-  return ok;
+// A slot is right (green) when it holds a word from the list AND all other words can still be placed.
+// Other ways to place the words than our own solution also count, as long as everything fits (see js/plaatsen.js).
+function check() {
+  const { ok, misplaced, target } = judge(S.P, S.grid, new Set([...S.given, ...S.hinted]), S.okSlots);
+  S.okSlots = ok; S.misplaced = misplaced; S.target = target;
 }
 
 function pickCell(i) {
@@ -244,6 +243,10 @@ function draw() {
     el.classList.toggle("given", S.given.has(i));
     el.classList.toggle("hint", S.hinted.has(i));
   });
+  // A list word in the wrong place: dashed border and a short message, the letters stay open to change
+  const misCells = new Set([...S.misplaced].flatMap(k => S.P.words[k].cells));
+  $("cw").querySelectorAll(".sq.on").forEach(el => el.classList.toggle("mis", misCells.has(Number(el.dataset.i)) && !okCells.has(Number(el.dataset.i))));
+  $("mismsg").textContent = S.misplaced.size ? `${[...S.misplaced].map(slotText).join(", ")}: goed woord, maar op de verkeerde plek.` : "";
   // Cross off the words that are placed (each placed word crosses off one copy in the list)
   const placed = [...S.okSlots].map(slotText);
   const byLen = {};
@@ -283,7 +286,7 @@ function backspace() {
 }
 function afterChange(mayJump = false) {
   const before = S.okSlots;
-  S.okSlots = okSlots();
+  check();
   draw();
   for (const k of S.okSlots) if (!before.has(k)) {
     S.P.words[k].cells.forEach(i => flash($("cw").querySelector(`[data-i="${i}"]`), "flashgood"));
@@ -327,7 +330,7 @@ document.addEventListener("keydown", e => {
   else if (document.activeElement !== $("kbd") && /^[a-zA-Z]$/.test(e.key)) { type(e.key.toUpperCase()); focusKbd(); }
 });
 
-// Hint: one letter from our solution (the selected square if it is wrong or empty, else in the active word, else anywhere)
+// Hint: one letter from a solution that fits the green words (the selected square if it is wrong or empty, else in the active word, else anywhere)
 // At most 3 hints per puzzle: with unlimited hints the daily puzzle (and the ranking) means nothing
 const MAX_HINTS = 3;
 function hintLabel() {
@@ -337,11 +340,11 @@ function hintLabel() {
 }
 $("hint").onclick = () => {
   if (!S || S.done || S.hintsUsed >= MAX_HINTS) return;
-  const wrong = i => S.grid[i] !== S.P.solution[i];
+  const wrong = i => S.grid[i] !== S.target[i];
   let i = wrong(S.cell) ? S.cell : S.P.words[S.word].cells.find(wrong);
-  if (i === undefined) i = S.P.solution.findIndex((ch, j) => ch && wrong(j));
+  if (i === undefined) i = S.target.findIndex((ch, j) => ch && wrong(j));
   if (i < 0) return;
-  S.grid[i] = S.P.solution[i];
+  S.grid[i] = S.target[i];
   S.hinted.add(i);
   S.hintsUsed++; hintLabel();
   S.cell = i;
