@@ -88,7 +88,7 @@ function fullGrid(size, rnd) {
 export const TARGET = {
   4: { makkelijk: 10, normaal: 7, moeilijk: 0 },
   6: { makkelijk: 22, normaal: 16, moeilijk: 0 },
-  9: { makkelijk: 42, normaal: 34 }
+  9: { makkelijk: 42, normaal: 34, moeilijk: 28 }
 };
 
 /**

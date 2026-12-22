@@ -2,8 +2,6 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<!-- Switched off since 2026-12-22 (Zana: not educational enough). To bring it back: remove this line, see docs/yapilacaklar.md -->
-<script>location.replace("../");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Woordzoeker · Slimspel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,7 +103,7 @@ setTimeout(() => {
 </main>
 
 <script type="module">
-import { gate, userBox, saveAttempt, loadAttempts, flash, loadLocal, saveLocal, postScore, loadBoard, boardHtml, today } from "../js/core.js";
+import { gate, userBox, saveAttempt, loadAttempts, flash, loadLocal, saveLocal, postScore, loadBoard, boardHtml, today, olderChild } from "../js/core.js";
 import { makePuzzle, seededRandom, LEVEL, lineCells } from "./engine.js";
 
 // ?thema=voetbal: the football words of the theme page (data/voetbal-puzzel.json) instead of the everyday list.
@@ -122,6 +120,8 @@ const LEVEL_INFO = {
 const $ = id => document.getElementById(id);
 
 const { user, profile } = await gate({ seen: MODULE });
+// Not for groep 5 and up: an old link goes to the games page
+if (olderChild(profile)) { location.replace("../"); await new Promise(() => {}); }
 $("user").innerHTML = userBox(user, profile);
 
 // Children see two levels, adults all three
