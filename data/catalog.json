@@ -463,7 +463,8 @@
       "title": "Kriskras",
       "desc": "Günün kelime yerleştirme bulmacası: listedeki kelimeleri tabloda doğru yere koy.",
       "href": "slimspel/kriskras/",
-      "status": "ready",
+      "status": "off",
+      "home": false,
       "vak": "spel",
       "kort": "Kelimeleri doğru yere koy.",
       "icon": "❎"
@@ -474,7 +475,8 @@
       "title": "Woordzoeker",
       "desc": "Günün kelime avı: her gün her seviyeden bir tane, herkes için aynı. Dieren, landen, voetbal ve daha fazlası.",
       "href": "slimspel/woordzoeker/",
-      "status": "ready",
+      "status": "off",
+      "home": false,
       "vak": "spel",
       "kort": "Günün kelime avı.",
       "icon": "🔍"
@@ -495,7 +497,7 @@
       "title": "Voetbal woordzoeker",
       "desc": "Futbol kelimeleriyle günün kelime avı.",
       "href": "slimspel/woordzoeker/?thema=voetbal",
-      "status": "ready",
+      "status": "off",
       "home": false,
       "icon": "⚽"
     },

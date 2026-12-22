@@ -3,7 +3,7 @@
 Açık işlerin tek listesi. Yeni bir iş çıkınca buraya eklenir, bitince "Bitenler" bölümüne taşınır (tarih ve PR ile).
 Önem: **Yüksek** = yakında bir şeyi bozuyor ya da sınavdan / bir tarihten önce lazım · **Orta** = sitenin tutarlılığı veya kullanışlılığı için gerekli · **Düşük** = olsa iyi olur.
 
-Son güncelleme: 2026-12-14
+Son güncelleme: 2026-12-22
 
 ## Senin yapacakların (sitede ya da Firebase'de elle)
 
@@ -45,6 +45,8 @@ Son güncelleme: 2026-12-14
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-12-22 | Kriskras ve Woordzoeker (futbol dahil) şimdilik kapatıldı: öğretici değil. Kod duruyor; geri açmak için sayfadaki yönlendirme satırı silinir, `catalog.json`’da `status: ready`, kart `slimspel/index.html`’e geri konur | #85 |
+| 2026-12-22 | Paspuzzel: yanlış yere yazılan liste kelimesi artık yeşil olup kilitlenmiyor (`slimspel/js/plaatsen.js`) | #84 |
 | 2026-12-14 | Yetişkin ana sayfası sade: hoş geldin kutusu ve hızlı linkler kalktı; öğrenci bölümü ve Slimspel ayrı “Okul ve Slimspel” sekmesinde (`#okul`) | #81 |
 | 2026-12-14 | Vreemde talen (sadece öğrenciler, groep 5–8): İngilizce, İspanyolca, Almanca A0–A1, 7 konu, sesli kartlar / eşleştirme / test (`talen/`, `data/talen.json`); çocuk ana sayfasında karşılama şeridi, güncel tema ve simgeli ders başlıkları | #80 |
 | 2026-12-14 | Çocuk ana sayfası: dikey, renkli kartlar ve simgeler (`icon` katalogda) | #79 |

@@ -57,16 +57,6 @@ setTimeout(() => {
       <h3>Paspuzzel</h3>
       <p>Zoals in een puzzelboekje, met een oplossingswoord.</p>
     </a>
-    <a class="card" href="kriskras/" data-daily="kriskras">
-      <span class="ico">✚</span>
-      <h3>Kriskras</h3>
-      <p>Zet de woorden uit de lijst op de goede plek.</p>
-    </a>
-    <a class="card" href="woordzoeker/" data-daily="woordzoeker">
-      <span class="ico">A</span>
-      <h3>Woordzoeker</h3>
-      <p>Vind alle woorden in het rooster.</p>
-    </a>
     <a class="card" href="woordle/" data-daily="woordle">
       <span class="ico">W</span>
       <h3>Woordle</h3>
@@ -136,7 +126,7 @@ if (profile.role !== "admin") {
 
 // How many daily puzzles there are per game today: children see 2 levels, adults 3; sudoku has 2 sizes per level
 const levels = profile.type === "child" ? 2 : 3;
-const perGame = { sudoku: 2 * levels, kruiswoord: levels, kriskras: levels, paspuzzel: levels, woordzoeker: levels, blokjes: levels, woordle: 1 };   // Woordle: only 5 letters for now
+const perGame = { sudoku: 2 * levels, kruiswoord: levels, paspuzzel: levels, blokjes: levels, woordle: 1 };   // Woordle: only 5 letters for now
 
 // Put a "today" label on each daily puzzle card: how many of today's puzzles he solved
 const day = today();
