@@ -9,17 +9,15 @@ Son güncelleme: 2026-12-24
 
 | Önem | İş | Not |
 |---|---|---|
-| Yüksek | `firestore.rules` dosyasının son hâlini Firebase Console → Firestore → Rules'a yapıştırıp **Publish** | Birçok sohbette "bekliyor" kaldı (veli bölümü, oyun sonuçları, kelime sayacı, istek kutusu). Yapıldıysa bu satırı sil. |
-| Yüksek | Resmî sınav rehberini gerçek hesapla bir kez dene: metin metin çöz, not görünüyor mu, "Raporu kopyala" çalışıyor mu | Sınav 1 Aralık. Sayfa sadece sahte girişle denendi. |
+| Yüksek | Resmî sınav rehberini gerçek hesapla bir kez dene: metin metin çöz, not görünüyor mu, "Raporu kopyala" çalışıyor mu | Sayfa sadece sahte girişle denendi. |
 | Orta | Admin → İçerik: "Het zonnestelsel" ve yeni "Dag, nacht en seizoenen" konularını öğrencilere aç | İkisi de gizli başlar; yönetici olarak sen zaten görürsün. Güneş sistemi artık groep 5-6 ek konularında. |
-| Orta | Admin → İçerik → "Spelletjes": öğretici olmayan oyunların işaretini kaldırıp Kaydet | Kapatılan oyun çocuk ana sayfasında ve Slimspel ana sayfasında görünmez. |
 | Düşük | GitHub'daki eski dalları sil (şu an 63 dal) | Zararsız; Claude buradan silemiyor. |
 
 ## E-posta
 
 | Önem | İş | Not |
 |---|---|---|
-| Orta | "Haftanın Hollandacası" içeriği 14 Ocak 2027'de bitiyor (9 hafta) | Yeni haftalar `data/weekbrief.json` → `weken`. Liste bitince sadece admine uyarı gidiyor. |
+| Düşük | "Haftanın Hollandacası" içeriği 11 Mart 2027'de bitiyor (17 hafta) | Yeni haftalar `data/weekbrief.json` → `weken`. |
 | Düşük | Mail cevaplarının takibi (IMAP) | Ertelendi. |
 | Düşük | "Kelime incelemesi" listesi 9 Mart 2027'de bitiyor | `data/woordstudie.json`; perşembe mailinin kelime bölümü de buradan geliyor. |
 
@@ -27,16 +25,15 @@ Son güncelleme: 2026-12-24
 
 | Önem | İş | Not |
 |---|---|---|
-| Orta | 967 kelime sayfasında Hollandaca açıklama (NT2 sözlüğü kutusu) yok | Kaynak: `woorden.csv` / `uitdrukkingen.csv` → `definitie`. Partiler hâlinde, sınavdan sonra. |
-| Düşük | Vreemde talen: yeni konular (vücut, giysiler, hava, günler/aylar) ve kısa cümleler | İlk 7 konu hazır; anlamlar Hollandaca + Türkçe. |
-| Orta | Haber metinlerinin altındaki sözlük satırları (gloss) kelime sayfalarına bağlı değil | Bir kısmı kelime kaynağında yok; önce kaynağa eklenmeli. `nieuws/index.html` (gloss). |
+| Düşük | Haberlerin altındaki 999 kelimeden 509'unun kelime sayfası yok, onlar linksiz | Kaynağa (`woorden.csv`) eklenince link kendiliğinden gelir (`build_gloss.py` sayıyor). |
+| Düşük | 64 hazır cümle ve 26 dilbilgisi yapısında Hollandaca açıklama yok | Cümlelerde pek gerekmiyor. |
+| Düşük | Vreemde talen: kısa cümleler | 11 konu hazır. |
 | Düşük | Kelime sayfasına Van Dale linki | Ücretsiz sayfanın adresi doğrulanamadı; doğrulanmadan eklenmeyecek. |
 
 ## Site özellikleri
 
 | Önem | İş | Not |
 |---|---|---|
-| Orta | Öğrenci hesabı başka bir groep'un sayfasını doğrudan linkle açabiliyor mu? Gerekirse kilitle | Ana sayfada sadece kendi groep'u görünüyor; doğrudan adres kontrolü sohbette cevapsız kaldı. Önce kontrol edilecek. |
 | Orta | Sınıflar: öğretmen sınıf açar, sınıftakiler birbirinin özetini görür | Profilde ve yönetimde "yakında" yazıyor. |
 | Düşük | Voetbalwoorden: futbol deyimleri için sitede örnek metin (haber/lezen) | Deyimlerin çoğu şimdilik sadece kendi sayfasında geçiyor. |
 | Düşük | Spreken konu anlatımı (dil eylemleri, kalıp cümleler, tuzaklar) | Spreken şimdilik duraklatıldı; ne kadarının yapıldığı kontrol edilecek. |
@@ -45,6 +42,9 @@ Son güncelleme: 2026-12-24
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-12-24 | Profil: üç sekme, hemen kayıt, “Biraz daha çalış”; Yönetim: kutular ilgili yere götürüyor, tekrar eden bölümler kalktı | #93 |
+| 2026-12-24 | 654 Hollandaca açıklama; Taalpuzzel’e 25 Aralık’tan itibaren yaklaşık 180 yeni kelime | #93 |
+| 2026-12-24 | Haber sözlük satırları kelime sayfalarına bağlı; öğrenci başka groep’un sayfasını linkle açamıyor; perşembe maili 8 hafta uzadı; Vreemde talen 4 yeni konu | #93 |
 | 2026-12-24 | Oyun standartları: bütün yarışmalarda aynı istatistik kutusu + “En çok zorlandıkların”; Woordle’da bugünkü cevap açık; kruiswoord/paspuzzel/kriskras/woordzoeker’da “Stop” düğmesi ve açıklamalı kelime listesi (`slimspel/js/uitleg.js`) | #92 |
 | 2026-12-24 | Oyun saati: genel açma/kapama kutusu kalktı; admin ve veli bir çocuk için sadece o günü erken açıyor / geç bırakıyor, 00:00’da sıfırlanıyor (`slimspel/js/speelregels.js`) | #91 |
 | 2026-12-24 | Bütün sayfalarda yol çubuğu (`js/kruimel.js`, site ağacı orada; eksik sayfada build durur); Slimspel’de Profil ve Yönetim linki | #91 |

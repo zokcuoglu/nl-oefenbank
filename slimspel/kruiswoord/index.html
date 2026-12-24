@@ -239,7 +239,9 @@ function start() {
   const day = today();
   if (solvedToday(level)) return drawSetup();
   const P = puzzleOf(day, level);
-  const saved = loadLocal(progressKey(day, level), null);
+  // Continue only when it is still the same puzzle (the word list can change during the day)
+  let saved = loadLocal(progressKey(day, level), null);
+  if (saved?.sol && saved.sol !== P.solution.join(".")) saved = null;
   S = { day, level, P, done: false,
         grid: saved?.grid?.length === P.solution.length ? saved.grid : P.solution.map(() => ""),
         hinted: new Set(saved?.hinted || []), hintsUsed: saved?.hintsUsed || 0,
@@ -273,7 +275,7 @@ const played = () => S.elapsed + Math.floor((Date.now() - S.resumedAt) / 1000);
 function tick() { $("clock").textContent = fmt(played()); }
 function saveProgress() {
   if (!S || S.done) return;
-  saveLocal(progressKey(S.day, S.level), { grid: S.grid, hinted: [...S.hinted], hintsUsed: S.hintsUsed, elapsed: played() });
+  saveLocal(progressKey(S.day, S.level), { grid: S.grid, sol: S.P.solution.join("."), hinted: [...S.hinted], hintsUsed: S.hintsUsed, elapsed: played() });
 }
 addEventListener("pagehide", saveProgress);
 document.addEventListener("visibilitychange", () => { if (document.hidden) saveProgress(); });

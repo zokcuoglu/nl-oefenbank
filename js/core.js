@@ -164,6 +164,23 @@ async function googleLogin() {
   }
 }
 
+// May a child of this groep see this page? The catalog says for which groepen a kids page is; a page that is not in the
+// catalog is open. The word test (woorden/?groep=N) may also be used for earlier years. If the catalog cannot be read: open.
+async function groepAllowed(groep) {
+  const u = new URL(location.href), path = u.href.slice(ROOT.length).replace(/[?#].*$/, "").replace(/index\.html$/, "");
+  if (path === "woorden/") return !(Number(u.searchParams.get("groep")) > Number(groep.slice(5)));
+  if (!/^(kids|talen|temalar|voetbal)\//.test(path)) return true;
+  try {
+    const cat = await fetch(ROOT + "data/catalog.json").then(r => r.json());
+    const here = cat.modules.filter(m => {
+      if (m.area !== "kids") return false;
+      const h = new URL(m.href, ROOT);
+      return h.href.split("?")[0] === ROOT + path && [...h.searchParams].every(([k, v]) => k === "s" || u.searchParams.get(k) === v || !u.searchParams.has(k));
+    });
+    return !here.length || here.some(m => [].concat(m.group || []).includes(groep));
+  } catch { return true; }
+}
+
 /**
  * Wait until the visitor is signed in and has a complete profile.
  * area: "nt2" (adults only), "kids" (everyone), "any" (everyone), "admin" (admin only)
@@ -198,6 +215,8 @@ export function gate({ area = "any", title = "NL Oefenbank", seen = "" } = {}) {
         }
         // Child accounts only see the kids area
         if (area === "nt2" && profile.type === "child") { location.href = ROOT; return; }
+        // ... and there only the pages of their own groep, also when they open an address directly
+        if (profile.type === "child" && profile.groep && !(await groepAllowed(profile.groep))) { location.replace(ROOT); return; }
         if (area === "admin" && !isAdmin(profile)) { overlay(`<span class="eb">Yönetim</span><h2>Bu sayfa sadece admin için</h2><p>Hesabına admin rolü verilmemiş.</p><button class="pri" onclick="location.href='${ROOT}'">Ana sayfaya dön</button>`); return; }
         // Keep name/photo fresh and record activity (one small write per page load).
         // seen.{module} = last visit of this page; the admin statistics use it to find pages nobody opens.

@@ -28,6 +28,7 @@ STEPS = [
     "scripts/content/build_voetbal_puzzel.py",       # football puzzle words -> data/voetbal-puzzel.json
     "scripts/content/build_taalpuzzel.py",           # children's NL-NL puzzle -> data/taalpuzzel.json
     "scripts/content/build_woordinfo.py",            # word pages          -> oyunlar/woordinfo.json
+    "scripts/content/build_gloss.py",                # links under the news texts -> data/gloss-woorden.json
     "scripts/content/bekleme_say.py",                # waiting list counts -> docs/bekleme_listesi.md
     "scripts/content/check_baglantilar.py",          # every id and link resolves (stops the build if not)
 ]
