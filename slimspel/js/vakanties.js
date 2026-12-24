@@ -5,7 +5,7 @@
 export const VAKANTIES = [
   ["2026-12-19", "2027-01-03", "Kerstvakantie"],
   ["2027-02-20", "2027-02-28", "Voorjaarsvakantie"],
-  ["2027-04-24", "2027-05-02", "Meivakantie"],
+  ["2027-04-24", "2027-05-09", "Meivakantie"],   // two weeks (official: until 2 May, advice week until 9 May; Zana, 2026-12-24)
   ["2027-07-17", "2027-08-29", "Zomervakantie"],
   ["2027-10-16", "2027-10-24", "Herfstvakantie"],
   ["2027-12-25", "2028-01-09", "Kerstvakantie"],

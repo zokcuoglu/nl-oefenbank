@@ -60,6 +60,7 @@ setTimeout(function () {
 <script type="module">
 // Admin screen: accounts (status, type, role, parent), statistics, mail schedule and announcements.
 // The page is hidden from non-admins, and firestore.rules also refuse their reads and writes.
+import { VAKANTIES, feestdagen, vakantieOp, isVrij } from "./slimspel/js/vakanties.js";
 import { gate, userBox, esc, db, TYPES, ROLES, STATUSES, roleOf, statusOf, loadAllAttempts } from "./js/core.js";
 import { pointsOf, pointsSummary } from "./js/puan.js";
 import { summarize, pct, recentRounds, dayBars, scoreChips } from "./js/stats.js";
@@ -598,6 +599,25 @@ async function saveUser(u, data, msgId) {
   catch (err) { if (msg) msg.innerHTML = `<span class="err-msg">${esc(err.code || err.message)}</span>`; else alert(err.code || err.message); return false; }
 }
 
+// The school calendar behind the play hours (slimspel/js/vakanties.js): what counts today, and the coming free days
+const TATIL_TR = { Kerstvakantie: "Noel tatili", Voorjaarsvakantie: "Bahar tatili", Meivakantie: "Mayıs tatili", Zomervakantie: "Yaz tatili", Herfstvakantie: "Sonbahar tatili",
+  Nieuwjaarsdag: "Yılbaşı", "Goede Vrijdag": "Kutsal Cuma", "Eerste Paasdag": "Paskalya 1. gün", "Tweede Paasdag": "Paskalya 2. gün", Koningsdag: "Kral Günü",
+  Bevrijdingsdag: "Kurtuluş Günü", Hemelvaartsdag: "İsa'nın göğe yükselişi", "Eerste Pinksterdag": "Pentekost 1. gün", "Tweede Pinksterdag": "Pentekost 2. gün",
+  "Eerste Kerstdag": "Noel 1. gün", "Tweede Kerstdag": "Noel 2. gün" };
+function calendarHtml() {
+  const t = todayNL(), y = Number(t.slice(0, 4)), hol = vakantieOp(t);
+  const d = x => new Date(x + "T00:00:00Z").toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const row = (when, nl) => `<tr><td class="num">${when}</td><td><b>${esc(nl)}</b> <span class="muted">· ${esc(TATIL_TR[nl] || "")}</span></td></tr>`;
+  const days = Object.entries({ ...feestdagen(y), ...feestdagen(y + 1) }).filter(([x]) => x >= t).sort().slice(0, 11);
+  const why = hol ? `${hol} (${TATIL_TR[hol]})` : isVrij(t) ? "hafta sonu" : "okul günü";
+  const now = rekenOpen["play:hours"] === false ? "sınır kapalı, her saat oynanabilir" : isVrij(t) ? "09:00–19:30" : "13:00–19:30";
+  return `<p style="margin:0 0 8px">Bugün: <b>${esc(why)}</b> · ${now}</p>
+    <details class="fold" style="margin:0 0 14px"><summary><h3>Okul ajandası: tatil günleri</h3></summary>
+      <div class="tablewrap" style="margin-top:8px"><table><thead><tr><th colspan="2">Okul tatilleri (regio Midden)</th></tr></thead><tbody>${VAKANTIES.filter(v => v[1] >= t).map(([a, b, n]) => row(`${d(a)} – ${d(b)}`, n)).join("")}</tbody></table></div>
+      <div class="tablewrap" style="margin-top:8px"><table><thead><tr><th colspan="2">Resmî tatiller</th></tr></thead><tbody>${days.map(([x, n]) => row(d(x), n)).join("")}</tbody></table></div>
+    </details>`;
+}
+
 // Play time today per child, with a button for 10 extra minutes (only for today)
 function playHtml() {
   const kids = users.filter(u => u.type === "child" && statusOf(u) === "approved");
@@ -606,6 +626,7 @@ function playHtml() {
   return `<section class="panel"><div class="sectionhead"><h3>Bugünkü oyun süresi</h3><span class="muted">günde ${mins(PLAY_LIMIT_S)} dk · Slimspel ve Günün oyunları</span></div>
     <label class="switch" style="color:var(--ink);display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px"><input type="checkbox" id="play-hours" ${rekenOpen["play:hours"] !== false ? "checked" : ""}>
       <span><b>Oyun saati sınırı</b><br><span class="muted">İşaretliyken: okul günleri 13:00–19:30; hafta sonu, okul tatili ve resmî tatillerde 09:00–19:30. İşareti kaldırırsan çocuklar sürelerini istedikleri saatte kullanır.</span></span></label><span id="ph-msg"></span>
+    ${calendarHtml()}
     ${playErr ? `<div class="notice">Oyun süresi okunamadı: <b>${esc(playErr)}</b>. firestore.rules güncel olmayabilir.</div>` : `
     <div class="tablewrap"><table><thead><tr><th>Öğrenci</th><th class="r">Oynadı</th><th class="r">Hakkı</th><th></th></tr></thead><tbody>
     ${kids.map(u => { const p = play[u.uid] || { used_s: 0, extra_s: 0 }, lim = PLAY_LIMIT_S + (p.extra_s || 0);
@@ -645,11 +666,13 @@ function gamesTable() {
 }
 // Play hours on/off for all children: saved at once, open pages of children follow at once
 async function savePlayHours(box) {
-  const msg = document.getElementById("ph-msg"), on = box.checked;
+  let msg = document.getElementById("ph-msg");
+  const on = box.checked;
   box.disabled = true;
   try {
     await setDoc(doc(db, "settings", "rekenen"), { open: { "play:hours": on }, updated_at: new Date().toISOString(), updated_by: user.uid }, { merge: true });
     rekenOpen["play:hours"] = on;
+    render(); msg = document.getElementById("ph-msg");   // the "Bugün" line changes too
     msg.innerHTML = `<span class="ok-msg">${on ? "Saat sınırı açık." : "Saat sınırı kaldırıldı."}</span>`;
   } catch (e) { box.checked = !on; msg.innerHTML = `<span class="err-msg">Kaydedilemedi: ${esc(e.code || e.message)}</span>`; }
   box.disabled = false;
