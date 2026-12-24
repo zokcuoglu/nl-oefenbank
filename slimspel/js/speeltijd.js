@@ -4,8 +4,8 @@
 //   - 15 minutes of playing per day (plus extra minutes the admin gives on the admin page),
 //   - open on school days 13:00-19:30; in the weekend, school holidays and on public holidays 09:00-19:30 (Dutch time,
 //     holiday dates in vakanties.js),
-//   - the admin can switch these hours off (admin page, "Bugünkü oyun süresi"; settings/rekenen open["play:hours"] = false).
-//     Then he may use his minutes at any time; the 15 minutes stay.
+//   - the admin or the parent can open one day earlier or leave it open later for one child (speelregels.js);
+//     that ends by itself at midnight. The 15 minutes stay.
 // Time only runs while he is really playing: the page is on screen, the games are shown (isOn),
 // and there was a click, key, touch or mouse move in the last minute. Otherwise the clock pauses.
 //
@@ -14,13 +14,11 @@
 // The page only adds seconds (increment); only the admin can set extra_s.
 // Note: this runs in the browser, so someone who knows computers well could get around it.
 import { doc, setDoc, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
-import { isVrij, addDays } from "./vakanties.js";
+import { addDays } from "./vakanties.js";
+import { LIMIT_S, hoursOf, windowOf, extraTime, hhmm } from "./speelregels.js";
 
-export const LIMIT_S = 15 * 60;
 const IDLE_MS = 60 * 1000;            // no input for 1 minute = away from the computer, clock pauses
 const FLUSH_MS = 15 * 1000;           // send the counted seconds every 15 seconds
-const HOURS = { school: [13 * 60, 19 * 60 + 30], free: [9 * 60, 19 * 60 + 30] }; // minutes after midnight
-const hoursOf = day => isVrij(day) ? HOURS.free : HOURS.school;
 
 const TEXT = {
   nl: { left: "over", paused: "pauze", doneT: "Je speeltijd voor vandaag is op", doneP: "Morgen mag je weer spelen. Tot morgen!",
@@ -39,7 +37,6 @@ function nowNL() {
   return { day: `${parts.year}-${parts.month}-${parts.day}`,
            min: Number(parts.hour) * 60 + Number(parts.minute) };
 }
-const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 const CSS = `
@@ -72,19 +69,19 @@ export function startPlaytime({ db, user, profile, lang = "nl", isOn = () => tru
   const localKey = d => `slimspel:speeltijd:${user.uid}:${d}`;
   const localUsed = d => { try { return Number(localStorage.getItem(localKey(d))) || 0; } catch { return 0; } };
 
-  // Are the hours on? Read live, so the admin's switch works at once. Until it is known nothing is blocked;
-  // if it cannot be read, the hours count.
-  let hoursOn = null;
-  function isOpen(now) { const [from, to] = hoursOf(now.day); return !hoursOn || (now.min >= from && now.min < to); }
+  // Nothing is blocked before the day document has been read (otherwise an early start would first flash "closed");
+  // if it cannot be read, the normal hours count.
+  let known = false;
+  function isOpen(now) { const [from, to] = windowOf(now.day, server.extra_s); return !known || (now.min >= from && now.min < to); }
 
   function listen() {
     unsub?.();
     unsub = onSnapshot(doc(db, "users", user.uid, "speeltijd", day),
-      snap => { server = { used_s: 0, extra_s: 0, ...(snap.data() || {}) }; draw(); },
-      () => { /* no access: keep counting with the browser backup */ });
+      snap => { server = { used_s: 0, extra_s: 0, ...(snap.data() || {}) }; known = true; draw(); },
+      () => { known = true; draw(); /* no access: keep counting with the browser backup */ });
   }
   const used = () => Math.max(server.used_s + pending, localUsed(day));
-  const limit = () => LIMIT_S + (server.extra_s || 0);
+  const limit = () => LIMIT_S + extraTime(server.extra_s);
 
   async function flush() {
     if (!pending) return;
@@ -102,7 +99,7 @@ export function startPlaytime({ db, user, profile, lang = "nl", isOn = () => tru
 
   function draw() {
     const now = nowNL(), on = isOn();
-    const [from, to] = hoursOf(now.day), open = isOpen(now);
+    const [from, to] = windowOf(now.day, server.extra_s), open = isOpen(now);
     const left = Math.max(0, limit() - used());
     if (!on) { pill.hidden = true; block.hidden = true; return; }
     if (!open || left <= 0) {
@@ -110,7 +107,7 @@ export function startPlaytime({ db, user, profile, lang = "nl", isOn = () => tru
       const next = !open && now.min < from ? `${T.today} ${hhmm(from)}` : `${T.tomorrow} ${hhmm(hoursOf(addDays(now.day, 1))[0])}`;
       const html = left <= 0
         ? `<div class="pt-ico">⏰</div><h2>${T.doneT}</h2><p>${T.doneP}</p>`
-        : `<div class="pt-ico">🌙</div><h2>${T.closedT}</h2><p>${T.closedP(hhmm(from), hhmm(to))}</p><p><b>${next}</b></p>`;
+        : `<div class="pt-ico">🌙</div><h2>${T.closedT}</h2><p>${T.closedP(hhmm(from), hhmm(to % 1440))}</p><p><b>${next}</b></p>`;
       if (block.dataset.html !== html) {
         block.dataset.html = html;
         block.innerHTML = `<div class="pt-card">${html}${onLeave && T.leave ? `<button>${T.leave}</button>` : ""}</div>`;
@@ -139,9 +136,7 @@ export function startPlaytime({ db, user, profile, lang = "nl", isOn = () => tru
   }
 
   listen();
-  onSnapshot(doc(db, "settings", "rekenen"),
-    snap => { hoursOn = snap.data()?.open?.["play:hours"] !== false; draw(); }, () => { hoursOn = true; draw(); });
-  setTimeout(() => { hoursOn ??= true; }, 5000);
+  setTimeout(() => { known = true; }, 5000);
   setInterval(tick, 1000);
   setInterval(flush, FLUSH_MS);
   draw();

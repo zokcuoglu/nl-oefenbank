@@ -36,6 +36,18 @@ details.fold summary h3{margin:0} details.fold summary h3::before{content:"▸ "
 .acccard .formgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 @media (max-width:560px){.nm small{display:block;margin:0}.quick{flex-direction:column}}
 @media (max-width:560px){.modrow{grid-template-columns:1fr;gap:4px} .minibar{display:none}}
+/* Content tab: list chooser, filters, one row per item with a switch */
+.csecs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.csecs button{font:inherit;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.csecs button.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)} .csecs span{font-size:13px;color:var(--muted)}
+@media (max-width:640px){.csecs{grid-template-columns:1fr 1fr}}
+.cbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px} .cbar .input{flex:1;min-width:160px}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));column-gap:28px}
+.citem{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ctext{min-width:0} .csub{display:block;font-size:13px;color:var(--muted);margin:2px 0 4px} .citem.off .ctext{opacity:.55}
+.tgl{position:relative;width:46px;height:28px;cursor:pointer;display:block} .tgl input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tgl i{display:block;height:100%;border-radius:99px;background:var(--line);transition:background .15s;pointer-events:none} .tgl i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+.tgl input:checked+i{background:var(--ok)} .tgl input:checked+i::after{left:21px} .tgl input:focus-visible+i{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <script>
 // Watchdog: if the login module has not loaded after 10 s (network block, old cache), explain it on screen
@@ -60,6 +72,7 @@ setTimeout(function () {
 <script type="module">
 // Admin screen: accounts (status, type, role, parent), statistics, mail schedule and announcements.
 // The page is hidden from non-admins, and firestore.rules also refuse their reads and writes.
+import { LIMIT_S as PLAY_LIMIT_S, extraTime, playButtons, toggled } from "./slimspel/js/speelregels.js";
 import { VAKANTIES, feestdagen, vakantieOp, isVrij } from "./slimspel/js/vakanties.js";
 import { gate, userBox, esc, db, TYPES, ROLES, STATUSES, roleOf, statusOf, loadAllAttempts } from "./js/core.js";
 import { pointsOf, pointsSummary } from "./js/puan.js";
@@ -80,7 +93,6 @@ const ROLE_HELP = {
 };
 let users = [], news = [], newsErr = "";
 // Play time of children: 15 minutes a day (same number as slimspel/js/speeltijd.js) plus extra given here
-const PLAY_LIMIT_S = 15 * 60;
 const todayNL = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam" }).format(new Date());
 let play = {}, playErr = "";
 // The page has five tabs; the choice is kept in the URL hash (#istatistik) so a reload stays on the same tab
@@ -610,7 +622,7 @@ function calendarHtml() {
   const row = (when, nl) => `<tr><td class="num">${when}</td><td><b>${esc(nl)}</b> <span class="muted">· ${esc(TATIL_TR[nl] || "")}</span></td></tr>`;
   const days = Object.entries({ ...feestdagen(y), ...feestdagen(y + 1) }).filter(([x]) => x >= t).sort().slice(0, 11);
   const why = hol ? `${hol} (${TATIL_TR[hol]})` : isVrij(t) ? "hafta sonu" : "okul günü";
-  const now = rekenOpen["play:hours"] === false ? "sınır kapalı, her saat oynanabilir" : isVrij(t) ? "09:00–19:30" : "13:00–19:30";
+  const now = isVrij(t) ? "09:00–19:30" : "13:00–19:30";
   return `<p style="margin:0 0 8px">Bugün: <b>${esc(why)}</b> · ${now}</p>
     <details class="fold" style="margin:0 0 14px"><summary><h3>Okul ajandası: tatil günleri</h3></summary>
       <div class="tablewrap" style="margin-top:8px"><table><thead><tr><th colspan="2">Okul tatilleri (regio Midden)</th></tr></thead><tbody>${VAKANTIES.filter(v => v[1] >= t).map(([a, b, n]) => row(`${d(a)} – ${d(b)}`, n)).join("")}</tbody></table></div>
@@ -624,67 +636,70 @@ function playHtml() {
   if (!kids.length) return "";
   const mins = s => Math.round(s / 60);
   return `<section class="panel"><div class="sectionhead"><h3>Bugünkü oyun süresi</h3><span class="muted">günde ${mins(PLAY_LIMIT_S)} dk · Slimspel ve Günün oyunları</span></div>
-    <label class="switch" style="color:var(--ink);display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px"><input type="checkbox" id="play-hours" ${rekenOpen["play:hours"] !== false ? "checked" : ""}>
-      <span><b>Oyun saati sınırı</b><br><span class="muted">İşaretliyken: okul günleri 13:00–19:30; hafta sonu, okul tatili ve resmî tatillerde 09:00–19:30. İşareti kaldırırsan çocuklar sürelerini istedikleri saatte kullanır.</span></span></label><span id="ph-msg"></span>
+    <p class="muted" style="margin:0 0 10px">Okul günleri 13:00–19:30; hafta sonu ve tatillerde 09:00–19:30. Aşağıdan bir çocuğa <b>sadece bugün için</b> erken açabilir ya da kapanıştan sonra açık bırakabilirsin. Gece 00:00'da kendiliğinden normale döner. Veliler bunu kendi çocukları için Profil sayfasında yapabilir.</p>
     ${calendarHtml()}
     ${playErr ? `<div class="notice">Oyun süresi okunamadı: <b>${esc(playErr)}</b>. firestore.rules güncel olmayabilir.</div>` : `
     <div class="tablewrap"><table><thead><tr><th>Öğrenci</th><th class="r">Oynadı</th><th class="r">Hakkı</th><th></th></tr></thead><tbody>
-    ${kids.map(u => { const p = play[u.uid] || { used_s: 0, extra_s: 0 }, lim = PLAY_LIMIT_S + (p.extra_s || 0);
+    ${kids.map(u => { const p = play[u.uid] || { used_s: 0, extra_s: 0 }, xt = extraTime(p.extra_s), lim = PLAY_LIMIT_S + xt;
       return `<tr><td><b>${esc(u.name || u.email || u.uid)}</b></td><td class="r num">${mins(Math.min(p.used_s, lim))} dk</td>
-        <td class="r num">${mins(lim)} dk${p.extra_s ? ` <span class="muted">(+${mins(p.extra_s)})</span>` : ""}</td>
-        <td><button class="btn" data-extra="${esc(u.uid)}">+10 dk bugün</button> <span id="x-${esc(u.uid)}"></span></td></tr>`; }).join("")}
+        <td class="r num">${mins(lim)} dk${xt ? ` <span class="muted">(+${mins(xt)})</span>` : ""}</td>
+        <td><button class="btn" data-extra="${esc(u.uid)}">+10 dk bugün</button> <span id="x-${esc(u.uid)}"></span></td></tr>
+        <tr><td colspan="4" style="border-top:0;padding-top:0">${playButtons(esc(u.uid), todayNL(), p.extra_s)}</td></tr>`; }).join("")}
     </tbody></table></div>`}</section>`;
 }
 
 // Content tab: switch each Rekenen & meetkunde topic on or off for students. Admins always see every topic on the page itself.
 const rekenIsOpen = t => typeof rekenOpen[t.id] === "boolean" ? rekenOpen[t.id] : t.open;
+// Three lists in one place (games, sums, nature), one row per item with a switch. A switch saves at once: there is no
+// "Kaydet" button to forget. Filters: which list, which groep, open/closed, and a search box.
+let cSec = "games", cBand = "", cState = "", cText = "";
+const CSECS = { games: "Oyunlar", rekenen: "Rekenen", natuur: "Natuur & techniek", tijd: "Oyun saatleri" };
+function contentItems(sec) {
+  if (sec === "games") return (cat?.modules || []).filter(m => m.area === "slimspel" && m.home !== false)
+    .map(m => ({ key: "game:" + m.id, on: rekenOpen["game:" + m.id] !== false, nl: m.title, tr: m.kort || "", sub: m.desc, href: m.href,
+      tag: m.max_groep ? `sadece groep 1–${m.max_groep}` : "" }));
+  const page = sec === "natuur" ? "kids/rekenen.html?vak=natuur&konu=" : "kids/rekenen.html?konu=";
+  return (sec === "natuur" ? NATUUR_TOPICS : REKEN_TOPICS).map(t => ({ key: t.id, on: rekenIsOpen(t), nl: t.nl, tr: t.tr, sub: t.sub_nl, href: page + t.id,
+    band: t.band, tag: `groep ${t.band}`, extra: t.school ? "" : "ek konu" }));
+}
+const openCount = sec => { const l = contentItems(sec); return `${l.filter(x => x.on).length}/${l.length}`; };
+function contentRows() {
+  const q = cText.trim().toLowerCase();
+  const all = contentItems(cSec), list = all.filter(x => (!cBand || x.band === cBand) && (!cState || (cState === "on") === x.on)
+    && (!q || `${x.nl} ${x.tr} ${x.sub}`.toLowerCase().includes(q)));
+  return list.length ? list.map(x => `<div class="citem${x.on ? "" : " off"}">
+      <label class="tgl"><input type="checkbox" data-content="${esc(x.key)}" ${x.on ? "checked" : ""} aria-label="${esc(x.nl)} öğrencilere açık"><i></i></label>
+      <div class="ctext"><b lang="nl">${esc(x.nl)}</b>${x.tr ? ` <span class="muted">· ${esc(x.tr)}</span>` : ""}
+        <span class="csub">${esc(x.sub)}</span>
+        ${x.tag || x.extra ? `<span>${x.tag ? `<span class="chip">${esc(x.tag)}</span> ` : ""}${x.extra ? `<span class="chip">${esc(x.extra)}</span>` : ""}</span>` : ""}</div>
+      <a class="btn" style="text-decoration:none;color:inherit" href="${esc(x.href)}">Dene</a></div>`).join("") : `<p class="muted">Bu filtreye uyan bir şey yok.</p>`;
+}
+const cChips = (name, items, cur) => `<div class="seg" role="group">${items.map(([v, t]) => `<button data-c="${name}" data-v="${v}" class="${v === cur ? "on" : ""}" aria-pressed="${v === cur}">${t}</button>`).join("")}</div>`;
 function contentTab() {
-  // One table per subject; both are saved together in settings/rekenen (topic ids are unique across the subjects)
-  const table = (title, topics, page) => `<section class="panel"><div class="sectionhead"><h3>${title}</h3><span class="muted">işaretli konuları öğrenciler görür · <a href="${page}">sayfayı aç</a></span></div>
-    <div class="tablewrap"><table><thead><tr><th>Açık</th><th>Konu</th><th>Türkçe</th><th></th></tr></thead><tbody>
-    ${topics.map(t => `<tr><td><input type="checkbox" data-reken="${esc(t.id)}" ${rekenIsOpen(t) ? "checked" : ""} aria-label="${esc(t.nl)}"></td>
-      <td><b>${esc(t.nl)}</b> <span class="chip">groep ${esc(t.band)} · ${t.school ? "okul" : "ek"}</span><br><span class="muted">${esc(t.sub_nl)}</span></td><td>${esc(t.tr)}</td>
-      <td><a href="${page}${page.includes("?") ? "&" : "?"}konu=${esc(t.id)}">dene</a></td></tr>`).join("")}
-    </tbody></table></div></section>`;
+  const bands = [...new Set(contentItems(cSec === "tijd" ? "games" : cSec).map(x => x.band).filter(Boolean))].sort();
   return `${rekenErr ? `<div class="notice">Ayar okunamadı: <b>${esc(rekenErr)}</b>.</div>` : ""}
-    ${table("Rekenen &amp; meetkunde konuları", REKEN_TOPICS, "kids/rekenen.html")}
-    ${table("Natuur &amp; techniek konuları (fizik ve kimya)", NATUUR_TOPICS, "kids/rekenen.html?vak=natuur")}
-    ${gamesTable()}
-    <section class="panel"><div class="row"><button class="btn primary" id="rk-save">Kaydet</button><span id="rk-msg"></span></div>
-    <p class="muted" style="font-size:13px;margin:10px 0 0">Kapalı konular öğrencilerde hiç görünmez. Sen yönetici olarak hepsini sayfada "gizli" etiketiyle görür ve deneyebilirsin. Natuur &amp; techniek kartı, öğrencilerin ana sayfasında en az bir konusu açılınca görünür.</p></section>`;
+    <div class="csecs" role="group">${Object.entries(CSECS).map(([k, t]) => `<button data-c="sec" data-v="${k}" class="${k === cSec ? "on" : ""}" aria-pressed="${k === cSec}">
+      <b>${esc(t)}</b><span data-n="${k}">${k === "tijd" ? "bugün erken / geç aç" : openCount(k) + " açık"}</span></button>`).join("")}</div>
+    ${cSec === "tijd" ? playHtml() || `<section class="panel"><p class="muted">Henüz onaylı öğrenci yok.</p></section>` : `<section class="panel">
+      <div class="cbar"><input class="input" id="c-q" type="search" placeholder="Ara" value="${esc(cText)}" autocomplete="off" aria-label="Ara">
+        ${bands.length > 1 ? cChips("band", [["", "Tüm groepler"], ...bands.map(b => [b, "groep " + b])], cBand) : ""}
+        ${cChips("state", [["", "Hepsi"], ["on", "Açık"], ["off", "Kapalı"]], cState)}</div>
+      <p class="muted" style="font-size:13px;margin:0 0 6px">Düğmeye bas, hemen kaydedilir. Kapalı olanı öğrenciler görmez; sen her zaman görürsün. <span id="c-msg" role="status"></span></p>
+      <div class="clist" id="c-list">${contentRows()}</div></section>`}`;
 }
-// Slimspel games for students: one checkbox each, saved in the same settings/rekenen document as "game:<module id>".
-// Default is on; an unticked game disappears from the student home page and from the Slimspel home page for children.
-function gamesTable() {
-  const games = (cat?.modules || []).filter(m => m.area === "slimspel" && m.home !== false);
-  if (!games.length) return "";
-  return `<section class="panel"><div class="sectionhead"><h3>Spelletjes (öğrenci oyunları)</h3><span class="muted">işaretli oyunları öğrenciler görür · öğretici olmayanları kapat</span></div>
-    <div class="tablewrap"><table><thead><tr><th>Açık</th><th>Oyun</th><th></th></tr></thead><tbody>
-    ${games.map(m => `<tr><td><input type="checkbox" data-reken="game:${esc(m.id)}" ${rekenOpen["game:" + m.id] !== false ? "checked" : ""} aria-label="${esc(m.title)}"></td>
-      <td><b>${esc(m.title)}</b><br><span class="muted">${esc(m.desc)}</span></td><td><a href="${esc(m.href)}">dene</a></td></tr>`).join("")}
-    </tbody></table></div></section>`;
-}
-// Play hours on/off for all children: saved at once, open pages of children follow at once
-async function savePlayHours(box) {
-  let msg = document.getElementById("ph-msg");
-  const on = box.checked;
+// Save one switch. merge: only this key changes, everything else in the document stays
+async function saveContent(box) {
+  const key = box.dataset.content, on = box.checked, msg = document.getElementById("c-msg");
   box.disabled = true;
   try {
-    await setDoc(doc(db, "settings", "rekenen"), { open: { "play:hours": on }, updated_at: new Date().toISOString(), updated_by: user.uid }, { merge: true });
-    rekenOpen["play:hours"] = on;
-    render(); msg = document.getElementById("ph-msg");   // the "Bugün" line changes too
-    msg.innerHTML = `<span class="ok-msg">${on ? "Saat sınırı açık." : "Saat sınırı kaldırıldı."}</span>`;
+    await setDoc(doc(db, "settings", "rekenen"), { open: { [key]: on }, updated_at: new Date().toISOString(), updated_by: user.uid }, { merge: true });
+    rekenOpen[key] = on;
+    box.closest(".citem").classList.toggle("off", !on);
+    document.querySelector(`[data-n="${cSec}"]`).textContent = openCount(cSec) + " açık";
+    msg.innerHTML = `<span class="ok-msg">${esc(box.closest(".citem").querySelector("b").textContent)}: ${on ? "açıldı" : "kapatıldı"}</span>`;
   } catch (e) { box.checked = !on; msg.innerHTML = `<span class="err-msg">Kaydedilemedi: ${esc(e.code || e.message)}</span>`; }
   box.disabled = false;
 }
-async function saveReken() {
-  const msg = document.getElementById("rk-msg");
-  // The play hours switch lives in the same document (Bugünkü oyun süresi): keep it
-  const open = Object.fromEntries([...("play:hours" in rekenOpen ? [["play:hours", rekenOpen["play:hours"]]] : []), ...[...document.querySelectorAll("[data-reken]")].map(c => [c.dataset.reken, c.checked])]);
-  try { await setDoc(doc(db, "settings", "rekenen"), { open, updated_at: new Date().toISOString(), updated_by: user.uid }); rekenOpen = open; msg.innerHTML = `<span class="ok-msg">Kaydedildi</span>`; }
-  catch (e) { msg.innerHTML = `<span class="err-msg">Kaydedilemedi: ${esc(e.code || e.message)}</span>`; }
-}
-
 // E-mail tab: write an announcement, the schedule, and what was sent
 function mailTab() {
   return `
@@ -703,6 +718,7 @@ function mailTab() {
     ${sentHtml()}`;
 }
 
+app.addEventListener("input", e => { if (e.target.id === "c-q") { cText = e.target.value; document.getElementById("c-list").innerHTML = contentRows(); } });
 app.addEventListener("input", e => { if (e.target.id === "acc-q") { search = e.target.value; drawList(); } });
 app.addEventListener("click", async e => {
   const tb = e.target.closest("[data-tab]");
@@ -713,8 +729,22 @@ app.addEventListener("click", async e => {
   if (wb) { who = wb.dataset.who; render(); return; }
   if (e.target.id === "n-send") return queueNews();
   if (e.target.id === "sc-save") return saveSched();
-  if (e.target.id === "rk-save") return saveReken();
-  if (e.target.id === "play-hours") return savePlayHours(e.target);
+  if (e.target.dataset?.content) return saveContent(e.target);
+  const cb = e.target.closest("[data-c]");
+  if (cb) { const v = cb.dataset.v;
+    if (cb.dataset.c === "sec") { cSec = v; cBand = cState = cText = ""; } else if (cb.dataset.c === "band") cBand = v; else cState = v;
+    render(); return; }
+  // Open earlier / leave open later for one child, today only (the day document changes at midnight)
+  const pt = e.target.closest("[data-playbit]");
+  if (pt) {
+    const uid = pt.dataset.kidUid; pt.disabled = true;
+    try {
+      const ref = doc(db, "users", uid, "speeltijd", todayNL()), sn = await getDoc(ref), extra_s = toggled(sn.data()?.extra_s, Number(pt.dataset.playbit));
+      await setDoc(ref, { extra_s, updated_at: new Date().toISOString() }, { merge: true });
+      play[uid] = { used_s: 0, ...(play[uid] || {}), ...(sn.data() || {}), extra_s }; render();
+    } catch (err) { pt.disabled = false; document.getElementById("x-" + uid).innerHTML = `<span class="err-msg">${esc(err.code || err.message)}</span>`; }
+    return;
+  }
   // Wishes: mark as done (the member sees "eklendi") or delete (two clicks)
   const td = e.target.closest("[data-talep-done]");
   if (td) {
