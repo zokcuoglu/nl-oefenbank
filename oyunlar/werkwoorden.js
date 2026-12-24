@@ -115,6 +115,7 @@ export async function mountWerkwoorden(root, { user, profile, api, shareUrl = lo
   try { history = (await api.loadAttempts(user.uid, MODULE)).filter(h => h.day); } catch {}
   dropOldProgress(GAME);
   const progressKey = () => `${GAME}:progress:${today()}`;
+  const hardLabel = q => { const v = q.split(":")[0]; return [v, wordButton(v)]; };   // name in "En çok zorlandıkların"
   const playedToday = () => history.find(h => h.day === today());
   let S = null;
 
@@ -143,7 +144,7 @@ export async function mountWerkwoorden(root, { user, profile, api, shareUrl = lo
         ? todayBox(tableHtml(rowsHtml(list, list.map(v => ({ imp: got.get(`${v.inf}:imp`)?.correct, perf: got.get(`${v.inf}:perf`)?.correct })))))
         : todayBox(`<p class="small">Bugünkü cevaplar bu cihazda okunamadı.</p>`);
     } else $("todayBox").innerHTML = "";
-    drawStats($("stats"), history);
+    drawStats($("stats"), history, "", hardLabel);
     drawRanking($("rank"), { game: GAME, levels: { dag: "" }, user });
   }
   $("go").onclick = () => start();
@@ -245,7 +246,7 @@ export async function mountWerkwoorden(root, { user, profile, api, shareUrl = lo
     $("resultText").textContent = `${score}/${total} puan · süre ${fmt(time_s)}`;
     $("list").innerHTML = rowsHtml(S.list, S.answers.map(a => ({ imp: a.impOk, perf: a.perfOk })));
     drawSetup();   // the start screen now shows today's answers too
-    drawStats($("stats2"), history);
+    drawStats($("stats2"), history, "", hardLabel);
     posted.then(() => { resetRanking($("rank2")); drawRanking($("rank2"), { game: GAME, levels: { dag: "" }, user }); });
   }
 

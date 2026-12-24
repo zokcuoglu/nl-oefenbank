@@ -80,6 +80,7 @@ setTimeout(() => {
     <p class="sub" id="levelInfo"></p>
     <p class="today" id="today" hidden></p>
     <div class="row" style="margin-top:18px"><button class="btn primary" id="go">Start</button></div>
+    <div id="todayWords"></div>
     <p class="records" id="records"></p>
     <div class="board-box"><h3>Vandaag</h3><div id="board1"></div></div>
   </section>
@@ -97,6 +98,7 @@ setTimeout(() => {
         <div class="words" id="words"></div>
         <div class="tools">
           <button class="btn" id="hint">Hint</button>
+          <button class="btn" id="giveup">Stop en laat de antwoorden zien</button>
           <button class="btn" id="stop">← Terug</button>
         </div>
       </div>
@@ -107,10 +109,11 @@ setTimeout(() => {
   <!-- Screen 3: solved -->
   <section id="done" hidden>
     <div class="panel">
-      <div class="big">Alles past!</div>
+      <div class="big" id="big">Alles past!</div>
       <p class="sub" id="solText"></p>
       <p class="sub" id="resultText"></p>
       <span class="record" id="record" hidden></span>
+      <div id="review"></div>
       <div class="board-box"><h3>Vandaag</h3><div id="board2"></div></div>
     </div>
     <div class="row" style="margin-top:16px">
@@ -123,6 +126,7 @@ setTimeout(() => {
 import { gate, userBox, saveAttempt, loadAttempts, flash, loadLocal, saveLocal, postScore, loadBoard, boardHtml, today } from "../js/core.js";
 // Its own generator (denser) and its own snapshot of our word lists
 import { makePuzzle, seededRandom } from "./engine.js";
+import { drawReview, giveUpButton, complete } from "../js/uitleg.js";
 import { judge } from "../js/plaatsen.js";
 
 const MODULE = "slimspel-paspuzzel";
@@ -163,9 +167,12 @@ function drawSetup() {
   const done = solvedToday(level);
   $("today").hidden = !done;
   if (done) $("today").textContent = `Vandaag opgelost in ${fmt(done.time_s)}${done.hints ? ` met ${done.hints} hint${done.hints > 1 ? "s" : ""}` : ""}. Morgen is er een nieuwe puzzel!`;
+  const nMiss = (done?.missed || []).filter(Boolean).length;
+  if (nMiss) $("today").textContent = `Vandaag ${done.missed.length - nMiss} van de ${done.missed.length} woorden gevonden. Morgen is er een nieuwe puzzel!`;
+  drawReview($("todayWords"), done?.words, done?.missed, "De woorden van vandaag");
   $("go").disabled = !!done;
   $("go").textContent = loadLocal(progressKey(today(), level), null) ? "Verder spelen" : "Start";
-  const t = history.filter(h => h.test === level && !h.hints).map(h => h.time_s);
+  const t = history.filter(h => h.test === level && !h.hints && complete(h)).map(h => h.time_s);
   $("records").textContent = t.length ? `Jouw record (zonder hints): ${fmt(Math.min(...t))}` : "Nog geen record voor dit niveau.";
   drawBoard("board1", level);
 }
@@ -363,34 +370,44 @@ $("hint").onclick = () => {
   afterChange();
   focusKbd();
 };
+// End early and see where the other words were
+giveUpButton($("giveup"), () => { if (S && !S.done) finish(true); });
 $("stop").onclick = () => { saveProgress(); clearInterval(S.timer); show("setup"); drawSetup(); };
 $("change").onclick = () => { show("setup"); drawSetup(); };
 
 // ---------- Screen 3 ----------
-function finish() {
+function finish(gaveUp = false) {
   S.done = true;
   clearInterval(S.timer);
   const time_s = played(), hints = S.hintsUsed, n = S.P.words.length;
-  const earlier = history.filter(h => h.test === S.level && !h.hints).map(h => h.time_s);
+  const earlier = history.filter(h => h.test === S.level && !h.hints && complete(h)).map(h => h.time_s);
   const prev = earlier.length ? Math.min(...earlier) : null;
   saveLocal(progressKey(S.day, S.level), null);
   const letters = S.P.solution.filter(Boolean).length - S.given.size;
+  // Which words of the list are on the board (each placed word counts once)
+  const words = S.list, placed = [...S.okSlots].map(slotText);
+  const missed = words.map(w => { const j = placed.indexOf(w); if (j < 0) return true; placed.splice(j, 1); return false; });
+  const own = new Set([...S.okSlots].flatMap(k => S.P.words[k].cells).filter(i => !S.given.has(i) && !S.hinted.has(i))).size;
   // score = letters he typed himself, total = letters he had to fill
-  const attempt = { test: S.level, day: S.day, score: Math.max(0, letters - hints), total: letters, hints, time_s,
-                    words: S.list, answers: [], finished_at: new Date().toISOString() };
+  const attempt = { test: S.level, day: S.day, score: gaveUp ? own : Math.max(0, letters - hints), total: letters, hints, time_s,
+                    words, ...(gaveUp ? { missed } : {}), answers: [], finished_at: new Date().toISOString() };
   history.unshift({ ...attempt, module: MODULE });
   document.querySelector("#done .saveerr")?.remove();
   saveAttempt(user.uid, MODULE, attempt).catch(e =>
     $("resultText").insertAdjacentHTML("afterend", `<p class="saveerr">Score niet opgeslagen (${e.code || "fout"}).</p>`));
-  const posted = postScore(user, profile, S.day, "paspuzzel-" + S.level, time_s, hints).catch(() => {});
+  // The ranking is only for puzzles that were solved completely
+  const posted = gaveUp ? Promise.resolve() : postScore(user, profile, S.day, "paspuzzel-" + S.level, time_s, hints).catch(() => {});
   setTimeout(() => {
     show("done");
+    drawReview($("review"), words, missed);
     $("solText").textContent = S.P.solWord ? `Het oplossingswoord is: ${S.P.solWord}` : "";
     $("resultText").textContent = `${LEVELS[S.level]} · ${n} woorden · tijd ${fmt(time_s)}` + (hints ? ` · ${hints} hint${hints > 1 ? "s" : ""}` : " · zonder hints");
-    $("record").hidden = !!hints || (prev !== null && time_s >= prev);
+    $("big").textContent = gaveUp ? "Goed geprobeerd!" : "Alles past!";
+    if (gaveUp) $("resultText").textContent = `${LEVELS[S.level]} · ${missed.filter(m => !m).length} van de ${n} woorden gevonden. Lees de andere woorden hieronder.`;
+    $("record").hidden = gaveUp || !!hints || (prev !== null && time_s >= prev);
     $("record").textContent = prev === null ? "Eerste record!" : `Nieuw record! (was ${fmt(prev)})`;
     posted.then(() => drawBoard("board2", S.level));
-  }, 1100);
+  }, gaveUp ? 0 : 1100);
 }
 
 // Local tests only (never on the real site): which word and square are active

@@ -42,14 +42,9 @@
 .clues .emo{font-size:30px;line-height:1}
 .clues .len{color:var(--muted);font-size:13px;white-space:nowrap}
 .clues .txt{flex:1}
-.zin{display:block;color:var(--muted);font-size:.95em}
 .clues li.done .zin{display:none}
 .cur{margin:0 0 10px;background:color-mix(in srgb,var(--accent) 25%,var(--card));border:2px solid var(--line);border-radius:10px;padding:8px 12px;line-height:1.35}
 .cur .len{color:var(--muted);font-size:13px}
-.review{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;text-align:left}
-.review li{display:grid;grid-template-columns:130px 1fr;gap:10px;background:var(--good-bg);border-radius:10px;padding:8px 12px}
-.review li.miss{background:var(--bad-bg)}
-@media (max-width:480px){.review li{grid-template-columns:1fr;gap:2px}}
 .tools{display:flex;gap:10px;margin-top:4px;flex-wrap:wrap}
 /* Hidden input: on tablets it brings up the keyboard; on a computer it catches the typing */
 #kbd{position:fixed;left:-200px;top:0;width:40px;height:20px;opacity:0}
@@ -102,7 +97,7 @@ setTimeout(() => {
         <h3>Verticaal ↓</h3><ol id="cluesV"></ol>
         <div class="tools">
           <button class="btn" id="hint">Hint</button>
-          <button class="btn" id="giveup" hidden>Stop en laat de antwoorden zien</button>
+          <button class="btn" id="giveup">Stop en laat de antwoorden zien</button>
           <button class="btn" id="stop">← Terug</button>
         </div>
       </div>
@@ -127,6 +122,7 @@ setTimeout(() => {
 
 <script type="module">
 import { gate, userBox, saveAttempt, loadAttempts, flash, loadLocal, saveLocal, postScore, loadBoard, boardHtml, today, esc, groepNr } from "../js/core.js";
+import { reviewRows, giveUpButton } from "../js/uitleg.js";
 import { makePuzzle, seededRandom, LEVEL } from "./engine.js";
 
 // ?thema=voetbal: the football words of the theme page (data/voetbal-puzzel.json) instead of the everyday list.
@@ -207,12 +203,8 @@ function puzzleOf(day, lv) {
 const SENT = new Map(SCHOOL ? Object.values(bank.groepen).flat().map(x => [x.w, x]) : []);
 // Clue text: explanation, and in the Taalpuzzel the sentence with the gap
 const clueHtml = x => esc(x.c) + (SENT.get(x.w)?.z ? `<i class="zin">${esc(SENT.get(x.w).z)}</i>` : "");
-// Afterwards (Taalpuzzel): every word with its meaning and a whole sentence, words not found first
-function reviewHtml(P, missed = []) {
-  if (!SCHOOL) return "";
-  return `<ul class="review">${P.words.map((x, k) => [x, !!missed[k]]).sort((a, b) => b[1] - a[1]).map(([x, m]) => `<li class="${m ? "miss" : ""}">
-    <b>${m ? "✗" : "✓"} ${esc(x.w.toLowerCase())}</b><span>${esc(x.c)}${SENT.get(x.w)?.v ? `<i class="zin">${esc(SENT.get(x.w).v)}</i>` : ""}</span></li>`).join("")}</ul>`;
-}
+// Afterwards: every word with its meaning (and in the Taalpuzzel a whole sentence), words not found first
+const reviewHtml = (P, missed = []) => reviewRows(P.words.map(x => x.w), missed, w => ({ c: P.words.find(x => x.w === w).c, v: SENT.get(w)?.v }));
 
 // ---------- Screen 1 ----------
 function drawSetup() {
@@ -225,7 +217,7 @@ function drawSetup() {
   if (done) $("today").textContent = `Vandaag opgelost in ${fmt(done.time_s)}${done.hints ? ` met ${done.hints} hint${done.hints > 1 ? "s" : ""}` : ""}. Morgen is er een nieuwe puzzel!`;
   const nMiss = (done?.missed || []).filter(Boolean).length;
   if (nMiss) $("today").textContent = `Vandaag ${done.missed.length - nMiss} van de ${done.missed.length} woorden gevonden. Morgen is er een nieuwe puzzel!`;
-  $("todayWords").innerHTML = done && SCHOOL ? `<h3>De woorden van vandaag</h3>${reviewHtml(puzzleOf(today(), level), done.missed)}` : "";
+  $("todayWords").innerHTML = done ? `<h3>De woorden van vandaag</h3>${reviewHtml(puzzleOf(today(), level), done.missed)}` : "";
   $("go").disabled = !!done;
   $("go").textContent = loadLocal(progressKey(today(), level), null) ? "Verder spelen" : "Start";
   const t = history.filter(h => h.test === level && !h.hints && !(h.missed || []).some(Boolean)).map(h => h.time_s);
@@ -430,15 +422,8 @@ $("hint").onclick = () => {
   afterChange();
   focusKbd();
 };
-// Taalpuzzel: end early and see the words he could not find. Asks once to be sure.
-$("giveup").hidden = !SCHOOL;
-$("giveup").onclick = () => {
-  if (!S || S.done) return;
-  const b = $("giveup");
-  if (b.dataset.sure) return finish(true);
-  b.dataset.sure = "1"; b.textContent = "Zeker weten? Klik nog een keer";
-  setTimeout(() => { delete b.dataset.sure; b.textContent = "Stop en laat de antwoorden zien"; }, 4000);
-};
+// End early and see the words he could not find
+giveUpButton($("giveup"), () => { if (S && !S.done) finish(true); });
 $("stop").onclick = () => { saveProgress(); clearInterval(S.timer); show("setup"); drawSetup(); };
 $("change").onclick = () => { show("setup"); drawSetup(); };
 

@@ -83,7 +83,18 @@ export function resetRanking(el) { if (el._rank) el._rank.plays = null; }
 
 // ---------- Own statistics: days played, average, streak, best ----------
 // history = own attempts of this game (each with day, score, total); level = filter, or null for all
-export function drawStats(el, history, levelLabel = "") {
+// labelOf(qid) -> [key, html]: how a question is shown under "En çok zorlandıkların" (default: the word, linked to its page)
+const hardest = (rounds, labelOf) => {
+  const m = new Map();
+  for (const h of rounds) for (const a of h.answers || []) {
+    const l = a.qid && labelOf(String(a.qid)); if (!l) continue;
+    const r = m.get(l[0]) || { html: l[1], wrong: 0, n: 0 };
+    r.n++; if (!a.correct) r.wrong++;
+    m.set(l[0], r);
+  }
+  return [...m.values()].filter(r => r.wrong).sort((a, b) => b.wrong - a.wrong || b.wrong / b.n - a.wrong / a.n).slice(0, 5);
+};
+export function drawStats(el, history, levelLabel = "", labelOf = q => [q.toLowerCase(), wordButton(q.toLowerCase())]) {
   const rounds = history.filter(h => h.day);
   const days = [...new Set(rounds.map(h => h.day))].sort();
   const pct = rounds.length ? Math.round(100 * rounds.reduce((n, h) => n + (h.score || 0), 0) / Math.max(1, rounds.reduce((n, h) => n + (h.total || 0), 0))) : 0;
@@ -96,7 +107,7 @@ export function drawStats(el, history, levelLabel = "") {
       <div><b>%${pct}</b><span>ortalama</span></div>
       <div><b>${cur}</b><span>gün serisi</span></div>
       <div><b>%${best}</b><span>en iyi</span></div>
-    </div>` : `<p class="small">Henüz oynamadın.</p>`);
+    </div>${(list => list.length ? `<h4 class="hardh">En çok zorlandıkların</h4><ul class="hard">${list.map(r => `<li>${r.html}<span>${r.wrong} yanlış</span></li>`).join("")}</ul>` : "")(hardest(rounds, labelOf))}` : `<p class="small">Henüz oynamadın.</p>`);
 }
 
 // ---------- Styles (scoped under .og, colours from the NL Oefenbank design) ----------
@@ -123,6 +134,7 @@ const CSS = `
 .og .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
 .og .stats b{display:block;font-family:var(--og-font);font-size:24px}
 .og .stats span{font-size:12px;color:var(--og-muted)}
+.og .hardh{font-size:14px;margin:16px 0 6px} .og .hard{list-style:none;margin:0;padding:0;display:grid;gap:4px} .og .hard li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--og-line);padding-top:4px} .og .hard span{color:var(--og-muted);font-size:13px;white-space:nowrap}
 .og .rank{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .og .rank td,.og .rank th{padding:6px;border-bottom:1px solid var(--og-line);text-align:left}
 .og .rank th{font-size:11px;color:var(--og-muted);text-transform:uppercase;letter-spacing:.05em}

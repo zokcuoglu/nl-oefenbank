@@ -116,6 +116,8 @@
     { "datum": "2026-12-22", "tekst": "Sudoku'ya 9×9 eklendi. Çocuklar groep 5'ten itibaren 6×6 ve 9×9 oynuyor, kolay ve orta.", "href": "slimspel/sudoku/" },
     { "datum": "2026-12-24", "tekst": "Çocukların oyun saati okul tatillerinde ve resmî tatillerde de 09:00–19:30 (okul günleri 13:00–19:30).", "href": "slimspel/" },
     { "datum": "2026-12-24", "tekst": "Veliler: Profil sayfasında çocuğunun oyunlarını sadece bugün için erken açabilir ya da kapanıştan sonra açık bırakabilirsin; gece 00:00'da normale döner.", "href": "profile.html" },
-    { "datum": "2026-12-24", "tekst": "Her sayfanın üstünde artık yol çubuğu var (Ana sayfa › bölüm › sayfa); istediğin üst sayfaya tek tıkla dönersin.", "href": "" }
+    { "datum": "2026-12-24", "tekst": "Her sayfanın üstünde artık yol çubuğu var (Ana sayfa › bölüm › sayfa); istediğin üst sayfaya tek tıkla dönersin.", "href": "" },
+    { "datum": "2026-12-24", "tekst": "Yarışmalarda yeni: İstatistiklerinde en çok zorlandığın kelimeler çıkıyor; Woordle'da bugünkü denemelerin ve kelime oyundan sonra da açık kalıyor.", "href": "#oyunlar" },
+    { "datum": "2026-12-24", "tekst": "Slimspel kelime oyunları: takılınca bitirip cevapları görebilirsin; oyundan sonra bütün kelimeler Hollandaca açıklamasıyla çıkar.", "href": "slimspel/" }
   ]
 }
