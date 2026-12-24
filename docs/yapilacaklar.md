@@ -46,6 +46,7 @@ Son güncelleme: 2026-12-24
 | Tarih | İş | PR |
 |---|---|---|
 | 2026-12-24 | Oyun saati sınırı admin sayfasından açılıp kapanıyor; okul tatilleri (regio Midden, 2028 yazına kadar) ve resmî tatiller hafta sonu gibi 09:00–19:30 (`slimspel/js/vakanties.js`) | #89 |
+| 2026-12-24 | Okul ajandası (tatil günleri, bugün geçerli saat) admin sayfasında görünüyor; meivakantie 2027 iki hafta (9 Mayıs’a kadar) | #90 |
 | 2026-12-22 | Taalpuzzel: çocuklar için NL-NL bulmaca (`slimspel/kruiswoord/?thema=school`, kelimeler `build_taalpuzzel.py` ile havuzdan); sudoku groep 5+ için 6×6 ve 9×9, kolay ve orta | #86 |
 | 2026-12-22 | Taalpuzzel: her kelimenin artık boşluklu cümlesi var (323 yeni cümle, `scripts/content/taalpuzzel_zinnen.txt`) | #87 |
 | 2026-12-22 | Kriskras, Woordzoeker (futbol dahil) ve 4×4 sudoku sadece groep 5 ve üstü çocuklarda kapalı; groep 1-4 ve yetişkinlerde açık (`max_groep` katalogda, `olderChild` `slimspel/js/core.js`’de) | #85, #88 |
