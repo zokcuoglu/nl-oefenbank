@@ -23,7 +23,7 @@ zoals vanaf sommige voordat weleens daarom ergens ernaast zoveel sinds volgens m
 min willen kunnen moeten mogen hoeven doen maken staan klaar volgend vorig geleden minder alleen iemand
 daardoor daarmee daarvan doordat ervoor hierover waarin waarmee waarop zodat zolang nadat hiervoor daarvoor enig enkele via
 aannemen aanhouden schuld werkgever uitkering gelden pensioen salaris storten aflossen aanvragen opnemen oppakken kloppen
-eruitzien dag goed hacker gevangene sportief var""".split())
+eruitzien dag goed hacker gevangene sportief var een niet ook wel dan nou daar hier verder jatten gozer dingetjes raamwerk gerei zaak""".split())
 
 own = {}
 for line in (ROOT / "scripts/content/taalpuzzel_zinnen.txt").read_text(encoding="utf-8").splitlines():
@@ -64,6 +64,13 @@ for x in pool:
         if n:
             item["z"] = gap
     out[g].append(item)
+
+# A new word changes the daily puzzle, also for a child that is busy with it. The big batch of definitions of
+# 24 December 2026 therefore counts from the next day on.
+import datetime
+if datetime.date.today() <= datetime.date(2026, 12, 24) and (ROOT / "data/taalpuzzel.json").exists():
+    now = {i["w"] for v in json.loads((ROOT / "data/taalpuzzel.json").read_text(encoding="utf-8"))["groepen"].values() for i in v}
+    out = {g: [i for i in v if i["w"] in now] for g, v in out.items()}
 
 for g in out:
     out[g].sort(key=lambda i: i["w"])

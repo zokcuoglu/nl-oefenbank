@@ -55,7 +55,12 @@ const fmtDate = iso => { try { return new Date(iso).toLocaleDateString("tr-TR", 
 
 // Own statistics: totals, activity per day, per exercise, and per news item / test
 const st = summarize(attempts);
-const titleOf = id => cat.modules.find(m => m.id === id)?.title || id;
+// Daily games save under "oyun-<game>" and are not in the catalog
+const GAME = { "oyun-kruiswoord": "NT2 Bulmaca", "oyun-dehet": "de / het", "oyun-werkwoorden": "Düzensiz fiiller", "oyun-verbanden": "Bağlantılar", "oyun-voorzetsels": "Edatlar", "oyun-erop": "er + edat", tekrar: "Bugünkü tekrar" };
+const modOf = id => cat.modules.find(m => m.id === id);
+const titleOf = id => modOf(id)?.title || GAME[id] || id;
+const hrefOf = id => id === "tekrar" ? "dersler/?tekrar=1" : GAME[id] ? "./#oyunlar/" + id.slice(5) : modOf(id)?.href;
+const linkOf = id => hrefOf(id) ? `<a href="${esc(hrefOf(id))}">${esc(titleOf(id))}</a>` : esc(titleOf(id));
 // News titles come from the news data file (only needed when there are news rounds)
 let newsTitle = {}, catOf = {};
 if (!isChild && st.byModule.nieuws) {
@@ -81,7 +86,7 @@ const statsHtml = st.rounds ? `
     <section class="panel"><div class="sectionhead"><h3>Son 14 gün</h3><span class="muted">günde kaç tur</span></div>${dayBars(st, 14)}</section>
     <section class="panel"><div class="sectionhead"><h3>Alıştırmalar</h3><span class="muted">${Object.keys(st.byModule).length} alıştırma</span></div>
       <div class="tablewrap"><table><thead><tr><th>Alıştırma</th><th class="r">Tur</th><th>Doğruluk</th><th class="r">Son</th></tr></thead><tbody>
-      ${Object.entries(st.byModule).sort((a, b) => b[1].rounds - a[1].rounds).map(([id, m]) => { const p = pct(m.ok, m.tot); return `<tr><td>${esc(titleOf(id))}</td><td class="r num">${m.rounds}</td>
+      ${Object.entries(st.byModule).sort((a, b) => b[1].rounds - a[1].rounds).map(([id, m]) => { const p = pct(m.ok, m.tot); return `<tr><td>${linkOf(id)}</td><td class="r num">${m.rounds}</td>
         <td>${m.tot ? `<span class="bar minibar"><i style="width:${p}%;background:var(--${tone(p)})"></i></span><span class="num">%${p}</span>` : `<span class="muted" title="Bu alıştırmayı yapay zekâ puanlıyor">AI puanlar</span>`}</td><td class="r num muted">${fmtDate(m.last)}</td></tr>`; }).join("")}
       </tbody></table></div></section>
     ${newsRows.length ? `<section class="panel"><div class="sectionhead"><h3 lang="nl">Nieuws in niveaus</h3><span class="muted">quiz ve sınavlar</span></div>
@@ -92,56 +97,67 @@ const statsHtml = st.rounds ? `
       ${Object.keys(byCat).length ? `<div style="margin-top:16px"><span class="eyebrow">Haber quiz'lerinde alanlara göre</span><div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">${Object.entries(byCat).map(([c, v]) => { const p = pct(v.ok, v.n); return `<div class="catrow"><span>${CATNAME[c]}</span><div class="bar"><i style="width:${p}%;background:var(--${tone(p)})"></i></div><span class="num r">%${p} <span class="muted">(${v.n})</span></span></div>`; }).join("")}</div></div>` : ""}</section>` : ""}` :
   `<section class="panel"><span class="eyebrow">İstatistik</span><p class="muted" style="margin:6px 0 0">Henüz bitirilmiş tur yok. İlk turu bitirince burada toplam, doğruluk, günlük aktivite ve alıştırma bazında sonuçların görünecek.</p></section>`;
 
-app.innerHTML = `
-  <section class="panel"><span class="eyebrow">Hesap</span>
-    <div class="formgrid" style="margin-top:10px">
-      <div class="field"><label for="p-name">Görünen ad</label><input class="input" id="p-name" value="${esc(profile.name || user.displayName || "")}"></div>
-      <div class="field"><label>E-posta</label><span>${esc(user.email || "")}</span></div>
-      <div class="field"><label>Hesap tipi</label><span>${esc(TYPES[profile.type] || "-")}</span></div>
-      <div class="field"><label>Rol</label><span>${esc(ROLES[roleOf(profile)])}</span></div>
-      ${isChild ? `<div class="field"><label>Okul grubu</label><span>${esc(profile.groep ? "Groep " + profile.groep.replace("groep", "") : "Henüz seçilmedi")}</span></div>` : `
-      <div class="field"><label for="p-news">E-posta</label><label class="switch" style="color:var(--ink)"><input type="checkbox" id="p-news" ${profile.email_news === false ? "" : "checked"}> Haber (pazartesi)</label>
-        <label class="switch" style="color:var(--ink)"><input type="checkbox" id="p-brief" ${profile.email_brief === false ? "" : "checked"}> Haftanın Hollandacası ve kelime incelemesi (perşembe)</label>
-        <span class="muted" style="font-size:13px;margin-top:6px">İstersen açabileceklerin:</span>
-        <label class="switch" style="color:var(--ink)"><input type="checkbox" id="p-weekly" ${profile.email_weekly === true ? "checked" : ""}> Haftalık özetim (pazar)</label>
-        <label class="switch" style="color:var(--ink)"><input type="checkbox" id="p-daily" ${profile.email_daily === true ? "checked" : ""}> Günlük hatırlatma (16:00, o gün 3'ten az etkinlik yaptıysan)</label></div>`}
-    </div>
-    <p class="muted" style="font-size:13px;margin:12px 0 0">${isChild ? "Okul grubunu ve e-posta ayarlarını velin değiştirir." : "Hesap tipi ve rol sadece admin tarafından değiştirilebilir."}</p>
-  </section>
-  ${isChild ? "" : `<section class="panel"><span class="eyebrow">Sınav seviyem</span>
-    <p class="muted" style="margin:6px 0 12px">Ana sayfada bu seviyenin alıştırmaları görünür. A2 = inburgeringsexamen (Lezen, Luisteren, Schrijven, Spreken A2); B1 = Staatsexamen NT2 Programma I. KNM ikisinde de aynı.</p>
-    <div class="seg" role="group" id="p-niveau">${Object.entries(NIVEAUS).map(([k, v]) => `<button type="button" class="${niveau === k ? "on" : ""}" data-n="${k}">${esc(v)}</button>`).join("")}</div>
-    <p class="muted" style="font-size:13px;margin:8px 0 0">Seviyeyi değiştirdikten sonra Kaydet'e bas.</p></section>
-  <section class="panel"><span class="eyebrow">Sınav tarihleri</span>
-    <p class="muted" style="margin:6px 0 12px">Geri sayım ana sayfada ve ilgili alıştırmada görünür. Boş bırakabilirsin.</p>
-    <div class="formgrid">${examMods.map(m => `<div class="field"><label for="d-${m.id}">${esc(m.title)}</label>
-      <input class="input" type="date" id="d-${m.id}" value="${esc(profile.exams?.[m.id] || (m.id === "lezen" ? profile.exam_date || "" : ""))}"></div>`).join("")}</div></section>`}
-  <div class="row"><button class="btn primary" id="save">Kaydet</button><span id="msg"></span></div>
-  <div id="kids"></div>
-  <h2 style="margin:8px 0 0">İstatistiklerim</h2>
-  ${statsHtml}
-  <section class="panel"><span class="eyebrow">Sınıflar</span><p class="muted" style="margin:6px 0 0">Sınıf özelliği yakında eklenecek. Sınıf arkadaşların ilerleme özetini burada göreceksin.</p></section>`;
+// What to practise: the exercises with the lowest score (at least 2 rounds), so the page also says what to do next
+const weak = Object.entries(st.byModule).filter(([id, m]) => m.tot && m.rounds >= 2 && pct(m.ok, m.tot) < 80 && hrefOf(id)).sort((x, y) => pct(x[1].ok, x[1].tot) - pct(y[1].ok, y[1].tot)).slice(0, 3);
+const weakHtml = weak.length ? `<section class="panel"><div class="sectionhead"><h3>Biraz daha çalış</h3><span class="muted">en düşük sonuçların</span></div>
+  <div class="row" style="gap:10px;flex-wrap:wrap">${weak.map(([id, m]) => `<a class="btn" style="text-decoration:none;color:inherit" href="${esc(hrefOf(id))}">${esc(titleOf(id))} <span class="muted num">%${pct(m.ok, m.tot)}</span></a>`).join("")}</div></section>` : "";
+// Next exam with a date: countdown on top
+const nextExam = isChild ? null : examMods.map(m => ({ m, d: profile.exams?.[m.id] })).filter(x => x.d && Date.parse(x.d + "T23:59:59") >= Date.now()).sort((x, y) => x.d.localeCompare(y.d))[0];
+const examHtml = nextExam ? `<div class="notice">Sıradaki sınav: <b>${esc(nextExam.m.title)}</b> · ${fmtDate(nextExam.d)} · <b>${Math.max(0, Math.ceil((Date.parse(nextExam.d + "T00:00:00") - Date.now()) / 864e5))} gün</b> kaldı</div>` : "";
 
-document.getElementById("p-niveau")?.addEventListener("click", e => {
-  const b = e.target.closest("[data-n]"); if (!b) return;
-  document.querySelectorAll("#p-niveau button").forEach(x => x.classList.toggle("on", x === b));
-});
-document.getElementById("save").onclick = async () => {
+// Tabs: own progress first, then the children (parents only), then the settings. Kept in the address (#ayarlar).
+// Every setting is saved as soon as it is changed; there is no "Kaydet" button to forget.
+const sw = (id, key, on, title, sub) => `<label class="set"><span><b>${title}</b><small>${sub}</small></span><span class="tgl"><input type="checkbox" id="${id}" data-set="${key}" ${on ? "checked" : ""}><i></i></span></label>`;
+app.innerHTML = `
+  <nav class="seg ptabs" role="tablist"><button role="tab" data-tab="ilerleme">İlerlemem</button><button role="tab" data-tab="cocuklar" hidden>Çocuklarım</button><button role="tab" data-tab="ayarlar">Ayarlar</button></nav>
+  <div data-pane="ilerleme">${examHtml}${weakHtml}${statsHtml}</div>
+  <div data-pane="cocuklar" hidden><div id="kids"></div></div>
+  <div data-pane="ayarlar" hidden>
+    <p class="muted" style="margin:0">Değiştirdiğin her şey hemen kaydedilir. <span id="msg" role="status"></span></p>
+    <section class="panel"><h3>Hesap</h3>
+      <div class="formgrid" style="margin-top:10px">
+        <div class="field"><label for="p-name">Görünen ad</label><input class="input" id="p-name" maxlength="60" value="${esc(profile.name || user.displayName || "")}"></div>
+        ${isChild ? `<div class="field"><label>Okul grubu</label><span>${esc(profile.groep ? "Groep " + profile.groep.replace("groep", "") : "Henüz seçilmedi")}</span></div>` : ""}
+      </div>
+      <p class="muted" style="font-size:13px;margin:12px 0 0">${esc(user.email || "")} · ${esc(TYPES[profile.type] || "-")} · ${esc(ROLES[roleOf(profile)])}. ${isChild ? "Okul grubunu ve e-posta ayarlarını velin değiştirir." : "Hesap tipini ve rolü sadece admin değiştirebilir."}</p></section>
+    ${isChild ? "" : `
+    <section class="panel"><h3>Sınav</h3>
+      <p class="muted" style="margin:6px 0 10px">Ana sayfada seçtiğin seviyenin alıştırmaları görünür. KNM ikisinde de aynı.</p>
+      <div class="seg" role="group" id="p-niveau">${Object.entries(NIVEAUS).map(([k, v]) => `<button type="button" class="${niveau === k ? "on" : ""}" data-n="${k}" aria-pressed="${niveau === k}">${esc(v)}</button>`).join("")}</div>
+      <p class="muted" style="margin:16px 0 8px">Sınav tarihlerin (geri sayım için; boş bırakabilirsin)</p>
+      <div class="formgrid">${examMods.map(m => `<div class="field"><label for="d-${m.id}">${esc(m.title)}</label>
+        <input class="input" type="date" id="d-${m.id}" data-exam="${m.id}" value="${esc(profile.exams?.[m.id] || (m.id === "lezen" ? profile.exam_date || "" : ""))}"></div>`).join("")}</div></section>
+    <section class="panel"><h3>E-postalar</h3>
+      ${sw("p-news", "email_news", profile.email_news !== false, "Haber", "Pazartesi · seviyelere göre yeni haber")}
+      ${sw("p-brief", "email_brief", profile.email_brief !== false, "Haftanın Hollandacası", "Perşembe · deyim, kelime incelemesi ve sitede yenilikler")}
+      ${sw("p-weekly", "email_weekly", profile.email_weekly === true, "Haftalık özetim", "Pazar · o hafta ne çalıştığın")}
+      ${sw("p-daily", "email_daily", profile.email_daily === true, "Günlük hatırlatma", "16:00 · o gün az çalıştıysan")}</section>`}
+  </div>`;
+
+const PTABS = ["ilerleme", "cocuklar", "ayarlar"];
+function showTab(t) {
+  if (!PTABS.includes(t) || document.querySelector(`[data-tab="${t}"]`).hidden) t = "ilerleme";
+  document.querySelectorAll("[data-tab]").forEach(b => { b.classList.toggle("on", b.dataset.tab === t); b.setAttribute("aria-selected", b.dataset.tab === t); });
+  document.querySelectorAll("[data-pane]").forEach(p => p.hidden = p.dataset.pane !== t);
+}
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { history.replaceState(null, "", "#" + b.dataset.tab); showTab(b.dataset.tab); });
+addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+showTab(location.hash.slice(1));
+
+async function save(data, what) {
   const msg = document.getElementById("msg");
-  const data = { name: document.getElementById("p-name").value.trim() };
-  if (!isChild) {
-    data.email_weekly = document.getElementById("p-weekly").checked;
-    data.email_news = document.getElementById("p-news").checked;
-    data.email_brief = document.getElementById("p-brief").checked;
-    data.email_daily = document.getElementById("p-daily").checked;
-    // Keep dates of modules that are hidden at the current level
-    data.exams = { ...(profile.exams || {}), ...Object.fromEntries(examMods.map(m => [m.id, document.getElementById("d-" + m.id).value || null])) };
-    data.examen_niveau = document.querySelector("#p-niveau button.on")?.dataset.n || "B1";
-  }
-  try { await updateProfile(user.uid, data); msg.innerHTML = `<span class="ok-msg">Kaydedildi.</span>`;
-    if (!isChild && data.examen_niveau !== niveau) setTimeout(() => location.reload(), 600); }
-  catch (e) { msg.innerHTML = `<span class="err-msg">Kaydedilemedi: ${esc(e.code || e.message)}</span>`; }
-};
+  if (isPreview()) { msg.innerHTML = `<span class="muted">Görünüm modunda kaydedilmez.</span>`; return true; }
+  try { await updateProfile(user.uid, data); msg.innerHTML = `<span class="ok-msg">${esc(what)} kaydedildi.</span>`; return true; }
+  catch (e) { msg.innerHTML = `<span class="err-msg">Kaydedilemedi: ${esc(e.code || e.message)}</span>`; return false; }
+}
+document.getElementById("p-name").onchange = e => { const v = e.target.value.trim(); if (v) save({ name: v }, "Adın"); else e.target.value = profile.name || ""; };
+document.querySelectorAll("[data-set]").forEach(c => c.onchange = async () => { if (!await save({ [c.dataset.set]: c.checked }, c.closest(".set").querySelector("b").textContent)) c.checked = !c.checked; });
+// Only the changed date is sent (merge), so dates of modules hidden at this level stay
+document.querySelectorAll("[data-exam]").forEach(i => i.onchange = () => save({ exams: { [i.dataset.exam]: i.value || null } }, "Sınav tarihi"));
+document.getElementById("p-niveau")?.addEventListener("click", async e => {
+  const b = e.target.closest("[data-n]"); if (!b || b.classList.contains("on")) return;
+  if (await save({ examen_niveau: b.dataset.n }, "Seviye") && !isPreview()) setTimeout(() => location.reload(), 500);   // other exams and dates
+});
 
 // ---------- Çocuklarım: a parent sets the groep and the weekly summary of each linked child ----------
 // Children are linked to a parent by the admin (users/{child}.parent_uid). firestore.rules let the parent
@@ -158,6 +174,8 @@ async function drawKids() {
     return;
   }
   if (!kids.length) return;
+  document.querySelector('[data-tab="cocuklar"]').hidden = false;
+  showTab(location.hash.slice(1));
   // Play time today (users/{child}/speeltijd/{day}, written by slimspel/js/speeltijd.js): 15 minutes a day plus extra.
   // If it cannot be read (rules not published yet) the play-time line is simply left out.
   const mins = s => Math.round(s / 60);
@@ -171,14 +189,12 @@ async function drawKids() {
       <button class="btn" data-kidextra="${esc(k.uid)}">+10 dk bugün</button><span id="k-x-${esc(k.uid)}"></span></div>
       <div style="margin-top:8px" id="k-b-${esc(k.uid)}">${playButtons(esc(k.uid), today, p.extra_s)}</div>
       <p class="muted" style="font-size:13px;margin:4px 0 0">Bunlar sadece bugün geçerli; gece 00:00'da oyun saatleri kendiliğinden normale döner.</p>`; };
-  box.innerHTML = `<section class="panel"><span class="eyebrow">Çocuklarım</span>
-    <p class="muted" style="margin:6px 0 12px">Okul grubu öğrencinin hangi alıştırmaları göreceğini belirler. Her yaz kendiliğinden bir artar. Haftalık özet hem çocuğa hem sana gider.</p>
-    ${kids.map(k => `<div class="formgrid" style="align-items:end;margin-top:10px">
-      <div class="field"><label>Öğrenci</label><span><b>${esc(k.name || k.email || "")}</b></span></div>
-      <div class="field"><label for="k-g-${esc(k.uid)}">Okul grubu</label><select class="input" id="k-g-${esc(k.uid)}"><option value="">Seç</option>${Object.entries(GROEPEN).map(([v, t]) => `<option value="${v}" ${k.groep === v ? "selected" : ""}>${t}</option>`).join("")}</select></div>
-      <div class="field"><label>E-posta</label><label class="switch" style="color:var(--ink)"><input type="checkbox" id="k-w-${esc(k.uid)}" ${k.email_weekly === true ? "checked" : ""}> Haftalık özet</label></div>
-      <div class="field"><div class="row"><button class="btn" data-kid="${esc(k.uid)}">Kaydet</button><span id="k-m-${esc(k.uid)}"></span></div></div>
-    </div>${playLine(k)}`).join("")}</section>`;
+  box.innerHTML = kids.map(k => `<section class="panel"><div class="sectionhead"><h3>${esc(k.name || k.email || "")}</h3><span id="k-m-${esc(k.uid)}" role="status"></span></div>
+      ${playLine(k)}
+      <div class="formgrid" style="margin:16px 0 14px;border-top:1px solid var(--line);padding-top:14px">
+        <div class="field"><label for="k-g-${esc(k.uid)}">Okul grubu</label><select class="input" id="k-g-${esc(k.uid)}" data-kid="${esc(k.uid)}"><option value="">Seç</option>${Object.entries(GROEPEN).map(([v, t]) => `<option value="${v}" ${k.groep === v ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
+      <label class="set"><span><b>Haftalık özet</b><small>Pazar · hem çocuğa hem sana gider</small></span><span class="tgl"><input type="checkbox" id="k-w-${esc(k.uid)}" data-kid="${esc(k.uid)}" ${k.email_weekly === true ? "checked" : ""}><i></i></span></label>
+    </section>`).join("") + `<p class="muted" style="font-size:13px">Okul grubu çocuğun hangi alıştırmaları göreceğini belirler ve her yaz kendiliğinden bir artar.</p>`;
   // +10 minutes play time for this child, today only (same field the admin page uses: extra_s)
   box.querySelectorAll("[data-kidextra]").forEach(b => b.onclick = async () => {
     const uid = b.dataset.kidextra, msg = document.getElementById("k-x-" + uid);
@@ -205,12 +221,14 @@ async function drawKids() {
       document.getElementById("k-b-" + uid).innerHTML = playButtons(uid, today, extra_s);
     } catch (err) { b.disabled = false; msg.innerHTML = `<span class="err-msg">Kaydedilemedi: ${esc(err.code || err.message)}</span>`; }
   });
-  box.querySelectorAll("[data-kid]").forEach(b => b.onclick = async () => {
-    const uid = b.dataset.kid, msg = document.getElementById("k-m-" + uid);
-    const data = { groep: document.getElementById("k-g-" + uid).value || null, email_weekly: document.getElementById("k-w-" + uid).checked };
+  // Groep and weekly summary: saved at once
+  box.querySelectorAll("[data-kid]").forEach(el => el.onchange = async () => {
+    const uid = el.dataset.kid, msg = document.getElementById("k-m-" + uid), k = kids.find(x => x.uid === uid);
     if (isPreview()) { msg.innerHTML = `<span class="muted">Görünüm modunda kaydedilmez.</span>`; return; }
-    try { await updateDoc(doc(db, "users", uid), data); msg.innerHTML = `<span class="ok-msg">Kaydedildi.</span>`; }
-    catch (e) { msg.innerHTML = `<span class="err-msg">Kaydedilemedi: ${esc(e.code || e.message)}</span>`; }
+    const sel = document.getElementById("k-g-" + uid), chk = document.getElementById("k-w-" + uid);
+    const data = { groep: sel.value || null, email_weekly: chk.checked };
+    try { await updateDoc(doc(db, "users", uid), data); Object.assign(k, data); msg.innerHTML = `<span class="ok-msg">Kaydedildi.</span>`; }
+    catch (e) { sel.value = k.groep || ""; chk.checked = k.email_weekly === true; msg.innerHTML = `<span class="err-msg">Kaydedilemedi: ${esc(e.code || e.message)}</span>`; }
   });
 }
 drawKids();

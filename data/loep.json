@@ -325,6 +325,7 @@
        "niveau": "B2",
        "voorbeeld": "Er is veel onrust in het team.",
        "voorbeeld_tr": "Takımda çok huzursuzluk var.",
+       "definitie": "situatie of gevoel zonder rust",
        "register": "neutraal"
       }
      ],
@@ -926,6 +927,7 @@
        "niveau": "B1",
        "voorbeeld": "Misschien kan hij zich erop voorbereiden?",
        "voorbeeld_tr": "Belki hazırlanabilir?",
+       "definitie": "zorgen dat je klaar bent voor iets",
        "register": "neutraal"
       }
      ],

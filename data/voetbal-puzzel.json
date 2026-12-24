@@ -104,6 +104,12 @@
    "k": true
   },
   {
+   "w": "DOELMAN",
+   "c": "De speler die het doel verdedigt; keeper.",
+   "id": "v135",
+   "k": true
+  },
+  {
    "w": "DOELPUNT",
    "c": "De bal gaat in het doel.",
    "id": "v016",
@@ -113,6 +119,12 @@
    "w": "DOELTRAP",
    "c": "Een trap vanaf het doelgebied als de bal over de achterlijn is.",
    "id": "v006",
+   "k": true
+  },
+  {
+   "w": "EINDSIGNAAL",
+   "c": "Het fluitje waarmee de wedstrijd stopt.",
+   "id": "v143",
    "k": true
   },
   {
@@ -173,6 +185,12 @@
    "w": "INVALLEN",
    "c": "Als vervanger meedoen of iemands taak tijdelijk overnemen.",
    "id": "v133",
+   "k": true
+  },
+  {
+   "w": "INWORP",
+   "c": "De bal met twee handen vanaf de zijlijn in het veld gooien.",
+   "id": "v144",
    "k": true
   },
   {
@@ -329,6 +347,12 @@
    "w": "SLOTFASE",
    "c": "Het laatste deel van een wedstrijd of periode.",
    "id": "v083",
+   "k": true
+  },
+  {
+   "w": "SPEELRONDE",
+   "c": "Alle wedstrijden die in dezelfde week gespeeld worden.",
+   "id": "v142",
    "k": true
   },
   {
@@ -516,8 +540,10 @@
     "BUITENSPEL",
     "COMPETITIE",
     "DOEL",
+    "DOELMAN",
     "DOELPUNT",
     "DOELTRAP",
+    "EINDSIGNAAL",
     "FLANK",
     "FLUITEN",
     "HANTEREN",
@@ -528,6 +554,7 @@
     "INGREEP",
     "INPASSEN",
     "INVALLEN",
+    "INWORP",
     "INZET",
     "KAMPIOEN",
     "KAPPEN",
@@ -554,6 +581,7 @@
     "SCOREN",
     "SHIRT",
     "SLOTFASE",
+    "SPEELRONDE",
     "SPELER",
     "SPITS",
     "STADION",
@@ -600,8 +628,10 @@
     "BUITENSPEL",
     "COMPETITIE",
     "DOEL",
+    "DOELMAN",
     "DOELPUNT",
     "DOELTRAP",
+    "EINDSIGNAAL",
     "FLANK",
     "FLUITEN",
     "HELFT",
@@ -609,6 +639,7 @@
     "INDRIBBELEN",
     "INPASSEN",
     "INVALLEN",
+    "INWORP",
     "KAMPIOEN",
     "KEEPER",
     "KOPBAL",
@@ -627,6 +658,7 @@
     "SCOREN",
     "SHIRT",
     "SLOTFASE",
+    "SPEELRONDE",
     "SPELER",
     "SPITS",
     "STADION",

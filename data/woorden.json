@@ -183,7 +183,8 @@
 "voorbeeld_tr": "Bay bay, yarın görüşürüz!",
 "uitleg": "Samimi.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "informele groet als je weggaat"
 },
 {
 "id": "b005",
@@ -204,7 +205,8 @@
 "voorbeeld_tr": "Günaydın anne!",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "groet in de ochtend"
 },
 {
 "id": "b006",
@@ -225,7 +227,8 @@
 "voorbeeld_tr": "İyi akşamlar efendim.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "groet in de avond"
 },
 {
 "id": "b007",
@@ -246,7 +249,8 @@
 "voorbeeld_tr": "İyi geceler, iyi uykular.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "dit zeg je als iemand gaat slapen"
 },
 {
 "id": "b009",
@@ -267,7 +271,8 @@
 "voorbeeld_tr": "Su alabilir miyim lütfen?",
 "uitleg": "Resmî: alstublieft.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "beleefd woord als je iets vraagt of geeft"
 },
 {
 "id": "b010",
@@ -288,7 +293,8 @@
 "voorbeeld_tr": "Pardon, kazaraydı.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "dit zeg je als je iets fout hebt gedaan of iemand wilt storen"
 },
 {
 "id": "b011",
@@ -309,7 +315,8 @@
 "voorbeeld_tr": "Evet, isterim.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "woord waarmee je zegt dat iets klopt of dat je iets wilt"
 },
 {
 "id": "b012",
@@ -330,7 +337,8 @@
 "voorbeeld_tr": "Hayır, teşekkürler.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "woord waarmee je zegt dat iets niet klopt of dat je iets niet wilt"
 },
 {
 "id": "b014",
@@ -373,7 +381,8 @@
 "voorbeeld_tr": "Ben yorgunum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "de persoon die nu praat"
 },
 {
 "id": "b017",
@@ -394,7 +403,8 @@
 "voorbeeld_tr": "Sen tatlısın.",
 "uitleg": "Kısa hali: je.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "de persoon tegen wie je praat (informeel)"
 },
 {
 "id": "b018",
@@ -415,7 +425,8 @@
 "voorbeeld_tr": "O benim erkek kardeşim.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "een jongen of man over wie je praat"
 },
 {
 "id": "b019",
@@ -436,7 +447,8 @@
 "voorbeeld_tr": "O benim kız kardeşim.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "een meisje of vrouw over wie je praat; ook: meer personen"
 },
 {
 "id": "b020",
@@ -457,7 +469,8 @@
 "voorbeeld_tr": "Biz eve gidiyoruz.",
 "uitleg": "Kısa hali: we.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "ik en een of meer anderen"
 },
 {
 "id": "b021",
@@ -478,7 +491,8 @@
 "voorbeeld_tr": "Bu benim çantam.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "van mij"
 },
 {
 "id": "b022",
@@ -499,7 +513,8 @@
 "voorbeeld_tr": "Bu senin montun mu?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "van jou"
 },
 {
 "id": "b023",
@@ -520,7 +535,8 @@
 "voorbeeld_tr": "Bir elmam var.",
 "uitleg": "Sayı vurgulanınca: één.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "lidwoord voor iets wat niet precies bekend is; ook: het getal 1"
 },
 {
 "id": "b024",
@@ -651,7 +667,8 @@
 "voorbeeld_tr": "Bir haftada yedi gün var.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "het getal 7"
 },
 {
 "id": "b030",
@@ -694,7 +711,8 @@
 "voorbeeld_tr": "Kardeşim dokuz yaşında.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "het getal 9"
 },
 {
 "id": "b032",
@@ -737,7 +755,8 @@
 "voorbeeld_tr": "Elma kırmızı.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met de kleur van bloed of een rijpe tomaat"
 },
 {
 "id": "b034",
@@ -780,7 +799,8 @@
 "voorbeeld_tr": "Güneş sarı.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met de kleur van een citroen"
 },
 {
 "id": "b036",
@@ -845,7 +865,8 @@
 "voorbeeld_tr": "Kedi siyah.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met de donkerste kleur, zoals de nacht"
 },
 {
 "id": "b039",
@@ -888,7 +909,8 @@
 "voorbeeld_tr": "Köpek kahverengi.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met de kleur van chocolade; ook: door de zon donkerder geworden"
 },
 {
 "id": "b041",
@@ -909,7 +931,8 @@
 "voorbeeld_tr": "Pembe bir elbisesi var.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met een kleur tussen rood en wit"
 },
 {
 "id": "b042",
@@ -930,7 +953,8 @@
 "voorbeeld_tr": "Annem yemek yapıyor.",
 "uitleg": "Günlük: mama.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "vrouw met een of meer kinderen; mama"
 },
 {
 "id": "b043",
@@ -951,7 +975,8 @@
 "voorbeeld_tr": "Babam çalışıyor.",
 "uitleg": "Günlük: papa.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "man met een of meer kinderen; papa"
 },
 {
 "id": "b044",
@@ -972,7 +997,8 @@
 "voorbeeld_tr": "Bir erkek kardeşim var.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "jongen of man met dezelfde ouders als jij"
 },
 {
 "id": "b045",
@@ -993,7 +1019,8 @@
 "voorbeeld_tr": "Ablam büyük.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "meisje of vrouw met dezelfde ouders als jij"
 },
 {
 "id": "b046",
@@ -1014,7 +1041,8 @@
 "voorbeeld_tr": "Bebek uyuyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "heel jong kind, meestal jonger dan één jaar"
 },
 {
 "id": "b047",
@@ -1057,7 +1085,8 @@
 "voorbeeld_tr": "Büyükannem ziyarete geliyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "de moeder van je vader of moeder"
 },
 {
 "id": "b049",
@@ -1078,7 +1107,8 @@
 "voorbeeld_tr": "Büyükbabam gazete okuyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "de vader van je vader of moeder"
 },
 {
 "id": "b050",
@@ -1099,7 +1129,8 @@
 "voorbeeld_tr": "O adam uzun.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "volwassen mannelijk persoon; ook: echtgenoot"
 },
 {
 "id": "b051",
@@ -1120,7 +1151,8 @@
 "voorbeeld_tr": "Kadın gülüyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "volwassen vrouwelijk persoon; ook: echtgenote"
 },
 {
 "id": "b052",
@@ -1141,7 +1173,8 @@
 "voorbeeld_tr": "Oğlan koşuyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "mannelijk kind of jonge man"
 },
 {
 "id": "b053",
@@ -1162,7 +1195,8 @@
 "voorbeeld_tr": "Kız şarkı söylüyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "vrouwelijk kind of jonge vrouw"
 },
 {
 "id": "b054",
@@ -1183,7 +1217,8 @@
 "voorbeeld_tr": "Başım ağrıyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "bovenste deel van je lichaam, met je gezicht en hersenen; ook: de leider van een school of afdeling"
 },
 {
 "id": "b055",
@@ -1204,7 +1239,8 @@
 "voorbeeld_tr": "Gözlerimi kapatıyorum.",
 "uitleg": "Çoğul: ogen.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "deel van je gezicht waarmee je ziet"
 },
 {
 "id": "b056",
@@ -1225,7 +1261,8 @@
 "voorbeeld_tr": "Burnum soğuk.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "deel van je gezicht waarmee je ruikt"
 },
 {
 "id": "b057",
@@ -1246,7 +1283,8 @@
 "voorbeeld_tr": "Ağzını aç.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "deel van je gezicht waarmee je eet en praat"
 },
 {
 "id": "b058",
@@ -1267,7 +1305,8 @@
 "voorbeeld_tr": "İki kulağım var.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "deel van je hoofd waarmee je hoort"
 },
 {
 "id": "b059",
@@ -1288,7 +1327,8 @@
 "voorbeeld_tr": "Ellerini yıka.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "deel van je lichaam met vijf vingers"
 },
 {
 "id": "b060",
@@ -1309,7 +1349,8 @@
 "voorbeeld_tr": "Ayağım ağrıyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "deel van je lichaam onder aan je been, waarop je staat"
 },
 {
 "id": "b061",
@@ -1330,7 +1371,8 @@
 "voorbeeld_tr": "Uzun kollarım var.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "deel van je lichaam tussen je schouder en je hand"
 },
 {
 "id": "b062",
@@ -1351,7 +1393,8 @@
 "voorbeeld_tr": "Bacağı kırık.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "deel van je lichaam waarmee je loopt; ook: bot"
 },
 {
 "id": "b063",
@@ -1372,7 +1415,8 @@
 "voorbeeld_tr": "Uzun saçları var.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "dunne draden die op je hoofd en lichaam groeien"
 },
 {
 "id": "b064",
@@ -1393,7 +1437,8 @@
 "voorbeeld_tr": "Karnım ağrıyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "voorkant van je lichaam tussen je borst en je benen"
 },
 {
 "id": "b065",
@@ -1414,7 +1459,8 @@
 "voorbeeld_tr": "Dişlerimi fırçalıyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "hard, wit deel in je mond waarmee je bijt"
 },
 {
 "id": "b066",
@@ -1435,7 +1481,8 @@
 "voorbeeld_tr": "Su içiyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "vloeistof zonder kleur en smaak, uit de kraan, de zee of de regen"
 },
 {
 "id": "b067",
@@ -1456,7 +1503,8 @@
 "voorbeeld_tr": "Süt soğuk.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "witte drank die van de koe komt"
 },
 {
 "id": "b068",
@@ -1505,7 +1553,8 @@
 "voorbeeld_tr": "Elma lezzetli.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "ronde, harde vrucht, rood, groen of geel"
 },
 {
 "id": "b070",
@@ -1526,7 +1575,8 @@
 "voorbeeld_tr": "Muz sarı.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "lange, gele, zachte vrucht met een schil"
 },
 {
 "id": "b071",
@@ -1547,7 +1597,8 @@
 "voorbeeld_tr": "Peynirli ekmek.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "vast voedsel van melk, vaak geel"
 },
 {
 "id": "b072",
@@ -1568,7 +1619,8 @@
 "voorbeeld_tr": "Bir yumurta yiyorum.",
 "uitleg": "Çoğul: eieren.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "rond ding met een schaal dat een kip legt en dat je kunt eten"
 },
 {
 "id": "b073",
@@ -1589,7 +1641,8 @@
 "voorbeeld_tr": "Çorba sıcak.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "warm, vloeibaar eten van water met groente of vlees"
 },
 {
 "id": "b074",
@@ -1610,7 +1663,8 @@
 "voorbeeld_tr": "Çay ister misin?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "warme drank van heet water en gedroogde blaadjes"
 },
 {
 "id": "b075",
@@ -1631,7 +1685,8 @@
 "voorbeeld_tr": "Bir bardak meyve suyu.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "drank uit fruit of groente"
 },
 {
 "id": "b076",
@@ -1652,7 +1707,8 @@
 "voorbeeld_tr": "Pilav yiyoruz.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "kleine witte korrels die je kookt en eet"
 },
 {
 "id": "b077",
@@ -1673,7 +1729,8 @@
 "voorbeeld_tr": "Bir kurabiye alabilir miyim?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "klein, zoet en hard gebakje"
 },
 {
 "id": "b078",
@@ -1716,7 +1773,8 @@
 "voorbeeld_tr": "Acıktım.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "het gevoel dat je wilt eten"
 },
 {
 "id": "b080",
@@ -1737,7 +1795,8 @@
 "voorbeeld_tr": "Susadım.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "het gevoel dat je wilt drinken"
 },
 {
 "id": "b081",
@@ -1758,7 +1817,8 @@
 "voorbeeld_tr": "Evimiz büyük.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "gebouw waarin mensen wonen"
 },
 {
 "id": "b082",
@@ -1801,7 +1861,8 @@
 "voorbeeld_tr": "Pencere açık.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "opening in de muur met glas waar je door kunt kijken"
 },
 {
 "id": "b084",
@@ -1844,7 +1905,8 @@
 "voorbeeld_tr": "Sandalyeye otur.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "meubel met een rugleuning waar één persoon op zit"
 },
 {
 "id": "b086",
@@ -1865,7 +1927,8 @@
 "voorbeeld_tr": "Yatmaya gidiyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "meubel waarin je slaapt"
 },
 {
 "id": "b087",
@@ -1952,7 +2015,8 @@
 "voorbeeld_tr": "Lambayı aç.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "ding dat licht geeft"
 },
 {
 "id": "b091",
@@ -1995,7 +2059,8 @@
 "voorbeeld_tr": "Öğretmen kitap okuyor.",
 "uitleg": "Erkek öğretmen: meester.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "vrouw die lesgeeft op de basisschool"
 },
 {
 "id": "b093",
@@ -2016,7 +2081,8 @@
 "voorbeeld_tr": "Öğretmen nazik.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "man die lesgeeft op de basisschool; ook: iemand die heel goed is in iets"
 },
 {
 "id": "b094",
@@ -2059,7 +2125,8 @@
 "voorbeeld_tr": "Kalemini alabilir miyim?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "ding met inkt waarmee je schrijft"
 },
 {
 "id": "b096",
@@ -2080,7 +2147,8 @@
 "voorbeeld_tr": "Kurşun kalemle çiziyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "houten ding waarmee je schrijft en tekent en dat je kunt uitgummen"
 },
 {
 "id": "b097",
@@ -2101,7 +2169,8 @@
 "voorbeeld_tr": "Çantam ağır.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "ding waarin je spullen meeneemt"
 },
 {
 "id": "b098",
@@ -2122,7 +2191,8 @@
 "voorbeeld_tr": "Sınıfımız büyük.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "groep leerlingen die samen les krijgen; ook: het lokaal"
 },
 {
 "id": "b099",
@@ -2165,7 +2235,8 @@
 "voorbeeld_tr": "Kedi uyuyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "huisdier dat miauwt en muizen vangt"
 },
 {
 "id": "b101",
@@ -2186,7 +2257,8 @@
 "voorbeeld_tr": "Kuş uçuyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "dier met veren en vleugels"
 },
 {
 "id": "b102",
@@ -2235,7 +2307,8 @@
 "voorbeeld_tr": "At büyük.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "groot dier waarop je kunt rijden"
 },
 {
 "id": "b104",
@@ -2256,7 +2329,8 @@
 "voorbeeld_tr": "İnek süt veriyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "groot dier dat melk geeft"
 },
 {
 "id": "b105",
@@ -2277,7 +2351,8 @@
 "voorbeeld_tr": "Mutluyum.",
 "uitleg": "ik ben, jij bent, hij is.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "bestaan; zich ergens bevinden; helpt ook andere werkwoorden (ik ben gegaan)"
 },
 {
 "id": "b106",
@@ -2298,7 +2373,8 @@
 "voorbeeld_tr": "Bir kedim var.",
 "uitleg": "ik heb, jij hebt, hij heeft.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "in je bezit hebben; helpt ook andere werkwoorden (ik heb gegeten)"
 },
 {
 "id": "b107",
@@ -2407,7 +2483,8 @@
 "voorbeeld_tr": "Bebek uyuyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met je ogen dicht rusten, meestal in de nacht"
 },
 {
 "id": "b112",
@@ -2450,7 +2527,8 @@
 "voorbeeld_tr": "Kitap okuyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "naar een tekst kijken en begrijpen wat er staat"
 },
 {
 "id": "b114",
@@ -2669,7 +2747,8 @@
 "voorbeeld_tr": "Ellerimi yıkıyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "schoonmaken met water en zeep"
 },
 {
 "id": "b124",
@@ -2712,7 +2791,8 @@
 "voorbeeld_tr": "Fil büyük.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met een flinke lengte, hoogte of omvang; niet klein"
 },
 {
 "id": "b126",
@@ -2783,7 +2863,8 @@
 "voorbeeld_tr": "Su soğuk.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met een lage temperatuur; niet warm"
 },
 {
 "id": "b129",
@@ -2804,7 +2885,8 @@
 "voorbeeld_tr": "Mutluyum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met een goed, vrolijk gevoel"
 },
 {
 "id": "b130",
@@ -2847,7 +2929,8 @@
 "voorbeeld_tr": "O üzgün.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met een naar gevoel, alsof je wilt huilen"
 },
 {
 "id": "b132",
@@ -2890,7 +2973,8 @@
 "voorbeeld_tr": "Ne güzel bir çiçek!",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "prettig om te zien of te horen"
 },
 {
 "id": "b134",
@@ -2984,7 +3068,8 @@
 "voorbeeld_tr": "Az süt var.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "een kleine hoeveelheid; niet veel"
 },
 {
 "id": "b138",
@@ -3005,7 +3090,8 @@
 "voorbeeld_tr": "Buraya gel!",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "op deze plaats"
 },
 {
 "id": "b139",
@@ -3026,7 +3112,8 @@
 "voorbeeld_tr": "Otobüs orada.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "op die plaats"
 },
 {
 "id": "b140",
@@ -3047,7 +3134,8 @@
 "voorbeeld_tr": "Top kutunun içinde.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "binnen de grenzen van iets"
 },
 {
 "id": "b141",
@@ -3068,7 +3156,8 @@
 "voorbeeld_tr": "Kitap masanın üstünde.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "aan de bovenkant van iets en ertegenaan"
 },
 {
 "id": "b142",
@@ -3089,7 +3178,8 @@
 "voorbeeld_tr": "Kedi masanın altında.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "lager dan iets anders; ook: tussen (onder vrienden)"
 },
 {
 "id": "b143",
@@ -3154,7 +3244,8 @@
 "voorbeeld_tr": "O kim?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "vraagwoord voor een persoon"
 },
 {
 "id": "b146",
@@ -3175,7 +3266,8 @@
 "voorbeeld_tr": "Bu ne?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "vraagwoord voor een ding of een zaak"
 },
 {
 "id": "b147",
@@ -3196,7 +3288,8 @@
 "voorbeeld_tr": "Çantam nerede?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "vraagwoord voor een plaats; ook: echt, niet gelogen"
 },
 {
 "id": "b148",
@@ -3261,7 +3354,8 @@
 "voorbeeld_tr": "Adın ne?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "vraagwoord voor de manier waarop"
 },
 {
 "id": "b151",
@@ -3326,7 +3420,8 @@
 "voorbeeld_tr": "Takımda on bir oyuncu var.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "het getal 11"
 },
 {
 "id": "b154",
@@ -3413,7 +3508,8 @@
 "voorbeeld_tr": "Yüze kadar sayıyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "het getal 100"
 },
 {
 "id": "b158",
@@ -3434,7 +3530,8 @@
 "voorbeeld_tr": "Yirmi bir yaşına giriyor.",
 "uitleg": "Önce birler, sonra onlar: een-en-twintig.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "het getal 21"
 },
 {
 "id": "b159",
@@ -3549,7 +3646,8 @@
 "voorbeeld_tr": "Bugün hava güzel.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "deze dag"
 },
 {
 "id": "b164",
@@ -3592,7 +3690,8 @@
 "voorbeeld_tr": "Dün hastaydım.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "de dag voor vandaag"
 },
 {
 "id": "b166",
@@ -3635,7 +3734,8 @@
 "voorbeeld_tr": "Birazdan yemek yiyeceğiz.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "over een korte tijd, later vandaag"
 },
 {
 "id": "b168",
@@ -3656,7 +3756,8 @@
 "voorbeeld_tr": "Sabah ekmek yerim.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "deel van de dag voordat de middag begint"
 },
 {
 "id": "b169",
@@ -3677,7 +3778,8 @@
 "voorbeeld_tr": "Öğleden sonra dışarıda oynarım.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "deel van de dag tussen ongeveer twaalf en zes uur"
 },
 {
 "id": "b170",
@@ -3720,7 +3822,8 @@
 "voorbeeld_tr": "Geceleri uyurum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "de donkere tijd waarin de meeste mensen slapen"
 },
 {
 "id": "b172",
@@ -3763,7 +3866,8 @@
 "voorbeeld_tr": "Saate bak.",
 "uitleg": "Saat okumayı çocuklar groep 4'te öğrenir.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "ding dat laat zien hoe laat het is"
 },
 {
 "id": "b174",
@@ -3806,7 +3910,8 @@
 "voorbeeld_tr": "Film on beş dakika sonra başlıyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "periode van vijftien minuten"
 },
 {
 "id": "b176",
@@ -3981,7 +4086,8 @@
 "voorbeeld_tr": "Ocakta hava soğuk.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "de eerste maand van het jaar"
 },
 {
 "id": "b184",
@@ -4046,7 +4152,8 @@
 "voorbeeld_tr": "İlkbaharda çiçekler büyür.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "seizoen na de winter, waarin de bloemen gaan groeien"
 },
 {
 "id": "b187",
@@ -4089,7 +4196,8 @@
 "voorbeeld_tr": "Sonbaharda yapraklar düşer.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "seizoen na de zomer, waarin de bladeren vallen"
 },
 {
 "id": "b189",
@@ -4132,7 +4240,8 @@
 "voorbeeld_tr": "Güneş parlıyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "de ster die de aarde licht en warmte geeft"
 },
 {
 "id": "b191",
@@ -4153,7 +4262,8 @@
 "voorbeeld_tr": "Yağmur geliyor.",
 "uitleg": "Fiil: regenen.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "water dat in druppels uit de wolken valt"
 },
 {
 "id": "b192",
@@ -4174,7 +4284,8 @@
 "voorbeeld_tr": "Çok rüzgâr var.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "lucht die beweegt"
 },
 {
 "id": "b193",
@@ -4195,7 +4306,8 @@
 "voorbeeld_tr": "Kar beyaz.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "witte, koude vlokken die in de winter uit de lucht vallen"
 },
 {
 "id": "b195",
@@ -4216,7 +4328,8 @@
 "voorbeeld_tr": "Ayakkabılarım ıslak.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met water erop of erin; niet droog"
 },
 {
 "id": "b196",
@@ -4237,7 +4350,8 @@
 "voorbeeld_tr": "Hava yine kuru.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "zonder water; ook: grappig terwijl je serieus kijkt"
 },
 {
 "id": "b197",
@@ -4258,7 +4372,8 @@
 "voorbeeld_tr": "Montunu giy.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "kledingstuk dat je buiten over je andere kleren draagt"
 },
 {
 "id": "b198",
@@ -4279,7 +4394,8 @@
 "voorbeeld_tr": "Pantolonum kirli.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "kledingstuk met twee pijpen voor je benen"
 },
 {
 "id": "b199",
@@ -4300,7 +4416,8 @@
 "voorbeeld_tr": "Sıcak bir kazak giyiyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "warm kledingstuk met mouwen voor je bovenlichaam"
 },
 {
 "id": "b200",
@@ -4321,7 +4438,8 @@
 "voorbeeld_tr": "Ayakkabılarım nerede?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "stevig ding dat je buiten aan je voet draagt"
 },
 {
 "id": "b201",
@@ -4342,7 +4460,8 @@
 "voorbeeld_tr": "Çoraplarım ıslak.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "zacht kledingstuk om je voet"
 },
 {
 "id": "b202",
@@ -4363,7 +4482,8 @@
 "voorbeeld_tr": "Elbise giyiyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "kledingstuk uit één stuk voor vrouwen en meisjes, met een rok"
 },
 {
 "id": "b203",
@@ -4384,7 +4504,8 @@
 "voorbeeld_tr": "Bereni tak, hava soğuk.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "warm, zacht ding dat je op je hoofd draagt"
 },
 {
 "id": "b204",
@@ -4405,7 +4526,8 @@
 "voorbeeld_tr": "Ayakkabılarını giy.",
 "uitleg": "Ayrılabilir: doe ... aan. Zıttı: uitdoen.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "kleren aantrekken; ook: een lamp of apparaat laten werken"
 },
 {
 "id": "b205",
@@ -4492,7 +4614,8 @@
 "voorbeeld_tr": "Tren gecikti.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "lang voertuig dat over rails rijdt"
 },
 {
 "id": "b209",
@@ -4535,7 +4658,8 @@
 "voorbeeld_tr": "Burada sola dön.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "aan de kant van je hart; niet rechts"
 },
 {
 "id": "b211",
@@ -4556,7 +4680,8 @@
 "voorbeeld_tr": "Okul sağda.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "aan de andere kant dan je hart; niet links"
 },
 {
 "id": "b212",
@@ -4577,7 +4702,8 @@
 "voorbeeld_tr": "Dümdüz git.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "in dezelfde richting, zonder af te slaan"
 },
 {
 "id": "b213",
@@ -4620,7 +4746,8 @@
 "voorbeeld_tr": "Dükkân yakın.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "op een kleine afstand"
 },
 {
 "id": "b215",
@@ -4742,7 +4869,8 @@
 "voorbeeld_tr": "İki avro tutuyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "munt of biljet waarmee je in Nederland betaalt"
 },
 {
 "id": "b220",
@@ -4785,7 +4913,8 @@
 "voorbeeld_tr": "Elmalar ucuz.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met een lage prijs"
 },
 {
 "id": "b222",
@@ -4850,7 +4979,8 @@
 "voorbeeld_tr": "Doktora gidiyorum.",
 "uitleg": "Aile doktoru: de huisarts.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "iemand die zieke mensen beter probeert te maken; arts"
 },
 {
 "id": "b225",
@@ -4943,7 +5073,8 @@
 "voorbeeld_tr": "İlacını al.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "middel dat je neemt om beter te worden, bijvoorbeeld een pil"
 },
 {
 "id": "b229",
@@ -4964,7 +5095,8 @@
 "voorbeeld_tr": "O benim en iyi arkadaşım.",
 "uitleg": "Kadın: vriendin.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "iemand die je goed kent en graag ziet; ook: iemand met wie je een relatie hebt"
 },
 {
 "id": "b230",
@@ -5381,7 +5513,8 @@
 "voorbeeld_tr": "Bir ev çiziyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met een pen of potlood een plaatje maken; ook: je handtekening zetten"
 },
 {
 "id": "b249",
@@ -5402,7 +5535,8 @@
 "voorbeeld_tr": "İyi dinle!",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "aandachtig horen wat iemand zegt of wat er klinkt"
 },
 {
 "id": "b250",
@@ -5467,7 +5601,8 @@
 "voorbeeld_tr": "Bu akşam babam yemek yapıyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "eten klaarmaken op het vuur; ook: heel heet worden en bubbelen (water)"
 },
 {
 "id": "b253",
@@ -5488,7 +5623,8 @@
 "voorbeeld_tr": "Okula bisikletle gidiyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "op een fiets rijden"
 },
 {
 "id": "b254",
@@ -5575,7 +5711,8 @@
 "voorbeeld_tr": "Kutuyu aç.",
 "uitleg": "Ayrılabilir: maak ... open.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "zorgen dat iets niet meer dicht is"
 },
 {
 "id": "b258",
@@ -5596,7 +5733,8 @@
 "voorbeeld_tr": "Pencereyi kapat.",
 "uitleg": "Ayrılabilir: doe ... dicht.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "zorgen dat iets niet meer open is"
 },
 {
 "id": "b259",
@@ -5639,7 +5777,8 @@
 "voorbeeld_tr": "Ne tatlı bir köpek!",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "aardig en zacht voor anderen; ook: schattig"
 },
 {
 "id": "b261",
@@ -5682,7 +5821,8 @@
 "voorbeeld_tr": "Yavaş konuş lütfen.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met weinig snelheid"
 },
 {
 "id": "b263",
@@ -5769,7 +5909,8 @@
 "voorbeeld_tr": "Saçım kısa.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met een kleine lengte of duur"
 },
 {
 "id": "b267",
@@ -5812,7 +5953,8 @@
 "voorbeeld_tr": "Çanta hafif.",
 "uitleg": "Ayrıca: het licht = ışık.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met weinig gewicht; ook: niet donker; ook: wat een lamp of de zon geeft"
 },
 {
 "id": "b269",
@@ -5833,7 +5975,8 @@
 "voorbeeld_tr": "Ellerin kirli.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "niet schoon; ook: heel onprettig van smaak"
 },
 {
 "id": "b270",
@@ -5999,7 +6142,8 @@
 "voorbeeld_tr": "Sonra eve gidiyoruz.",
 "uitleg": "dan cümle başında devrik yapı.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "daarna; op dat moment; ook bij vergelijken (groter dan)"
 },
 {
 "id": "b277",
@@ -6042,7 +6186,8 @@
 "voorbeeld_tr": "Ben de istiyorum!",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "net zo; erbij"
 },
 {
 "id": "b279",
@@ -6063,7 +6208,8 @@
 "voorbeeld_tr": "Gelmiyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "maakt een zin negatief"
 },
 {
 "id": "b280",
@@ -6084,7 +6230,8 @@
 "voorbeeld_tr": "Vaktim yok.",
 "uitleg": "geen + isim, niet + fiil/sıfat.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "niet één (bij een zelfstandig naamwoord)"
 },
 {
 "id": "b281",
@@ -6105,7 +6252,8 @@
 "voorbeeld_tr": "Ekmek ve peynir.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "verbindt twee woorden of zinnen"
 },
 {
 "id": "b282",
@@ -6126,7 +6274,8 @@
 "voorbeeld_tr": "İstiyorum ama yapamıyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "geeft een tegenstelling; ook: alleen; ook: maakt een verzoek vriendelijk (kom maar)"
 },
 {
 "id": "b283",
@@ -6147,7 +6296,8 @@
 "voorbeeld_tr": "Çay mı kahve mi?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "geeft een keuze; ook: begin van een indirecte ja/nee-vraag"
 },
 {
 "id": "b284",
@@ -6168,7 +6318,8 @@
 "voorbeeld_tr": "Evde kalıyorum çünkü hastayım.",
 "uitleg": "want'tan sonra normal sıra.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "voegwoord dat een reden geeft"
 },
 {
 "id": "b285",
@@ -6211,7 +6362,8 @@
 "voorbeeld_tr": "Annemle gidiyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "samen; door iets te gebruiken"
 },
 {
 "id": "b287",
@@ -6232,7 +6384,8 @@
 "voorbeeld_tr": "Şekersiz çay.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "niet met"
 },
 {
 "id": "b288",
@@ -6275,7 +6428,8 @@
 "voorbeeld_tr": "Top ağacın arkasında.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "aan de achterkant van"
 },
 {
 "id": "b290",
@@ -6296,7 +6450,8 @@
 "voorbeeld_tr": "Bisiklet evin önünde.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "aan de voorkant van; ook: eerder dan; ook: bestemd om te krijgen"
 },
 {
 "id": "b291",
@@ -6339,7 +6494,8 @@
 "voorbeeld_tr": "Deneme kabini nerede?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "hokje in een kledingwinkel waar je kleren probeert"
 },
 {
 "id": "b308",
@@ -6360,7 +6516,8 @@
 "voorbeeld_tr": "Kasada ödüyorum.",
 "uitleg": "Ayrılabilen fiil: ik reken ... af.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "betalen aan het eind, in een winkel of restaurant"
 },
 {
 "id": "b309",
@@ -6381,7 +6538,8 @@
 "voorbeeld_tr": "Kasada ödeyebilirsiniz.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "plek in de winkel waar je betaalt"
 },
 {
 "id": "b310",
@@ -6402,7 +6560,8 @@
 "voorbeeld_tr": "Self-servis kasada her şeyi kendin okutursun.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "kassa waar je zelf je boodschappen scant en betaalt"
 },
 {
 "id": "b311",
@@ -6423,7 +6582,8 @@
 "voorbeeld_tr": "Fişi ister misiniz?",
 "uitleg": "Resmî dilde: de kassabon.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "papiertje van de winkel waarop staat wat je hebt betaald"
 },
 {
 "id": "b313",
@@ -6444,7 +6604,8 @@
 "voorbeeld_tr": "Müşteri kartınız var mı?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "kaart van een winkel waarmee je korting of punten krijgt"
 },
 {
 "id": "b314",
@@ -6465,7 +6626,8 @@
 "voorbeeld_tr": "Bu makarna indirimde.",
 "uitleg": "in de aanbieding = indirimde.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "product dat tijdelijk goedkoper is; ook: voorstel van een verkoper"
 },
 {
 "id": "b315",
@@ -6486,7 +6648,8 @@
 "voorbeeld_tr": "Bu ayakkabılar maalesef tükendi.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "niet meer te koop, omdat alles weg is"
 },
 {
 "id": "b317",
@@ -6507,7 +6670,8 @@
 "voorbeeld_tr": "Bu kazağı değiştirebilir miyim?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "iets geven en er iets anders voor terugkrijgen"
 },
 {
 "id": "b318",
@@ -7341,6 +7505,7 @@
 "in_nieuws": [
 "wolken"
 ],
+"definitie": "duidelijk, goed te begrijpen; ook: goed doorzichtig of met veel licht",
 "voorbeeld_door": "notities",
 "item": "wolken",
 "nr": 2
@@ -7372,6 +7537,7 @@
 "doosjes",
 "pensioen"
 ],
+"definitie": "als iets al voorbij is",
 "voorbeeld_door": "claude",
 "item": "gluten",
 "nr": 3
@@ -7396,6 +7562,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "langzamer of later laten gaan",
 "voorbeeld_door": "notities"
 },
 {
@@ -7422,6 +7589,7 @@
 "draaiorgel",
 "doosjes"
 ],
+"definitie": "normaal gesproken; als er niets bijzonders gebeurt",
 "voorbeeld_door": "claude",
 "item": "draaiorgel",
 "nr": 7
@@ -7446,6 +7614,7 @@
 "uitleg": "'ama' gelmeden önce yumuşatma.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "als je er los van de rest naar kijkt",
 "voorbeeld_door": "claude"
 },
 {
@@ -7468,6 +7637,7 @@
 "uitleg": "Toplu taşıma dili.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "overzicht van de tijden waarop bussen of treinen rijden",
 "voorbeeld_door": "claude"
 },
 {
@@ -7490,6 +7660,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "alle taken die bij elkaar horen in een functie of project",
 "voorbeeld_door": "claude"
 },
 {
@@ -7512,6 +7683,7 @@
 "uitleg": "Ulaşım sektörü terimi.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "lijst waarop staat wie wanneer welke dienst heeft",
 "voorbeeld_door": "claude"
 },
 {
@@ -7534,6 +7706,7 @@
 "uitleg": "geldig van ... tot ... = ... den ... e geçerli.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "de tijd dat iets nog gebruikt mag worden of klopt",
 "voorbeeld_door": "claude"
 },
 {
@@ -7556,6 +7729,7 @@
 "uitleg": "Ayrılabilir fiil: kort ... in.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "korter maken",
 "voorbeeld_door": "claude"
 },
 {
@@ -7578,6 +7752,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "het verwijderen van fouten of oude gegevens",
 "voorbeeld_door": "claude"
 },
 {
@@ -7600,6 +7775,7 @@
 "uitleg": "ritnummer = sefer numarası.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "reis met een voertuig",
 "voorbeeld_door": "claude"
 },
 {
@@ -7622,6 +7798,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "plek waar de bus of tram stopt",
 "voorbeeld_door": "claude"
 },
 {
@@ -7644,6 +7821,7 @@
 "uitleg": "Ulaşım planlamasına özgü.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "de ritten die één voertuig achter elkaar maakt op een dag",
 "voorbeeld_door": "claude"
 },
 {
@@ -7666,6 +7844,7 @@
 "uitleg": "Resmî; günlük dilde 'auto' / 'bus'.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "ding met wielen of een motor waarmee je je verplaatst",
 "voorbeeld_door": "claude"
 },
 {
@@ -7688,6 +7867,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iemand die voor zijn werk een auto, bus of vrachtwagen rijdt",
 "voorbeeld_door": "claude"
 },
 {
@@ -7737,6 +7917,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "toestemming van de overheid om iets als enige te doen; ook: iets wat je toegeeft bij een onderhandeling",
 "voorbeeld_door": "claude"
 },
 {
@@ -7759,6 +7940,7 @@
 "uitleg": "Ayrılabilir fiil.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "gegevens of documenten bezorgen bij wie ze nodig heeft",
 "voorbeeld_door": "claude"
 },
 {
@@ -7781,6 +7963,7 @@
 "uitleg": "Ayrılabilir fiil.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "gegevens in een systeem laden; zich inlezen = je voorbereiden door te lezen",
 "voorbeeld_door": "claude"
 },
 {
@@ -7803,6 +7986,7 @@
 "uitleg": "Ayrılamaz fiil.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "beschikbaar maken voor gebruik",
 "voorbeeld_door": "claude"
 },
 {
@@ -7825,6 +8009,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "gegevens of een product overdragen aan de gebruiker",
 "voorbeeld_door": "claude"
 },
 {
@@ -7847,6 +8032,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "plek of persoon waar informatie of iets anders vandaan komt",
 "voorbeeld_door": "claude"
 },
 {
@@ -7898,6 +8084,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "wat eerst komt en wat daarna",
 "voorbeeld_door": "claude"
 },
 {
@@ -7920,6 +8107,7 @@
 "uitleg": "ijken = kalibre etmek.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "vast punt waarmee je andere dingen vergelijkt",
 "voorbeeld_door": "claude"
 },
 {
@@ -7942,6 +8130,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "vaste structuur waarbinnen je werkt",
 "voorbeeld_door": "claude"
 },
 {
@@ -7966,6 +8155,7 @@
 "in_nieuws": [
 "albertheijn"
 ],
+"definitie": "de manier waarop iets is opgebouwd; met opzet = expres",
 "voorbeeld_door": "claude",
 "item": "albertheijn",
 "nr": 4
@@ -7992,6 +8182,7 @@
 "in_nieuws": [
 "albertheijn"
 ],
+"definitie": "klein onderwerp om te bespreken; ook: scherp uiteinde",
 "voorbeeld_door": "claude",
 "item": "albertheijn",
 "nr": 4
@@ -8021,6 +8212,7 @@
 "wolf",
 "pieterburen"
 ],
+"definitie": "korte of kleine vraag",
 "voorbeeld_door": "claude",
 "item": "wolken",
 "nr": 2
@@ -8045,6 +8237,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "heel korte tijd",
 "voorbeeld_door": "claude"
 },
 {
@@ -8067,6 +8260,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "klein onderwerp waarover je samen moet praten",
 "voorbeeld_door": "notities"
 },
 {
@@ -8091,6 +8285,7 @@
 "in_nieuws": [
 "pensioen"
 ],
+"definitie": "kleine zaken die nog moeten gebeuren",
 "voorbeeld_door": "notities",
 "item": "pensioen",
 "nr": 12
@@ -8115,6 +8310,7 @@
 "uitleg": "klus = iş; ev işlerinde de kullanılır.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "klein werkje",
 "voorbeeld_door": "claude"
 },
 {
@@ -8137,6 +8333,7 @@
 "uitleg": "Çevirmeye çalışma, tanı.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "woordje om even na te denken of een reactie te beginnen",
 "voorbeeld_door": "claude"
 },
 {
@@ -8253,6 +8450,7 @@
 "uitleg": "Telaffuz: zo-wie-zo.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "in elk geval, hoe dan ook",
 "voorbeeld_door": "claude"
 },
 {
@@ -8338,6 +8536,7 @@
 "uitleg": "stakingsdag = grev günü.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "het samen stoppen met werken om iets te eisen",
 "voorbeeld_door": "claude"
 },
 {
@@ -8406,6 +8605,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "gesprek waarin je samen iets bespreekt",
 "voorbeeld_door": "claude"
 },
 {
@@ -8451,6 +8651,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "verbod op handel met een land; ook: verbod om nieuws al te publiceren",
 "voorbeeld_door": "claude"
 },
 {
@@ -8473,6 +8674,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "procedure waarbij bedrijven een prijs voorstellen voor een opdracht",
 "voorbeeld_door": "claude"
 },
 {
@@ -8521,6 +8723,7 @@
 "wolf",
 "pensioen"
 ],
+"definitie": "iemand met wie je samenwerkt",
 "voorbeeld_door": "claude",
 "item": "wolf",
 "nr": 5
@@ -8568,6 +8771,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "situatie of gevoel zonder rust",
 "voorbeeld_door": "claude"
 },
 {
@@ -8590,6 +8794,7 @@
 "uitleg": "Talebin sonuna konur; tam karşılığı yok.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "nu al, vooruitlopend op de rest",
 "voorbeeld_door": "notities"
 },
 {
@@ -8612,6 +8817,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zorgen dat iets niet gebeurt of dat je iets niet tegenkomt",
 "voorbeeld_door": "notities"
 },
 {
@@ -8634,6 +8840,7 @@
 "uitleg": "aansluiten op = ile örtüşmek.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "vastmaken aan iets; ook: goed passen bij iets",
 "voorbeeld_door": "notities"
 },
 {
@@ -8656,6 +8863,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zeggen hoe iets heet of wat er aan de hand is",
 "voorbeeld_door": "notities"
 },
 {
@@ -8678,6 +8886,7 @@
 "uitleg": "Ayrılabilir fiil.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "in kleinere delen verdelen",
 "voorbeeld_door": "notities"
 },
 {
@@ -8700,6 +8909,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "tussen andere dingen of momenten in",
 "voorbeeld_door": "notities"
 },
 {
@@ -8722,6 +8932,7 @@
 "uitleg": "eens = haydi, -sene (yumuşatma).",
 "meer": [],
 "in_nieuws": [],
+"definitie": "duidelijk en precies, niet vaag",
 "voorbeeld_door": "notities"
 },
 {
@@ -8744,6 +8955,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "eerlijk en gemeend",
 "voorbeeld_door": "notities"
 },
 {
@@ -8766,6 +8978,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "vroeger, in een eerdere tijd",
 "voorbeeld_door": "claude"
 },
 {
@@ -8788,6 +9001,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "een functie in een programma starten",
 "voorbeeld_door": "notities"
 },
 {
@@ -8810,6 +9024,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "proberen beter te zijn dan anderen op dezelfde markt",
 "voorbeeld_door": "notities"
 },
 {
@@ -8835,6 +9050,7 @@
 "pieterburen",
 "pensioen"
 ],
+"definitie": "behoorlijk veel of groot; ook: dapper",
 "voorbeeld_door": "claude",
 "item": "pieterburen",
 "nr": 6
@@ -8859,6 +9075,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "je armen om iemand heen slaan; ook: een idee met plezier accepteren",
 "voorbeeld_door": "notities"
 },
 {
@@ -8881,6 +9098,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "beetje bij beetje, na een tijd",
 "voorbeeld_door": "claude"
 },
 {
@@ -8941,6 +9159,7 @@
 "in_nieuws": [
 "fossiel"
 ],
+"definitie": "van die soort; zoals deze",
 "voorbeeld_door": "claude",
 "item": "fossiel",
 "nr": 10
@@ -8992,6 +9211,7 @@
 "uitleg": "Toplantıların anahtar fiili.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "een onderwerp of probleem ter sprake brengen",
 "voorbeeld_door": "notities"
 },
 {
@@ -9014,6 +9234,7 @@
 "uitleg": "Para yatırmak anlamı da var.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "een taak bij iemand neerleggen; ook: geld ergens in stoppen om er winst mee te maken",
 "voorbeeld_door": "notities"
 },
 {
@@ -9039,6 +9260,7 @@
 "wolf",
 "pieterburen"
 ],
+"definitie": "in de war, zonder helder te kunnen denken",
 "voorbeeld_door": "notities",
 "item": "wolf",
 "nr": 5
@@ -9063,6 +9285,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zo dat je het niet goed meer begrijpt",
 "voorbeeld_door": "notities"
 },
 {
@@ -9085,6 +9308,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "wat de inhoud betreft",
 "voorbeeld_door": "notities"
 },
 {
@@ -9136,6 +9360,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets van een ander overnemen",
 "voorbeeld_door": "notities"
 },
 {
@@ -9187,6 +9412,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets klaar maken tot het einde; bij rekenen: er een rond getal van maken",
 "voorbeeld_door": "notities"
 },
 {
@@ -9209,6 +9435,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "doorgaan met iets wat al begonnen is",
 "voorbeeld_door": "notities"
 },
 {
@@ -9231,6 +9458,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "een bericht of ding aan een ander geven",
 "voorbeeld_door": "claude"
 },
 {
@@ -9253,6 +9481,7 @@
 "uitleg": "teamoverschrijdend ile aynı anlam.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "voor of van meer dan één team",
 "voorbeeld_door": "notities"
 },
 {
@@ -9275,6 +9504,7 @@
 "uitleg": "Ayrı durması gereken iki şey karışmış.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "het door elkaar raken van verschillende dingen",
 "voorbeeld_door": "notities"
 },
 {
@@ -9299,6 +9529,7 @@
 "in_nieuws": [
 "pieterburen"
 ],
+"definitie": "op hetzelfde moment",
 "voorbeeld_door": "notities",
 "item": "pieterburen",
 "nr": 6
@@ -9323,6 +9554,7 @@
 "uitleg": "Yazışmada çok geçer.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "dat klopt",
 "voorbeeld_door": "claude"
 },
 {
@@ -9402,6 +9634,7 @@
 "uitleg": "Müzayede çekicinden.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "een besluit snel en officieel nemen",
 "voorbeeld_door": "notities"
 },
 {
@@ -9424,6 +9657,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "en ook (formeel)",
 "voorbeeld_door": "claude"
 },
 {
@@ -9446,6 +9680,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "van rechtop staan op de grond terechtkomen",
 "voorbeeld_door": "claude"
 },
 {
@@ -9475,6 +9710,7 @@
 "pensioen",
 "ober"
 ],
+"definitie": "makkelijk in gebruik; ook: goed met je handen",
 "voorbeeld_door": "notities",
 "item": "gluten",
 "nr": 3
@@ -9499,6 +9735,7 @@
 "uitleg": "Onay isteyen soru eki.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "woordje om te vragen of de ander het ook vindt",
 "voorbeeld_door": "notities"
 },
 {
@@ -9521,6 +9758,7 @@
 "uitleg": "Belli bir şeyi merak etmek; nieuwsgierig ise kişilik özelliği.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "met de wens om te weten hoe iets is of wordt",
 "voorbeeld_door": "notities"
 },
 {
@@ -9576,6 +9814,7 @@
 "albertheijn",
 "station"
 ],
+"definitie": "de manier waarop je naar iets kijkt; ook: alles wat met lenzen te maken heeft",
 "voorbeeld_door": "notities",
 "item": "albertheijn",
 "nr": 4
@@ -9600,6 +9839,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "uitleggen wat iets volgens jou betekent",
 "voorbeeld_door": "notities"
 },
 {
@@ -9622,6 +9862,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "samenvoegen en sterker maken",
 "voorbeeld_door": "notities"
 },
 {
@@ -9644,6 +9885,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "het met elkaar eens zijn; akkoord",
 "voorbeeld_door": "notities"
 },
 {
@@ -9666,6 +9908,7 @@
 "uitleg": "Karar, tanım, anlaşma için.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "opschrijven of bewaren, zodat het vaststaat",
 "voorbeeld_door": "notities"
 },
 {
@@ -9721,6 +9964,7 @@
 "doosjes",
 "bankbiljet"
 ],
+"definitie": "niet stoppen; ook: plaatsvinden zoals gepland",
 "voorbeeld_door": "notities",
 "item": "wolken",
 "nr": 2
@@ -9745,6 +9989,7 @@
 "uitleg": "Ayrılabilir.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "slechter zijn dan je had verwacht",
 "voorbeeld_door": "claude"
 },
 {
@@ -9769,6 +10014,7 @@
 "in_nieuws": [
 "pensioen"
 ],
+"definitie": "beter zijn dan je had verwacht",
 "voorbeeld_door": "notities",
 "item": "pensioen",
 "nr": 12
@@ -9793,6 +10039,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "veel drukte en discussie over iets",
 "voorbeeld_door": "claude"
 },
 {
@@ -9818,6 +10065,7 @@
 "wolf",
 "pieterburen"
 ],
+"definitie": "aankomen en begrepen worden (een idee, een boodschap)",
 "voorbeeld_door": "notities",
 "item": "wolf",
 "nr": 5
@@ -9842,6 +10090,7 @@
 "uitleg": "Her zaman çoğul.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "verslag van wat er in een vergadering is gezegd",
 "voorbeeld_door": "claude"
 },
 {
@@ -9864,6 +10113,7 @@
 "uitleg": "Hollanda sosyal hayatının merkezinde.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "samen besluiten wat je gaat doen of wanneer je elkaar ziet",
 "voorbeeld_door": "notities"
 },
 {
@@ -9886,6 +10136,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "twee dingen of personen door elkaar halen",
 "voorbeeld_door": "claude"
 },
 {
@@ -9908,6 +10159,7 @@
 "uitleg": "bal + hok.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "schuurtje bij een sportclub waar de ballen liggen",
 "voorbeeld_door": "claude"
 },
 {
@@ -9930,6 +10182,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "lijst met mensen die op hun beurt wachten",
 "voorbeeld_door": "claude"
 },
 {
@@ -10030,6 +10283,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "wij zelf, en niet een ander",
 "voorbeeld_door": "claude"
 },
 {
@@ -10054,6 +10308,7 @@
 "in_nieuws": [
 "wolf"
 ],
+"definitie": "in dezelfde tijd dat iets anders gebeurt",
 "voorbeeld_door": "notities",
 "item": "wolf",
 "nr": 5
@@ -10080,6 +10335,7 @@
 "in_nieuws": [
 "albertheijn"
 ],
+"definitie": "in de tijd die voorbijgaat terwijl iets anders gebeurt",
 "voorbeeld_door": "notities",
 "item": "albertheijn",
 "nr": 4
@@ -10142,6 +10398,7 @@
 "pensioen",
 "ober"
 ],
+"definitie": "op een grotere afstand; ook: bovendien; ook: door met iets",
 "voorbeeld_door": "claude",
 "item": "gluten",
 "nr": 3
@@ -10166,6 +10423,7 @@
 "uitleg": "Ayrılabilir.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "stap voor stap stoppen met iets",
 "voorbeeld_door": "notities"
 },
 {
@@ -10188,6 +10446,7 @@
 "uitleg": "op voorwaarde dat'tan kısa; 'evet ama şu şartla'.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "alleen als aan een voorwaarde is voldaan",
 "voorbeeld_door": "notities"
 },
 {
@@ -10210,6 +10469,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "met feiten en argumenten laten zien dat iets klopt",
 "voorbeeld_door": "notities"
 },
 {
@@ -10234,6 +10494,7 @@
 "in_nieuws": [
 "wolf"
 ],
+"definitie": "niet weggooien, maar houden",
 "voorbeeld_door": "claude",
 "item": "wolf",
 "nr": 5
@@ -10261,6 +10522,7 @@
 "doosjes",
 "bankbiljet"
 ],
+"definitie": "gegevens of materiaal behandelen of gebruiken; ook: iets naars een plek geven",
 "voorbeeld_door": "claude",
 "item": "doosjes",
 "nr": 8
@@ -10285,6 +10547,7 @@
 "uitleg": "Zıttı: afkeuren.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "officieel zeggen dat iets goed is",
 "voorbeeld_door": "claude"
 },
 {
@@ -10307,6 +10570,7 @@
 "uitleg": "lek = sızıntı, delik.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "situatie waarin persoonlijke gegevens bij de verkeerde mensen terechtkomen",
 "voorbeeld_door": "claude"
 },
 {
@@ -10329,6 +10593,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "contact zoeken met iemand; ook: dicht in de buurt komen van",
 "voorbeeld_door": "notities"
 },
 {
@@ -10351,6 +10616,7 @@
 "uitleg": "omdat'tan resmî; edat.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "om die reden; door",
 "voorbeeld_door": "claude"
 },
 {
@@ -10373,6 +10639,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "terwijl dat gebeurt; bij wat",
 "voorbeeld_door": "notities"
 },
 {
@@ -10429,6 +10696,7 @@
 "uitleg": "Ayrılabilir.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "extra uitleg geven over iets",
 "voorbeeld_door": "claude"
 },
 {
@@ -10451,6 +10719,7 @@
 "uitleg": "Zıttı: aanraden.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zeggen dat iemand iets beter niet kan doen",
 "voorbeeld_door": "claude"
 },
 {
@@ -10473,6 +10742,7 @@
 "uitleg": "Mali terim.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "kosten door een ander laten betalen",
 "voorbeeld_door": "claude"
 },
 {
@@ -10519,6 +10789,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zo dat je het gelooft",
 "voorbeeld_door": "claude"
 },
 {
@@ -10541,6 +10812,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "gepland of gewenst",
 "voorbeeld_door": "claude"
 },
 {
@@ -10563,6 +10835,7 @@
 "uitleg": "Eş anlamlı: gefaseerd.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "in kleine delen na elkaar",
 "voorbeeld_door": "claude"
 },
 {
@@ -10585,6 +10858,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "in verschillende perioden na elkaar",
 "voorbeeld_door": "notities"
 },
 {
@@ -10607,6 +10881,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "de persoon bij wie je met vragen terechtkunt",
 "voorbeeld_door": "claude"
 },
 {
@@ -10629,6 +10904,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "klaar om echt gebruikt te worden",
 "voorbeeld_door": "notities"
 },
 {
@@ -10651,6 +10927,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "plek waar je een probleem kunt doorgeven",
 "voorbeeld_door": "claude"
 },
 {
@@ -10673,6 +10950,7 @@
 "uitleg": "'Uygulama ortamı' değil; kurumun tüm uygulamalarının haritası.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "alle programma's die een organisatie gebruikt",
 "voorbeeld_door": "notities"
 },
 {
@@ -10695,6 +10973,7 @@
 "uitleg": "Ayrılabilir.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "elkaar het laatste nieuws vertellen",
 "voorbeeld_door": "notities"
 },
 {
@@ -10717,6 +10996,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "klein beetje van iets om te laten zien wat nog komt",
 "voorbeeld_door": "claude"
 },
 {
@@ -10739,6 +11019,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "plaatje dat bij een merk of bedrijf hoort",
 "voorbeeld_door": "claude"
 },
 {
@@ -10761,6 +11042,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "maken hoe iets eruitziet of wordt",
 "voorbeeld_door": "claude"
 },
 {
@@ -10783,6 +11065,7 @@
 "uitleg": "smoel = argo 'surat'; samimi, resmî değil.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "muur of pagina met foto's van alle collega's (informeel)",
 "voorbeeld_door": "claude"
 },
 {
@@ -10805,6 +11088,7 @@
 "uitleg": "Sık tekrar eden kalıp.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "naar een ander moment of een andere plaats brengen",
 "voorbeeld_door": "notities"
 },
 {
@@ -10827,6 +11111,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "een fout weer goedmaken",
 "voorbeeld_door": "claude"
 },
 {
@@ -10849,6 +11134,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "met iemand meegaan of iemand helpen",
 "voorbeeld_door": "claude"
 },
 {
@@ -10899,6 +11185,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "met een probleem of taak beginnen; ook: hard werken",
 "voorbeeld_door": "claude"
 },
 {
@@ -10921,6 +11208,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "samen met iemand naar ideeën of oplossingen zoeken",
 "voorbeeld_door": "notities"
 },
 {
@@ -10945,6 +11233,7 @@
 "in_nieuws": [
 "wolf"
 ],
+"definitie": "heel erg (informeel)",
 "voorbeeld_door": "notities",
 "item": "wolf",
 "nr": 5
@@ -10969,6 +11258,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "probleem doordat mensen elkaars taal niet goed spreken",
 "voorbeeld_door": "notities"
 },
 {
@@ -10995,6 +11285,7 @@
 "gluten",
 "pieterburen"
 ],
+"definitie": "met als gevolg dat; door wat",
 "voorbeeld_door": "claude",
 "item": "wolken",
 "nr": 2
@@ -11019,6 +11310,7 @@
 "uitleg": "uitstraling = hava, görünüm.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "laten zien of voelen zonder woorden; ook: licht of warmte geven",
 "voorbeeld_door": "claude"
 },
 {
@@ -11041,6 +11333,7 @@
 "uitleg": "gebed = dua.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "kamer waar je kunt bidden",
 "voorbeeld_door": "claude"
 },
 {
@@ -11064,6 +11357,7 @@
 "uitleg": "Zıttı: inschrijven.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iemand of jezelf van een lijst halen",
 "voorbeeld_door": "claude"
 },
 {
@@ -11086,6 +11380,7 @@
 "uitleg": "woning + zoeken + -de.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iemand die een huis zoekt",
 "voorbeeld_door": "claude"
 },
 {
@@ -11108,6 +11403,7 @@
 "uitleg": "Fransızca kökenli, idari dil.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "periode waarin fouten nog geen gevolgen hebben",
 "voorbeeld_door": "claude"
 },
 {
@@ -11132,6 +11428,7 @@
 "in_nieuws": [
 "gluten"
 ],
+"definitie": "met veel regels en weinig uitzonderingen",
 "voorbeeld_door": "claude",
 "item": "gluten",
 "nr": 3
@@ -11156,6 +11453,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "de plicht om een bedrag te betalen",
 "voorbeeld_door": "claude"
 },
 {
@@ -11178,6 +11476,7 @@
 "uitleg": "on- + gewijzigd.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "hetzelfde gebleven",
 "voorbeeld_door": "claude"
 },
 {
@@ -11200,6 +11499,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "officieel geven aan iemand",
 "voorbeeld_door": "claude"
 },
 {
@@ -11222,6 +11522,7 @@
 "uitleg": "rechtvaardigen kökünden.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "met een goede reden",
 "voorbeeld_door": "claude"
 },
 {
@@ -11297,6 +11598,7 @@
 "uitleg": "Ayrıca: Hoe is het verlopen? = Nasıl geçti?",
 "meer": [],
 "in_nieuws": [],
+"definitie": "niet meer geldig worden; ook: gaan zoals het gaat",
 "voorbeeld_door": "claude"
 },
 {
@@ -11319,6 +11621,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "makkelijk groter of kleiner te maken",
 "voorbeeld_door": "claude"
 },
 {
@@ -11346,6 +11649,7 @@
 "fossiel",
 "station"
 ],
+"definitie": "op tijd, niet te laat",
 "voorbeeld_door": "claude",
 "item": "wolf",
 "nr": 5
@@ -11370,6 +11674,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "wat steeds opnieuw gebeurt",
 "voorbeeld_door": "notities"
 },
 {
@@ -11392,6 +11697,7 @@
 "uitleg": "İngilizce 'entrance' değil.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "ingang; ook: het geld dat je betaalt om binnen te mogen",
 "voorbeeld_door": "claude"
 },
 {
@@ -11414,6 +11720,7 @@
 "uitleg": "keten = zincir, regie = yönetim.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "het sturen van de samenwerking tussen organisaties na elkaar",
 "voorbeeld_door": "claude"
 },
 {
@@ -11436,6 +11743,7 @@
 "uitleg": "Ayrılabilir: aan te scherpen.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "duidelijker, strenger of scherper maken",
 "voorbeeld_door": "notities"
 },
 {
@@ -11458,6 +11766,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "veld waarop je speelt; ook: het gebied waarin partijen samen of tegen elkaar werken",
 "voorbeeld_door": "claude"
 },
 {
@@ -11480,6 +11789,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "langzaam, terwijl je bezig bent",
 "voorbeeld_door": "claude"
 },
 {
@@ -11502,6 +11812,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "ideeën of hulp die iemand geeft",
 "voorbeeld_door": "notities"
 },
 {
@@ -11524,6 +11835,7 @@
 "uitleg": "Öz Hollandaca argo; İbranice 'tov' (iyi) kökenli.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "leuk, heel goed (informeel)",
 "voorbeeld_door": "claude"
 },
 {
@@ -11548,6 +11860,7 @@
 "in_nieuws": [
 "draaiorgel"
 ],
+"definitie": "heel erg",
 "voorbeeld_door": "claude",
 "item": "draaiorgel",
 "nr": 7
@@ -11574,6 +11887,7 @@
 "in_nieuws": [
 "ober"
 ],
+"definitie": "warme, prettige sfeer als je samen bent",
 "voorbeeld_door": "claude",
 "item": "ober",
 "nr": 13
@@ -11598,6 +11912,7 @@
 "uitleg": "het-kelime: dit bericht (deze değil).",
 "meer": [],
 "in_nieuws": [],
+"definitie": "korte tekst die je stuurt of krijgt; ook: nieuws",
 "voorbeeld_door": "notities"
 },
 {
@@ -11620,6 +11935,7 @@
 "uitleg": "Sadece yazışmada.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "met dat als uitgangspunt",
 "voorbeeld_door": "notities"
 },
 {
@@ -11642,6 +11958,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "niet dat, maar dit",
 "voorbeeld_door": "claude"
 },
 {
@@ -11664,6 +11981,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "omdat het met iets te maken heeft",
 "voorbeeld_door": "notities"
 },
 {
@@ -11686,6 +12004,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "over dit onderwerp",
 "voorbeeld_door": "notities"
 },
 {
@@ -11708,6 +12027,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "bedoeld voor",
 "voorbeeld_door": "notities"
 },
 {
@@ -11730,6 +12050,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "door; omdat dat gebeurd is",
 "voorbeeld_door": "notities"
 },
 {
@@ -11752,6 +12073,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "vergeleken met",
 "voorbeeld_door": "notities"
 },
 {
@@ -11774,6 +12096,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "samen met",
 "voorbeeld_door": "notities"
 },
 {
@@ -11796,6 +12119,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zonder te wachten, zo gauw het kan",
 "voorbeeld_door": "notities"
 },
 {
@@ -11818,6 +12142,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "misschien, als het nodig is",
 "voorbeeld_door": "notities"
 },
 {
@@ -11840,6 +12165,7 @@
 "uitleg": "Doğum yapmak anlamı da var.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "prettig gevonden worden; ook: een kind krijgen",
 "voorbeeld_door": "notities"
 },
 {
@@ -11862,6 +12188,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets nieuws maken, bijvoorbeeld een account; ook: een vuur laten branden",
 "voorbeeld_door": "notities"
 },
 {
@@ -11884,6 +12211,7 @@
 "uitleg": "Ze heeft het uitgemaakt = ayrıldı; deel uitmaken van = parçası olmak.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "belangrijk zijn; ook: stoppen met een relatie",
 "voorbeeld_door": "notities"
 },
 {
@@ -11906,6 +12234,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "erbij zijn als iets gebeurt; beleven",
 "voorbeeld_door": "notities"
 },
 {
@@ -11928,6 +12257,7 @@
 "uitleg": "missen fiilinin ismi.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "het gevoel dat iemand of iets er niet is",
 "voorbeeld_door": "claude"
 },
 {
@@ -11950,6 +12280,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "hoeveel procent van de plaatsen in gebruik is",
 "voorbeeld_door": "claude"
 },
 {
@@ -11972,6 +12303,7 @@
 "uitleg": "behappen = ısırıp yutabilmek.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "goed te doen, niet te veel of te moeilijk",
 "voorbeeld_door": "notities"
 },
 {
@@ -11994,6 +12326,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "hoewel dat er is",
 "voorbeeld_door": "claude"
 },
 {
@@ -12016,6 +12349,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "punt waar je begint",
 "voorbeeld_door": "claude"
 },
 {
@@ -12038,6 +12372,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "dingen die geregeld moeten zijn voordat iets kan lukken",
 "voorbeeld_door": "claude"
 },
 {
@@ -12084,6 +12419,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "geschikt om nog een keer te gebruiken",
 "voorbeeld_door": "claude"
 },
 {
@@ -12106,6 +12442,7 @@
 "uitleg": "Yanlış ama inandırıcı bilgi.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets wat je ziet of hoort maar dat er niet is; bij AI: een verzonnen antwoord",
 "voorbeeld_door": "claude"
 },
 {
@@ -12128,6 +12465,7 @@
 "uitleg": "AVG/GDPR terimi.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "contract over hoe een bedrijf met persoonsgegevens omgaat",
 "voorbeeld_door": "claude"
 },
 {
@@ -12150,6 +12488,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "met een mening voordat je de feiten kent",
 "voorbeeld_door": "claude"
 },
 {
@@ -12172,6 +12511,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "met persoonlijke informatie die niet iedereen mag zien",
 "voorbeeld_door": "claude"
 },
 {
@@ -12194,6 +12534,7 @@
 "uitleg": "Her zaman çoğul.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "het werk dat gedaan wordt",
 "voorbeeld_door": "claude"
 },
 {
@@ -12216,6 +12557,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets van een ander krijgen en verder doen; ook: een bedrijf kopen",
 "voorbeeld_door": "notities"
 },
 {
@@ -12238,6 +12580,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets wat je nog weet van vroeger; ook: bericht om je iets niet te laten vergeten",
 "voorbeeld_door": "notities"
 },
 {
@@ -12260,6 +12603,7 @@
 "uitleg": "İbranice 'shtika' (sessizlik) kökenli.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zo dat niemand het merkt",
 "voorbeeld_door": "claude"
 },
 {
@@ -12282,6 +12626,7 @@
 "uitleg": "roddel = dedikodu. Kökeni belirsiz.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "over iemand praten die er niet bij is",
 "voorbeeld_door": "claude"
 },
 {
@@ -12306,6 +12651,7 @@
 "in_nieuws": [
 "albertheijn"
 ],
+"definitie": "geluk (informeel)",
 "voorbeeld_door": "claude",
 "item": "albertheijn",
 "nr": 4
@@ -12330,6 +12676,7 @@
 "uitleg": "Argo.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "stelen (heel informeel)",
 "voorbeeld_door": "claude"
 },
 {
@@ -12352,6 +12699,7 @@
 "uitleg": "İbranice 'bayit' (ev).",
 "meer": [],
 "in_nieuws": [],
+"definitie": "gevangenis (heel informeel)",
 "voorbeeld_door": "claude"
 },
 {
@@ -12374,6 +12722,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "beurt om in de kantine van de club te helpen",
 "voorbeeld_door": "claude"
 },
 {
@@ -12396,6 +12745,7 @@
 "uitleg": "Gerçek zıtlık.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets wat helemaal anders is, zoals warm bij koud",
 "voorbeeld_door": "notities"
 },
 {
@@ -12418,6 +12768,7 @@
 "uitleg": "Hoe sta jij tegenover dit voorstel? = Bu öneriye bakışın ne?",
 "meer": [],
 "in_nieuws": [],
+"definitie": "aan de andere kant, recht voor iemand; ook: vergeleken met",
 "voorbeeld_door": "notities"
 },
 {
@@ -12440,6 +12791,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zo dat twee dingen niet tegelijk waar kunnen zijn",
 "voorbeeld_door": "claude"
 },
 {
@@ -12494,6 +12846,7 @@
 "kroket",
 "pensioen"
 ],
+"definitie": "in deze tijd, nu",
 "voorbeeld_door": "notities",
 "item": "kroket",
 "nr": 1
@@ -12570,6 +12923,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iemand streng zeggen dat hij iets fout doet",
 "voorbeeld_door": "notities"
 },
 {
@@ -12592,6 +12946,7 @@
 "uitleg": "Hukuki.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "voor de rechter moeten komen",
 "voorbeeld_door": "notities"
 },
 {
@@ -12614,6 +12969,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iemand die zegt hoe goed iets is of een cijfer geeft",
 "voorbeeld_door": "claude"
 },
 {
@@ -12636,6 +12992,7 @@
 "uitleg": "gedragscompetenties = davranış yetkinlikleri.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets wat je goed kunt en wat nodig is voor je werk",
 "voorbeeld_door": "claude"
 },
 {
@@ -12658,6 +13015,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "met iemand praten om je ideeën te testen",
 "voorbeeld_door": "claude"
 },
 {
@@ -12680,6 +13038,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "van beide kanten",
 "voorbeeld_door": "claude"
 },
 {
@@ -12702,6 +13061,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zorgen dat iets zeker blijft",
 "voorbeeld_door": "notities"
 },
 {
@@ -12724,6 +13084,7 @@
 "uitleg": "Zıttı: goedkeuren.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zeggen dat iets niet goed genoeg is",
 "voorbeeld_door": "notities"
 },
 {
@@ -12746,6 +13107,7 @@
 "uitleg": "Ayrılabilir: ziek ... uit.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "thuisblijven tot je weer beter bent",
 "voorbeeld_door": "notities"
 },
 {
@@ -12800,6 +13162,7 @@
 "in_nieuws": [
 "station"
 ],
+"definitie": "iets vervelends of lastigs",
 "voorbeeld_door": "notities",
 "item": "station",
 "nr": 11
@@ -12843,6 +13206,7 @@
 "in_nieuws": [
 "pensioen"
 ],
+"definitie": "meedoen met",
 "voorbeeld_door": "claude",
 "item": "pensioen",
 "nr": 12
@@ -12956,6 +13320,7 @@
 }
 ],
 "in_nieuws": [],
+"definitie": "kleine verandering waardoor iets beter past",
 "voorbeeld_door": "claude"
 },
 {
@@ -12991,6 +13356,7 @@
 }
 ],
 "in_nieuws": [],
+"definitie": "een regel of methode gebruiken",
 "voorbeeld_door": "claude"
 },
 {
@@ -13022,6 +13388,7 @@
 }
 ],
 "in_nieuws": [],
+"definitie": "programma of manier waarop je iets gebruikt",
 "voorbeeld_door": "claude"
 },
 {
@@ -13089,6 +13456,7 @@
 }
 ],
 "in_nieuws": [],
+"definitie": "vragen of je een baan kunt krijgen",
 "voorbeeld_door": "claude"
 },
 {
@@ -13122,6 +13490,7 @@
 "in_nieuws": [
 "draaiorgel"
 ],
+"definitie": "een verandering echt uitvoeren",
 "voorbeeld_door": "claude",
 "item": "draaiorgel",
 "nr": 7
@@ -13191,6 +13560,7 @@
 }
 ],
 "in_nieuws": [],
+"definitie": "het groeien of veranderen van iets; ook: het maken van iets nieuws",
 "voorbeeld_door": "claude"
 },
 {
@@ -13222,6 +13592,7 @@
 }
 ],
 "in_nieuws": [],
+"definitie": "het samen afspreken, zodat alles bij elkaar past",
 "voorbeeld_door": "claude"
 },
 {
@@ -13257,6 +13628,7 @@
 }
 ],
 "in_nieuws": [],
+"definitie": "iets klaar afgeven; ook: als resultaat geven",
 "voorbeeld_door": "claude"
 },
 {
@@ -13288,6 +13660,7 @@
 }
 ],
 "in_nieuws": [],
+"definitie": "iets nieuws stap voor stap bij iedereen invoeren",
 "voorbeeld_door": "claude"
 },
 {
@@ -13319,6 +13692,7 @@
 }
 ],
 "in_nieuws": [],
+"definitie": "een moment kiezen voor iets in de agenda",
 "voorbeeld_door": "claude"
 },
 {
@@ -13350,6 +13724,7 @@
 }
 ],
 "in_nieuws": [],
+"definitie": "iets nieuws invoeren en gaan gebruiken",
 "voorbeeld_door": "claude"
 },
 {
@@ -13381,6 +13756,7 @@
 }
 ],
 "in_nieuws": [],
+"definitie": "proberen of iets goed werkt",
 "voorbeeld_door": "claude"
 },
 {
@@ -13414,6 +13790,7 @@
 "in_nieuws": [
 "pensioen"
 ],
+"definitie": "verandering",
 "voorbeeld_door": "claude",
 "item": "pensioen",
 "nr": 12
@@ -13450,6 +13827,7 @@
 "pieterburen",
 "doosjes"
 ],
+"definitie": "vraag om iets te doen (formeel)",
 "voorbeeld_door": "claude",
 "item": "pieterburen",
 "nr": 6
@@ -13487,6 +13865,7 @@
 }
 ],
 "in_nieuws": [],
+"definitie": "jongen of man (heel informeel)",
 "voorbeeld_door": "notities"
 },
 {
@@ -13526,6 +13905,7 @@
 }
 ],
 "in_nieuws": [],
+"definitie": "een leuke tijd hebben",
 "voorbeeld_door": "notities"
 },
 {
@@ -14145,6 +14525,7 @@
 "in_nieuws": [
 "kroket"
 ],
+"definitie": "heel erg lekker (informeel)",
 "item": "kroket",
 "nr": 1
 },
@@ -14170,6 +14551,7 @@
 "in_nieuws": [
 "kroket"
 ],
+"definitie": "zo makkelijk dat iedereen durft mee te doen",
 "item": "kroket",
 "nr": 1
 },
@@ -14681,6 +15063,7 @@
 "in_nieuws": [
 "wolken"
 ],
+"definitie": "iemand die het snel koud heeft",
 "item": "wolken",
 "nr": 2
 },
@@ -14706,6 +15089,7 @@
 "in_nieuws": [
 "wolken"
 ],
+"definitie": "heel duidelijk",
 "item": "wolken",
 "nr": 2
 },
@@ -16136,6 +16520,7 @@
 "in_nieuws": [
 "wolf"
 ],
+"definitie": "ga hier snel weg!",
 "item": "wolf",
 "nr": 5
 },
@@ -19375,6 +19760,7 @@
 "in_nieuws": [
 "station"
 ],
+"definitie": "maar wel; hoewel (formeel)",
 "item": "station",
 "nr": 11
 },
@@ -19859,6 +20245,7 @@
 "in_nieuws": [
 "pensioen"
 ],
+"definitie": "iets wat beter uitvalt dan je dacht",
 "item": "pensioen",
 "nr": 12
 },
@@ -20343,6 +20730,7 @@
 "in_nieuws": [
 "ober"
 ],
+"definitie": "als het echt niet anders kan",
 "item": "ober",
 "nr": 13
 },
@@ -20365,7 +20753,8 @@
 "voorbeeld_tr": "Masadaki kasede meyve var.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "ronde, open kom voor eten; ook: harde buitenkant van een ei; ook: reeks getallen om te meten"
 },
 {
 "id": "k002",
@@ -20386,7 +20775,8 @@
 "voorbeeld_tr": "Mutfak gereçleri üst çekmecede.",
 "uitleg": "Çoğunlukla birleşik kelimede: keukengerei, schrijfgerei.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "spullen die je voor een bepaald werk nodig hebt"
 },
 {
 "id": "k003",
@@ -20430,7 +20820,8 @@
 "voorbeeld_tr": "Yüze kadar sayabilir misin?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "kijken hoeveel er zijn; ook: belangrijk zijn"
 },
 {
 "id": "k005",
@@ -20473,7 +20864,8 @@
 "voorbeeld_tr": "Bu zor bir mesele.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "onderwerp of kwestie; ook: winkel of bedrijf; ook: proces bij de rechter"
 },
 {
 "id": "k007",
@@ -20494,7 +20886,8 @@
 "voorbeeld_tr": "Çantayı sandalyeye koy.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "iets rechtop of op een bepaalde plek plaatsen"
 },
 {
 "id": "k008",
@@ -20515,7 +20908,8 @@
 "voorbeeld_tr": "Bu şirkette çok yabancı çalışıyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "iemand uit een ander land"
 },
 {
 "id": "k009",
@@ -20558,7 +20952,8 @@
 "voorbeeld_tr": "Noel'i bütün akrabalarla kutluyoruz.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "je ouders, broers, zussen, opa's, oma's, ooms, tantes, neven en nichten"
 },
 {
 "id": "k011",
@@ -20579,7 +20974,8 @@
 "voorbeeld_tr": "Yemek saat yedide servis ediliyor.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "eten of drinken naar de gasten brengen"
 },
 {
 "id": "k012",
@@ -20600,7 +20996,8 @@
 "voorbeeld_tr": "Bu düğme ne işe yarıyor?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "nuttig zijn voor iets; ook: werken voor iemand"
 },
 {
 "id": "k013",
@@ -20666,7 +21063,8 @@
 "voorbeeld_tr": "Almanca konuşmuyorum ama İngilizce konuşuyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "woordje dat iets bevestigt tegenover ‘niet’"
 },
 {
 "id": "k016",
@@ -20687,7 +21085,8 @@
 "voorbeeld_tr": "Hava güzel, değil mi?",
 "uitleg": "Cümle sonunda onay ister.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "woordje aan het eind van een zin om instemming te vragen"
 },
 {
 "id": "k017",
@@ -20708,7 +21107,8 @@
 "voorbeeld_tr": "Randevuyu gelecek haftaya erteleyebilir miyiz?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "naar een later moment verplaatsen"
 },
 {
 "id": "k018",
@@ -20729,7 +21129,8 @@
 "voorbeeld_tr": "Çok keyifli bir akşamdı.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "met een warme, prettige sfeer"
 },
 {
 "id": "k019",
@@ -20750,7 +21151,8 @@
 "voorbeeld_tr": "Doğum günün kutlu olsun!",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "zeggen dat je blij bent voor iemand, bijvoorbeeld op een verjaardag"
 },
 {
 "id": "k020",
@@ -20771,7 +21173,8 @@
 "voorbeeld_tr": "İyi bayramlar ve yeni yıla güzel bir başlangıç!",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "bijzondere vrije dagen, vooral kerst en oud en nieuw"
 },
 {
 "id": "k021",
@@ -20792,7 +21195,8 @@
 "voorbeeld_tr": "Yeni yıl kararım her gün on dakika Hollandaca çalışmak.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "iets wat je van plan bent, vooral voor het nieuwe jaar"
 },
 {
 "id": "k022",
@@ -20858,6 +21262,7 @@
 "uitleg": "Ayrılabilen fiil: ik zet door, ik heb doorgezet. İş dilinde: Ik zet je mail door naar mijn collega. İlgili: de doorzetter (pes etmeyen kişi), het doorzettingsvermogen (azim).",
 "meer": [],
 "in_nieuws": [],
+"definitie": "niet opgeven; ook: een bericht of telefoontje naar een ander sturen",
 "woordsoort": "ww"
 },
 {
@@ -20880,6 +21285,7 @@
 "uitleg": "Ayrılabilen fiil: ik werk bij, ik heb bijgewerkt. İş yerinde dosya, liste, planning için: 'de planning bijwerken'. Okulda başka anlamı: ders takviyesi (bijles).",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zorgen dat iets weer klopt met de nieuwste informatie",
 "woordsoort": "ww"
 },
 {
@@ -20902,6 +21308,7 @@
 "uitleg": "Ayrılabilen fiil: ik stem af, ik heb afgestemd. 'afstemmen met iemand' = biriyle karara varmak; 'afstemmen op iets' = bir şeye göre ayarlamak. İş yerinde ve okul-veli yazışmalarında çok sık.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "met anderen overleggen, zodat alles bij elkaar past",
 "woordsoort": "ww"
 },
 {
@@ -20924,6 +21331,7 @@
 "uitleg": "Ayrılabilen fiil: ik voer in, ik heb ingevoerd. Bilgisayarda/formda veri girmek. Haberlerde: 'een nieuwe regel invoeren' (yeni kural getirmek).",
 "meer": [],
 "in_nieuws": [],
+"definitie": "gegevens in een computer zetten; ook: een nieuwe regel laten beginnen",
 "woordsoort": "ww"
 },
 {
@@ -20946,6 +21354,7 @@
 "uitleg": "Yazı dilinde (haber, resmi mail, Lezen metinleri) sık; konuşmada aynı işi 'toch' görür: 'Hij is toch ziek?'. immer (= altijd, eski/resmi) + -s; Almanca immer ile aynı kökten.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zoals je weet; geeft een bekende reden",
 "woordsoort": "bw"
 },
 {
@@ -42010,6 +42419,7 @@
 "uitleg": "Günlük dilde daha çok 'de keeper' denir. Spiker ve gazeteler 'doelman' yazar.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "de speler die het doel verdedigt; keeper",
 "voorbeeld_door": "claude"
 },
 {
@@ -42208,6 +42618,7 @@
 "uitleg": "speel (oyun) + ronde (tur). 'Speelronde 6' = 6. hafta.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "alle wedstrijden die in dezelfde week gespeeld worden",
 "voorbeeld_door": "claude"
 },
 {
@@ -42230,6 +42641,7 @@
 "uitleg": "eind = son, signaal = işaret. Hakemin maçı bitiren düdüğü.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "het fluitje waarmee de wedstrijd stopt",
 "voorbeeld_door": "claude"
 },
 {
@@ -42252,6 +42664,7 @@
 "uitleg": "inwerpen = içeri atmak. Taç atışında top iki elle atılır.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "de bal met twee handen vanaf de zijlijn in het veld gooien",
 "voorbeeld_door": "claude"
 },
 {
@@ -44614,7 +45027,8 @@
 "voorbeeld_tr": "Kitap için teşekkür ederim.",
 "uitleg": "Resmî: dank u wel.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "dit zeg je als iemand iets voor je doet of je iets geeft"
 },
 {
 "id": "b013",
@@ -44698,7 +45112,8 @@
 "voorbeeld_tr": "Vitamin arıyorum.",
 "uitleg": "op zoek zijn naar = aramak; mağazada en doğal hali. 'Ik zoek voor ...' denmez.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "ik zoek dit"
 },
 {
 "id": "b293",
@@ -45056,7 +45471,8 @@
 "voorbeeld_tr": "Paramı geri alabilir miyim?",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "het bedrag dat je hebt betaald weer krijgen"
 },
 {
 "id": "b320",
@@ -45077,7 +45493,8 @@
 "voorbeeld_tr": "Kampanya stoklarla sınırlı: biten biter.",
 "uitleg": "Reklamlarda: bitince yenisi gelmez.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "er is niet meer dan er nu ligt; daarna is het niet meer te koop"
 },
 {
 "id": "b321",
@@ -45098,7 +45515,8 @@
 "voorbeeld_tr": "Geç kaldım ve fırça yedim.",
 "uitleg": "Önden gelen sert rüzgâr gibi bir eleştiri. Birini azarlamak: iemand de wind van voren geven.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "streng te horen krijgen dat je iets fout hebt gedaan"
 },
 {
 "id": "b322",
@@ -45119,7 +45537,8 @@
 "voorbeeld_tr": "Rüzgârı arkana alınca çok daha hızlı pedal çevirirsin.",
 "uitleg": "Aynı anlam: de wind mee hebben. Mecaz: her şey kolay gidiyor.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "de wind komt van achter; ook: alles gaat makkelijk"
 },
 {
 "id": "b323",
@@ -45140,7 +45559,8 @@
 "voorbeeld_tr": "Bugün bütün yol boyunca rüzgâr karşıdan esti.",
 "uitleg": "Gerçek anlamı bisiklette; mecaz: bir plana karşı direnç olması.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "de wind komt van voren; ook: veel problemen hebben"
 },
 {
 "id": "w001",
@@ -45237,6 +45657,7 @@
 "draaiorgel",
 "ober"
 ],
+"definitie": "klaar zijn, alles geregeld hebben",
 "voorbeeld_door": "notities",
 "item": "wolken",
 "nr": 2
@@ -45346,6 +45767,7 @@
 "station",
 "ober"
 ],
+"definitie": "iets bestuderen of onderzoeken",
 "voorbeeld_door": "notities",
 "item": "kroket",
 "nr": 1
@@ -45392,6 +45814,7 @@
 "uitleg": "Yumuşak itiraz.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets kiezen wat een ander vreemd vindt",
 "voorbeeld_door": "notities"
 },
 {
@@ -45414,6 +45837,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zoals wij het zien",
 "voorbeeld_door": "claude"
 },
 {
@@ -45436,6 +45860,7 @@
 "uitleg": "Resmî dilde sık.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "ontstaan door werk of overleg",
 "voorbeeld_door": "notities"
 },
 {
@@ -45458,6 +45883,7 @@
 "uitleg": "Zıttı: achteraf (sonradan).",
 "meer": [],
 "in_nieuws": [],
+"definitie": "aan het begin, voordat het echte werk start",
 "voorbeeld_door": "notities"
 },
 {
@@ -45480,6 +45906,7 @@
 "uitleg": "zorgen voor = -e yol açmak.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "spanning of ruzie veroorzaken",
 "voorbeeld_door": "notities"
 },
 {
@@ -45505,6 +45932,7 @@
 "kroket",
 "wolken"
 ],
+"definitie": "(niet) dezelfde mening hebben als een ander",
 "voorbeeld_door": "notities",
 "item": "kroket",
 "nr": 1
@@ -45573,6 +46001,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "niet meedoen met iets of het tegendeel zeggen",
 "voorbeeld_door": "notities"
 },
 {
@@ -45595,6 +46024,7 @@
 "uitleg": "meenemen fiilinin edilgeni.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "erbij betrokken worden; ook: niet vergeten worden",
 "voorbeeld_door": "notities"
 },
 {
@@ -45689,6 +46119,7 @@
 "in_nieuws": [
 "ober"
 ],
+"definitie": "weten hoe iets ervoor staat",
 "voorbeeld_door": "notities",
 "item": "ober",
 "nr": 13
@@ -45713,6 +46144,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "toevallig in je leven gebeuren",
 "voorbeeld_door": "claude"
 },
 {
@@ -45735,6 +46167,7 @@
 "uitleg": "Ağrı için de: last van mijn rug.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets vervelend vinden of er pijn of hinder van hebben",
 "voorbeeld_door": "notities"
 },
 {
@@ -45757,6 +46190,7 @@
 "uitleg": "İngilizce 'like' gibi.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "stopwoordje: bij wijze van spreken",
 "voorbeeld_door": "claude"
 },
 {
@@ -45779,6 +46213,7 @@
 "uitleg": "Toplantılarda çok sık.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "hoe dan ook; ten minste",
 "voorbeeld_door": "claude"
 },
 {
@@ -45801,6 +46236,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "tamelijk, meer dan je misschien denkt",
 "voorbeeld_door": "notities"
 },
 {
@@ -45868,6 +46304,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "geen invloed hebben, hetzelfde blijven",
 "voorbeeld_door": "notities"
 },
 {
@@ -45934,6 +46371,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets van begin tot eind snel bekijken",
 "voorbeeld_door": "notities"
 },
 {
@@ -45978,6 +46416,7 @@
 "uitleg": "terzijde = bir yana. Konuya girmeden kapatmak için.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "maar daar gaat het nu niet om",
 "voorbeeld_door": "notities"
 },
 {
@@ -46044,6 +46483,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets al eerder hebben gedaan",
 "voorbeeld_door": "notities"
 },
 {
@@ -46066,6 +46506,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "als eerste iets nieuws doen",
 "voorbeeld_door": "notities"
 },
 {
@@ -46110,6 +46551,7 @@
 "uitleg": "eer = onur.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "trots zijn omdat iemand je belangrijk vindt",
 "voorbeeld_door": "notities"
 },
 {
@@ -46132,6 +46574,7 @@
 "uitleg": "Ayrılabilir: door sona gider. 'Gizli kalanı sezmek'.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "snappen of merken wat er gebeurt",
 "voorbeeld_door": "notities"
 },
 {
@@ -46156,6 +46599,7 @@
 "in_nieuws": [
 "pensioen"
 ],
+"definitie": "ergens terechtkomen zonder dat je het van plan was",
 "voorbeeld_door": "notities",
 "item": "pensioen",
 "nr": 12
@@ -46180,6 +46624,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "besproken gaan worden",
 "voorbeeld_door": "notities"
 },
 {
@@ -46293,6 +46738,7 @@
 "kroket",
 "gluten"
 ],
+"definitie": "het verhaal gaat later verder",
 "voorbeeld_door": "notities",
 "item": "kroket",
 "nr": 1
@@ -46317,6 +46763,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets op een goede manier doen",
 "voorbeeld_door": "notities"
 },
 {
@@ -46361,6 +46808,7 @@
 "uitleg": "Kelime anlamı: birinin ok kılıfından çıkmak. Hafif mesafeli ton.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "door die persoon bedacht zijn",
 "voorbeeld_door": "notities"
 },
 {
@@ -46383,6 +46831,7 @@
 "uitleg": "vermenging'in karşıtı.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "niet laten mengen met iets anders",
 "voorbeeld_door": "notities"
 },
 {
@@ -46405,6 +46854,7 @@
 "uitleg": "Resmîde niets, konuşmada niks.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "geen verband hebben met",
 "voorbeeld_door": "claude"
 },
 {
@@ -46427,6 +46877,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "na een tijdje, op een moment dat je niet precies noemt",
 "voorbeeld_door": "claude"
 },
 {
@@ -46452,6 +46903,7 @@
 "gluten",
 "bankbiljet"
 ],
+"definitie": "met een bepaald doel gemaakt zijn",
 "voorbeeld_door": "notities",
 "item": "gluten",
 "nr": 3
@@ -46568,6 +47020,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "een nieuwe tak maken vanuit een bestaande",
 "voorbeeld_door": "notities"
 },
 {
@@ -46590,6 +47043,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets hard nodig hebben",
 "voorbeeld_door": "notities"
 },
 {
@@ -46616,6 +47070,7 @@
 "albertheijn",
 "draaiorgel"
 ],
+"definitie": "er bijna hetzelfde uitzien",
 "voorbeeld_door": "claude",
 "item": "gluten",
 "nr": 3
@@ -46662,6 +47117,7 @@
 "uitleg": "Özür değil, gerekçe. Fikir değiştirmenin zarif yolu.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "van mening veranderen omdat je er meer over hebt geleerd",
 "voorbeeld_door": "notities"
 },
 {
@@ -46684,6 +47140,7 @@
 "uitleg": "Stand-up'ın en yaygın açılışı.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "niet stoppen met",
 "voorbeeld_door": "notities"
 },
 {
@@ -46709,6 +47166,7 @@
 "doosjes",
 "bankbiljet"
 ],
+"definitie": "een beetje extra",
 "voorbeeld_door": "claude",
 "item": "doosjes",
 "nr": 8
@@ -46733,6 +47191,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "heel veel",
 "voorbeeld_door": "notities"
 },
 {
@@ -46755,6 +47214,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "beginnen met het werk",
 "voorbeeld_door": "notities"
 },
 {
@@ -46777,6 +47237,7 @@
 "uitleg": "İngilizce 'dive into'.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets heel precies gaan onderzoeken",
 "voorbeeld_door": "notities"
 },
 {
@@ -46799,6 +47260,7 @@
 "uitleg": "İngilizce 'on my plate'.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "jouw taak zijn",
 "voorbeeld_door": "notities"
 },
 {
@@ -46821,6 +47283,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "op verschillende plaatsen",
 "voorbeeld_door": "notities"
 },
 {
@@ -46844,6 +47307,7 @@
 "uitleg": "Çok yaygın.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "aan iets denken bij het maken van plannen",
 "voorbeeld_door": "claude"
 },
 {
@@ -46888,6 +47352,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "verwachten dat iets heel goed wordt",
 "voorbeeld_door": "notities"
 },
 {
@@ -46911,6 +47376,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zorgen dat je klaar bent voor iets",
 "voorbeeld_door": "notities"
 },
 {
@@ -46933,6 +47399,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "heel graag gezien (formeel)",
 "voorbeeld_door": "notities"
 },
 {
@@ -46960,6 +47427,7 @@
 "gluten",
 "doosjes"
 ],
+"definitie": "een beetje, zo ongeveer (informeel)",
 "voorbeeld_door": "notities",
 "item": "kroket",
 "nr": 1
@@ -47033,6 +47501,7 @@
 "uitleg": "Aile: tot straks, tot morgen, tot snel, tot ziens.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "groet als je elkaar heel snel weer ziet",
 "voorbeeld_door": "notities"
 },
 {
@@ -47061,6 +47530,7 @@
 "draaiorgel",
 "ober"
 ],
+"definitie": "groet als je elkaar later vandaag weer ziet",
 "voorbeeld_door": "claude",
 "item": "wolken",
 "nr": 2
@@ -47091,6 +47561,7 @@
 "bankbiljet",
 "ober"
 ],
+"definitie": "groet als je elkaar binnenkort weer ziet",
 "voorbeeld_door": "notities",
 "item": "kroket",
 "nr": 1
@@ -47137,6 +47608,7 @@
 "uitleg": "Toplantıda zayıflık değil, netlik talebi sayılır.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "als ik zeg wat ik echt vind",
 "voorbeeld_door": "notities"
 },
 {
@@ -47159,6 +47631,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "er zijn goede redenen voor",
 "voorbeeld_door": "notities"
 },
 {
@@ -47181,6 +47654,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "eerst weer opnieuw kijken voordat je verdergaat",
 "voorbeeld_door": "claude"
 },
 {
@@ -47273,6 +47747,7 @@
 "in_nieuws": [
 "wolf"
 ],
+"definitie": "ja, dat wil ik zeker",
 "voorbeeld_door": "claude",
 "item": "wolf",
 "nr": 5
@@ -47323,6 +47798,7 @@
 "pieterburen",
 "doosjes"
 ],
+"definitie": "informele wens voor iemand die gaat werken",
 "voorbeeld_door": "claude",
 "item": "kroket",
 "nr": 1
@@ -47347,6 +47823,7 @@
 "uitleg": "Zıttı: het viel tegen (umduğumdan kötüydü).",
 "meer": [],
 "in_nieuws": [],
+"definitie": "dat is minder erg dan je denkt",
 "voorbeeld_door": "notities"
 },
 {
@@ -47369,6 +47846,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "praten namens de groep",
 "voorbeeld_door": "notities"
 },
 {
@@ -47391,6 +47869,7 @@
 "uitleg": "Kelime anlamı: uçarak yaklaşmak.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "op een bepaalde manier met een probleem beginnen",
 "voorbeeld_door": "notities"
 },
 {
@@ -47413,6 +47892,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "alleen om je iets te laten weten",
 "voorbeeld_door": "claude"
 },
 {
@@ -47463,6 +47943,7 @@
 "uitleg": "geannuleerd daha resmî.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "niet gebeuren, terwijl het wel gepland was",
 "voorbeeld_door": "claude"
 },
 {
@@ -47485,6 +47966,7 @@
 "uitleg": "Hem heyecan verici hem biraz korkutucu.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "een beetje zenuwachtig zijn over iets",
 "voorbeeld_door": "notities"
 },
 {
@@ -47507,6 +47989,7 @@
 "uitleg": "even olmadan sert durur.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iemand iets vertellen of een bericht sturen",
 "voorbeeld_door": "claude"
 },
 {
@@ -47529,6 +48012,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "praten over een onderwerp",
 "voorbeeld_door": "notities"
 },
 {
@@ -47551,6 +48035,7 @@
 "uitleg": "Resmî: komt het u uit?",
 "meer": [],
 "in_nieuws": [],
+"definitie": "goed passen in je plannen",
 "voorbeeld_door": "notities"
 },
 {
@@ -47639,6 +48124,7 @@
 "uitleg": "Ayrılabilir: aan te spreken.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "tegen iemand gaan praten; ook: zeggen wat iemand fout doet",
 "voorbeeld_door": "claude"
 },
 {
@@ -47686,6 +48172,7 @@
 "pieterburen",
 "fossiel"
 ],
+"definitie": "er wordt nu gekeken hoe het zit",
 "voorbeeld_door": "claude",
 "item": "pieterburen",
 "nr": 6
@@ -47710,6 +48197,7 @@
 "uitleg": "Zıttı: privéapparaat.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "computer of telefoon die door het bedrijf wordt gecontroleerd",
 "voorbeeld_door": "claude"
 },
 {
@@ -47732,6 +48220,7 @@
 "uitleg": "Ayrılabilir.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets weggeven en er iets anders voor krijgen",
 "voorbeeld_door": "claude"
 },
 {
@@ -47777,6 +48266,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "met iemand overleggen, zodat je hetzelfde doet",
 "voorbeeld_door": "notities"
 },
 {
@@ -47799,6 +48289,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets wat je niet wilt eraf of eruit halen",
 "voorbeeld_door": "notities"
 },
 {
@@ -47873,6 +48364,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "de belangrijkste punten, zonder de details",
 "voorbeeld_door": "notities"
 },
 {
@@ -47895,6 +48387,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "heel actief aan iets werken",
 "voorbeeld_door": "claude"
 },
 {
@@ -47917,6 +48410,7 @@
 "uitleg": "Çok kullanışlı kurumsal metafor.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets ouds een nieuw uiterlijk geven",
 "voorbeeld_door": "notities"
 },
 {
@@ -47983,6 +48477,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "een grappige verwijzing naar iets bekends",
 "voorbeeld_door": "claude"
 },
 {
@@ -48008,6 +48503,7 @@
 "wolken",
 "pieterburen"
 ],
+"definitie": "je wilt het wel doen, maar het gebeurt steeds niet",
 "voorbeeld_door": "claude",
 "item": "wolken",
 "nr": 2
@@ -48032,6 +48528,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets lastig vinden",
 "voorbeeld_door": "claude"
 },
 {
@@ -48054,6 +48551,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "naar een andere persoon, plaats of tekst sturen",
 "voorbeeld_door": "claude"
 },
 {
@@ -48076,6 +48574,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "kiezen wat er gaat gebeuren",
 "voorbeeld_door": "claude"
 },
 {
@@ -48098,6 +48597,7 @@
 "uitleg": "Kayıp/yas bağlamında da kullanılır.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "even aandacht geven aan iets",
 "voorbeeld_door": "claude"
 },
 {
@@ -48120,6 +48620,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets sterk voelen door wat je ziet of hoort",
 "voorbeeld_door": "claude"
 },
 {
@@ -48192,6 +48693,7 @@
 "in_nieuws": [
 "ober"
 ],
+"definitie": "langzaam duidelijk of echt worden",
 "voorbeeld_door": "notities",
 "item": "ober",
 "nr": 13
@@ -48218,6 +48720,7 @@
 "in_nieuws": [
 "station"
 ],
+"definitie": "ook gebruiken of laten meedoen",
 "voorbeeld_door": "notities",
 "item": "station",
 "nr": 11
@@ -48244,6 +48747,7 @@
 "in_nieuws": [
 "pensioen"
 ],
+"definitie": "met dat als begin",
 "voorbeeld_door": "claude",
 "item": "pensioen",
 "nr": 12
@@ -48268,6 +48772,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "er voordeel van hebben",
 "voorbeeld_door": "notities"
 },
 {
@@ -48293,6 +48798,7 @@
 "albertheijn",
 "pensioen"
 ],
+"definitie": "iemand op iets laten letten",
 "voorbeeld_door": "notities",
 "item": "albertheijn",
 "nr": 4
@@ -48317,6 +48823,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "dag zeggen tegen iemand die je lang niet zult zien",
 "voorbeeld_door": "claude"
 },
 {
@@ -48339,6 +48846,7 @@
 "uitleg": "Trende aktarma anlamı da var.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "naar iets anders gaan, bijvoorbeeld een andere baan",
 "voorbeeld_door": "claude"
 },
 {
@@ -48361,6 +48869,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "denken aan hoe iets vroeger was",
 "voorbeeld_door": "notities"
 },
 {
@@ -48432,6 +48941,7 @@
 "gluten",
 "doosjes"
 ],
+"definitie": "iets wat erop lijkt",
 "voorbeeld_door": "notities",
 "item": "kroket",
 "nr": 1
@@ -48456,6 +48966,7 @@
 "uitleg": "aanlopen: bij iemand aanlopen = uğramak; rood aanlopen = kızarmak.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "onverwacht last krijgen van een probleem",
 "voorbeeld_door": "notities"
 },
 {
@@ -48478,6 +48989,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iets per ongeluk niet zien",
 "voorbeeld_door": "claude"
 },
 {
@@ -48544,6 +49056,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "verder werken met wat er al is",
 "voorbeeld_door": "notities"
 },
 {
@@ -48566,6 +49079,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "een getal of doel lager maken",
 "voorbeeld_door": "notities"
 },
 {
@@ -48588,6 +49102,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "gepland zijn",
 "voorbeeld_door": "notities"
 },
 {
@@ -48610,6 +49125,7 @@
 "uitleg": "gunnen = layık görmek, çok görmemek.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "een opdracht krijgen na een aanbesteding",
 "voorbeeld_door": "notities"
 },
 {
@@ -48632,6 +49148,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "een duidelijk antwoord krijgen",
 "voorbeeld_door": "notities"
 },
 {
@@ -48654,6 +49171,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "een ander laten praten",
 "voorbeeld_door": "claude"
 },
 {
@@ -48676,6 +49194,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "datgene waar iedereen het over eens is",
 "voorbeeld_door": "claude"
 },
 {
@@ -48724,6 +49243,7 @@
 "in_nieuws": [
 "bankbiljet"
 ],
+"definitie": "merken dat iets ook bij jou past",
 "voorbeeld_door": "notities",
 "item": "bankbiljet",
 "nr": 9
@@ -48748,6 +49268,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "de plek waar twee onderwerpen elkaar raken",
 "voorbeeld_door": "claude"
 },
 {
@@ -48772,6 +49293,7 @@
 "in_nieuws": [
 "draaiorgel"
 ],
+"definitie": "controleren of iets klopt met een regel of idee",
 "voorbeeld_door": "notities",
 "item": "draaiorgel",
 "nr": 7
@@ -48796,6 +49318,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "je aanpassen aan wat er verandert",
 "voorbeeld_door": "notities"
 },
 {
@@ -48818,6 +49341,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "niet het einde, het gaat nog verder",
 "voorbeeld_door": "claude"
 },
 {
@@ -48840,6 +49364,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zo dat het waar zou kunnen zijn",
 "voorbeeld_door": "claude"
 },
 {
@@ -48862,6 +49387,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zeggen dat iets mag",
 "voorbeeld_door": "claude"
 },
 {
@@ -48884,6 +49410,7 @@
 "uitleg": "Dengeli, alçakgönüllü 'naber' cevabı.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "alles gaat rustig zoals altijd",
 "voorbeeld_door": "notities"
 },
 {
@@ -48928,6 +49455,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "in het plan of de agenda staan",
 "voorbeeld_door": "claude"
 },
 {
@@ -48950,6 +49478,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iemand zoeken die het werk van een ander doet",
 "voorbeeld_door": "notities"
 },
 {
@@ -48972,6 +49501,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "alles wat voor iets nodig is",
 "voorbeeld_door": "notities"
 },
 {
@@ -48994,6 +49524,7 @@
 "uitleg": "Kelime anlamı: taşını eklemek.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "ook een beetje helpen",
 "voorbeeld_door": "notities"
 },
 {
@@ -49016,6 +49547,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "het werk van een ander tijdelijk doen",
 "voorbeeld_door": "notities"
 },
 {
@@ -49038,6 +49570,7 @@
 "uitleg": "Türkçeyle tam örtüşüyor.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "iemand niet helpen terwijl hij op je rekent",
 "voorbeeld_door": "notities"
 },
 {
@@ -49060,6 +49593,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "goed weten hoe iets werkt of waar alles is",
 "voorbeeld_door": "notities"
 },
 {
@@ -49082,6 +49616,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "je naam opgeven om mee te doen",
 "voorbeeld_door": "notities"
 },
 {
@@ -49164,6 +49699,7 @@
 "draaiorgel",
 "bankbiljet"
 ],
+"definitie": "goed gegaan zijn",
 "voorbeeld_door": "notities",
 "item": "draaiorgel",
 "nr": 7
@@ -49188,6 +49724,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "anders dan",
 "voorbeeld_door": "claude"
 },
 {
@@ -49210,6 +49747,7 @@
 "uitleg": "Kısaltması tov.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "vergeleken met",
 "voorbeeld_door": "claude"
 },
 {
@@ -49232,6 +49770,7 @@
 "uitleg": "Çok kullanışlı.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "daar hulp of een plaats kunnen krijgen",
 "voorbeeld_door": "notities"
 },
 {
@@ -49254,6 +49793,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zorgen dat iets niet te groot of te moeilijk wordt",
 "voorbeeld_door": "notities"
 },
 {
@@ -49276,6 +49816,7 @@
 "uitleg": "Hastaya söylenen standart kalıp.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "dit zeg je tegen iemand die ziek is",
 "voorbeeld_door": "notities"
 },
 {
@@ -49298,6 +49839,7 @@
 "uitleg": "",
 "meer": [],
 "in_nieuws": [],
+"definitie": "zonder dat je het wilde",
 "voorbeeld_door": "notities"
 },
 {
@@ -49320,6 +49862,7 @@
 "uitleg": "worden + sıfat: değişim bildirir.",
 "meer": [],
 "in_nieuws": [],
+"definitie": "een ziekte krijgen",
 "voorbeeld_door": "notities"
 },
 {
@@ -49393,6 +49936,7 @@
 "in_nieuws": [
 "kroket"
 ],
+"definitie": "sneller dan je denkt",
 "item": "kroket",
 "nr": 1
 },
@@ -49418,6 +49962,7 @@
 "in_nieuws": [
 "kroket"
 ],
+"definitie": "precies uitleggen hoe iets zit",
 "item": "kroket",
 "nr": 1
 },
@@ -49443,6 +49988,7 @@
 "in_nieuws": [
 "kroket"
 ],
+"definitie": "een warme snack kopen uit een automaat",
 "item": "kroket",
 "nr": 1
 },
@@ -49468,6 +50014,7 @@
 "in_nieuws": [
 "kroket"
 ],
+"definitie": "iets wat iemand niet verklapt",
 "item": "kroket",
 "nr": 1
 },
@@ -49493,6 +50040,7 @@
 "in_nieuws": [
 "kroket"
 ],
+"definitie": "in grote aantallen in een fabriek gemaakt worden",
 "item": "kroket",
 "nr": 1
 },
@@ -49518,6 +50066,7 @@
 "in_nieuws": [
 "kroket"
 ],
+"definitie": "niet laten merken wat je plannen zijn",
 "item": "kroket",
 "nr": 1
 },
@@ -49543,6 +50092,7 @@
 "in_nieuws": [
 "kroket"
 ],
+"definitie": "iets leuks nog een keer doen",
 "item": "kroket",
 "nr": 1
 },
@@ -49568,6 +50118,7 @@
 "in_nieuws": [
 "kroket"
 ],
+"definitie": "niet sterk genoeg zijn voor iets",
 "item": "kroket",
 "nr": 1
 },
@@ -49620,6 +50171,7 @@
 "in_nieuws": [
 "wolken"
 ],
+"definitie": "heel blij zijn",
 "item": "wolken",
 "nr": 2
 },
@@ -49645,6 +50197,7 @@
 "in_nieuws": [
 "wolken"
 ],
+"definitie": "het regent heel hard",
 "item": "wolken",
 "nr": 2
 },
@@ -49672,6 +50225,7 @@
 "gluten",
 "bankbiljet"
 ],
+"definitie": "zonder bril, microscoop of verrekijker",
 "item": "wolken",
 "nr": 2
 },
@@ -49697,6 +50251,7 @@
 "in_nieuws": [
 "wolken"
 ],
+"definitie": "iets lost het probleem op",
 "item": "wolken",
 "nr": 2
 },
@@ -49722,6 +50277,7 @@
 "in_nieuws": [
 "wolken"
 ],
+"definitie": "er zijn geen problemen",
 "item": "wolken",
 "nr": 2
 },
@@ -49747,6 +50303,7 @@
 "in_nieuws": [
 "wolken"
 ],
+"definitie": "een klein deel van een geheim vertellen",
 "item": "wolken",
 "nr": 2
 },
@@ -49772,6 +50329,7 @@
 "in_nieuws": [
 "wolken"
 ],
+"definitie": "iets zelf meemaken",
 "item": "wolken",
 "nr": 2
 },
@@ -49797,6 +50355,7 @@
 "in_nieuws": [
 "wolken"
 ],
+"definitie": "even goed over iets nadenken",
 "item": "wolken",
 "nr": 2
 },
@@ -49822,6 +50381,7 @@
 "in_nieuws": [
 "gluten"
 ],
+"definitie": "geld verdienen om van te leven",
 "item": "gluten",
 "nr": 3
 },
@@ -49847,6 +50407,7 @@
 "in_nieuws": [
 "gluten"
 ],
+"definitie": "langzaam, steeds een klein stukje",
 "item": "gluten",
 "nr": 3
 },
@@ -49872,6 +50433,7 @@
 "in_nieuws": [
 "gluten"
 ],
+"definitie": "mooie woorden zonder inhoud",
 "item": "gluten",
 "nr": 3
 },
@@ -49897,6 +50459,7 @@
 "in_nieuws": [
 "gluten"
 ],
+"definitie": "je begrijpt het ineens",
 "item": "gluten",
 "nr": 3
 },
@@ -49922,6 +50485,7 @@
 "in_nieuws": [
 "gluten"
 ],
+"definitie": "vinden dat iets het allerbeste is",
 "item": "gluten",
 "nr": 3
 },
@@ -49947,6 +50511,7 @@
 "in_nieuws": [
 "gluten"
 ],
+"definitie": "echt nodig",
 "item": "gluten",
 "nr": 3
 },
@@ -49972,6 +50537,7 @@
 "in_nieuws": [
 "gluten"
 ],
+"definitie": "veel discussie veroorzaken",
 "item": "gluten",
 "nr": 3
 },
@@ -49997,6 +50563,7 @@
 "in_nieuws": [
 "gluten"
 ],
+"definitie": "iets op de mooiste manier afmaken",
 "item": "gluten",
 "nr": 3
 },
@@ -50022,6 +50589,7 @@
 "in_nieuws": [
 "gluten"
 ],
+"definitie": "zinnen die mooi klinken maar niets zeggen",
 "item": "gluten",
 "nr": 3
 },
@@ -50047,6 +50615,7 @@
 "in_nieuws": [
 "gluten"
 ],
+"definitie": "een grote fout maken in wat je denkt",
 "item": "gluten",
 "nr": 3
 },
@@ -50099,6 +50668,7 @@
 "in_nieuws": [
 "albertheijn"
 ],
+"definitie": "geluk hebben (informeel)",
 "item": "albertheijn",
 "nr": 4
 },
@@ -50124,6 +50694,7 @@
 "in_nieuws": [
 "albertheijn"
 ],
+"definitie": "het is minder vervelend dan het lijkt",
 "item": "albertheijn",
 "nr": 4
 },
@@ -50149,6 +50720,7 @@
 "in_nieuws": [
 "albertheijn"
 ],
+"definitie": "veel (duurder, beter)",
 "item": "albertheijn",
 "nr": 4
 },
@@ -50174,6 +50746,7 @@
 "in_nieuws": [
 "albertheijn"
 ],
+"definitie": "om problemen te voorkomen",
 "item": "albertheijn",
 "nr": 4
 },
@@ -50199,6 +50772,7 @@
 "in_nieuws": [
 "albertheijn"
 ],
+"definitie": "niemand weet hoe het zal gaan",
 "item": "albertheijn",
 "nr": 4
 },
@@ -50224,6 +50798,7 @@
 "in_nieuws": [
 "albertheijn"
 ],
+"definitie": "helemaal niet meer werken",
 "item": "albertheijn",
 "nr": 4
 },
@@ -50249,6 +50824,7 @@
 "in_nieuws": [
 "albertheijn"
 ],
+"definitie": "mislukken",
 "item": "albertheijn",
 "nr": 4
 },
@@ -50275,6 +50851,7 @@
 "albertheijn",
 "fossiel"
 ],
+"definitie": "helemaal niet weten hoe iets zit",
 "item": "albertheijn",
 "nr": 4
 },
@@ -50300,6 +50877,7 @@
 "in_nieuws": [
 "albertheijn"
 ],
+"definitie": "zorgen dat het niet nog erger wordt",
 "item": "albertheijn",
 "nr": 4
 },
@@ -50325,6 +50903,7 @@
 "in_nieuws": [
 "albertheijn"
 ],
+"definitie": "goed aflopen, terwijl het gevaarlijk leek",
 "item": "albertheijn",
 "nr": 4
 },
@@ -50404,6 +50983,7 @@
 "in_nieuws": [
 "wolf"
 ],
+"definitie": "heel erg (informeel)",
 "item": "wolf",
 "nr": 5
 },
@@ -50429,6 +51009,7 @@
 "in_nieuws": [
 "wolf"
 ],
+"definitie": "het zou kunnen gebeuren",
 "item": "wolf",
 "nr": 5
 },
@@ -50454,6 +51035,7 @@
 "in_nieuws": [
 "wolf"
 ],
+"definitie": "goed op iemand letten",
 "item": "wolf",
 "nr": 5
 },
@@ -50479,6 +51061,7 @@
 "in_nieuws": [
 "wolf"
 ],
+"definitie": "niet te dichtbij komen",
 "item": "wolf",
 "nr": 5
 },
@@ -50504,6 +51087,7 @@
 "in_nieuws": [
 "wolf"
 ],
+"definitie": "snel wegrennen",
 "item": "wolf",
 "nr": 5
 },
@@ -50529,6 +51113,7 @@
 "in_nieuws": [
 "wolf"
 ],
+"definitie": "je mening niet veranderen",
 "item": "wolf",
 "nr": 5
 },
@@ -50554,6 +51139,7 @@
 "in_nieuws": [
 "wolf"
 ],
+"definitie": "iemand die aardig lijkt, maar gevaarlijk is",
 "item": "wolf",
 "nr": 5
 },
@@ -50579,6 +51165,7 @@
 "in_nieuws": [
 "wolf"
 ],
+"definitie": "niet laten zien dat je pijn hebt of bang bent",
 "item": "wolf",
 "nr": 5
 },
@@ -50604,6 +51191,7 @@
 "in_nieuws": [
 "wolf"
 ],
+"definitie": "iemand heel erg laten schrikken",
 "item": "wolf",
 "nr": 5
 },
@@ -50656,6 +51244,7 @@
 "in_nieuws": [
 "pieterburen"
 ],
+"definitie": "de situatie van iemand is (niet) goed",
 "item": "pieterburen",
 "nr": 6
 },
@@ -50681,6 +51270,7 @@
 "in_nieuws": [
 "pieterburen"
 ],
+"definitie": "zorgen dat iemand weer gezond of sterk wordt",
 "item": "pieterburen",
 "nr": 6
 },
@@ -50706,6 +51296,7 @@
 "in_nieuws": [
 "pieterburen"
 ],
+"definitie": "veel geld moeten terugbetalen",
 "item": "pieterburen",
 "nr": 6
 },
@@ -50731,6 +51322,7 @@
 "in_nieuws": [
 "pieterburen"
 ],
+"definitie": "geen werk meer hebben",
 "item": "pieterburen",
 "nr": 6
 },
@@ -50756,6 +51348,7 @@
 "in_nieuws": [
 "pieterburen"
 ],
+"definitie": "waarschuwen dat er iets mis is",
 "item": "pieterburen",
 "nr": 6
 },
@@ -50781,6 +51374,7 @@
 "in_nieuws": [
 "pieterburen"
 ],
+"definitie": "net genoeg geld hebben om van te leven",
 "item": "pieterburen",
 "nr": 6
 },
@@ -50806,6 +51400,7 @@
 "in_nieuws": [
 "pieterburen"
 ],
+"definitie": "met moeite genoeg geld of kracht houden om door te gaan",
 "item": "pieterburen",
 "nr": 6
 },
@@ -50831,6 +51426,7 @@
 "in_nieuws": [
 "pieterburen"
 ],
+"definitie": "heel onzeker zijn, bijna misgaan",
 "item": "pieterburen",
 "nr": 6
 },
@@ -50856,6 +51452,7 @@
 "in_nieuws": [
 "pieterburen"
 ],
+"definitie": "iemand heeft zoveel problemen dat het bijna niet meer gaat",
 "item": "pieterburen",
 "nr": 6
 },
@@ -50881,6 +51478,7 @@
 "in_nieuws": [
 "pieterburen"
 ],
+"definitie": "definitief met iets stoppen",
 "item": "pieterburen",
 "nr": 6
 },
@@ -50906,6 +51504,7 @@
 "in_nieuws": [
 "pieterburen"
 ],
+"definitie": "iets wat veel geld kost",
 "item": "pieterburen",
 "nr": 6
 },
@@ -50931,6 +51530,7 @@
 "in_nieuws": [
 "draaiorgel"
 ],
+"definitie": "dat denk ik",
 "item": "draaiorgel",
 "nr": 7
 },
@@ -50956,6 +51556,7 @@
 "in_nieuws": [
 "draaiorgel"
 ],
+"definitie": "omhoog en omlaag gaan; ook: heen en terug reizen",
 "item": "draaiorgel",
 "nr": 7
 },
@@ -50981,6 +51582,7 @@
 "in_nieuws": [
 "draaiorgel"
 ],
+"definitie": "er is een reden voor een feest",
 "item": "draaiorgel",
 "nr": 7
 },
@@ -51006,6 +51608,7 @@
 "in_nieuws": [
 "draaiorgel"
 ],
+"definitie": "iets helemaal uit je hoofd weten",
 "item": "draaiorgel",
 "nr": 7
 },
@@ -51031,6 +51634,7 @@
 "in_nieuws": [
 "draaiorgel"
 ],
+"definitie": "iets wat je speciaal moet leren",
 "item": "draaiorgel",
 "nr": 7
 },
@@ -51056,6 +51660,7 @@
 "in_nieuws": [
 "draaiorgel"
 ],
+"definitie": "het ritme van de muziek goed volgen",
 "item": "draaiorgel",
 "nr": 7
 },
@@ -51081,6 +51686,7 @@
 "in_nieuws": [
 "draaiorgel"
 ],
+"definitie": "er zo bij horen dat je het niet meer kunt missen",
 "item": "draaiorgel",
 "nr": 7
 },
@@ -51106,6 +51712,7 @@
 "in_nieuws": [
 "doosjes"
 ],
+"definitie": "allerlei verschillende dingen",
 "item": "doosjes",
 "nr": 8
 },
@@ -51131,6 +51738,7 @@
 "in_nieuws": [
 "doosjes"
 ],
+"definitie": "steeds weer, zonder pauze",
 "item": "doosjes",
 "nr": 8
 },
@@ -51156,6 +51764,7 @@
 "in_nieuws": [
 "doosjes"
 ],
+"definitie": "heel precies",
 "item": "doosjes",
 "nr": 8
 },
@@ -51181,6 +51790,7 @@
 "in_nieuws": [
 "doosjes"
 ],
+"definitie": "helemaal juist zijn",
 "item": "doosjes",
 "nr": 8
 },
@@ -51206,6 +51816,7 @@
 "in_nieuws": [
 "doosjes"
 ],
+"definitie": "precies de goede maat zijn",
 "item": "doosjes",
 "nr": 8
 },
@@ -51231,6 +51842,7 @@
 "in_nieuws": [
 "doosjes"
 ],
+"definitie": "en om precies te zijn",
 "item": "doosjes",
 "nr": 8
 },
@@ -51256,6 +51868,7 @@
 "in_nieuws": [
 "doosjes"
 ],
+"definitie": "heel erg plat",
 "item": "doosjes",
 "nr": 8
 },
@@ -51281,6 +51894,7 @@
 "in_nieuws": [
 "bankbiljet"
 ],
+"definitie": "iets denken wat niet klopt",
 "item": "bankbiljet",
 "nr": 9
 },
@@ -51306,6 +51920,7 @@
 "in_nieuws": [
 "bankbiljet"
 ],
+"definitie": "rijk zijn is niet genoeg voor een fijn leven",
 "item": "bankbiljet",
 "nr": 9
 },
@@ -51331,6 +51946,7 @@
 "in_nieuws": [
 "bankbiljet"
 ],
+"definitie": "iets voor een lamp houden om het te bekijken; ook: kritisch controleren",
 "item": "bankbiljet",
 "nr": 9
 },
@@ -51356,6 +51972,7 @@
 "in_nieuws": [
 "bankbiljet"
 ],
+"definitie": "ik heb niet eindeloos geld",
 "item": "bankbiljet",
 "nr": 9
 },
@@ -51381,6 +51998,7 @@
 "in_nieuws": [
 "bankbiljet"
 ],
+"definitie": "heel verbaasd zijn over iets",
 "item": "bankbiljet",
 "nr": 9
 },
@@ -51406,6 +52024,7 @@
 "in_nieuws": [
 "bankbiljet"
 ],
+"definitie": "iets heel precies onderzoeken",
 "item": "bankbiljet",
 "nr": 9
 },
@@ -51482,6 +52101,7 @@
 "in_nieuws": [
 "fossiel"
 ],
+"definitie": "met veel mensen in een kleine ruimte wonen",
 "item": "fossiel",
 "nr": 10
 },
@@ -51507,6 +52127,7 @@
 "in_nieuws": [
 "fossiel"
 ],
+"definitie": "iets wat voor het eerst gebeurt of getoond wordt",
 "item": "fossiel",
 "nr": 10
 },
@@ -51532,6 +52153,7 @@
 "in_nieuws": [
 "fossiel"
 ],
+"definitie": "veel minder belangrijk of mooi lijken naast iets anders",
 "item": "fossiel",
 "nr": 10
 },
@@ -51557,6 +52179,7 @@
 "in_nieuws": [
 "fossiel"
 ],
+"definitie": "zo bijzonder zijn dat je erover gaat dromen",
 "item": "fossiel",
 "nr": 10
 },
@@ -51582,6 +52205,7 @@
 "in_nieuws": [
 "station"
 ],
+"definitie": "langzaam, steeds een deel",
 "item": "station",
 "nr": 11
 },
@@ -51607,6 +52231,7 @@
 "in_nieuws": [
 "station"
 ],
+"definitie": "werk dat niet makkelijk is",
 "item": "station",
 "nr": 11
 },
@@ -51632,6 +52257,7 @@
 "in_nieuws": [
 "station"
 ],
+"definitie": "steeds komen en weer weggaan",
 "item": "station",
 "nr": 11
 },
@@ -51657,6 +52283,7 @@
 "in_nieuws": [
 "station"
 ],
+"definitie": "terwijl je zelf dood kunt gaan",
 "item": "station",
 "nr": 11
 },
@@ -51682,6 +52309,7 @@
 "in_nieuws": [
 "station"
 ],
+"definitie": "bewegen van waar het staat",
 "item": "station",
 "nr": 11
 },
@@ -51707,6 +52335,7 @@
 "in_nieuws": [
 "station"
 ],
+"definitie": "van die persoon of groep zijn, die heeft de macht",
 "item": "station",
 "nr": 11
 },
@@ -51732,6 +52361,7 @@
 "in_nieuws": [
 "pensioen"
 ],
+"definitie": "stoppen met werken omdat je oud genoeg bent",
 "item": "pensioen",
 "nr": 12
 },
@@ -51757,6 +52387,7 @@
 "in_nieuws": [
 "pensioen"
 ],
+"definitie": "dat is de oorzaak",
 "item": "pensioen",
 "nr": 12
 },
@@ -51782,6 +52413,7 @@
 "in_nieuws": [
 "pensioen"
 ],
+"definitie": "geld sparen voor een doel",
 "item": "pensioen",
 "nr": 12
 },
@@ -51807,6 +52439,7 @@
 "in_nieuws": [
 "pensioen"
 ],
+"definitie": "al het geld is nodig voor dat ene",
 "item": "pensioen",
 "nr": 12
 },
@@ -51832,6 +52465,7 @@
 "in_nieuws": [
 "pensioen"
 ],
+"definitie": "uitgaan of een uitstapje maken",
 "item": "pensioen",
 "nr": 12
 },
@@ -51857,6 +52491,7 @@
 "in_nieuws": [
 "pensioen"
 ],
+"definitie": "iets bewaren voor als je het nodig hebt",
 "item": "pensioen",
 "nr": 12
 },
@@ -51882,6 +52517,7 @@
 "in_nieuws": [
 "pensioen"
 ],
+"definitie": "iets snel en streng beëindigen",
 "item": "pensioen",
 "nr": 12
 },
@@ -51907,6 +52543,7 @@
 "in_nieuws": [
 "ober"
 ],
+"definitie": "alleen, zonder anderen",
 "item": "ober",
 "nr": 13
 },
@@ -51932,6 +52569,7 @@
 "in_nieuws": [
 "ober"
 ],
+"definitie": "zorgen dat iets belangrijk of goed blijft",
 "item": "ober",
 "nr": 13
 },
@@ -51957,6 +52595,7 @@
 "in_nieuws": [
 "ober"
 ],
+"definitie": "doen wat je altijd al wilde",
 "item": "ober",
 "nr": 13
 },
@@ -51982,6 +52621,7 @@
 "in_nieuws": [
 "ober"
 ],
+"definitie": "heel hard lachen",
 "item": "ober",
 "nr": 13
 },
@@ -52007,6 +52647,7 @@
 "in_nieuws": [
 "ober"
 ],
+"definitie": "veel succes hebben in je leven of werk",
 "item": "ober",
 "nr": 13
 },
@@ -52032,6 +52673,7 @@
 "in_nieuws": [
 "ober"
 ],
+"definitie": "helemaal geen indruk maken op iemand",
 "item": "ober",
 "nr": 13
 },
@@ -52054,7 +52696,8 @@
 "voorbeeld_tr": "Markete alışverişe gidiyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "eten en andere dingen voor thuis kopen"
 },
 {
 "id": "u002",
@@ -52075,7 +52718,8 @@
 "voorbeeld_tr": "Yardım istemiyor, borç para istiyor. İşin aslı şimdi ortaya çıktı!",
 "uitleg": "Birinin gerçek niyeti sonunda belli olduğunda söylenir. Kelimesi kelimesine: maymun şimdi kolun içinden çıkıyor.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "nu wordt duidelijk hoe het echt zit"
 },
 {
 "id": "u003",
@@ -52096,7 +52740,8 @@
 "voorbeeld_tr": "Geç kaldın ama bu seferlik göz yumuyorum.",
 "uitleg": "Küçük bir hatayı bu seferlik affetmek, görmezden gelmek.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "doen alsof je een fout niet ziet"
 },
 {
 "id": "u004",
@@ -52117,7 +52762,8 @@
 "voorbeeld_tr": "Hemen söyleyeyim: yeni bir işim var.",
 "uitleg": "Hollandalılar bunu sık yapar ve kaba bulmaz. Kelimesi kelimesine: kapıyla birlikte eve düşmek.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "meteen zeggen waarvoor je komt"
 },
 {
 "id": "u005",
@@ -52138,7 +52784,8 @@
 "voorbeeld_tr": "Bir gece düşünebilir miyim?",
 "uitleg": "Bir teklife hemen evet ya da hayır demek istemediğinde kibar bir yol.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "pas de volgende dag beslissen"
 },
 {
 "id": "u006",
@@ -52159,7 +52806,8 @@
 "voorbeeld_tr": "Yeni ekibimde önce bir bekleyip bakıyorum.",
 "uitleg": "Bir konuda hemen harekete geçmeden önce bekleyip gözlemlemek.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "eerst rustig afwachten voordat je iets doet"
 },
 {
 "id": "u007",
@@ -52180,7 +52828,8 @@
 "voorbeeld_tr": "Neyse ki kenarda biraz birikimimiz var.",
 "uitleg": "Kötü günler için kenara konan para ya da şey. Kelimesi kelimesine: susuzluk için bir elmacık.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "geld dat je bewaart voor moeilijke tijden"
 },
 {
 "id": "u008",
@@ -52201,7 +52850,8 @@
 "voorbeeld_tr": "Yeni yılda her şeye sıfırdan başlıyorum.",
 "uitleg": "Geçmişi geride bırakıp yeniden başlamak. Kelimesi kelimesine: temiz bir yazı tahtasıyla başlamak.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "opnieuw beginnen zonder de fouten van vroeger"
 },
 {
 "id": "u009",
@@ -52222,7 +52872,8 @@
 "voorbeeld_tr": "Yürüyüşe çıkmak istedik. Dediğimiz gibi hemen çıktık.",
 "uitleg": "Bir şeye karar verilip hemen uygulandığında söylenir.",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "je zegt het en je doet het meteen"
 },
 {
 "id": "u010",
@@ -52602,7 +53253,8 @@
 "voorbeeld_tr": "Trenin sürekli geç kalmasından bıktım.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "iets niet langer willen"
 },
 {
 "id": "u028",
@@ -52624,7 +53276,8 @@
 "voorbeeld_tr": "Bu kadar form arasında ağaçlardan ormanı göremiyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "zoveel details zien dat je het geheel niet meer begrijpt"
 },
 {
 "id": "u029",
@@ -52666,7 +53319,8 @@
 "voorbeeld_tr": "Olanakları gözden kaçırmak istemiyorum.",
 "uitleg": "",
 "meer": [],
-"in_nieuws": []
+"in_nieuws": [],
+"definitie": "aan iets blijven denken"
 },
 {
 "id": "u031",
