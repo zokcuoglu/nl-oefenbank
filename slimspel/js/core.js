@@ -141,7 +141,7 @@ export function saveLocal(name, value) {
 export function userBox(user, profile) {
   const name = profile.name || user.displayName || "";
   return `<span class="ub">${user.photoURL ? `<img src="${esc(user.photoURL)}" alt="">` : ""}
-    <span>${esc(name)}</span>
+    <a href="${new URL("../../profile.html", import.meta.url).href}">${esc(name || "Profiel")}</a>${profile.role === "admin" ? `<a href="${new URL("../../admin.html", import.meta.url).href}">Yönetim</a>` : ""}
     <button type="button" class="ub-out" data-core="logout">Uitloggen</button></span>`;
 }
 document.addEventListener("click", e => {
@@ -196,8 +196,10 @@ export function gate({ seen = "" } = {}) {
         }
         updateProfile(user.uid, { ...fresh, ...(seen ? { seen: { [seen]: fresh.last_active } } : {}) }).catch(() => {});
         closeOverlay();
+        // Breadcrumb (site tree in js/kruimel.js); loaded on its own, so a problem there never stops the page
+        import("../../js/kruimel.js").then(m => m.drawCrumbs(profile)).catch(() => {});
         // Children: 15 minutes a day, only at set hours (js/speeltijd.js). Loaded on its own so a problem there never stops the page.
-        if (profile.type === "child") import("./speeltijd.js?v=2").then(m => m.startPlaytime({ db, user, profile, lang: "nl" })).catch(() => {});
+        if (profile.type === "child") import("./speeltijd.js?v=3").then(m => m.startPlaytime({ db, user, profile, lang: "nl" })).catch(() => {});
         resolve({ user, profile });
       } catch (e) {
         overlay(`<h2>Er ging iets mis</h2><p class="err">${esc(e.code || e.message || e)}</p>

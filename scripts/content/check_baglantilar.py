@@ -85,6 +85,14 @@ for f in sorted(glob.glob(str(ROOT / "data/*.json")) + glob.glob(str(ROOT / "oyu
         if (key(v) if t == "kelime/?w=" else v) not in targets[t]:
             errors.append(f"{Path(f).relative_to(ROOT)}: dead link {t}{m.group(2)}")
 
+# Breadcrumb: every page of the site must have a place in the site tree (PAGES in js/kruimel.js), and every parent must exist
+_tree = dict(re.findall(r'"([a-z0-9/\-]*(?:\.html|/)(?:\?[a-z]+=[a-z0-9]+)?)": \["[^"]+"(?:, "([^"]+)")?\]', (ROOT / "js/kruimel.js").read_text(encoding="utf-8")))
+for f in ROOT.rglob("*.html"):
+    p = f.relative_to(ROOT).as_posix()
+    if p != "index.html" and not p.startswith("google") and "node_modules" not in p and re.sub(r"index\.html$", "", p) not in _tree:
+        errors.append(f"{p}: not in PAGES of js/kruimel.js (breadcrumb)")
+errors += [f"js/kruimel.js: parent '{v}' of {k} does not exist" for k, v in _tree.items() if v and v not in _tree and v not in ("calisma", "nt2", "oyunlar", "okul")]
+
 if errors:
     print("\n".join(sorted(set(errors))[:60]))
     sys.exit(f"{len(set(errors))} link problem(s)")

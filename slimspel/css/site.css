@@ -75,6 +75,7 @@ a.card:hover{border-color:var(--ink);transform:translateY(-2px)}
 /* Header with title on the left, user box on the right */
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .ub{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.ub a{color:inherit;padding:4px 2px}
 .ub img{width:28px;height:28px;border-radius:50%}
 .ub-out{font:inherit;font-size:13px;border:1.5px solid var(--line);background:none;color:inherit;border-radius:8px;padding:3px 10px}
 .ub-out:hover{border-color:var(--ink);color:var(--ink)}

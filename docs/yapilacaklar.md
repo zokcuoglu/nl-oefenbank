@@ -45,6 +45,9 @@ Son güncelleme: 2026-12-24
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-12-24 | Oyun saati: genel açma/kapama kutusu kalktı; admin ve veli bir çocuk için sadece o günü erken açıyor / geç bırakıyor, 00:00’da sıfırlanıyor (`slimspel/js/speelregels.js`) | #91 |
+| 2026-12-24 | Bütün sayfalarda yol çubuğu (`js/kruimel.js`, site ağacı orada; eksik sayfada build durur); Slimspel’de Profil ve Yönetim linki | #91 |
+| 2026-12-24 | Admin → İçerik yenilendi: dört liste, arama ve filtre, düğmeye basınca hemen kayıt | #91 |
 | 2026-12-24 | Oyun saati sınırı admin sayfasından açılıp kapanıyor; okul tatilleri (regio Midden, 2028 yazına kadar) ve resmî tatiller hafta sonu gibi 09:00–19:30 (`slimspel/js/vakanties.js`) | #89 |
 | 2026-12-24 | Okul ajandası (tatil günleri, bugün geçerli saat) admin sayfasında görünüyor; meivakantie 2027 iki hafta (9 Mayıs’a kadar) | #90 |
 | 2026-12-22 | Taalpuzzel: çocuklar için NL-NL bulmaca (`slimspel/kruiswoord/?thema=school`, kelimeler `build_taalpuzzel.py` ile havuzdan); sudoku groep 5+ için 6×6 ve 9×9, kolay ve orta | #86 |

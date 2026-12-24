@@ -90,7 +90,6 @@ const PAGE = GUNLUK ? "Konuşma kalıpları" : "Kelime incelemesi";
 const base = GUNLUK ? "?bolum=gunluk&" : "?";            // keeps the page mode in every link
 const wLink = id => base + "w=" + encodeURIComponent(id);
 document.title = PAGE + " · NL Oefenbank";
-document.querySelector(".brand small").innerHTML = `<a href="../">← Ana sayfa</a> · <a href="${GUNLUK ? "?bolum=gunluk" : "./"}">${PAGE}</a>`;
 document.getElementById("pagetitle").textContent = PAGE;
 const { user, profile } = await gate({ area: "nt2", title: PAGE, seen: MODULE });
 document.getElementById("ub").innerHTML = userBox(user, profile);

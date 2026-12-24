@@ -36,8 +36,6 @@ import { mountWoordle } from "./game.js?v=2026-11-05"; // raise ?v= after each c
 const lang = new URLSearchParams(location.search).get("taal") === "tr" ? "tr" : "nl";
 if (lang === "tr") {
   document.title = "Woordle (Türkçe)";
-  document.getElementById("back").href = "../../#oyunlar";
-  document.getElementById("back").textContent = "← NL Oefenbank";
 }
 const { user, profile } = await gate({ seen: lang === "tr" ? "slimspel-woordle-tr" : "slimspel-woordle" });
 document.getElementById("user").innerHTML = userBox(user, profile);

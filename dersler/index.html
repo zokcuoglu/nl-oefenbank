@@ -197,8 +197,6 @@ const soort = review ? null : les ? les.soort : SOORT[params.get("soort")] && pa
 const kinds = soort ? [soort] : Object.keys(SOORT).filter(k => k !== "tekrar");
 const attempts = (await Promise.all(kinds.map(k => loadAttempts(user.uid, SOORT[k].module).catch(() => [])))).flat();
 const lastOf = id => attempts.find(a => a.test === id);
-document.querySelector('.brand a[href="./"]').textContent = soort ? SOORT[soort].title : "Dersler";
-if (soort) document.querySelector('.brand a[href="./"]').href = "./?soort=" + soort;
 document.getElementById("pagetitle").textContent = review ? "Bugünkü tekrar" : soort ? SOORT[soort].title : "Dersler";
 let run = null;   // the exercise round in progress: { qs, i, answers, started, checked }
 

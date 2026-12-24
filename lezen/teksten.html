@@ -92,7 +92,6 @@ const listUrl = "./teksten.html" + (A2 ? "?set=a2" : "");
 const { user, profile } = await gate({ area: "nt2", title: SET.title, seen: SET.module });
 document.title = SET.title + " · NL Oefenbank";
 document.querySelector(".brand h1").innerHTML = A2 ? `Lezen A2 · <span lang="nl">Teksten</span>` : `Lezen · <span lang="nl">Teksten</span>`;
-if (A2) { const a = document.querySelector('.brand small a[href="./"]'); a.textContent = "Kelime testi"; a.href = "../woorden/"; }
 document.getElementById("ub").innerHTML = userBox(user, profile);
 try { S.data = await (await fetch(`../data/${SET.file}.json`, { cache: "no-cache" })).json(); }
 catch (e) { app.innerHTML = `<div class="notice">Metinler yüklenemedi: ${esc(e.message)}</div>`; throw e; }

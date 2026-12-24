@@ -73,7 +73,7 @@ const SETS = {
 };
 const SETKEY = params().get("set") === "a2" ? "a2" : "b1", SET = SETS[SETKEY];
 const link = q => `?set=${SETKEY}${q ? "&" + q : ""}`;
-document.getElementById("title").textContent = SET.title; document.getElementById("examname").textContent = SET.exam;
+document.getElementById("title").textContent = SET.title; { const x = document.getElementById("examname"); if (x) x.textContent = SET.exam; }   // gone once the breadcrumb is there
 document.title = SET.title + " · NL Oefenbank";
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const mmss = s => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s) % 60).padStart(2, "0")}`;

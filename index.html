@@ -344,6 +344,7 @@ const hashTab = () => {
   if (location.hash.startsWith("#oyunlar")) return "oyunlar";
   if (location.hash === "#nt2") return "nt2";
   if (location.hash === "#okul") return "okul";
+  if (location.hash === "#hollandaca") return "calisma";
   let t = ""; try { t = localStorage.getItem(TAB_KEY) || ""; } catch {}
   return ["nt2", "okul"].includes(t) ? t : "calisma";
 };
@@ -357,14 +358,14 @@ function showTab(tab) {
   if (tab === "oyunlar") { let g = hashGame(); if (!g) try { g = localStorage.getItem("nloefenbank:game") || ""; } catch {} showGame(g); }
   window.__playtime?.draw();   // play-time clock only shows on the games tab
 }
-document.querySelectorAll(".hometabs .tab").forEach(b => b.onclick = () => { history.replaceState(null, "", b.dataset.tab === "oyunlar" ? "#oyunlar" : b.dataset.tab === "nt2" ? "#nt2" : b.dataset.tab === "okul" ? "#okul" : location.pathname); showTab(b.dataset.tab); });
+document.querySelectorAll(".hometabs .tab").forEach(b => b.onclick = () => { history.replaceState(null, "", b.dataset.tab === "oyunlar" ? "#oyunlar" : b.dataset.tab === "nt2" ? "#nt2" : b.dataset.tab === "okul" ? "#okul" : "#hollandaca"); showTab(b.dataset.tab); });
 document.querySelectorAll("#gamenav button").forEach(b => b.onclick = () => showGame(b.dataset.game));
 addEventListener("hashchange", () => showTab(hashTab()));
 showTab(hashTab());
 
 // Children: the games tab counts toward the 15 minutes a day of play time and has set hours (shared with Slimspel).
 // Studying in the "Çalışma" tab is never limited. Loaded on its own so a problem there never stops the page.
-if (profile.type === "child" && !profile._view) import(`${ROOT}slimspel/js/speeltijd.js?v=2`).then(m => m.startPlaytime({
+if (profile.type === "child" && !profile._view) import(`${ROOT}slimspel/js/speeltijd.js?v=3`).then(m => m.startPlaytime({
   db, user, profile, lang: "tr",
   isOn: () => !document.getElementById("games").hidden,
   onLeave: () => { history.replaceState(null, "", location.pathname); showTab("calisma"); }

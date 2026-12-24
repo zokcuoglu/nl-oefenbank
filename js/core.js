@@ -204,6 +204,8 @@ export function gate({ area = "any", title = "NL Oefenbank", seen = "" } = {}) {
         const now = new Date().toISOString();
         updateProfile(user.uid, { name: profile.name || user.displayName || "", email: user.email || "", photo: user.photoURL || "", last_active: now, ...(seen ? { seen: { [seen]: now } } : {}) }).catch(() => {});
         closeOverlay();
+        // Breadcrumb (site tree in js/kruimel.js); loaded on its own, so a problem there never stops the page
+        import("./kruimel.js").then(m => m.drawCrumbs(profile)).catch(() => {});
         resolve({ user, profile });
       } catch (e) {
         overlay(`<span class="eb">Hata</span><h2>Bir sorun oluştu</h2><p class="err">${esc(e.code || e.message || e)}</p><p>Sayfayı yenile. Devam ederse bu kodu Zana'ya gönder.</p><button data-core="logout">Çıkış yap</button>`);
