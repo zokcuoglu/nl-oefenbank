@@ -5,7 +5,7 @@
 // "Bitir" ends the puzzle early: the words not found are shown with their answer and give no points.
 import { makePuzzle, seededRandom } from "../slimspel/kruiswoord/engine.js";
 import { shareText, trDate } from "./share.js";
-import { esc, fmt, today, loadLocal, saveLocal, dropOldProgress, savePlay, drawRanking, resetRanking, injectCss, flash, wordButton, bindWordInfo, wordInfoOf, tagSlot } from "./common.js";
+import { esc, fmt, today, loadLocal, saveLocal, dropOldProgress, savePlay, drawRanking, resetRanking, drawStats, injectCss, flash, wordButton, bindWordInfo, wordInfoOf, tagSlot } from "./common.js";
 
 const GAME = "kruiswoord", MODULE = "oyun-kruiswoord";
 // niv = which word levels may be used; count = words, maxLen = longest word, size = build space (cropped after)
@@ -127,16 +127,11 @@ export async function mountKruiswoord(root, { user, profile, api, shareUrl = loc
   const textOf = att => `NT2 Bulmaca ${LEVELS[att.test].title} · ${trDate(att.day)} · ${fmt(att.time_s)}${att.hints ? "" : " · ipucusuz"}\n` +
     (att.wordHints || []).map((h, k) => att.missed?.[k] ? "⬛" : h ? "🟨" : "🟩").join("") + `\n${shareUrl}`;
 
-  // My own numbers for this level: days solved, best time without hints
+  // Own statistics: the same box as in the other games, plus the best time without hints
   function drawMine(el) {
-    const mine = history.filter(h => h.test === level);
-    const full = h => !(h.missed || []).some(Boolean);
-    const clean = mine.filter(h => !h.hints && full(h)).map(h => h.time_s);
-    el.innerHTML = `<h3>İstatistiklerin · ${LEVELS[level].title}</h3>` + (mine.length
-      ? `<div class="stats"><div><b>${new Set(mine.filter(full).map(h => h.day)).size}</b><span>tam çözülen gün</span></div>
-         <div><b>${clean.length ? fmt(Math.min(...clean)) : "-"}</b><span>en iyi süre (ipucusuz)</span></div>
-         <div><b>${mine.reduce((n, h) => n + (h.hints || 0), 0)}</b><span>toplam ipucu</span></div></div>`
-      : `<p class="small">Bu seviyede henüz bulmaca çözmedin.</p>`);
+    const mine = history.filter(h => h.test === level), clean = mine.filter(h => !h.hints && !(h.missed || []).some(Boolean)).map(h => h.time_s);
+    drawStats(el, mine, LEVELS[level].title);
+    if (clean.length) el.insertAdjacentHTML("beforeend", `<p class="small">En iyi süren (ipucusuz): ${fmt(Math.min(...clean))}</p>`);
   }
 
   // The example sentence with the answer filled in. Where the sentence needs another form of the word

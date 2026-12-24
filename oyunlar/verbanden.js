@@ -124,6 +124,7 @@ export async function mountVerbanden(root, { user, profile, api, shareUrl = loca
   try { history = (await api.loadAttempts(user.uid, MODULE)).filter(h => h.day); } catch {}
   dropOldProgress(GAME);
   const progressKey = () => `${GAME}:progress:${today()}`;
+  const hardLabel = q => [q, esc(q)];   // name in "En çok zorlandıkların"
   const playedToday = () => history.find(h => h.day === today());
   let S = null;
 
@@ -150,7 +151,7 @@ export async function mountVerbanden(root, { user, profile, api, shareUrl = loca
       box = todayBox(`<div class="list">${groupsHtml(gs, gs.map((g, gi) => done.answers.find(a => a.qid === g.t)?.correct ? gi : -1))}</div>`);
     } catch {}
     $("todayBox").innerHTML = box;
-    drawStats($("stats"), history);
+    drawStats($("stats"), history, "", hardLabel);
     drawRanking($("rank"), { game: GAME, levels: { dag: "" }, user });
   }
   $("go").onclick = () => start();
@@ -229,7 +230,7 @@ export async function mountVerbanden(root, { user, profile, api, shareUrl = loca
       // All groups with the meaning of every word (nouns with de/het), to learn them
       $("list").innerHTML = groupsHtml(S.gs, S.found);
       drawSetup();   // the start screen now shows today's groups too
-      drawStats($("stats2"), history);
+      drawStats($("stats2"), history, "", hardLabel);
       posted.then(() => { resetRanking($("rank2")); drawRanking($("rank2"), { game: GAME, levels: { dag: "" }, user }); });
     }, found === 4 ? 700 : 300);
   }

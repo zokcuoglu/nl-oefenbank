@@ -134,6 +134,7 @@ export async function mountVoorzetsels(root, { game = "voorzetsels", user, profi
   try { history = (await api.loadAttempts(user.uid, MODULE)).filter(h => h.day); } catch {}
   dropOldProgress(game);
   const progressKey = () => `${game}:progress:${today()}`;
+  const hardLabel = q => { const x = byId.get(q); return x && [x.k, wordButton(x.k, true)]; };   // name in "En çok zorlandıkların"
   const playedToday = () => history.find(h => h.day === today());
   let S = null;
 
@@ -163,7 +164,7 @@ export async function mountVoorzetsels(root, { game = "voorzetsels", user, profi
     $("go").textContent = loadLocal(progressKey(), null) ? "Devam et" : "Başla";
     // Today's answers stay visible after playing
     $("todayBox").innerHTML = done?.answers?.length ? todayBox(`<ul class="review">${reviewHtml(done.answers)}</ul>`) : "";
-    drawStats($("stats"), history);
+    drawStats($("stats"), history, "", hardLabel);
     drawRanking($("rank"), { game, levels: { dag: "" }, user });
   }
   $("go").onclick = () => start();
@@ -245,7 +246,7 @@ export async function mountVoorzetsels(root, { game = "voorzetsels", user, profi
     $("result").textContent = score === total ? "Hepsi doğru!" : pct >= 0.8 ? "Çok iyi!" : pct >= 0.5 ? "İyi gidiyor." : "Yarın daha iyi olacak!";
     $("resultText").textContent = `${score}/${total} doğru · süre ${fmt(time_s)}`;
     $("list").innerHTML = reviewHtml(attempt.answers);
-    drawStats($("stats2"), history);
+    drawStats($("stats2"), history, "", hardLabel);
     posted.then(() => { resetRanking($("rank2")); drawRanking($("rank2"), { game, levels: { dag: "" }, user }); });
     // Going back to the start screen later shows today's answers there as well
     drawSetup();

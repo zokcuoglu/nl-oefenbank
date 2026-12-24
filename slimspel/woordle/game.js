@@ -38,7 +38,7 @@ const TEXT = {
     win: g => g === 1 ? "In één keer!" : g <= 3 ? "Super goed!" : "Geraden!", lost: "Helaas…",
     resWon: (lv, g, t) => `${lv} · ${g} ${g > 1 ? "pogingen" : "poging"} · tijd ${t}`, resLost: lv => `${lv} · morgen een nieuwe kans!`,
     rec: p => p === null ? "Eerste keer geraden!" : `Nieuw record! (was ${p} pogingen)`, was: "Het woord was:",
-    stats: "Jouw statistieken", played: "gespeeld", winPct: "% geraden", streak: "reeks", maxStreak: "langste reeks",
+    mine: "Jouw antwoorden van vandaag", stats: "Jouw statistieken", played: "gespeeld", winPct: "% geraden", streak: "reeks", maxStreak: "langste reeks",
     dist: "In hoeveel pogingen geraden", noStats: "Nog niet gespeeld op dit niveau.",
     rank: "Ranglijst", tabs: { dag: "Vandaag", week: "Deze week", maand: "Deze maand" }, allLv: "Alle niveaus",
     cols: ["", "Naam", "Punten", "Dagen", "Gem."], colDay: ["", "Naam", "Pogingen", "Tijd"], notGuessed: "niet geraden",
@@ -56,7 +56,7 @@ const TEXT = {
     win: g => g === 1 ? "İlk denemede!" : g <= 3 ? "Harika!" : "Bildin!", lost: "Olmadı…",
     resWon: (lv, g, t) => `${lv} · ${g}. deneme · süre ${t}`, resLost: lv => `${lv} · yarın yeni bir şans!`,
     rec: p => p === null ? "İlk kez bildin!" : `Yeni rekor! (önceki: ${p} deneme)`, was: "Kelime:",
-    stats: "İstatistiklerin", played: "oynanan", winPct: "% bilinen", streak: "seri", maxStreak: "en uzun seri",
+    mine: "Bugünkü cevapların", stats: "İstatistiklerin", played: "oynanan", winPct: "% bilinen", streak: "seri", maxStreak: "en uzun seri",
     dist: "Kaçıncı denemede bildin", noStats: "Bu seviyede henüz oynamadın.",
     rank: "Sıralama", tabs: { dag: "Bugün", week: "Bu hafta", maand: "Bu ay" }, allLv: "Tüm seviyeler",
     cols: ["", "İsim", "Puan", "Gün", "Ort."], colDay: ["", "İsim", "Deneme", "Süre"], notGuessed: "bilemedi",
@@ -112,6 +112,7 @@ const CSS = `
 .wdl .dist{display:grid;gap:4px;margin-top:10px}
 .wdl .dist .d{display:grid;grid-template-columns:16px 1fr;gap:8px;align-items:center;font-variant-numeric:tabular-nums}
 .wdl .dist i{display:block;background:var(--miss-c);color:#fff;font-style:normal;font-weight:700;text-align:right;padding:2px 8px;border-radius:4px;min-width:26px}
+.wdl .mini{display:grid;gap:4px} .wdl .mini div{display:flex;gap:4px} .wdl .mini b{width:30px;height:30px;display:grid;place-items:center;border-radius:5px;background:var(--miss-c);color:#fff;font-size:15px} .wdl .mini b.good{background:var(--good-c)} .wdl .mini b.near{background:var(--near-c)}
 .wdl .dist i.now{background:var(--good-c)}
 .wdl .rank{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .wdl .rank td,.wdl .rank th{padding:6px;border-bottom:1px solid var(--w-line);text-align:left}
@@ -162,6 +163,7 @@ export async function mountWoordle(root, { lang = "nl", user, profile, api, shar
       <p class="today" data-r="today" hidden></p>
       <button class="bt" data-r="share1" hidden>📤 ${esc(T.share)}</button>
       <div style="margin-top:16px"><button class="bt pri" data-r="go"></button></div>
+      <div data-r="todayBox"></div>
       <div class="grid2"><div class="pan" data-r="stats1"></div><div class="pan" data-r="rank1"></div></div>
     </section>
     <section data-r="play" hidden>
@@ -252,6 +254,12 @@ export async function mountWoordle(root, { lang = "nl", user, profile, api, shar
     $("share1").onclick = () => share($("share1"), done);
     $("go").disabled = !!done;
     $("go").textContent = loadLocal(progressKey(today(), level), null) ? T.cont : T.start;
+    // After playing: today's guesses and the word stay on the start screen, as in the other daily games
+    const mine = done?.word && done.answers?.[0]?.chosen ? done.answers[0].chosen.split(",") : [];
+    $("todayBox").innerHTML = mine.length ? `<div class="pan" style="margin-top:18px"><h3>${esc(T.mine)}</h3>
+      <div class="mini">${mine.map(g => `<div>${score(g, done.word).map((c, i) => `<b class="${c}">${esc(g[i].toLocaleUpperCase(LANG))}</b>`).join("")}</div>`).join("")}</div>
+      <p style="margin:10px 0 0"><a href="${new URL(`../../kelime/?w=${encodeURIComponent(done.word)}`, HERE)}"><b>${esc(done.word)}</b></a></p></div>` : "";
+    if (LANG === "tr" && mine.length) $("todayBox").querySelector("a").replaceWith(Object.assign(document.createElement("b"), { textContent: done.word }));
     drawStats("stats1");
     drawRanking("rank1");
   }

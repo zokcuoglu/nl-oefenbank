@@ -45,6 +45,7 @@ Son güncelleme: 2026-12-24
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-12-24 | Oyun standartları: bütün yarışmalarda aynı istatistik kutusu + “En çok zorlandıkların”; Woordle’da bugünkü cevap açık; kruiswoord/paspuzzel/kriskras/woordzoeker’da “Stop” düğmesi ve açıklamalı kelime listesi (`slimspel/js/uitleg.js`) | #92 |
 | 2026-12-24 | Oyun saati: genel açma/kapama kutusu kalktı; admin ve veli bir çocuk için sadece o günü erken açıyor / geç bırakıyor, 00:00’da sıfırlanıyor (`slimspel/js/speelregels.js`) | #91 |
 | 2026-12-24 | Bütün sayfalarda yol çubuğu (`js/kruimel.js`, site ağacı orada; eksik sayfada build durur); Slimspel’de Profil ve Yönetim linki | #91 |
 | 2026-12-24 | Admin → İçerik yenilendi: dört liste, arama ve filtre, düğmeye basınca hemen kayıt | #91 |
