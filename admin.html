@@ -603,7 +603,9 @@ function playHtml() {
   const kids = users.filter(u => u.type === "child" && statusOf(u) === "approved");
   if (!kids.length) return "";
   const mins = s => Math.round(s / 60);
-  return `<section class="panel"><div class="sectionhead"><h3>Bugünkü oyun süresi</h3><span class="muted">günde ${mins(PLAY_LIMIT_S)} dk · hafta içi 13:00–19:30, hafta sonu 09:00–19:30 · Slimspel ve Günün oyunları</span></div>
+  return `<section class="panel"><div class="sectionhead"><h3>Bugünkü oyun süresi</h3><span class="muted">günde ${mins(PLAY_LIMIT_S)} dk · Slimspel ve Günün oyunları</span></div>
+    <label class="switch" style="color:var(--ink);display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px"><input type="checkbox" id="play-hours" ${rekenOpen["play:hours"] !== false ? "checked" : ""}>
+      <span><b>Oyun saati sınırı</b><br><span class="muted">İşaretliyken: okul günleri 13:00–19:30; hafta sonu, okul tatili ve resmî tatillerde 09:00–19:30. İşareti kaldırırsan çocuklar sürelerini istedikleri saatte kullanır.</span></span></label><span id="ph-msg"></span>
     ${playErr ? `<div class="notice">Oyun süresi okunamadı: <b>${esc(playErr)}</b>. firestore.rules güncel olmayabilir.</div>` : `
     <div class="tablewrap"><table><thead><tr><th>Öğrenci</th><th class="r">Oynadı</th><th class="r">Hakkı</th><th></th></tr></thead><tbody>
     ${kids.map(u => { const p = play[u.uid] || { used_s: 0, extra_s: 0 }, lim = PLAY_LIMIT_S + (p.extra_s || 0);
@@ -641,9 +643,21 @@ function gamesTable() {
       <td><b>${esc(m.title)}</b><br><span class="muted">${esc(m.desc)}</span></td><td><a href="${esc(m.href)}">dene</a></td></tr>`).join("")}
     </tbody></table></div></section>`;
 }
+// Play hours on/off for all children: saved at once, open pages of children follow at once
+async function savePlayHours(box) {
+  const msg = document.getElementById("ph-msg"), on = box.checked;
+  box.disabled = true;
+  try {
+    await setDoc(doc(db, "settings", "rekenen"), { open: { "play:hours": on }, updated_at: new Date().toISOString(), updated_by: user.uid }, { merge: true });
+    rekenOpen["play:hours"] = on;
+    msg.innerHTML = `<span class="ok-msg">${on ? "Saat sınırı açık." : "Saat sınırı kaldırıldı."}</span>`;
+  } catch (e) { box.checked = !on; msg.innerHTML = `<span class="err-msg">Kaydedilemedi: ${esc(e.code || e.message)}</span>`; }
+  box.disabled = false;
+}
 async function saveReken() {
   const msg = document.getElementById("rk-msg");
-  const open = Object.fromEntries([...document.querySelectorAll("[data-reken]")].map(c => [c.dataset.reken, c.checked]));
+  // The play hours switch lives in the same document (Bugünkü oyun süresi): keep it
+  const open = Object.fromEntries([...("play:hours" in rekenOpen ? [["play:hours", rekenOpen["play:hours"]]] : []), ...[...document.querySelectorAll("[data-reken]")].map(c => [c.dataset.reken, c.checked])]);
   try { await setDoc(doc(db, "settings", "rekenen"), { open, updated_at: new Date().toISOString(), updated_by: user.uid }); rekenOpen = open; msg.innerHTML = `<span class="ok-msg">Kaydedildi</span>`; }
   catch (e) { msg.innerHTML = `<span class="err-msg">Kaydedilemedi: ${esc(e.code || e.message)}</span>`; }
 }
@@ -677,6 +691,7 @@ app.addEventListener("click", async e => {
   if (e.target.id === "n-send") return queueNews();
   if (e.target.id === "sc-save") return saveSched();
   if (e.target.id === "rk-save") return saveReken();
+  if (e.target.id === "play-hours") return savePlayHours(e.target);
   // Wishes: mark as done (the member sees "eklendi") or delete (two clicks)
   const td = e.target.closest("[data-talep-done]");
   if (td) {

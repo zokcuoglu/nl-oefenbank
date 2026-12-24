@@ -113,6 +113,7 @@
     { "datum": "2026-12-18", "tekst": "Yeni bölüm: Onder de loep. Uzun videoları bölüm bölüm izle, A0–C1 metinlerini oku, her bölümün kısa testini ve en altta genel testi çöz. İlk video: hibrit savaş (LUBACH).", "href": "loep/" },
     { "datum": "2026-12-22", "tekst": "Paspuzzel: listedeki bir kelimeyi yanlış yere yazınca oyun artık söylüyor, harfleri değiştirip devam edebiliyorsun.", "href": "slimspel/paspuzzel/" },
     { "datum": "2026-12-22", "tekst": "Çocuklara yeni oyun: Taalpuzzel. NT2 Bulmaca gibi ama tamamen Hollandaca: açıklamayı ve boşluklu cümleyi oku, kelimeyi bul; sonunda bütün kelimeler anlamıyla çıkar.", "href": "slimspel/kruiswoord/?thema=school" },
-    { "datum": "2026-12-22", "tekst": "Sudoku'ya 9×9 eklendi. Çocuklar groep 5'ten itibaren 6×6 ve 9×9 oynuyor, kolay ve orta.", "href": "slimspel/sudoku/" }
+    { "datum": "2026-12-22", "tekst": "Sudoku'ya 9×9 eklendi. Çocuklar groep 5'ten itibaren 6×6 ve 9×9 oynuyor, kolay ve orta.", "href": "slimspel/sudoku/" },
+    { "datum": "2026-12-24", "tekst": "Çocukların oyun saati okul tatillerinde ve resmî tatillerde de 09:00–19:30 (okul günleri 13:00–19:30).", "href": "slimspel/" }
   ]
 }
