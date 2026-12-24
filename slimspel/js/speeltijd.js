@@ -2,7 +2,10 @@
 //
 // Rules (change them here):
 //   - 15 minutes of playing per day (plus extra minutes the admin gives on the admin page),
-//   - open on weekdays 13:00-19:30 and on Saturday/Sunday 09:00-19:30 (Dutch time).
+//   - open on school days 13:00-19:30; in the weekend, school holidays and on public holidays 09:00-19:30 (Dutch time,
+//     holiday dates in vakanties.js),
+//   - the admin can switch these hours off (admin page, "Bugünkü oyun süresi"; settings/rekenen open["play:hours"] = false).
+//     Then he may use his minutes at any time; the 15 minutes stay.
 // Time only runs while he is really playing: the page is on screen, the games are shown (isOn),
 // and there was a click, key, touch or mouse move in the last minute. Otherwise the clock pauses.
 //
@@ -11,11 +14,13 @@
 // The page only adds seconds (increment); only the admin can set extra_s.
 // Note: this runs in the browser, so someone who knows computers well could get around it.
 import { doc, setDoc, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import { isVrij, addDays } from "./vakanties.js";
 
 export const LIMIT_S = 15 * 60;
 const IDLE_MS = 60 * 1000;            // no input for 1 minute = away from the computer, clock pauses
 const FLUSH_MS = 15 * 1000;           // send the counted seconds every 15 seconds
-const HOURS = { weekday: [13 * 60, 19 * 60 + 30], weekend: [9 * 60, 19 * 60 + 30] }; // minutes after midnight
+const HOURS = { school: [13 * 60, 19 * 60 + 30], free: [9 * 60, 19 * 60 + 30] }; // minutes after midnight
+const hoursOf = day => isVrij(day) ? HOURS.free : HOURS.school;
 
 const TEXT = {
   nl: { left: "over", paused: "pauze", doneT: "Je speeltijd voor vandaag is op", doneP: "Morgen mag je weer spelen. Tot morgen!",
@@ -26,12 +31,12 @@ const TEXT = {
         tomorrow: "Yarın", today: "Bugün", leave: "Çalışma'ya dön" }
 };
 
-// Now in the Netherlands: date, weekday and minutes after midnight
+// Now in the Netherlands: date and minutes after midnight
 function nowNL() {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", weekday: "short",
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam",
     year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
     .formatToParts(new Date()).map(p => [p.type, p.value]));
-  return { day: `${parts.year}-${parts.month}-${parts.day}`, weekend: ["Sat", "Sun"].includes(parts.weekday),
+  return { day: `${parts.year}-${parts.month}-${parts.day}`,
            min: Number(parts.hour) * 60 + Number(parts.minute) };
 }
 const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
@@ -67,6 +72,11 @@ export function startPlaytime({ db, user, profile, lang = "nl", isOn = () => tru
   const localKey = d => `slimspel:speeltijd:${user.uid}:${d}`;
   const localUsed = d => { try { return Number(localStorage.getItem(localKey(d))) || 0; } catch { return 0; } };
 
+  // Are the hours on? Read live, so the admin's switch works at once. Until it is known nothing is blocked;
+  // if it cannot be read, the hours count.
+  let hoursOn = null;
+  function isOpen(now) { const [from, to] = hoursOf(now.day); return !hoursOn || (now.min >= from && now.min < to); }
+
   function listen() {
     unsub?.();
     unsub = onSnapshot(doc(db, "users", user.uid, "speeltijd", day),
@@ -92,14 +102,12 @@ export function startPlaytime({ db, user, profile, lang = "nl", isOn = () => tru
 
   function draw() {
     const now = nowNL(), on = isOn();
-    const [from, to] = now.weekend ? HOURS.weekend : HOURS.weekday;
-    const open = now.min >= from && now.min < to;
+    const [from, to] = hoursOf(now.day), open = isOpen(now);
     const left = Math.max(0, limit() - used());
     if (!on) { pill.hidden = true; block.hidden = true; return; }
     if (!open || left <= 0) {
-      // Next opening time: later today, or tomorrow (Saturday/Sunday from 09:00, other days from 13:00)
-      const tomorrowWeekend = ["Fri", "Sat"].includes(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", weekday: "short" }).format(new Date()));
-      const next = !open && now.min < from ? `${T.today} ${hhmm(from)}` : `${T.tomorrow} ${hhmm(tomorrowWeekend ? HOURS.weekend[0] : HOURS.weekday[0])}`;
+      // Next opening time: later today, or tomorrow
+      const next = !open && now.min < from ? `${T.today} ${hhmm(from)}` : `${T.tomorrow} ${hhmm(hoursOf(addDays(now.day, 1))[0])}`;
       const html = left <= 0
         ? `<div class="pt-ico">⏰</div><h2>${T.doneT}</h2><p>${T.doneP}</p>`
         : `<div class="pt-ico">🌙</div><h2>${T.closedT}</h2><p>${T.closedP(hhmm(from), hhmm(to))}</p><p><b>${next}</b></p>`;
@@ -121,9 +129,8 @@ export function startPlaytime({ db, user, profile, lang = "nl", isOn = () => tru
   function tick() {
     const d = nowNL().day;
     if (d !== day) { flush(); day = d; server = { used_s: 0, extra_s: 0 }; pending = 0; listen(); }  // midnight: new day
-    const now = nowNL(), [from, to] = now.weekend ? HOURS.weekend : HOURS.weekday;
     const counting = isOn() && !document.hidden && Date.now() - lastInput < IDLE_MS
-      && now.min >= from && now.min < to && used() < limit();
+      && isOpen(nowNL()) && used() < limit();
     if (counting) {
       pending++;
       try { localStorage.setItem(localKey(day), String(used())); } catch {}
@@ -132,6 +139,9 @@ export function startPlaytime({ db, user, profile, lang = "nl", isOn = () => tru
   }
 
   listen();
+  onSnapshot(doc(db, "settings", "rekenen"),
+    snap => { hoursOn = snap.data()?.open?.["play:hours"] !== false; draw(); }, () => { hoursOn = true; draw(); });
+  setTimeout(() => { hoursOn ??= true; }, 5000);
   setInterval(tick, 1000);
   setInterval(flush, FLUSH_MS);
   draw();
