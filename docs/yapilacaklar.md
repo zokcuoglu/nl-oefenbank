@@ -9,7 +9,6 @@ Son güncelleme: 2026-12-28
 
 | Önem | İş | Not |
 |---|---|---|
-| Yüksek | Firebase Console → Firestore → Rules: yeni `firestore.rules` dosyasını yapıştır, Publish | Veli, çocuğunun Türkçe kitaplar sonuçlarını ancak bundan sonra görür. Çocuk ve yönetici için gerekmiyor. |
 | Yüksek | Resmî sınav rehberini gerçek hesapla bir kez dene: metin metin çöz, not görünüyor mu, "Raporu kopyala" çalışıyor mu | Sayfa sadece sahte girişle denendi. |
 | Orta | Admin → İçerik: "Het zonnestelsel" ve yeni "Dag, nacht en seizoenen" konularını öğrencilere aç | İkisi de gizli başlar; yönetici olarak sen zaten görürsün. Güneş sistemi artık groep 5-6 ek konularında. |
 | Düşük | GitHub'daki eski dalları sil (şu an 63 dal) | Zararsız; Claude buradan silemiyor. |
@@ -43,6 +42,7 @@ Son güncelleme: 2026-12-28
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-12-28 | Türkçe kitaplar bölümü (Sokak Kedisi Çerez, 1-3. bölüm); `firestore.rules` Firebase’de yayınlandı | #94 |
 | 2026-12-28 | Vreemde talen: SVG bayraklar (`icons/vlaggen/`), dil başına renk, 20 kısa cümle, testte üç soru tipi (anlam, çeviri, dinleme), “Land en cultuur” (50 soru, `data/talen-cultuur.json`) | #95 |
 | 2026-12-24 | Profil: üç sekme, hemen kayıt, “Biraz daha çalış”; Yönetim: kutular ilgili yere götürüyor, tekrar eden bölümler kalktı | #93 |
 | 2026-12-24 | 654 Hollandaca açıklama; Taalpuzzel’e 25 Aralık’tan itibaren yaklaşık 180 yeni kelime | #93 |

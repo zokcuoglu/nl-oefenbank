@@ -1,5 +1,5 @@
 {
- "_about": "Turkish children's books (kids/kitaplar.html). Our own questions and summaries, never the text of the book. Question: soru, dogru (right answer), yanlis (2 wrong ones), sayfa (page to look at again after a mistake) or ipucu (hint, for questions without a page). ids are stored in results: never reuse or change them. sira = events in the right order. dusun = open questions, no score. ozet = shown to adults only. To add a chapter or a book: add an entry here, no code needed.",
+ "_about": "Turkish children's books (kids/kitaplar.html). Our own questions and summaries, never the text of the book. Question: soru, dogru (right answer), yanlis (2 wrong ones), sayfa (page to look at again after a mistake) or ipucu (hint, for questions without a page). ids are stored in results: never reuse or change them. sira = events in the right order. dusun = open questions, no score. ozet (paragraphs) and ana (main idea) = shown to adults only. To add a chapter or a book: add an entry here, no code needed.",
  "tur": 5,
  "ozetim": [
   "Bu bölümde kim vardı?",
@@ -23,7 +23,12 @@
      "no": 1,
      "baslik": "Ben Bir Sokak Kedisiyim",
      "sayfalar": "1-7",
-     "ozet": "Çerez kendini tanıtır. Sokakta doğmuştur, bugün on yaşındadır ve anılarını yazmaya karar vermiştir. Bu kadar yaşamasını annesinin öğütlerine borçludur; en önemlisi insanlara güvenmemektir. Ev kedilerinin rahatına özenmez, çünkü özgürlük onun için daha değerlidir. Yazarın bir adı olmalı diye düşünür ve “Çerez”i seçer.",
+     "ozet": [
+       "Bu bölümde büyük bir macera yok; Çerez bize kendini ve sokak hayatını tanıtıyor. Sokakta, annesi ve dört kardeşiyle dünyaya gelmiş. Kedi dilini annesinden öğrenmiş: sevgi için mırıldanmak, düşmanı korkutmak için bağırmak. Annesinin en önemli dersi ise insanlardan uzak durmakmış.",
+       "Çerez bunun nedenini bir örnekle anlatıyor: Kediler ızgara kokusuna gidince bazı insanlar taş atıyor ya da “hırsız kedi” diye bağırıyor. Küçükken bu sözü kendi adı sanmış! Annesinin öğütlerini tuttuğu için bugün on yaşında, oysa çoğu sokak kedisi iki üç yıl yaşıyor.",
+       "Ev kedileri daha rahat ve uzun yaşıyor, ama Çerez onlara özenmiyor. Kesilen tırnaklar ve boyundaki tasma ona göre özgürlüğün kaybı. Sonunda anılarını yazmaya karar veriyor. Yazarın bir adı olmalı diye düşünüp “Çaput” ile “Çerez” arasında kalıyor ve Çerez’i seçiyor. Nedenini 2. bölümde öğreniyoruz."
+     ],
+     "ana": "Rahat ama kısıtlı bir hayat mı, zor ama özgür bir hayat mı?",
      "sorular": [
       {"id": "c1-01", "soru": "Çerez “Hırsız kedi!” sözünü ilk duyduğunda ne sanmış?", "dogru": "Adının “Hırsız” olduğunu", "yanlis": ["Ona yemek verileceğini", "Oyun oynandığını"], "sayfa": "4"},
       {"id": "c1-02", "soru": "Çerez neden bir adı olsun istemiş?", "dogru": "Yazar olmaya karar verdiği için", "yanlis": ["Kız ona seslensin diye", "Ev kedisi olmak istediği için"], "sayfa": "5"},
@@ -56,7 +61,12 @@
      "no": 2,
      "baslik": "Küçük Farenin İyilikleri",
      "sayfalar": "8-24",
-     "ozet": "Yavrular dört aylık olunca anneleri artık kendi başlarına yaşamalarını ister. Çerez bir ızgara kokusunun peşine düşer, sopalı bir adamdan kaçarken bir depoya düşüp yaralanır. Küçük bir fare ona bakar ve çerez taşır; su torbasını da fare arkadaşlarıyla birlikte getirir. Bir haftada iyileşir ve dost olurlar. Adı da bu dostluğun hatırasıdır.",
+     "ozet": [
+       "Yavrular dört aylık olunca anneleri artık kendi başlarına yaşamaları gerektiğini söylüyor. Önce çok üzülüyorlar, sonra cesaretlerini topluyorlar. Bir sabah Çerez ızgara kokusunu takip edip bir bahçeye giriyor. Hayallere dalınca eli sopalı adamı geç fark ediyor. Kaçarken bir boşluğa, evin kullanılmayan deposuna düşüyor.",
+       "Patisi burkulmuş, ateşi çıkmış, yerinden kalkamıyor. Uyandığında yanında küçük bir fare var. Fare gece onun ateşini suyla düşürmüş. Arkadaşlarıyla bir su torbası getiriyor, evden de tek tek fındık, fıstık ve leblebi taşıyor. Çerez şaşkın: Normalde avlayacağı bir hayvan onu iyileştiriyor! İkisi de içgüdülerine karşı koyup birbirine güveniyor.",
+       "Bir hafta sonra Çerez iyileşiyor. Ayrılık ikisine de zor geliyor, ama Çerez söz veriyor ve sonra fareyi sık sık ziyaret ediyor. Zamanla yolları ayrılsa da onu hiç unutmuyor. Adını da farenin taşıdığı çerezlerden alıyor."
+     ],
+     "ana": "Düşman bilinenler bile dost olabilir; iyilik unutulmaz.",
      "sorular": [
       {"id": "c2-01", "soru": "Çerez depoya nasıl düşmüş?", "dogru": "Sopalı adamdan kaçarken", "yanlis": ["Fareyi kovalarken", "Ağaçtan inerken"], "sayfa": "13"},
       {"id": "c2-02", "soru": "Fare, Çerez’in ateşini nasıl ölçmüş?", "dogru": "Kuyruğunu koltuk altına koyarak", "yanlis": ["Patisini alnına koyarak", "Evden termometre getirerek"], "sayfa": "17"},
@@ -90,7 +100,12 @@
      "no": 3,
      "baslik": "Yaptığım Yanlış mıydı?",
      "sayfalar": "25-35",
-     "ozet": "Çerez bir zeytin ağacının kovuğuna yerleşir. Bahçenin sahibinin kızı onu çok sever, annesi ise istemez. Çerez önce hep kaçar, sonra kendini okşatır ama kucağa çıkmaz. Yaz bitince kız okula döner. Çerez üzülür, ama insanlara biraz daha hoşgörülü bakar.",
+     "ozet": [
+       "Çerez, bahçedeki yaşlı bir zeytin ağacının kovuğuna yuva yapıyor. Bir gün evin küçük kızı onu görüp çok beğeniyor. Annesi ise kedinin kirli ve hasta olduğunu düşünüyor, kara kedinin uğursuzluk getirdiğine inanıyor. Çerez kadına kızıyor, ama kızdan kaçmak içinden gelmiyor.",
+       "Bundan sonra kendisiyle bir mücadele başlıyor. Annesi insanlara güvenme demişti, bu yüzden kızdan uzak durmaya karar veriyor, ama dayanamayıp geri dönüyor. Kız bir gün ona tavuk kemikleri getiriyor ve o yerken sırtını okşuyor. Çerez ilk kez bir insan elinden hoşlanıyor, hatta yemeğini unutuyor. Yine de bir sınır koyuyor: Kucağa çıkmak yok, çünkü ev kedisi gibi olmak istemiyor.",
+       "Yaz bitince kız okul için ayrılıyor ve bir daha görüşmüyorlar. Çerez çok üzülüyor, ama bir yandan da sokak kedisi gururunu koruduğu için rahatlıyor. Bölümün adındaki soru da bu: Bir insana bu kadar yaklaşmak yanlış mıydı? Cevabı okura bırakıyor. Yine de o günden sonra insanlara bazen daha hoşgörülü bakıyor."
+     ],
+     "ana": "Güven yavaş yavaş kurulur; birini tanımadan yargılamamak gerekir.",
      "sorular": [
       {"id": "c3-01", "soru": "Çerez yuvasını nereye yapmış?", "dogru": "Zeytin ağacının kovuğuna", "yanlis": ["Evin çatısının altına", "Bahçedeki kulübenin içine"], "sayfa": "27"},
       {"id": "c3-02", "soru": "Kızın annesi neden Çerez’i eve almak istememiş?", "dogru": "Kirli bulmuş, kara kedi uğursuzluk getirir demiş", "yanlis": ["Çok ses çıkarır, geceleri uyutmaz demiş", "Evde bir kedileri var, kavga ederler demiş"], "sayfa": "28"},

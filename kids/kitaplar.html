@@ -226,7 +226,7 @@ function write(k, b, kind, title, lead, questions) {
 function adultHtml(k) {
   const qa = qs => `<ol class="qa">${qs.map(q => `<li>${esc(q.soru)}<br><b>${esc(q.dogru)}</b>${q.sayfa ? ` <span class="small">(s. ${q.sayfa})</span>` : ""}</li>`).join("")}</ol>`;
   return `<h2>Veliler için</h2><div id="kids"></div>
-    ${k.bolumler.map(b => `<details class="box"><summary>${b.no}. bölümün özeti ve cevapları</summary><p>${esc(b.ozet)}</p><h3>Sorular</h3>${qa(b.sorular)}<h3>Birlikte konuşun</h3><ul>${b.dusun.map(d => `<li>${esc(d)}</li>`).join("")}</ul></details>`).join("")}
+    ${k.bolumler.map(b => `<details class="box"><summary>${b.no}. bölümün özeti ve cevapları</summary>${[].concat(b.ozet).map(p => `<p>${esc(p)}</p>`).join("")}${b.ana ? `<p><b>Ana fikir:</b> ${esc(b.ana)}</p>` : ""}<h3>Sorular</h3>${qa(b.sorular)}<h3>Birlikte konuşun</h3><ul>${b.dusun.map(d => `<li>${esc(d)}</li>`).join("")}</ul></details>`).join("")}
     ${k.ekler.map(x => `<details class="box"><summary>${esc(x.baslik)}: sorular ve cevaplar</summary>${qa(x.sorular)}</details>`).join("")}
     <p class="small">Çocuk hesabı bu özetleri ve cevapları görmez.</p>`;
 }
