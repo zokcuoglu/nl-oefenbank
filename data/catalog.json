@@ -587,6 +587,17 @@
       "icon": "✖️"
     },
     {
+      "id": "goster-kendini",
+      "area": "slimspel",
+      "title": "Göster Kendini",
+      "desc": "Canlı yarışma: soru büyük ekranda, herkes kendi telefonundan cevaplar. 2-12 kişi.",
+      "href": "goster-kendini/",
+      "status": "ready",
+      "vak": "spel",
+      "kort": "Birlikte canlı yarışma.",
+      "icon": "🔦"
+    },
+    {
       "id": "slimspel-kennis",
       "area": "slimspel",
       "title": "Algemene kennis",

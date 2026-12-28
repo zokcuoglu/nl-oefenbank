@@ -9,6 +9,7 @@ Son güncelleme: 2026-12-28
 
 | Önem | İş | Not |
 |---|---|---|
+| Yüksek | Firebase → Firestore → Rules: `firestore.rules` dosyasını yayınla (Göster Kendini bunsuz çalışmaz), sonra iki telefonla bir oyun dene | Oyun sahte veritabanıyla denendi; gerçek kurallar ve hesaplarla henüz denenmedi. |
 | Yüksek | Resmî sınav rehberini gerçek hesapla bir kez dene: metin metin çöz, not görünüyor mu, "Raporu kopyala" çalışıyor mu | Sayfa sadece sahte girişle denendi. |
 | Orta | Admin → İçerik: "Het zonnestelsel" ve yeni "Dag, nacht en seizoenen" konularını öğrencilere aç | İkisi de gizli başlar; yönetici olarak sen zaten görürsün. Güneş sistemi artık groep 5-6 ek konularında. |
 | Orta | Admin → İçerik → Türkçe kitaplar: Erdem okudukça 4-10. bölümleri, bitince “Deyimler 2” ve “Bütün kitap” testlerini öğrencilere aç | Hepsi kapalı başlar; yetişkinler özetleri ve cevapları zaten görür. |
@@ -35,6 +36,7 @@ Son güncelleme: 2026-12-28
 | Önem | İş | Not |
 |---|---|---|
 | Orta | Sınıflar: öğretmen sınıf açar, sınıftakiler birbirinin özetini görür | Profilde ve yönetimde "yakında" yazıyor. |
+| Orta | Göster Kendini: yeni konular (Çerez, KNM, kelimeler) | İlk konu Genel kültür (69 soru). Yeni konu `data/canli.json` içine eklenir, kod gerekmez. |
 | Düşük | Voetbalwoorden: futbol deyimleri için sitede örnek metin (haber/lezen) | Deyimlerin çoğu şimdilik sadece kendi sayfasında geçiyor. |
 | Düşük | Spreken konu anlatımı (dil eylemleri, kalıp cümleler, tuzaklar) | Spreken şimdilik duraklatıldı; ne kadarının yapıldığı kontrol edilecek. |
 

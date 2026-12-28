@@ -21,7 +21,7 @@ export const PAGES = {
   "spreken/": ["Spreken B1", "nt2"], "spreken-a2/": ["Spreken A2", "nt2"], "knm/": ["KNM", "nt2"],
   "kids/rekenen.html": ["Rekenen & meetkunde", "okul"], "kids/rekenen.html?vak=natuur": ["Natuur & techniek", "okul"],
   "kids/g5/eer-oor-eur.html": ["eer · oor · eur", "okul"], "kids/g5/nacht.html": ["Nacht", "temalar/"], "talen/": ["Vreemde talen", "okul"], "kids/kitaplar.html": ["Türkçe kitaplar", "okul"],
-  "slimspel/": ["Slimspel", "okul"],
+  "slimspel/": ["Slimspel", "okul"], "goster-kendini/": ["Göster Kendini", "okul"],
   "slimspel/sudoku/": ["Sudoku", "slimspel/"], "slimspel/kruiswoord/": ["Kruiswoord", "slimspel/"],
   "slimspel/kruiswoord/?thema=school": ["Taalpuzzel", "slimspel/"], "slimspel/kruiswoord/?thema=voetbal": ["Kruiswoord", "voetbal/"],
   "slimspel/paspuzzel/": ["Paspuzzel", "slimspel/"], "slimspel/kriskras/": ["Kriskras", "slimspel/"],
