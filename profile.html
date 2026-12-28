@@ -131,6 +131,7 @@ app.innerHTML = `
       ${sw("p-news", "email_news", profile.email_news !== false, "Haber", "Pazartesi · seviyelere göre yeni haber")}
       ${sw("p-brief", "email_brief", profile.email_brief !== false, "Haftanın Hollandacası", "Perşembe · deyim, kelime incelemesi ve sitede yenilikler")}
       ${sw("p-weekly", "email_weekly", profile.email_weekly === true, "Haftalık özetim", "Pazar · o hafta ne çalıştığın")}
+      ${sw("p-kitap", "email_kitap", profile.email_kitap !== false, "Çocuğumun kitap sonuçları", "Sadece çocuğun Türkçe kitaplardan soru çözdüğü gün 20:00 · günde en fazla bir")}
       ${sw("p-daily", "email_daily", profile.email_daily === true, "Günlük hatırlatma", "16:00 · o gün az çalıştıysan")}</section>`}
   </div>`;
 
