@@ -1,5 +1,5 @@
 {
- "_about": "Turkish children's books (kids/kitaplar.html). Our own questions and summaries, never the text of the book. Question: soru, dogru (right answer), yanlis (2 wrong ones), sayfa (page to look at again after a mistake) or ipucu (hint, for questions without a page). ids are stored in results: never reuse or change them. sira = events in the right order. dusun = open questions, no score (add new ones at the end, answers are stored by position). ozet (paragraphs) and ana (main idea) = shown to adults only. konular = reading cards about the theme (tablo = rows [Turkish, Dutch, Latin], cizim = cartoon in kids/kitap-cizim.js), kaynaklar = their sources. degerlendirme = the review of the whole book (sorular = [question, help], veli = guide for adults). To add a chapter or a book: add an entry here, no code needed.",
+ "_about": "Turkish children's books (kids/kitaplar.html). Our own questions and summaries, never the text of the book. Question: soru, dogru (right answer), yanlis (2 wrong ones), sayfa (page to look at again after a mistake) or ipucu (hint, for questions without a page). ids are stored in results: never reuse or change them. sira = events in the right order. dusun = open questions, no score (add new ones at the end, answers are stored by position). ozet (paragraphs) and ana (main idea) = shown to adults only. konular = reading cards about the theme (haber = [title, link] shown on the card, tablo = rows [Turkish, Dutch, Latin], cizim = cartoon in kids/kitap-cizim.js), kaynaklar = their sources. degerlendirme = the review of the whole book (sorular = [question, help], veli = guide for adults). To add a chapter or a book: add an entry here, no code needed.",
  "tur": 5,
  "ozetim": [
   "Bu bölümde kim vardı?",
@@ -240,7 +240,8 @@
       {"id": "w-19", "soru": "Van kedisi ile İran kedisinin Latince adı için hangisi doğru?", "dogru": "İkisi de aynı: Felis catus", "yanlis": ["Her ırkın adı başka", "Cins kedilerin Latince adı yok"], "ipucu": "Irkları başka, ama ikisi de kedi."},
       {"id": "w-20", "soru": "Bilim insanları neden Latince isim kullanır?", "dogru": "Herkes aynı canlıyı anlasın diye", "yanlis": ["Hayvanlar Latince anladığı için", "İsimler daha kısa olsun diye"], "ipucu": "Türk, Hollandalı ve Japon bir hayvanı konuşuyor…"},
       {"id": "w-21", "soru": "Kediler insanlarla ilk nasıl yakınlaştı?", "dogru": "Çiftçilerin tahılına gelen fareler sayesinde", "yanlis": ["Kralların onları kafese koymasıyla", "Gemilerle Amerika’dan gelerek"], "ipucu": "Tahıl, fare, kedi…"},
-      {"id": "w-22", "soru": "İran kedisi neden olduğundan daha tombul görünür?", "dogru": "Kabarık, uzun tüyleri yüzünden", "yanlis": ["Hep ayakta durduğu için", "Çok küçük olduğu için"], "ipucu": "Karikatürde ne diyor?"}
+      {"id": "w-22", "soru": "İran kedisi neden olduğundan daha tombul görünür?", "dogru": "Kabarık, uzun tüyleri yüzünden", "yanlis": ["Hep ayakta durduğu için", "Çok küçük olduğu için"], "ipucu": "Karikatürde ne diyor?"},
+      {"id": "w-23", "soru": "Hollanda’daki yaban kedileri için en büyük tehlikelerden biri ne?", "dogru": "Ev kedileriyle karışıp melezleşmek", "yanlis": ["Ormanda çok fazla fare olması", "Kışın çok fazla uyumaları"], "ipucu": "Kedi ailesi kartının son satırlarına bak."}
      ]
     }
    ],
@@ -306,12 +307,14 @@
      "icon": "🦁",
      "baslik": "Kedi ailesi ve Latince isimler",
      "cizim": "aile",
+     "haber": ["Vroege Vogels: Wilde kat rukt op (Hollandaca haber, Kasım 2025)", "https://www.bnnvara.nl/vroegevogels/artikelen/wilde-kat-rukt-op-maar-wordt-ook-bedreigd-door-huiskat"],
      "metin": [
       "Çerez’in uzaktan akrabaları kim? Aslan, kaplan ve leopar! Hepsi aynı aileden: kedigiller, Latincesi Felidae.",
       "Bilim insanları her canlıya iki kelimelik Latince bir isim verir. İlki soyadı gibidir, ikincisi kendi adı gibi. Böylece Türk de Hollandalı da Japon da aynı hayvandan söz ettiğini bilir.",
       "Van, İran, Siyam ya da sokak kedisi: Hepsinin Latince adı aynı, Felis catus. Yani Çerez ile en pahalı cins kedi aynı türdür!",
       "DNA araştırmasına göre bütün ev kedileri Yakın Doğu’daki yaban kedilerinden geliyor. İlk çiftçiler tahıl biriktirdi, tahıla fareler geldi, farelere de kediler. Dostluk böyle başladı.",
-      "Hollanda’da da gerçek yaban kedisi var: Yüzyıllar sonra Zuid-Limburg ormanlarına geri döndü. Ev kedisine benzer ama çok utangaçtır."
+      "Hollanda’da da gerçek yaban kedisi var! Yüzyıllar sonra Zuid-Limburg ormanlarına geri döndü. 2017’de 10-15 yetişkin vardı, 2025’te yaklaşık 25 kedi sayıldı.",
+      "En büyük tehlike şaşırtıcı: ev kedileri! İkisi yavru yaparsa melez olur ve gerçek yaban kedisi yavaş yavaş kaybolabilir. İncelenen 10 kedinin 5’inde ev kedisi DNA’sı bulundu. Yollar da onlar için tehlikeli."
      ],
      "tablo": [
       [
@@ -482,7 +485,8 @@
     ["PDSA: soğan ve sarımsak zehirlenmesi", "https://pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/onion-and-garlic-poisoning-in-cats"],
     ["Chewy: kediler kaç yıl yaşar", "https://www.chewy.com/education/cat/health-and-wellness/how-long-do-cats-live"],
     ["Oxford: kedinin evcilleşmesi (DNA araştırması)", "https://www.neuroscience.ox.ac.uk/publications/210959"],
-    ["Vroege Vogels: wilde kat in Zuid-Limburg", "https://www.bnnvara.nl/vroegevogels/artikelen/wilde-kat-heeft-een-gevarieerd-menu"],
+    ["Vroege Vogels (BNNVARA), 11 Kasım 2025: wilde kat rukt op", "https://www.bnnvara.nl/vroegevogels/artikelen/wilde-kat-rukt-op-maar-wordt-ook-bedreigd-door-huiskat"],
+    ["Natuurhistorisch Maandblad, 2025: Wilde kat in Limburg 2002-2024 (PDF)", "https://natuurtijdschriften.nl/pub/1033645/NAHM2025114007002.pdf"],
     ["LICG: Perzisch Langhaar (PDF)", "https://www.licg.nl/media/6383/perzisch_langhaar6_02t.pdf"],
     ["APS News: Schrödinger’in kedisi", "https://www.aps.org/apsnews/2002/03/march-1935-schroedingers-paradoxical-cat"],
     ["Edinburgh Üniversitesi: kedi beden dili (PDF)", "https://vet.ed.ac.uk/sites/default/files/2024-09/Feline%20body%20language.pdf"]
