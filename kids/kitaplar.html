@@ -67,7 +67,7 @@ th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)
 <script type="module">
 import { gate, userBox, saveAttempt, loadAttempts, isAdmin, isPreview, attemptsCol, db, esc } from "../js/core.js";
 import { CIZIM } from "./kitap-cizim.js?v=2";
-import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import { collection, doc, getDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 // Two module ids: scores ("kitaplar") and texts without a score ("kitaplar-yazi"), so texts never change the percentages
 const SCORE = "kitaplar", TEXT = "kitaplar-yazi";
@@ -79,6 +79,12 @@ const isChild = profile.type === "child";
 let DATA;
 try { DATA = await (await fetch("../data/kitaplar.json", { cache: "no-cache" })).json(); }
 catch (e) { app.innerHTML = `<p>Kitaplar yüklenemedi: ${esc(e.message)}</p>`; throw e; }
+// Chapters with gizli: true are closed for students until the admin opens them (settings/rekenen: open["kitap:<book>-<chapter>"]).
+// If the setting cannot be read they stay closed. Adults always see every chapter.
+let opened = {};
+try { const sn = await getDoc(doc(db, "settings", "rekenen")); if (sn.exists()) opened = sn.data().open || {}; } catch (e) {}
+const isOpen = (k, b) => typeof opened[`kitap:${k.id}-${b.id}`] === "boolean" ? opened[`kitap:${k.id}-${b.id}`] : !b.gizli;
+if (isChild) DATA.kitaplar.forEach(k => { k.bolumler = k.bolumler.filter(b => isOpen(k, b)); k.ekler = k.ekler.filter(x => isOpen(k, x)); });
 let scores = await loadAttempts(user.uid, SCORE).catch(() => []);
 let texts = await loadAttempts(user.uid, TEXT).catch(() => []);
 
@@ -114,9 +120,9 @@ function book(k) {
   history.replaceState(null, "", "?kitap=" + k.id);
   page(`<button class="back" data-home>← Kitaplar</button><h1>${esc(k.baslik)}</h1><p class="lead">${esc(k.yazar)} · ${esc(k.yayin)}</p>
     ${isChild ? "" : adultHtml(k)}
-    <h2>Bölümler</h2><div class="tiles">${k.bolumler.map(b => `<button class="tile" data-b="${b.id}"><b>${b.no}. ${esc(b.baslik)}</b><span>Sayfa ${b.sayfalar}</span><span>${lastText(k.id + "-" + b.id)}</span></button>`).join("")}</div>
+    <h2>Bölümler</h2><div class="tiles">${k.bolumler.map(b => `<button class="tile" data-b="${b.id}"><b>${b.no}. ${esc(b.baslik)}</b><span>Sayfa ${b.sayfalar}</span><span>${isOpen(k, b) ? lastText(k.id + "-" + b.id) : "🔒 Öğrencilere henüz kapalı"}</span></button>`).join("")}</div>
     ${k.konular ? `<h2>Kedi dünyası</h2><p class="lead">Kısa kartlar: oku, gül, evde anlat.</p><div class="tiles">${k.konular.map(t => `<button class="tile" data-t="${t.id}"><span class="ic" aria-hidden="true">${t.icon}</span><b>${esc(t.baslik)}</b></button>`).join("")}</div>` : ""}
-    <h2>Kitaptan öğrendiklerimiz</h2><div class="tiles">${k.ekler.map(x => `<button class="tile" data-x="${x.id}"><span class="ic" aria-hidden="true">${x.icon}</span><b>${esc(x.baslik)}</b><span>${esc(x.kisa)}</span><span>${lastText(k.id + "-" + x.id)}</span></button>`).join("")}</div>
+    <h2>Kitaptan öğrendiklerimiz</h2><div class="tiles">${k.ekler.map(x => `<button class="tile" data-x="${x.id}"><span class="ic" aria-hidden="true">${x.icon}</span><b>${esc(x.baslik)}</b><span>${esc(x.kisa)}</span><span>${isOpen(k, x) ? lastText(k.id + "-" + x.id) : "🔒 Öğrencilere henüz kapalı"}</span></button>`).join("")}</div>
     ${k.degerlendirme ? `<h2>Kitabı bitirince</h2><div class="tiles"><button class="tile" data-d><span class="ic" aria-hidden="true">📝</span><b>${esc(k.degerlendirme.baslik)}</b><span>${esc(k.degerlendirme.kisa)}</span></button></div>` : ""}`);
   on("[data-home]", books);
   on("[data-t]", el => topic(k, k.konular.findIndex(t => t.id === el.dataset.t)));
@@ -251,6 +257,7 @@ function write(k, b, kind, title, lead, questions, { up = () => chapter(k, b), u
 function adultHtml(k) {
   const qa = qs => `<ol class="qa">${qs.map(q => `<li>${esc(q.soru)}<br><b>${esc(q.dogru)}</b>${q.sayfa ? ` <span class="small">(s. ${q.sayfa})</span>` : ""}</li>`).join("")}</ol>`;
   return `<h2>Veliler için</h2><div id="kids"></div>
+    ${k.ozet ? `<details class="box"><summary>Kitabın kısa özeti</summary>${k.ozet.map(p => `<p>${esc(p)}</p>`).join("")}</details>` : ""}
     ${k.bolumler.map(b => `<details class="box"><summary>${b.no}. bölümün özeti ve cevapları</summary>${[].concat(b.ozet).map(p => `<p>${esc(p)}</p>`).join("")}${b.ana ? `<p><b>Ana fikir:</b> ${esc(b.ana)}</p>` : ""}<h3>Sorular</h3>${qa(b.sorular)}<h3>Birlikte konuşun</h3><ul>${b.dusun.map(d => `<li>${esc(d)}</li>`).join("")}</ul></details>`).join("")}
     ${k.ekler.map(x => `<details class="box"><summary>${esc(x.baslik)}: sorular ve cevaplar</summary>${qa(x.sorular)}</details>`).join("")}
     ${k.degerlendirme ? `<details class="box"><summary>Kitap değerlendirmesi: neye bakmalı?</summary>${k.degerlendirme.veli.map(v => `<p>${esc(v)}</p>`).join("")}</details>` : ""}

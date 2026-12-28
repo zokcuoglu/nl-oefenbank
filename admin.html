@@ -649,12 +649,17 @@ function playHtml() {
 const rekenIsOpen = t => typeof rekenOpen[t.id] === "boolean" ? rekenOpen[t.id] : t.open;
 // Three lists in one place (games, sums, nature), one row per item with a switch. A switch saves at once: there is no
 // "Kaydet" button to forget. Filters: which list, which groep, open/closed, and a search box.
+let kitaplar = [];
+fetch("data/kitaplar.json", { cache: "no-cache" }).then(r => r.json()).then(d => { kitaplar = d.kitaplar; }).catch(() => {});
 let cSec = "games", cBand = "", cState = "", cText = "";
-const CSECS = { games: "Oyunlar", rekenen: "Rekenen", natuur: "Natuur & techniek", tijd: "Oyun saatleri" };
+const CSECS = { games: "Oyunlar", rekenen: "Rekenen", natuur: "Natuur & techniek", kitap: "Türkçe kitaplar", tijd: "Oyun saatleri" };
 function contentItems(sec) {
   if (sec === "games") return (cat?.modules || []).filter(m => m.area === "slimspel" && m.home !== false)
     .map(m => ({ key: "game:" + m.id, on: rekenOpen["game:" + m.id] !== false, nl: m.title, tr: m.kort || "", sub: m.desc, href: m.href,
       tag: m.max_groep ? `sadece groep 1–${m.max_groep}` : "" }));
+  // One row per chapter of a Turkish book (data/kitaplar.json); a chapter with gizli: true starts closed
+  if (sec === "kitap") return kitaplar.flatMap(k => [...k.bolumler, ...k.ekler.filter(x => x.gizli)].map(b => { const key = `kitap:${k.id}-${b.id}`;
+    return { key, on: typeof rekenOpen[key] === "boolean" ? rekenOpen[key] : !b.gizli, nl: b.no ? `${b.no}. ${b.baslik}` : b.baslik, tr: k.baslik, sub: `${b.no ? `Sayfa ${b.sayfalar} · ` : ""}${b.sorular.length} soru`, href: `kids/kitaplar.html?kitap=${k.id}` }; }));
   const page = sec === "natuur" ? "kids/rekenen.html?vak=natuur&konu=" : "kids/rekenen.html?konu=";
   return (sec === "natuur" ? NATUUR_TOPICS : REKEN_TOPICS).map(t => ({ key: t.id, on: rekenIsOpen(t), nl: t.nl, tr: t.tr, sub: t.sub_nl, href: page + t.id,
     band: t.band, tag: `groep ${t.band}`, extra: t.school ? "" : "ek konu" }));
