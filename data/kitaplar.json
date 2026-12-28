@@ -467,7 +467,17 @@
       {"id": "d-07", "soru": "“Keyiften dört köşe oldum.” Bu ne demek?", "dogru": "Çok mutlu oldum", "yanlis": ["Çok kilo aldım", "Çok canım sıkıldı"], "ipucu": "Çerez okşanırken böyle hissetti."},
       {"id": "d-08", "soru": "“Dünyalar başıma yıkıldı.” Bu ne demek?", "dogru": "Çok üzüldüm", "yanlis": ["Çok şaşırıp güldüm", "Üstüme taş düştü"], "ipucu": "Kız “ayrılmak zorundayım” deyince Çerez böyle hissetti."},
       {"id": "d-09", "soru": "“O gün pelte gibi yattım.” Bu ne demek?", "dogru": "Hiç gücüm yoktu", "yanlis": ["Tatlı yiyip uyudum", "Yatağım çok yumuşaktı"], "ipucu": "Pelte, jöle gibi yumuşak bir tatlıdır."},
-      {"id": "d-10", "soru": "“Kırk yıllık dost gibi.” Bu ne demek?", "dogru": "Sanki çok eskiden beri arkadaş", "yanlis": ["Tam kırk yaşında bir arkadaş", "Kırk yıl önce küsmüş arkadaş"], "ipucu": "Çerez kızı daha yeni tanıyordu."}
+      {"id": "d-10", "soru": "“Kırk yıllık dost gibi.” Bu ne demek?", "dogru": "Sanki çok eskiden beri arkadaş", "yanlis": ["Tam kırk yaşında bir arkadaş", "Kırk yıl önce küsmüş arkadaş"], "ipucu": "Çerez kızı daha yeni tanıyordu."},
+      {"id": "d-11", "soru": "“Annemiz bizi bağrına bastı.” Bu ne demek?", "dogru": "Sevgiyle sarıldı", "yanlis": ["Yüksek sesle bağırdı", "Bizi yanından itti"], "ipucu": "Anne kedi yavrularını böyle seviyordu (s. 2)."},
+      {"id": "d-12", "soru": "“Ortalığı birbirine kattı.” Bu ne demek?", "dogru": "Her yeri karıştırdı", "yanlis": ["Her yeri tertemiz yaptı", "Herkesi yemeğe çağırdı"], "ipucu": "Çerez, yabancı kediyi kaçırmak için sesiyle bunu yapmalıydı (s. 3)."},
+      {"id": "d-13", "soru": "“Bu yüzden yüreğimiz yanıktır.” Çerez ne anlatıyor?", "dogru": "Bu konuda çok üzüldüklerini", "yanlis": ["Havanın onlara sıcak geldiğini", "Izgaraya fazla yaklaştıklarını"], "ipucu": "İnsanlar sokak kedilerini görünce kovuyor (s. 3)."},
+      {"id": "d-14", "soru": "“Artık atarlar, biz de bayram ederiz.” Bu ne demek?", "dogru": "Çok seviniriz", "yanlis": ["El öpmeye gideriz", "Yeni elbise giyeriz"], "ipucu": "Çerez güzel bir et artığı bulunca nasıl hisseder (s. 13)?"},
+      {"id": "d-15", "soru": "“Ağzım sulandı.” Bunu ne zaman söyleriz?", "dogru": "Güzel bir yemek görünce", "yanlis": ["Çok fazla su içince", "Yağmurda ıslanınca"], "ipucu": "Çerez ızgaranın pişmesini bekliyordu (s. 13)."},
+      {"id": "d-16", "soru": "“Kendimden geçtim.” Çerez’e ne olmuş?", "dogru": "Bayılmış", "yanlis": ["Yolunu kaybetmiş", "Çok sinirlenmiş"], "ipucu": "Çukura düşünce çok canı yanmıştı (s. 14)."},
+      {"id": "d-17", "soru": "“Rahat bir nefes aldım.” Bu ne demek?", "dogru": "Korkum geçti, rahatladım", "yanlis": ["Dışarı çıkıp hava aldım", "Çok koştuğum için yoruldum"], "ipucu": "Fare, kedinin ona zarar veremeyeceğini anladı (s. 16)."},
+      {"id": "d-18", "soru": "“Bunun üstesinden geleceğim.” Bu ne demek?", "dogru": "Bunu başaracağım", "yanlis": ["Bunun üstüne çıkacağım", "Bunu yarına bırakacağım"], "ipucu": "Çerez ağrılarını düşünüyordu (s. 20)."},
+      {"id": "d-19", "soru": "“Keyfim yerine geldi.” Bu ne demek?", "dogru": "Yine mutlu oldum", "yanlis": ["Yerime oturdum", "Evime geri döndüm"], "ipucu": "Fare ona masaj yapmıştı (s. 22)."},
+      {"id": "d-20", "soru": "“Yediği yanına kâr kalır.” Kedi için ne demek?", "dogru": "Eline geçen tek kazanç o olur", "yanlis": ["Yemeğini satıp para kazanır", "Yemeğini yarın için saklar"], "ipucu": "Güçlü kedi gelip gerisini alıyor (s. 27)."}
      ]
     },
     {
@@ -534,7 +544,36 @@
       {"id": "w-20", "soru": "Bilim insanları neden Latince isim kullanır?", "dogru": "Herkes aynı canlıyı anlasın diye", "yanlis": ["Hayvanlar Latince anladığı için", "İsimler daha kısa olsun diye"], "ipucu": "Türk, Hollandalı ve Japon bir hayvanı konuşuyor…"},
       {"id": "w-21", "soru": "Kediler insanlarla ilk nasıl yakınlaştı?", "dogru": "Çiftçilerin tahılına gelen fareler sayesinde", "yanlis": ["Kralların onları kafese koymasıyla", "Gemilerle Amerika’dan gelerek"], "ipucu": "Tahıl, fare, kedi…"},
       {"id": "w-22", "soru": "İran kedisi neden olduğundan daha tombul görünür?", "dogru": "Kabarık, uzun tüyleri yüzünden", "yanlis": ["Hep ayakta durduğu için", "Çok küçük olduğu için"], "ipucu": "Karikatürde ne diyor?"},
-      {"id": "w-23", "soru": "Hollanda’daki yaban kedileri için en büyük tehlikelerden biri ne?", "dogru": "Ev kedileriyle karışıp melezleşmek", "yanlis": ["Ormanda çok fazla fare olması", "Kışın çok fazla uyumaları"], "ipucu": "Kedi ailesi kartının son satırlarına bak."}
+      {"id": "w-23", "soru": "Hollanda’daki yaban kedileri için en büyük tehlikelerden biri ne?", "dogru": "Ev kedileriyle karışıp melezleşmek", "yanlis": ["Ormanda çok fazla fare olması", "Kışın çok fazla uyumaları"], "ipucu": "Kedi ailesi kartının son satırlarına bak."},
+      {"id": "w-24", "soru": "Batıl inanç nedir?", "dogru": "Kanıtı olmayan, ama bazı insanların inandığı şey", "yanlis": ["Bilim insanlarının deneyle kanıtladığı bir bilgi", "Yalnız çocukların oynadığı eski bir sokak oyunu"], "ipucu": "Kanıt var mı, yok mu?"},
+      {"id": "w-25", "soru": "Japonya’da bazı insanlar kara kedi için ne düşünür?", "dogru": "Şans getirir", "yanlis": ["Yağmur getirir", "Uğursuzluk getirir"], "ipucu": "Çerez orada yaşasaydı sevinirdi!"},
+      {"id": "w-26", "soru": "Merdivenin altından geçmemek neden yine de akıllıca olabilir?", "dogru": "Üstüne bir şey düşebilir", "yanlis": ["O gün şansın kapanabilir", "Merdiven sana küsebilir"], "ipucu": "Yukarıda çalışan biri varsa?"},
+      {"id": "w-27", "soru": "“13 uğursuz” diyen birine en güzel soru hangisi?", "dogru": "“Bunu nereden biliyoruz?”", "yanlis": ["“Sen hiç okula gitmedin mi?”", "“Peki, 14 daha mı kötü?”"], "ipucu": "Kırmadan sor."}
+     ]
+    },
+    {
+     "id": "deyim2",
+     "baslik": "Deyimler 2",
+     "kisa": "4-10. bölümlerin deyimleri.",
+     "icon": "💬",
+     "gizli": true,
+     "sorular": [
+      {"id": "e-01", "soru": "“Köpek çetin ceviz çıktı.” Bu ne demek?", "dogru": "Yenmesi zor biri çıktı", "yanlis": ["Ceviz yemeyi seviyormuş", "Çok korkak biri çıktı"], "ipucu": "Sarı kedi onu kolayca kaçırırım sanmıştı (s. 39)."},
+      {"id": "e-02", "soru": "“Gözü dönmüştü.” Kavga eden kedi nasıldı?", "dogru": "O kadar kızgındı ki bir şey görmüyordu", "yanlis": ["Başı döndüğü için ayakta duramıyordu", "Arkasına dönüp Çerez’e bakıyordu"], "ipucu": "Çerez’in sesini bile duymadı (s. 37)."},
+      {"id": "e-03", "soru": "“Avazı çıktığı kadar bağırdı.” Nasıl bağırdı?", "dogru": "Sesinin en yüksek haliyle", "yanlis": ["Kimse duymasın diye yavaşça", "Şarkı söyler gibi tatlı tatlı"], "ipucu": "Köpeğin sahibi ağacın altındaydı (s. 37)."},
+      {"id": "e-04", "soru": "“Pes etmedi.” Bu ne demek?", "dogru": "Vazgeçmedi", "yanlis": ["Ses çıkarmadı", "Yemek yemedi"], "ipucu": "Sarı kedi kendinden büyük köpekle dövüştü (s. 36)."},
+      {"id": "e-05", "soru": "“Benimle dalga geçme!” Bu ne demek?", "dogru": "Benimle alay etme", "yanlis": ["Benimle denize gelme", "Benimle yarışma"], "ipucu": "Çocuklar kırık kulağa gülüyordu (s. 42)."},
+      {"id": "e-06", "soru": "“Günler su gibi akıp gitti.” Bu ne demek?", "dogru": "Zaman çok çabuk geçti", "yanlis": ["Günlerce yağmur yağdı", "Her gün nehre gittiler"], "ipucu": "İki kedi birlikte mutluydu (s. 42)."},
+      {"id": "e-07", "soru": "“Merakım ağır bastı.” Çerez ne yaptı?", "dogru": "Dayanamayıp gitti", "yanlis": ["Korkup eve kaçtı", "Yorulup uyudu"], "ipucu": "Yanına gitsem mi, gitmesem mi diyordu (s. 51)."},
+      {"id": "e-08", "soru": "“Gururum kırıldı.” Ev kedisi ne hissetti?", "dogru": "Değersiz görüldüğünü", "yanlis": ["Bacağının ağrıdığını", "Karnının acıktığını"], "ipucu": "Evin hanımı onu azarladı (s. 55)."},
+      {"id": "e-09", "soru": "“Kendimi senin yerine koyuyorum.” Bu ne demek?", "dogru": "Senin gibi hissetmeye çalışıyorum", "yanlis": ["Senin sandalyene oturuyorum", "Senin adını kullanıyorum"], "ipucu": "Çerez bunu yapamadığı için özür diledi (s. 56)."},
+      {"id": "e-10", "soru": "“Oradan uzaklaşmak yürek ister.” Bu ne demek?", "dogru": "Cesaret gerekir", "yanlis": ["Çok hızlı olmak gerekir", "Bir kalp resmi gerekir"], "ipucu": "Ev kedisi sokakta ilk gecesindeydi (s. 57)."},
+      {"id": "e-11", "soru": "“Elimden geleni yaptım.” Bu ne demek?", "dogru": "Yapabildiğim her şeyi yaptım", "yanlis": ["Elimdekileri yere düşürdüm", "Bir resim yapıp hediye ettim"], "ipucu": "Çerez ev kedisine yuva aradı (s. 63)."},
+      {"id": "e-12", "soru": "“Orada yaşamaya can atıyorlar.” Bu ne demek?", "dogru": "Bunu çok istiyorlar", "yanlis": ["Bundan çok korkuyorlar", "Buna hiç alışamıyorlar"], "ipucu": "Çerez kararsız yavruya bunu söyledi (s. 72)."},
+      {"id": "e-13", "soru": "“Konuşmaya dünden hazırdı.” Bu ne demek?", "dogru": "Zaten çok istiyordu", "yanlis": ["Dün bütün gün konuşmuştu", "Yarın konuşmak istiyordu"], "ipucu": "Ev kedisi çok yalnızdı (s. 76)."},
+      {"id": "e-14", "soru": "“Adımız hırsıza çıkmış.” Bu ne demek?", "dogru": "Herkes bizi hırsız sanıyor", "yanlis": ["Bize yeni bir ad verdiler", "Evimize bir hırsız girdi"], "ipucu": "Çerez bunu biraz şaka gibi söylüyor (s. 78)."},
+      {"id": "e-15", "soru": "“Kafamda bir şimşek çaktı.” Bu ne demek?", "dogru": "Aklıma birden bir fikir geldi", "yanlis": ["Fırtınadan çok korktum", "Başım birden ağrımaya başladı"], "ipucu": "Çerez yavruyu nasıl doyuracağını düşünüyordu (s. 86)."},
+      {"id": "e-16", "soru": "“Oradan elim boş döndüm.” Bu ne demek?", "dogru": "Hiçbir şey alamadan geldim", "yanlis": ["Ellerimi yıkayıp geldim", "Eldivenimi orada unuttum"], "ipucu": "Çerez ikinci çöplükte de yemek bulamadı (s. 93)."}
      ]
     },
     {
@@ -581,6 +620,108 @@
     ]
    },
    "konular": [
+    {
+     "id": "deyimler",
+     "icon": "💬",
+     "baslik": "Kitaptaki deyimler",
+     "test": "deyim",
+     "metin": [
+      "Deyim, kelimeleri tek tek okuyunca başka, birlikte söyleyince başka bir şey anlatan sözdür.",
+      "Çerez diyor ki: Ev kedilerinin “bir patisi yağda, bir patisi balda” (s. 5). Bizim deyimimiz “bir eli yağda, bir eli balda”. Çerez kedi olduğu için “el” yerine “pati” diyor!",
+      "Neden yağ ve bal? Eskiden ikisi de değerli ve zor bulunan yiyeceklerdi. İkisi birden elinin altındaysa her şeyin var demektir. Kimsenin eli gerçekten bala batmaz.",
+      "Oyun: Bugün bu deyimlerden birini bir cümlede kullan. Bakalım evde kim fark edecek?"
+     ],
+     "basliklar": ["Deyim (sayfa)", "Anlamı", "Sen de söyle"],
+     "tablo": [
+      ["Bir eli yağda, bir eli balda (5)", "Çok rahat yaşıyor, her şeyi var", "Tatilde ninemde bir elim yağda, bir elim baldaydı."],
+      ["Bağrına basmak (2)", "Sevgiyle sarılmak", "Annem beni okuldan dönünce bağrına bastı."],
+      ["Ortalığı birbirine katmak (3)", "Her yeri karıştırmak, gürültü çıkarmak", "Kuzenim gelince ortalığı birbirine kattık."],
+      ["Yüreği yanık (3)", "Çok üzülmüş", "Köpeği kaybolan çocuğun yüreği yanıktı."],
+      ["Kulağına küpe olmak (4)", "Bir sözü hiç unutmamak", "Öğretmenimin sözü kulağıma küpe oldu."],
+      ["Ekmek elden, su gölden (8)", "Çalışmadan rahat yaşamak", "Yemeği babam yapıyor: ekmek elden, su gölden!"],
+      ["Bayram etmek (13)", "Çok sevinmek", "Kar yağınca bayram ettik."],
+      ["Ağzı sulanmak (13)", "Canı yemek istemek", "Pastayı görünce ağzım sulandı."],
+      ["Kendinden geçmek (14)", "Bayılmak", "Çok susuz kalınca kendinden geçti."],
+      ["Pelte gibi (15)", "Çok yorgun, güçsüz", "Maçtan sonra pelte gibi yattım."],
+      ["Ödü kopmak, ödü patlamak (16, 21)", "Çok korkmak", "Kapı çarpınca ödüm koptu."],
+      ["Rahat bir nefes almak (16)", "Korkusu geçmek, rahatlamak", "Sınav bitince rahat bir nefes aldım."],
+      ["Kafası allak bullak olmak (17)", "Aklı çok karışmak", "Bu bilmece kafamı allak bullak etti."],
+      ["Üstesinden gelmek (20)", "Başarmak", "Zor soruların üstesinden geldim."],
+      ["Keyfi yerine gelmek (22)", "Yine mutlu olmak", "Çorbayı içince keyfim yerine geldi."],
+      ["Yanına kâr kalmak (27)", "Eline geçen tek kazanç olmak", "Kaybettik ama öğrendiğimiz yanımıza kâr kaldı."],
+      ["Kırk yıllık dost gibi (32)", "Çok eskiden beri arkadaş gibi", "Yeni çocukla kırk yıllık dost gibi olduk."],
+      ["Keyiften dört köşe olmak (33)", "Çok mutlu olmak", "Gol atınca keyiften dört köşe oldum."],
+      ["Dünyalar başına yıkılmak (34)", "Çok üzülmek", "Arkadaşım taşınınca dünyalar başıma yıkıldı."]
+     ],
+     "nl": [
+      ["leven als een god in Frankrijk", "bir eli yağda, bir eli balda"],
+      ["iets goed in je oren knopen", "kulağına küpe yapmak"],
+      ["het water loopt me in de mond", "ağzım sulandı"],
+      ["zich rot schrikken", "ödü kopmak"],
+      ["opgelucht ademhalen", "rahat bir nefes almak"],
+      ["in de wolken zijn", "keyiften dört köşe olmak"]
+     ]
+    },
+    {
+     "id": "deyim2",
+     "icon": "💬",
+     "baslik": "Deyimler 2: 4-10. bölümler",
+     "test": "deyim2",
+     "gizli": true,
+     "metin": [
+      "Kitabın geri kalanındaki deyimler. Hangilerini zaten biliyordun?"
+     ],
+     "basliklar": ["Deyim (sayfa)", "Anlamı", "Sen de söyle"],
+     "tablo": [
+      ["Pes etmek (36)", "Vazgeçmek", "Yapboz zordu ama pes etmedim."],
+      ["Gözü dönmek (37)", "Kızgınlıktan bir şey görmemek", "Kavgada gözü döndü, sonra çok pişman oldu."],
+      ["Avazı çıktığı kadar (37)", "En yüksek sesiyle", "Avazım çıktığı kadar “Gol!” diye bağırdım."],
+      ["Çetin ceviz (39)", "Yenmesi ya da ikna edilmesi zor", "Dedem satrançta çetin ceviz."],
+      ["Dalga geçmek (42)", "Alay etmek", "Yanlış yapanla dalga geçmeyiz."],
+      ["Su gibi akıp gitmek (42)", "Zamanın çabuk geçmesi", "Tatil su gibi akıp gitti."],
+      ["Merakı ağır basmak (51)", "Merakına dayanamamak", "Merakım ağır bastı, paketi açtım."],
+      ["Gururu kırılmak (55)", "Değersiz görülünce üzülmek", "Herkesin içinde azarlanınca gururu kırıldı."],
+      ["Kendini birinin yerine koymak (56)", "Onun gibi hissetmeye çalışmak", "Kızmadan önce kendini onun yerine koy."],
+      ["Yürek istemek (57)", "Cesaret gerektirmek", "O kaydıraktan kaymak yürek ister."],
+      ["Elinden geleni yapmak (63)", "Yapabildiği her şeyi yapmak", "Kazanamadık ama elimizden geleni yaptık."],
+      ["Can atmak (72)", "Çok istemek", "Havuza gitmeye can atıyorum."],
+      ["Dünden hazır olmak (76)", "Zaten çok istemek", "Pizza yemeye dünden hazırım."],
+      ["Adı çıkmak (78)", "Herkesin onu öyle bilmesi", "Bir kere geç kaldım, adım uykucuya çıktı."],
+      ["Kafasında şimşek çakmak (86)", "Birden bir fikir gelmesi", "Kafamda şimşek çaktı, cevabı buldum!"],
+      ["Eli boş dönmek (93)", "Bir şey alamadan gelmek", "Dükkân kapalıydı, elimiz boş döndük."]
+     ],
+     "nl": [
+      ["opgeven", "pes etmek"],
+      ["een harde noot om te kraken", "çetin ceviz (zor bir iş)"],
+      ["de tijd vliegt", "zaman su gibi akıyor"],
+      ["je best doen", "elinden geleni yapmak"],
+      ["met lege handen terugkomen", "eli boş dönmek"]
+     ]
+    },
+    {
+     "id": "batil",
+     "icon": "🐈‍⬛",
+     "baslik": "Kara kedi uğursuz mu?",
+     "metin": [
+      "3. bölümde kızın annesi “Kara kediler uğursuzluk getirir” diyor (s. 28). Küçük kız ise onu “zaten siyah olduğu için” sevmiş. Sence kim haklı?",
+      "Buna batıl inanç denir: Kanıtı yoktur, ama birçok insan yine de inanır.",
+      "İşte bir ipucu: Aynı kara kedi Japonya’da ve İngiltere’de birçok kişiye göre şans getirir! Kedi aynı kedi, değişen sadece insanların anlattığı hikâye.",
+      "Sayılar da öyle: Hollanda’da 13’üne denk gelen cuma uğursuz sayılır. Yunanistan’da ve İspanyolca konuşulan ülkelerde 13’üne denk gelen salı, İtalya’da ise 17’sine denk gelen cuma!",
+      "Başka örnekler: ayna kırmak, merdiven altından geçmek, gece tırnak kesmek uğursuz sayılır. Dört yapraklı yonca bulmak ve tahtaya vurmak ise iyi gelir denir. (Merdivenin altından yine de geçme: Başına boya kovası düşebilir. Bu batıl inanç değil, dikkat!)",
+      "İnsanlar neden inanır? Kara kedi görüp ayağını çarparsan aklında kalır. Kara kedi görüp hiçbir şey olmayan yüz günü ise unutursun.",
+      "Büyükler de bazen batıl inançlara takılır, çünkü bunları çocukken duymuşlardır. Onlara gülmeyiz. Nazikçe sorabiliriz: “Bunu nereden biliyoruz?”",
+      "Zararı var mı? Tahtaya vurmanın yok. Ama kara kedilerin barınaklarda daha zor yuva bulduğu söyleniyor. Yani bir söz, bir kediyi evsiz bırakabilir.",
+      "Deney: Bir hafta boyunca kara kedi gördüğün günleri ve o gün ne olduğunu yaz. Sonuç ne çıktı?"
+     ],
+     "nl": [
+      ["het bijgeloof", "batıl inanç"],
+      ["ongeluk brengen", "uğursuzluk getirmek"],
+      ["geluk brengen", "şans getirmek"],
+      ["vrijdag de dertiende", "13’üne denk gelen cuma"],
+      ["het klavertje vier", "dört yapraklı yonca"],
+      ["even afkloppen", "tahtaya vurmak"]
+     ]
+    },
     {
      "id": "dil",
      "icon": "🗣️",
@@ -795,6 +936,9 @@
     }
    ],
    "kaynaklar": [
+    ["Cats Protection: kara kedi inançları", "https://www.cats.org.uk/cats-blog/black-cat-superstitions"],
+    ["BNNVARA: Zwarte kattendag", "https://www.bnnvara.nl/artikelen/zwarte-kattendag"],
+    ["AOL: 13’üne denk gelen cuma neden uğursuz sayılır", "https://www.aol.com/why-friday-13th-unlucky-cultural-074528619.html"],
     ["RVO: Goede zorg voor uw kat (yavru yaşı)", "https://www.rvo.nl/onderwerpen/dieren-houden-verkopen-verzorgen/goede-zorg-voor-uw-kat"],
     ["Rijksoverheid: tüysüz ve kıvrık kulaklı kedi yasağı", "https://www.rijksoverheid.nl/onderwerpen/dierenwelzijn/dierenwelzijn-huisdieren/campagne-kies-bewust-voor-een-dier"],
     ["PDSA: soğan ve sarımsak zehirlenmesi", "https://pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/onion-and-garlic-poisoning-in-cats"],

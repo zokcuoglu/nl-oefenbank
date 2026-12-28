@@ -11,7 +11,7 @@ Son güncelleme: 2026-12-28
 |---|---|---|
 | Yüksek | Resmî sınav rehberini gerçek hesapla bir kez dene: metin metin çöz, not görünüyor mu, "Raporu kopyala" çalışıyor mu | Sayfa sadece sahte girişle denendi. |
 | Orta | Admin → İçerik: "Het zonnestelsel" ve yeni "Dag, nacht en seizoenen" konularını öğrencilere aç | İkisi de gizli başlar; yönetici olarak sen zaten görürsün. Güneş sistemi artık groep 5-6 ek konularında. |
-| Orta | Admin → İçerik → Türkçe kitaplar: Erdem okudukça 4-10. bölümleri, bitince “Bütün kitap” testini öğrencilere aç | Hepsi kapalı başlar; yetişkinler özetleri ve cevapları zaten görür. |
+| Orta | Admin → İçerik → Türkçe kitaplar: Erdem okudukça 4-10. bölümleri, bitince “Deyimler 2” ve “Bütün kitap” testlerini öğrencilere aç | Hepsi kapalı başlar; yetişkinler özetleri ve cevapları zaten görür. |
 | Düşük | GitHub'daki eski dalları sil (şu an 63 dal) | Zararsız; Claude buradan silemiyor. |
 
 ## E-posta
