@@ -66,6 +66,7 @@ th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)
 </div>
 <script type="module">
 import { gate, userBox, saveAttempt, loadAttempts, isAdmin, isPreview, attemptsCol, db, esc } from "../js/core.js";
+import { CIZIM } from "./kitap-cizim.js";
 import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 // Two module ids: scores ("kitaplar") and texts without a score ("kitaplar-yazi"), so texts never change the percentages
@@ -114,8 +115,12 @@ function book(k) {
   page(`<button class="back" data-home>← Kitaplar</button><h1>${esc(k.baslik)}</h1><p class="lead">${esc(k.yazar)} · ${esc(k.yayin)}</p>
     ${isChild ? "" : adultHtml(k)}
     <h2>Bölümler</h2><div class="tiles">${k.bolumler.map(b => `<button class="tile" data-b="${b.id}"><b>${b.no}. ${esc(b.baslik)}</b><span>Sayfa ${b.sayfalar}</span><span>${lastText(k.id + "-" + b.id)}</span></button>`).join("")}</div>
-    <h2>Kitaptan öğrendiklerimiz</h2><div class="tiles">${k.ekler.map(x => `<button class="tile" data-x="${x.id}"><span class="ic" aria-hidden="true">${x.icon}</span><b>${esc(x.baslik)}</b><span>${esc(x.kisa)}</span><span>${lastText(k.id + "-" + x.id)}</span></button>`).join("")}</div>`);
+    ${k.konular ? `<h2>Kedi dünyası</h2><p class="lead">Kısa kartlar: oku, gül, evde anlat.</p><div class="tiles">${k.konular.map(t => `<button class="tile" data-t="${t.id}"><span class="ic" aria-hidden="true">${t.icon}</span><b>${esc(t.baslik)}</b></button>`).join("")}</div>` : ""}
+    <h2>Kitaptan öğrendiklerimiz</h2><div class="tiles">${k.ekler.map(x => `<button class="tile" data-x="${x.id}"><span class="ic" aria-hidden="true">${x.icon}</span><b>${esc(x.baslik)}</b><span>${esc(x.kisa)}</span><span>${lastText(k.id + "-" + x.id)}</span></button>`).join("")}</div>
+    ${k.degerlendirme ? `<h2>Kitabı bitirince</h2><div class="tiles"><button class="tile" data-d><span class="ic" aria-hidden="true">📝</span><b>${esc(k.degerlendirme.baslik)}</b><span>${esc(k.degerlendirme.kisa)}</span></button></div>` : ""}`);
   on("[data-home]", books);
+  on("[data-t]", el => topic(k, k.konular.findIndex(t => t.id === el.dataset.t)));
+  on("[data-d]", () => review(k));
   on("[data-b]", el => chapter(k, k.bolumler.find(b => b.id === el.dataset.b)));
   on("[data-x]", el => quiz(k, k.ekler.find(x => x.id === el.dataset.x), () => book(k)));
   if (!isChild) childResults(k);
@@ -136,6 +141,24 @@ function chapter(k, b) {
     ozet: () => write(k, b, "ozet", "Özetim", "Her soruya bir ya da iki cümle yaz. “Çünkü” ve “bu yüzden” kullanmayı dene.", DATA.ozetim),
     dusun: () => write(k, b, "dusun", "Düşün ve konuş", "Kendi fikrini yaz, sonra evde birlikte konuşun.", b.dusun)
   })[el.dataset.m]());
+}
+
+// ---------- Reading cards about the theme (cat language, breeds, trade, ...) with our own cartoons ----------
+function topic(k, i) {
+  const t = k.konular[i], next = k.konular[i + 1], test = k.ekler.find(x => x.id === "dunya");
+  page(`<button class="back" data-up>← ${esc(k.baslik)}</button><h1>${esc(t.baslik)}</h1><div style="height:12px"></div>
+    ${t.cizim && CIZIM[t.cizim] ? CIZIM[t.cizim]() : ""}${t.metin.map(m => `<p>${esc(m)}</p>`).join("")}
+    <div class="box"><b>Hollandacası</b>${t.nl.map(([nl, tr]) => `<div><span lang="nl"><b>${esc(nl)}</b></span> · ${esc(tr)}</div>`).join("")}</div>
+    <div class="acts">${next ? `<button class="btn" id="nx">Sonraki: ${esc(next.baslik)}</button>` : ""}${test ? `<button class="btn ghost" id="tt">${esc(test.baslik)}</button>` : ""}</div>`);
+  on("[data-up]", () => book(k));
+  if (next) $("#nx").onclick = () => topic(k, i + 1);
+  if (test) $("#tt").onclick = () => quiz(k, test, () => book(k));
+}
+// The review of the whole book: first what "konu", "ana fikir" and "simge" mean with an example from another story, then the child's own words
+function review(k) {
+  const d = k.degerlendirme;
+  write(k, { id: "kitap" }, "degerlendirme", d.baslik, "Kitap bitince yaz. Daha bitirmediysen okuduğun kadarını yaz, sonra dönüp değiştir.", d.sorular.map(q => q[0]),
+    { up: () => book(k), upText: k.baslik, title: d.baslik, help: d.sorular.map(q => q[1]), intro: `<div class="box">${d.giris.map(g => `<p>${esc(g)}</p>`).join("")}</div>` });
 }
 
 // ---------- Questions: a few from the pool, the least seen ones first ----------
@@ -206,17 +229,17 @@ function order(k, b) {
 }
 
 // ---------- Writing: own summary and open questions; read by the parent, no score ----------
-function write(k, b, kind, title, lead, questions) {
+function write(k, b, kind, title, lead, questions, { up = () => chapter(k, b), upText = `${b.no}. ${b.baslik}`, intro = "", help = [], title: saveTitle = `${b.baslik} · ${title}` } = {}) {
   const test = `${k.id}-${b.id}-${kind}`, prev = triesOf(texts, test)[0], started = Date.now();
-  page(`<button class="back" data-up>← ${b.no}. ${esc(b.baslik)}</button><h1>${title}</h1><p class="lead">${lead}</p>
-    ${questions.map((q, i) => `<label class="f">${esc(q)}<textarea maxlength="600" data-n="${i}">${esc(prev?.answers[i]?.chosen || "")}</textarea></label>`).join("")}
+  page(`<button class="back" data-up>← ${esc(upText)}</button><h1>${title}</h1><p class="lead">${lead}</p>${intro}
+    ${questions.map((q, i) => `<label class="f">${esc(q)}${help[i] ? `<span class="small" style="display:block;font-weight:400">${esc(help[i])}</span>` : ""}<textarea maxlength="600" data-n="${i}">${esc(prev?.answers[i]?.chosen || "")}</textarea></label>`).join("")}
     <div id="saved" role="status"></div><button class="btn" id="send">Kaydet</button>`);
-  on("[data-up]", () => chapter(k, b));
+  on("[data-up]", up);
   $("#send").onclick = async () => {
     const vals = [...app.querySelectorAll("textarea")].map(t => t.value.trim()), btn = $("#send");
     if (!vals.some(Boolean)) { showSaved(Promise.resolve("Önce en az bir cevap yaz.")); return; }
     btn.disabled = true;
-    await showSaved(save(TEXT, test, `${k.baslik} · ${b.baslik} · ${title}`, started, 0, 0, vals.map((v, i) => ({ qid: `${b.id}-${kind}${i + 1}`, chosen: v }))),
+    await showSaved(save(TEXT, test, `${k.baslik} · ${saveTitle}`, started, 0, 0, vals.map((v, i) => ({ qid: `${b.id}-${kind}${i + 1}`, chosen: v }))),
       isPreview() ? "Görünüm modunda kaydedilmez." : "Kaydedildi.");
     btn.disabled = false;
   };
@@ -228,6 +251,9 @@ function adultHtml(k) {
   return `<h2>Veliler için</h2><div id="kids"></div>
     ${k.bolumler.map(b => `<details class="box"><summary>${b.no}. bölümün özeti ve cevapları</summary>${[].concat(b.ozet).map(p => `<p>${esc(p)}</p>`).join("")}${b.ana ? `<p><b>Ana fikir:</b> ${esc(b.ana)}</p>` : ""}<h3>Sorular</h3>${qa(b.sorular)}<h3>Birlikte konuşun</h3><ul>${b.dusun.map(d => `<li>${esc(d)}</li>`).join("")}</ul></details>`).join("")}
     ${k.ekler.map(x => `<details class="box"><summary>${esc(x.baslik)}: sorular ve cevaplar</summary>${qa(x.sorular)}</details>`).join("")}
+    ${k.degerlendirme ? `<details class="box"><summary>Kitap değerlendirmesi: neye bakmalı?</summary>${k.degerlendirme.veli.map(v => `<p>${esc(v)}</p>`).join("")}</details>` : ""}
+    ${k.kaynaklar ? `<details class="box"><summary>Kedi bilgilerinin kaynakları</summary><ul>${k.kaynaklar.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></details>` : ""}
+    <p class="small">Çocuk soru çözdüğü gün 20:00’de velisine kısa bir e-posta gider, günde en fazla bir tane. <a href="../profile.html#ayarlar">Profil sayfasından</a> kapatabilirsin.</p>
     <p class="small">Çocuk hesabı bu özetleri ve cevapları görmez.</p>`;
 }
 async function childResults(k) {
@@ -241,6 +267,7 @@ async function childResults(k) {
     if (!box.isConnected) return;
     const tests = [...k.bolumler.flatMap(b => [[`${k.id}-${b.id}`, `${b.no}. bölüm · sorular`], [`${k.id}-${b.id}-sira`, `${b.no}. bölüm · sıralama`]]), ...k.ekler.map(x => [`${k.id}-${x.id}`, x.baslik])];
     const written = k.bolumler.flatMap(b => [[`${k.id}-${b.id}-ozet`, `${b.no}. bölüm · Özetim`, DATA.ozetim], [`${k.id}-${b.id}-dusun`, `${b.no}. bölüm · Düşün ve konuş`, b.dusun]]);
+    if (k.degerlendirme) written.push([`${k.id}-kitap-degerlendirme`, k.degerlendirme.baslik, k.degerlendirme.sorular.map(q => q[0])]);
     box.innerHTML = res.filter(r => !all || r.s.length || r.t.length).map(({ c, s, t }) => {
       const rows = tests.filter(([id]) => triesOf(s, id).length).map(([id, label]) => {
         const l = triesOf(s, id), f = firstTry(s, id), best = l.reduce((m, a) => a.score / a.total > m.score / m.total ? a : m);

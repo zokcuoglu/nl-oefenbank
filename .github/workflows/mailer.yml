@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "test = örnek e-postaları sadece test adresine gönder; hourly = normal çalışma; news / brief = herkese şimdi gönder (brief = perşembe maili: Haftanın Hollandacası + kelime incelemesi); weekly / daily = açanlara şimdi gönder; groep = çocukları şimdi bir üst gruba geçir (önce 'Sadece göster' ile dene)"
+        description: "test = örnek e-postaları sadece test adresine gönder; hourly = normal çalışma; news / brief = herkese şimdi gönder (brief = perşembe maili: Haftanın Hollandacası + kelime incelemesi); weekly / daily = açanlara şimdi gönder; kitap = bugünkü kitap sonuçlarını velilere şimdi gönder; groep = çocukları şimdi bir üst gruba geçir (önce 'Sadece göster' ile dene)"
         type: choice
-        options: [test, hourly, news, brief, weekly, daily, talep, groep]
+        options: [test, hourly, news, brief, weekly, daily, kitap, talep, groep]
         default: test
       test_to:
         description: "Test e-postası nereye gitsin? Boş bırak = nloefenbank@gmail.com (repo herkese açık; buraya yazılan adres loglarda görünebilir)"

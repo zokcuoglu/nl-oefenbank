@@ -1,5 +1,5 @@
 {
- "_about": "Turkish children's books (kids/kitaplar.html). Our own questions and summaries, never the text of the book. Question: soru, dogru (right answer), yanlis (2 wrong ones), sayfa (page to look at again after a mistake) or ipucu (hint, for questions without a page). ids are stored in results: never reuse or change them. sira = events in the right order. dusun = open questions, no score. ozet (paragraphs) and ana (main idea) = shown to adults only. To add a chapter or a book: add an entry here, no code needed.",
+ "_about": "Turkish children's books (kids/kitaplar.html). Our own questions and summaries, never the text of the book. Question: soru, dogru (right answer), yanlis (2 wrong ones), sayfa (page to look at again after a mistake) or ipucu (hint, for questions without a page). ids are stored in results: never reuse or change them. sira = events in the right order. dusun = open questions, no score (add new ones at the end, answers are stored by position). ozet (paragraphs) and ana (main idea) = shown to adults only. konular = reading cards about the theme (cizim = cartoon in kids/kitap-cizim.js), kaynaklar = their sources. degerlendirme = the review of the whole book (sorular = [question, help], veli = guide for adults). To add a chapter or a book: add an entry here, no code needed.",
  "tur": 5,
  "ozetim": [
   "Bu bölümde kim vardı?",
@@ -24,9 +24,9 @@
      "baslik": "Ben Bir Sokak Kedisiyim",
      "sayfalar": "1-7",
      "ozet": [
-       "Bu bölümde büyük bir macera yok; Çerez bize kendini ve sokak hayatını tanıtıyor. Sokakta, annesi ve dört kardeşiyle dünyaya gelmiş. Kedi dilini annesinden öğrenmiş: sevgi için mırıldanmak, düşmanı korkutmak için bağırmak. Annesinin en önemli dersi ise insanlardan uzak durmakmış.",
-       "Çerez bunun nedenini bir örnekle anlatıyor: Kediler ızgara kokusuna gidince bazı insanlar taş atıyor ya da “hırsız kedi” diye bağırıyor. Küçükken bu sözü kendi adı sanmış! Annesinin öğütlerini tuttuğu için bugün on yaşında, oysa çoğu sokak kedisi iki üç yıl yaşıyor.",
-       "Ev kedileri daha rahat ve uzun yaşıyor, ama Çerez onlara özenmiyor. Kesilen tırnaklar ve boyundaki tasma ona göre özgürlüğün kaybı. Sonunda anılarını yazmaya karar veriyor. Yazarın bir adı olmalı diye düşünüp “Çaput” ile “Çerez” arasında kalıyor ve Çerez’i seçiyor. Nedenini 2. bölümde öğreniyoruz."
+      "Bu bölümde büyük bir macera yok; Çerez bize kendini ve sokak hayatını tanıtıyor. Sokakta, annesi ve dört kardeşiyle dünyaya gelmiş. Kedi dilini annesinden öğrenmiş: sevgi için mırıldanmak, düşmanı korkutmak için bağırmak. Annesinin en önemli dersi ise insanlardan uzak durmakmış.",
+      "Çerez bunun nedenini bir örnekle anlatıyor: Kediler ızgara kokusuna gidince bazı insanlar taş atıyor ya da “hırsız kedi” diye bağırıyor. Küçükken bu sözü kendi adı sanmış! Annesinin öğütlerini tuttuğu için bugün on yaşında, oysa çoğu sokak kedisi iki üç yıl yaşıyor.",
+      "Ev kedileri daha rahat ve uzun yaşıyor, ama Çerez onlara özenmiyor. Kesilen tırnaklar ve boyundaki tasma ona göre özgürlüğün kaybı. Sonunda anılarını yazmaya karar veriyor. Yazarın bir adı olmalı diye düşünüp “Çaput” ile “Çerez” arasında kalıyor ve Çerez’i seçiyor. Nedenini 2. bölümde öğreniyoruz."
      ],
      "ana": "Rahat ama kısıtlı bir hayat mı, zor ama özgür bir hayat mı?",
      "sorular": [
@@ -41,7 +41,10 @@
       {"id": "c1-09", "soru": "Çerez kitabı yazarken kaç yaşında?", "dogru": "On", "yanlis": ["Üç", "On beş"], "sayfa": "4"},
       {"id": "c1-10", "soru": "Sokak kedileri genellikle kaç yaşına kadar yaşayabiliyormuş?", "dogru": "İki üç yaşına kadar", "yanlis": ["Sekiz dokuz yaşına kadar", "On beş yaşına kadar"], "sayfa": "4"},
       {"id": "c1-11", "soru": "Ev kedilerinin tırnakları neden kesiliyormuş?", "dogru": "Eşyalara zarar vermesinler diye", "yanlis": ["Daha hızlı koşsunlar diye", "Tırnakları güzel görünsün diye"], "sayfa": "5"},
-      {"id": "c1-12", "soru": "Sokak kedileri için ağaca tırmanmak neden çok önemli?", "dogru": "Düşmanlarından kaçabilmek için", "yanlis": ["Yukarıda meyve yiyebilmek için", "Evlerin içini görebilmek için"], "sayfa": "5"}
+      {"id": "c1-12", "soru": "Sokak kedileri için ağaca tırmanmak neden çok önemli?", "dogru": "Düşmanlarından kaçabilmek için", "yanlis": ["Yukarıda meyve yiyebilmek için", "Evlerin içini görebilmek için"], "sayfa": "5"},
+      {"id": "c1-13", "soru": "Annesi yavrulara neden “İnsanlardan uzak durun” diyormuş?", "dogru": "İnsanlar yumuşak görünüp birden saldırabilir diye", "yanlis": ["İnsanlar kedilerin yemeğini alıp kaçabilir diye", "İnsanlar yavruları okula götürebilir diye"], "sayfa": "3"},
+      {"id": "c1-14", "soru": "Kediler yabancı bir kediyi kaçırmak isterse ne yapmalıymış?", "dogru": "Ortalığı birbirine katacak kadar bağırmalı", "yanlis": ["Hiç ses çıkarmadan yavaşça oturmalı", "Mırıldanarak yanına yaklaşmalı"], "sayfa": "2-3"},
+      {"id": "c1-15", "soru": "Çerez’e göre dünyanın en güzel sesi hangisi?", "dogru": "Annesinin mırıltısı", "yanlis": ["Izgaranın cızırtısı", "Kuşların şarkısı"], "sayfa": "2"}
      ],
      "sira": [
       "Çerez sokakta doğar.",
@@ -53,7 +56,8 @@
      ],
      "dusun": [
       "Çerez ev kedilerine “tutsak” diyor. Sence haklı mı? Neden?",
-      "Sen kedi olsaydın sokak kedisi mi, ev kedisi mi olurdun? Neden?"
+      "Sen kedi olsaydın sokak kedisi mi, ev kedisi mi olurdun? Neden?",
+      "Çerez’in annesi “İnsanlara hiç güvenmeyin” diyor. Neden böyle düşünüyor? Sence bütün insanlar için doğru mu?"
      ]
     },
     {
@@ -62,9 +66,9 @@
      "baslik": "Küçük Farenin İyilikleri",
      "sayfalar": "8-24",
      "ozet": [
-       "Yavrular dört aylık olunca anneleri artık kendi başlarına yaşamaları gerektiğini söylüyor. Önce çok üzülüyorlar, sonra cesaretlerini topluyorlar. Bir sabah Çerez ızgara kokusunu takip edip bir bahçeye giriyor. Hayallere dalınca eli sopalı adamı geç fark ediyor. Kaçarken bir boşluğa, evin kullanılmayan deposuna düşüyor.",
-       "Patisi burkulmuş, ateşi çıkmış, yerinden kalkamıyor. Uyandığında yanında küçük bir fare var. Fare gece onun ateşini suyla düşürmüş. Arkadaşlarıyla bir su torbası getiriyor, evden de tek tek fındık, fıstık ve leblebi taşıyor. Çerez şaşkın: Normalde avlayacağı bir hayvan onu iyileştiriyor! İkisi de içgüdülerine karşı koyup birbirine güveniyor.",
-       "Bir hafta sonra Çerez iyileşiyor. Ayrılık ikisine de zor geliyor, ama Çerez söz veriyor ve sonra fareyi sık sık ziyaret ediyor. Zamanla yolları ayrılsa da onu hiç unutmuyor. Adını da farenin taşıdığı çerezlerden alıyor."
+      "Yavrular dört aylık olunca anneleri artık kendi başlarına yaşamaları gerektiğini söylüyor. Önce çok üzülüyorlar, sonra cesaretlerini topluyorlar. Bir sabah Çerez ızgara kokusunu takip edip bir bahçeye giriyor. Hayallere dalınca eli sopalı adamı geç fark ediyor. Kaçarken bir boşluğa, evin kullanılmayan deposuna düşüyor.",
+      "Patisi burkulmuş, ateşi çıkmış, yerinden kalkamıyor. Uyandığında yanında küçük bir fare var. Fare gece onun ateşini suyla düşürmüş. Arkadaşlarıyla bir su torbası getiriyor, evden de tek tek fındık, fıstık ve leblebi taşıyor. Çerez şaşkın: Normalde avlayacağı bir hayvan onu iyileştiriyor! İkisi de içgüdülerine karşı koyup birbirine güveniyor.",
+      "Bir hafta sonra Çerez iyileşiyor. Ayrılık ikisine de zor geliyor, ama Çerez söz veriyor ve sonra fareyi sık sık ziyaret ediyor. Zamanla yolları ayrılsa da onu hiç unutmuyor. Adını da farenin taşıdığı çerezlerden alıyor."
      ],
      "ana": "Düşman bilinenler bile dost olabilir; iyilik unutulmaz.",
      "sorular": [
@@ -90,10 +94,7 @@
       "Fare fındık, fıstık ve leblebi taşır.",
       "Çerez iyileşir ve delikten dışarı zıplar."
      ],
-     "dusun": [
-      "Fare, kendisini yiyebilecek bir kediye neden yardım etti? Sen olsan ne yapardın?",
-      "Hiç beklemediğin biri sana yardım etti mi? Anlat."
-     ]
+     "dusun": ["Fare, kendisini yiyebilecek bir kediye neden yardım etti? Sen olsan ne yapardın?", "Hiç beklemediğin biri sana yardım etti mi? Anlat."]
     },
     {
      "id": "b3",
@@ -101,9 +102,9 @@
      "baslik": "Yaptığım Yanlış mıydı?",
      "sayfalar": "25-35",
      "ozet": [
-       "Çerez, bahçedeki yaşlı bir zeytin ağacının kovuğuna yuva yapıyor. Bir gün evin küçük kızı onu görüp çok beğeniyor. Annesi ise kedinin kirli ve hasta olduğunu düşünüyor, kara kedinin uğursuzluk getirdiğine inanıyor. Çerez kadına kızıyor, ama kızdan kaçmak içinden gelmiyor.",
-       "Bundan sonra kendisiyle bir mücadele başlıyor. Annesi insanlara güvenme demişti, bu yüzden kızdan uzak durmaya karar veriyor, ama dayanamayıp geri dönüyor. Kız bir gün ona tavuk kemikleri getiriyor ve o yerken sırtını okşuyor. Çerez ilk kez bir insan elinden hoşlanıyor, hatta yemeğini unutuyor. Yine de bir sınır koyuyor: Kucağa çıkmak yok, çünkü ev kedisi gibi olmak istemiyor.",
-       "Yaz bitince kız okul için ayrılıyor ve bir daha görüşmüyorlar. Çerez çok üzülüyor, ama bir yandan da sokak kedisi gururunu koruduğu için rahatlıyor. Bölümün adındaki soru da bu: Bir insana bu kadar yaklaşmak yanlış mıydı? Cevabı okura bırakıyor. Yine de o günden sonra insanlara bazen daha hoşgörülü bakıyor."
+      "Çerez, bahçedeki yaşlı bir zeytin ağacının kovuğuna yuva yapıyor. Bir gün evin küçük kızı onu görüp çok beğeniyor. Annesi ise kedinin kirli ve hasta olduğunu düşünüyor, kara kedinin uğursuzluk getirdiğine inanıyor. Çerez kadına kızıyor, ama kızdan kaçmak içinden gelmiyor.",
+      "Bundan sonra kendisiyle bir mücadele başlıyor. Annesi insanlara güvenme demişti, bu yüzden kızdan uzak durmaya karar veriyor, ama dayanamayıp geri dönüyor. Kız bir gün ona tavuk kemikleri getiriyor ve o yerken sırtını okşuyor. Çerez ilk kez bir insan elinden hoşlanıyor, hatta yemeğini unutuyor. Yine de bir sınır koyuyor: Kucağa çıkmak yok, çünkü ev kedisi gibi olmak istemiyor.",
+      "Yaz bitince kız okul için ayrılıyor ve bir daha görüşmüyorlar. Çerez çok üzülüyor, ama bir yandan da sokak kedisi gururunu koruduğu için rahatlıyor. Bölümün adındaki soru da bu: Bir insana bu kadar yaklaşmak yanlış mıydı? Cevabı okura bırakıyor. Yine de o günden sonra insanlara bazen daha hoşgörülü bakıyor."
      ],
      "ana": "Güven yavaş yavaş kurulur; birini tanımadan yargılamamak gerekir.",
      "sorular": [
@@ -132,7 +133,8 @@
      "dusun": [
       "Çerez kıza neden hemen değil de yavaş yavaş güvendi? Sen birine nasıl güvenirsin?",
       "Kızın annesi Çerez’i tanımadan karar verdi. Sana da böyle yapıldı mı?",
-      "Çerez Leiderdorp’ta yaşasaydı hayatı nasıl olurdu?"
+      "Çerez Leiderdorp’ta yaşasaydı hayatı nasıl olurdu?",
+      "Sonunda ayrılacağını bilseydin, yine de o arkadaşınla güzel vakit geçirmek ister miydin? Neden?"
      ]
     }
    ],
@@ -140,7 +142,7 @@
     {
      "id": "kavram",
      "baslik": "Kediler ve biz",
-     "kisa": "Sokak kedisi, ev kedisi, Türkiye ve Hollanda, kedi dili.",
+     "kisa": "Sokak kedisi, ev kedisi ve kedilere nasıl davranırız?",
      "icon": "🐾",
      "sorular": [
       {"id": "k-01", "soru": "Kitaba göre hangisi sokak kedisinin hayatını anlatır?", "dogru": "Yemeğini kendisi arar", "yanlis": ["Yemeği hep hazır gelir", "Tırnakları kesilir"], "ipucu": "Çerez her gün ne yapmak zorunda?"},
@@ -174,7 +176,230 @@
       {"id": "d-09", "soru": "“O gün pelte gibi yattım.” Bu ne demek?", "dogru": "Hiç gücüm yoktu", "yanlis": ["Tatlı yiyip uyudum", "Yatağım çok yumuşaktı"], "ipucu": "Pelte, jöle gibi yumuşak bir tatlıdır."},
       {"id": "d-10", "soru": "“Kırk yıllık dost gibi.” Bu ne demek?", "dogru": "Sanki çok eskiden beri arkadaş", "yanlis": ["Tam kırk yaşında bir arkadaş", "Kırk yıl önce küsmüş arkadaş"], "ipucu": "Çerez kızı daha yeni tanıyordu."}
      ]
+    },
+    {
+     "id": "kahraman",
+     "baslik": "Kahramanlar",
+     "kisa": "Kim nasıl biri, nereden anlıyoruz?",
+     "icon": "🎭",
+     "sorular": [
+      {"id": "h-01", "soru": "Bu hikâyeyi bize kim anlatıyor?", "dogru": "Çerez’in kendisi", "yanlis": ["Küçük kız", "Farecik"], "ipucu": "Kitap “Ben…” diye başlıyor."},
+      {"id": "h-02", "soru": "Kitabın baş kahramanı kim?", "dogru": "Çerez", "yanlis": ["Farecik", "Küçük kız"], "ipucu": "Her bölümde o var."},
+      {"id": "h-03", "soru": "Hangisi Çerez’e en çok uyar?", "dogru": "Özgürlüğüne düşkün", "yanlis": ["Tembel ve uykucu", "Kavgacı ve kıskanç"], "ipucu": "Tasma ve kucak hakkında ne düşünüyordu?"},
+      {"id": "h-04", "soru": "Farecik nasıl biri? Kanıtıyla seç.", "dogru": "Yardımsever, çünkü yaralı Çerez’e baktı", "yanlis": ["Bencil, çünkü çerezleri kendisi yedi", "Korkak, çünkü Çerez’i bırakıp kaçtı"], "ipucu": "Çerez yaralıyken ne yaptı?"},
+      {"id": "h-05", "soru": "Farenin cesur olduğunu en iyi hangisi gösterir?", "dogru": "Evin kedisinin üstüne yürümesi", "yanlis": ["Çerez düşünce saklanması", "Fındık ve fıstık sevmesi"], "ipucu": "Evin kedisini hatırla."},
+      {"id": "h-06", "soru": "Çerez’in annesi yavrularına nasıl davranıyor?", "dogru": "Sevgi dolu ama kuralları var", "yanlis": ["İlgisiz, onlara hiçbir şey öğretmiyor", "Çok sert, onları hiç sevmiyor"], "ipucu": "Hem seviyor hem öğretiyor."},
+      {"id": "h-07", "soru": "Küçük kız Çerez’in güvenini nasıl kazandı?", "dogru": "Sabırla ve yumuşak davranarak", "yanlis": ["Onu yakalayıp eve kapatarak", "Ona her gün bağırarak"], "ipucu": "Bir günde mi oldu, yavaş yavaş mı?"},
+      {"id": "h-08", "soru": "Küçük kız ile annesi arasındaki en önemli fark ne?", "dogru": "Kız kediyi olduğu gibi sevdi, annesi önyargılıydı", "yanlis": ["Kız kediden korktu, annesi onu eve aldı", "Kız kediyi hiç görmedi, annesi besledi"], "ipucu": "İkisi de siyah bir kedi gördü."},
+      {"id": "h-09", "soru": "Hangisi kahramanın özelliğidir, dış görünüşü değildir?", "dogru": "Cesur", "yanlis": ["Siyah", "Küçük"], "ipucu": "Gözle göremediğin şeyi ara."},
+      {"id": "h-10", "soru": "Çerez hikâyede nasıl değişiyor?", "dogru": "İnsanlara biraz daha hoşgörülü bakıyor", "yanlis": ["İnsanlardan daha çok nefret ediyor", "Ev kedisi olmaya karar veriyor"], "ipucu": "Başta insanlar için ne düşünüyordu, 3. bölümün sonunda ne?"}
+     ]
+    },
+    {
+     "id": "simge",
+     "baslik": "Simgeler ve ana fikir",
+     "kisa": "Tasma, çerez, kucak aslında neyi anlatıyor?",
+     "icon": "🔑",
+     "sorular": [
+      {"id": "m-01", "soru": "Çerez için tasma neyin simgesi?", "dogru": "Özgürlüğün kaybı", "yanlis": ["Zengin olmak", "Güzel görünmek"], "ipucu": "Tasmayı takan kedi istediği yere gidebilir mi?"},
+      {"id": "m-02", "soru": "Farenin taşıdığı çerezler neyin simgesi olabilir?", "dogru": "İyilik ve dostluk", "yanlis": ["Açgözlülük", "Para ve zenginlik"], "ipucu": "Çerez adını neden bunlardan aldı?"},
+      {"id": "m-03", "soru": "Çerez kızın kucağına hiç çıkmıyor. Kucak onun için neyi anlatıyor?", "dogru": "Ev kedisi gibi olmayı", "yanlis": ["Tehlikeli bir oyunu", "Annesinin yanını"], "ipucu": "Kucakta kim oturur diyordu?"},
+      {"id": "m-04", "soru": "“Kara kedi uğursuzdur” diyen anne neyi gösteriyor?", "dogru": "Önyargıyı", "yanlis": ["Dostluğu", "Sabrı"], "ipucu": "Tanımadan karar vermek…"},
+      {"id": "m-05", "soru": "“Simge” ne demek?", "dogru": "Bir düşünceyi anlatan şey", "yanlis": ["Kitabın son sayfası", "Yazarın adı"], "ipucu": "Kalp çizimi neyi anlatır?"},
+      {"id": "m-06", "soru": "Güvercin barışın simgesidir. Buna göre hangisi de bir simgedir?", "dogru": "Sevgiyi anlatan kalp", "yanlis": ["Masanın üstündeki bardak", "Yeni alınan bir ayakkabı"], "ipucu": "Hangisi bir düşünceyi anlatıyor?"},
+      {"id": "m-07", "soru": "Bir kitabın konusu ile ana fikri arasındaki fark ne?", "dogru": "Konu ne anlattığı, ana fikir ne öğrettiğidir", "yanlis": ["Konu ilk sayfadır, ana fikir son sayfadır", "İkisi tamamen aynı şeydir"], "ipucu": "Biri “ne hakkında”, öbürü “ne öğretiyor”."},
+      {"id": "m-08", "soru": "Hangisi bir ana fikir cümlesidir?", "dogru": "İyilik, düşmanı bile dost yapabilir", "yanlis": ["Çerez bir depoya düştü", "Kitap 104 sayfadır"], "ipucu": "Bir ders ya da düşünce ara, olay değil."},
+      {"id": "m-09", "soru": "Okuduğumuz bölümlere en uygun ana fikir hangisi?", "dogru": "Birini tanımadan yargılama, güven zamanla oluşur", "yanlis": ["Kediler ve fareler hiçbir zaman anlaşamaz", "Rahat yaşamak her şeyden önemlidir"], "ipucu": "Fare ve küçük kız ne yaptı?"},
+      {"id": "m-10", "soru": "Ev kedisinin hayatı “rahat ama…” Çerez bu cümleyi nasıl bitirir?", "dogru": "özgür değil", "yanlis": ["çok kısa", "çok aç"], "ipucu": "Tasma, kısa tırnak, kapalı kapı…"}
+     ]
+    },
+    {
+     "id": "dunya",
+     "baslik": "Kedi dünyası testi",
+     "kisa": "Önce kartları oku, sonra çöz.",
+     "icon": "🌍",
+     "sorular": [
+      {"id": "w-01", "soru": "Kitap “ev kedileri on beş yıl kadar yaşar” diyor. Bu gerçeğe yakın mı?", "dogru": "Evet, ev kedileri çoğu zaman 10-15 yıl yaşar", "yanlis": ["Hayır, ev kedileri en çok 3 yıl yaşar", "Hayır, ev kedileri çoğu zaman 40 yıl yaşar"], "ipucu": "Yaş kartına bak."},
+      {"id": "w-02", "soru": "Bilinen en yaşlı kedi kaç yaşına kadar yaşamış?", "dogru": "38", "yanlis": ["18", "58"], "ipucu": "Adı Creme Puff."},
+      {"id": "w-03", "soru": "Van kedisi en çok neyiyle tanınır?", "dogru": "Gözleri iki farklı renkte olabilir", "yanlis": ["Hiç kuyruğu yoktur", "Tüyleri yeşildir"], "ipucu": "Fotoğrafında yüzüne iyi bak."},
+      {"id": "w-04", "soru": "“Zwerfkat” ne demek?", "dogru": "Sokak kedisi", "yanlis": ["Ev kedisi", "Yavru kedi"], "ipucu": "Çerez de böyle bir kedi."},
+      {"id": "w-05", "soru": "Hollanda’da yavru bir kedi en erken ne zaman annesinden ayrılabilir?", "dogru": "7 haftalıkken", "yanlis": ["1 haftalıkken", "2 günlükken"], "ipucu": "Ticaret kartına bak. Biraz daha beklemek daha da iyi."},
+      {"id": "w-06", "soru": "Yavru kedi alacaksın ama satıcı anneyi göstermiyor. Ne yaparsın?", "dogru": "Almam, bu kötü bir işaret", "yanlis": ["Hemen alırım, bitmesin", "İki tane birden alırım"], "ipucu": "Anne yoksa bir şeyler ters olabilir."},
+      {"id": "w-07", "soru": "Kedi sahibi olmak isteyen bir aile için en iyi fikir hangisi?", "dogru": "Barınaktaki kedilere de bakmak", "yanlis": ["En ucuz ilanı hemen aramak", "Sürpriz olarak kutuda hediye etmek"], "ipucu": "Ev bekleyen kediler nerede kalıyor?"},
+      {"id": "w-08", "soru": "Düz kulaklı ya da tüysüz diye özel üretilen kedilerde sorun ne?", "dogru": "Bu özellikler kediye acı ya da hastalık getirebilir", "yanlis": ["Bu kediler çok hızlı koştukları için kaybolur", "Bu kediler hiç miyavlayamaz"], "ipucu": "Güzel görünmek mi, sağlıklı olmak mı önemli?"},
+      {"id": "w-09", "soru": "İstanbul’da heykeli yapılan sokak kedisinin adı ne?", "dogru": "Tombili", "yanlis": ["Garfield", "Félicette"], "ipucu": "Kaldırıma yaslanıp oturmasıyla ünlüydü."},
+      {"id": "w-10", "soru": "Félicette neden ünlü?", "dogru": "Uzaya giden ilk kedi olduğu için", "yanlis": ["En yaşlı kedi olduğu için", "Bir filmde oynadığı için"], "ipucu": "1963, Fransa, roket…"},
+      {"id": "w-11", "soru": "Gli adlı kedi hangi ünlü yapıda yaşıyordu?", "dogru": "Ayasofya", "yanlis": ["Eyfel Kulesi", "Rijksmuseum"], "ipucu": "İstanbul’da."},
+      {"id": "w-12", "soru": "Schrödinger’in kedisi aslında nedir?", "dogru": "Kafada yapılan bir düşünce deneyi", "yanlis": ["Uzaya gönderilen bir kedi", "Müzede duran bir kedi heykeli"], "ipucu": "Kutuya gerçekten kedi kondu mu?"},
+      {"id": "w-13", "soru": "Schrödinger’in kedisi fikri hangi konuyu anlatmak için kullanılır?", "dogru": "Kuantum fiziği", "yanlis": ["Hava durumu", "Kedi maması"], "ipucu": "Çok çok küçük parçacıkların dünyası."},
+      {"id": "w-14", "soru": "Garfield lazanyaya bayılır. Gerçek bir kedi neden yememeli?", "dogru": "Soğan ve sarımsak kediler için zehirlidir", "yanlis": ["Makarna kedilerin tüylerini boyar", "Lazanya kediler için çok küçüktür"], "ipucu": "Lazanyanın içinde ne var?"},
+      {"id": "w-15", "soru": "Çizgi filmlerde kedi hep fareyi kovalar. Bizim kitapta ne farklı?", "dogru": "Kedi ile fare arkadaş oluyor", "yanlis": ["Fare kediyi yiyor", "Hiç fare yok"], "ipucu": "2. bölümü hatırla."},
+      {"id": "w-16", "soru": "“Spinnen” Hollandacada kediler için ne demek?", "dogru": "Mırlamak", "yanlis": ["Tırmalamak", "Uyumak"], "ipucu": "Çerez’in annesi en çok bunu yapıyordu."}
+     ]
     }
+   ],
+   "degerlendirme": {
+    "baslik": "Kitap değerlendirmem",
+    "kisa": "Kitabı bitirince sen anlat.",
+    "giris": ["Konu, kitabın ne hakkında olduğudur. Ana fikir, yazarın bize ne söylemek istediğidir. Simge, bir düşünceyi anlatan şeydir.", "Örnek, “Tavşan ile Kaplumbağa” masalı. Konu: Bir tavşan ile bir kaplumbağanın yarışı. Ana fikir: Kendine çok güvenip durma, sabırla devam eden kazanır. Simge: Kaplumbağa sabrı anlatır."],
+    "sorular": [
+     ["Kahramanlar kimler? İkisini seç, nasıl biri olduklarını yaz.", "Kanıt ekle: “Bence … çünkü kitapta …”"],
+     ["Kitabın konusu ne?", "Tek cümle yeter: “Bu kitap … hakkında.”"],
+     ["Sence ana fikir ne?", "“Bence yazar şunu söylemek istiyor: …”"],
+     ["Bir simge seç: tasma, çerez ya da kucak. Neyi anlatıyor?", "“Tasma … demek, çünkü …”"],
+     ["En çok hangi olayı sevdin? Neden?", "Bir olay seç, bütün kitabı anlatma."],
+     ["Sen yazar olsaydın neyi değiştirirdin?", "Beğenmediğin bir şey de olabilir."],
+     ["Kitaba 10 üzerinden kaç verirsin? Kime önerirsin?", "“… sevenlere öneririm, çünkü …”"]
+    ],
+    "veli": [
+     "Doğru cevap tek değil. Önemli olan “çünkü” deyip kitaptan bir kanıt göstermesi.",
+     "Konu: Bir sokak kedisinin hayatı ve kurduğu dostluklar. Ana fikir için kabul edilebilir cevaplar: tanımadan yargılamamak, iyiliğin düşmanı dost yapması, güvenin zamanla oluşması, özgürlüğün değeri.",
+     "Simgeler: tasma = özgürlüğün kaybı, çerez = iyilik ve dostluk, kucak = ev kedisi olma sınırı, kara kedi = önyargı.",
+     "Bu cevaplar ilk 3 bölüme göre yazıldı. Kitap bitince ana fikre birlikte yeniden bakın."
+    ]
+   },
+   "konular": [
+    {
+     "id": "dil",
+     "icon": "🗣️",
+     "baslik": "Kedi dili",
+     "cizim": "dil",
+     "metin": [
+      "Kediler sesle ve bedenle konuşur. Mırıltı çoğu zaman “iyiyim” demektir, ama hasta kediler de mırlayabilir. Tıslama “uzak dur” demektir.",
+      "Kuyruğu dik gelen kedi genellikle dostçadır. Kuyruğunu hızlı hızlı sallayan kedi ise rahatsızdır, köpek gibi sevinmiyordur!",
+      "Selam vermek için gözlerini yavaşça kırp. Dik dik bakma, kedi bunu meydan okuma sanabilir."
+     ],
+     "nl": [
+      ["spinnen", "mırlamak"],
+      ["blazen", "tıslamak"],
+      ["een kopje geven", "başını sürtmek"]
+     ]
+    },
+    {
+     "id": "tur",
+     "icon": "🐈",
+     "baslik": "Kedi türleri",
+     "metin": [
+      "Van kedisi: Beyazdır. Bazılarının bir gözü mavi, bir gözü kehribar rengidir.",
+      "Ankara kedisi: Uzun, ipek gibi tüyleri vardır. Adı Türkiye’nin başkentinden gelir.",
+      "Maine Coon: En büyük ev kedilerinden biridir, Amerika’dan gelir.",
+      "Siyam kedisi: Yüzü, kulakları ve patileri koyudur, çok “konuşur”.",
+      "Sokak kedilerinin çoğu tek bir türden değildir, karışıktır. Çerez de öyle olabilir!"
+     ],
+     "nl": [
+      ["het kattenras", "kedi türü"],
+      ["langharig", "uzun tüylü"],
+      ["kortharig", "kısa tüylü"]
+     ]
+    },
+    {
+     "id": "yas",
+     "icon": "🎂",
+     "baslik": "Kaç yıl yaşarlar?",
+     "metin": [
+      "Kitap ne diyor? Ev kedisi 15 yıl, sokak kedisi 2-3 yıl.",
+      "Gerçekte ne? Hep evde yaşayan kediler ortalama 10-15 yıl yaşar. Sahipsiz sokak kedilerinin ömrü çok daha kısadır, çoğu zaman 2-5 yıl denir. Yani kitap gerçeğe yakın!",
+      "Neden? Sokakta arabalar, hastalık, açlık ve soğuk var. Veteriner ve iyi mama ömrü uzatır.",
+      "Bilinen en yaşlı kedi Creme Puff 38 yaşına kadar yaşadı. Çerez on yaşında bir sokak kedisi olarak çok başarılı."
+     ],
+     "nl": [
+      ["de zwerfkat", "sokak kedisi"],
+      ["de huiskat", "ev kedisi"],
+      ["de dierenarts", "veteriner"]
+     ]
+    },
+    {
+     "id": "ticaret",
+     "icon": "⚖️",
+     "baslik": "Kedi satmak ve almak",
+     "metin": [
+      "Kedi bir eşya değil, bir canlıdır. Bazı satıcılar sadece para düşünür: anne kediye çok sık yavru yaptırır, yavruları çok erken ayırır, hasta kedileri satar.",
+      "Hollanda’da yavru kedi 7 haftalık olmadan annesinden ayrılamaz. Uzmanlar daha uzun beklemeyi öneriyor, 13 hafta gibi. Yavru, kediliği annesinden öğrenir. Çerez’i hatırla!",
+      "Bazı kediler sadece “farklı görünsün” diye üretilir ve bu onlara acı verebilir. Hollanda’da tüysüz ya da kulağı kıvrık yeni bir kedi almak artık yasak.",
+      "Kötü işaretler: anne ortada yok, satıcı acele ettiriyor, yavru çok küçük ya da hasta. Barınaklarda ise ev bekleyen birçok kedi var."
+     ],
+     "nl": [
+      ["het asiel", "barınak"],
+      ["de fokker", "kedi yetiştiren kişi"],
+      ["het nestje", "bir doğumdaki yavrular"]
+     ]
+    },
+    {
+     "id": "unlu",
+     "icon": "⭐",
+     "baslik": "Dünyanın ünlü kedileri",
+     "metin": [
+      "Tombili (İstanbul): Kaldırıma yaslanıp oturmasıyla ünlü oldu. Ölünce mahalleye heykeli yapıldı.",
+      "Gli (İstanbul): Ayasofya’da yaşadı, gelenleri karşılardı.",
+      "Félicette (Fransa): 1963’te uzaya giden ilk kedi. Sağ döndü, ama bilim insanları onu sonra yaşatmadı. Bugün bir heykeli var. Sence hayvanlarla böyle deney yapmak doğru mu?",
+      "Larry (Londra): Barınaktan geldi, 2011’de İngiltere başbakanının evinde “baş fare avcısı” oldu.",
+      "Tama (Japonya): Bir tren istasyonunun “istasyon şefi” oldu, şapkası bile vardı."
+     ],
+     "nl": [
+      ["beroemd", "ünlü"],
+      ["het standbeeld", "heykel"],
+      ["de ruimte", "uzay"]
+     ]
+    },
+    {
+     "id": "kuantum",
+     "icon": "📦",
+     "baslik": "Kutudaki kuantum kedisi",
+     "cizim": "kutu",
+     "metin": [
+      "1935’te fizikçi Erwin Schrödinger garip bir soru sordu: Kapalı bir kutuda bir kedi olsa, bakmadan onun nasıl olduğunu bilebilir miyiz?",
+      "Onun sorusu “canlı mı, ölü mü?” idi. Biz kediyi üzmeyelim, “uyuyor mu, uyanık mı?” diyelim. Kutuyu açmadan bilemezsin.",
+      "Çok çok küçük parçacıklar daha da tuhaftır: Ölçene kadar iki durumu aynı anda taşıyormuş gibi davranırlar. Buna kuantum fiziği denir. Schrödinger, “Bu kural koca bir kedi için saçma olmaz mı?” demek istemişti.",
+      "Merak etme: Kutuya hiç kedi konmadı. Bu, kafada yapılan bir düşünce deneyi."
+     ],
+     "nl": [
+      ["het gedachte-experiment", "düşünce deneyi"],
+      ["de doos", "kutu"],
+      ["tegelijk", "aynı anda"]
+     ]
+    },
+    {
+     "id": "cizgi",
+     "icon": "🎬",
+     "baslik": "Çizgi kediler ve gerçekler",
+     "cizim": "yemek",
+     "metin": [
+      "Garfield lazanyaya bayılır. Gerçek bir kedi yememeli: Lazanyada çoğu zaman soğan ve sarımsak vardır, ikisi de kediler için zehirlidir.",
+      "Çizgi filmlerde kediler hep süt içer. Gerçekte birçok yetişkin kedinin sütten karnı ağrır. En iyisi su.",
+      "Tom, Jerry’yi hep kovalar. Çerez ile farecik ise dost oldu. Hangisi daha ilginç bir hikâye?",
+      "Çizgi filmde kedi düşer ve hemen kalkar. Çerez depoya düşünce bir hafta iyileşemedi."
+     ],
+     "nl": [
+      ["de ui", "soğan"],
+      ["de knoflook", "sarımsak"],
+      ["giftig", "zehirli"]
+     ]
+    },
+    {
+     "id": "tasma",
+     "icon": "🔔",
+     "baslik": "Tasma iyi mi, kötü mü?",
+     "cizim": "tasma",
+     "metin": [
+      "Çerez tasmayı hiç sevmiyor: Ona göre tasma, özgür olmadığını gösteren bir belge.",
+      "Kedi sahipleri başka düşünür: Tasmada adres varsa kaybolan kedi evine dönebilir. Ama tasma bir yere takılabilir, bu yüzden zorlanınca kendiliğinden açılan tasma daha güvenlidir.",
+      "Bir başka yol çip: Derinin altında küçücük bir numara. Kedi bir şey taşımaz ama sahibi bulunur.",
+      "Aynı şeye iki farklı gözle bakabiliriz. Sen hangisine hak veriyorsun?"
+     ],
+     "nl": [
+      ["de halsband", "tasma"],
+      ["de vrijheid", "özgürlük"],
+      ["de chip", "çip"]
+     ]
+    }
+   ],
+   "kaynaklar": [
+    ["RVO: Goede zorg voor uw kat (yavru yaşı)", "https://www.rvo.nl/onderwerpen/dieren-houden-verkopen-verzorgen/goede-zorg-voor-uw-kat"],
+    ["Rijksoverheid: tüysüz ve kıvrık kulaklı kedi yasağı", "https://www.rijksoverheid.nl/onderwerpen/dierenwelzijn/dierenwelzijn-huisdieren/campagne-kies-bewust-voor-een-dier"],
+    ["PDSA: soğan ve sarımsak zehirlenmesi", "https://pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/onion-and-garlic-poisoning-in-cats"],
+    ["Chewy: kediler kaç yıl yaşar", "https://www.chewy.com/education/cat/health-and-wellness/how-long-do-cats-live"],
+    ["APS News: Schrödinger’in kedisi", "https://www.aps.org/apsnews/2002/03/march-1935-schroedingers-paradoxical-cat"],
+    ["Edinburgh Üniversitesi: kedi beden dili (PDF)", "https://vet.ed.ac.uk/sites/default/files/2024-09/Feline%20body%20language.pdf"]
    ]
   }
  ]

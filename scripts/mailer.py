@@ -10,10 +10,13 @@ The workflow runs this every hour (--mode hourly). Each run:
   Only for people who switch them on in their profile (off by default since Dec 2026):
   4. the weekly summary (default: Sunday 18:00); logged in mail_log/weekly-{date}
   5. the daily reminder (default: every day 16:00); logged in mail_log/daily-{date}
+  Parents, on by default (profile: email_kitap):
+  6. the Turkish books results of their child (default: every day 20:00), only on days the child finished
+     something there, so at most one mail a day; logged in mail_log/kitap-{date}
   For the admins: the weekly wish summary (Monday 09:00) and, in August, children move up one groep.
 Since Dec 2026 there is no separate word study mail and no daily Lezen mail any more (git history has them).
 The schedule lives in Firestore settings/mail and is edited on the admin page.
-Manual runs can force one job: --mode news, --mode brief, --mode weekly or --mode daily (ignores the schedule).
+Manual runs can force one job: --mode news, --mode brief, --mode weekly, --mode daily or --mode kitap (ignores the schedule).
 --mode test sends a preview of the next news mail, a sample weekly summary and a sample welcome mail to one
 address (TEST_TO, default: the sending address). It writes nothing, so the real schedule is not affected.
 
@@ -51,6 +54,7 @@ NOTE_NEWS_MAIL = "Haftalık haberi istemiyorsan sitede Profil sayfasından kapat
 NOTE_NEWS = "Bu duyuru NL Oefenbank üyelerine gönderildi."
 NOTE_TALEP = "Bu özet sadece adminlere gider. Zamanını yönetim panelinin E-posta sekmesinden değiştirebilirsin."
 NOTE_BRIEF = "“Haftanın Hollandacası”nı istemiyorsan sitede Profil sayfasından kapatabilirsin."
+NOTE_KITAP = "Bu e-posta sadece çocuğun kitap sorusu çözdüğü gün gelir. İstemiyorsan Profil sayfasından kapatabilirsin."
 NOTE_DAILY = "Günlük hatırlatmayı profilinde sen açtın; istemiyorsan Profil sayfasından kapatabilirsin."
 
 # Site colours (light theme) for the HTML template; inline styles because mail clients drop <style>
@@ -255,7 +259,8 @@ DEFAULT_SCHEDULE = {"news": {"enabled": True, "weekday": 1, "hour": 8},
                     "brief": {"enabled": True, "weekday": 4, "hour": 19},
                     "talep": {"enabled": True, "weekday": 1, "hour": 9},
                     # weekday 0 = every day
-                    "daily": {"enabled": True, "weekday": 0, "hour": 16}}
+                    "daily": {"enabled": True, "weekday": 0, "hour": 16},
+                    "kitap": {"enabled": True, "weekday": 0, "hour": 20}}
 
 
 def load_schedule(db):
@@ -842,6 +847,114 @@ def run_daily(db, sender, now, dry_run=False, force=False):
         log_ref.set({"job": "daily", "date": today, "sent_at": iso(now), "mails": count})
 
 
+# ---------- Turkish books: results of the day for the linked parent ----------
+
+BOOK_MODULES = ("kitaplar", "kitaplar-yazi")   # rounds with a score, and texts without one (kids/kitaplar.html)
+
+
+def wants_kitap(u):
+    """The parent's own switch on the profile page; on by default (the parent can turn it off)."""
+    return u.get("email_kitap", True) is not False
+
+
+def book_index():
+    """From data/kitaplar.json: question id -> question, and test id -> (label, a question to talk about)."""
+    data = json.loads((ROOT / "data" / "kitaplar.json").read_text(encoding="utf-8"))
+    questions, tests = {}, {}
+    for k in data["kitaplar"]:
+        for b in k["bolumler"]:
+            name = f"{k['baslik']}, {b['no']}. bölüm"
+            talk = b["dusun"]
+            tests[f"{k['id']}-{b['id']}"] = (f"{name}: sorular", talk)
+            tests[f"{k['id']}-{b['id']}-sira"] = (f"{name}: olayları sırala", talk)
+            tests[f"{k['id']}-{b['id']}-ozet"] = (f"{name}: kendi özeti", talk)
+            tests[f"{k['id']}-{b['id']}-dusun"] = (f"{name}: düşün ve konuş", talk)
+            questions.update({q["id"]: q for q in b["sorular"]})
+        for x in k.get("ekler", []):
+            tests[f"{k['id']}-{x['id']}"] = (f"{k['baslik']}: {x['baslik']}", [])
+            questions.update({q["id"]: q for q in x["sorular"]})
+        tests[f"{k['id']}-kitap-degerlendirme"] = (f"{k['baslik']}: kitap değerlendirmesi", [])
+    return questions, tests
+
+
+def kitap_text(new, everything, questions, tests, day):
+    """Body of the mail: per exercise the first try ever (that shows whether the chapter was read) and today's rounds,
+    the questions that went wrong today with the right answer, what was written, and one question to talk about."""
+    lines, wrong, talk = [], {}, []
+    by_test = {}
+    for a in sorted(new, key=lambda a: a["finished_at"]):
+        by_test.setdefault(a.get("test") or "", []).append(a)
+    written = []
+    for t, rounds in by_test.items():
+        label, ask = tests.get(t, (rounds[0].get("title") or t, []))
+        talk += [q for q in ask if q not in talk]
+        if rounds[0].get("module") == "kitaplar-yazi":
+            written.append(f"  • {label}")
+            continue
+        first = min((a for a in everything if a.get("test") == t), key=lambda a: a["finished_at"], default=rounds[0])
+        line = f"  • {label}: {rounds[0]['score']}/{rounds[0]['total']}"
+        if first["finished_at"] == rounds[0]["finished_at"]:
+            line += " (ilk deneme)"
+        else:
+            line += f" (ilk denemesi: {first['score']}/{first['total']})"
+        if len(rounds) > 1:
+            line += f", toplam {len(rounds)} tur, sonuncusu {rounds[-1]['score']}/{rounds[-1]['total']}"
+        lines.append(line)
+        for a in rounds:
+            for an in a.get("answers") or []:
+                q = questions.get(an.get("qid"))
+                if q and not an.get("correct"):
+                    wrong[an["qid"]] = q
+    out = []
+    if lines:
+        out.append("Sonuçlar:\n" + "\n".join(lines))
+    if wrong:
+        rows = [f"  • {q['soru']}\n    Doğrusu: {q['dogru']}" + (f" (s. {q['sayfa']})" if q.get("sayfa") else "") for q in list(wrong.values())[:6]]
+        more = f"\n  … ve {len(wrong) - 6} soru daha" if len(wrong) > 6 else ""
+        out.append("Yanlış yaptığı sorular:\n" + "\n".join(rows) + more)
+    if written:
+        out.append("Yazdıkları (sitede okuyabilirsin):\n" + "\n".join(written))
+    if talk:
+        out.append("Birlikte konuşun:\n  " + talk[day.toordinal() % len(talk)])
+    return "\n\n".join(out)
+
+
+def run_kitap(db, sender, now, dry_run=False, force=False):
+    """One mail per child per day to the linked parent, only when the child finished something in the books since the
+    previous run. Sent in the evening instead of after every round: a child often does several rounds in a row."""
+    today = now.astimezone(AMS).date()
+    log_col = db.collection("mail_log")
+    log_ref = log_col.document(f"kitap-{today.isoformat()}")
+    if not force and log_ref.get().exists:
+        print(f"kitap: already sent for {today}")
+        return
+    # Since the last run; a missed evening is made up the next day, but never more than two days back
+    logs = [x.get("sent_at", "") for x in (d.to_dict() for d in log_col.stream()) if x.get("job") == "kitap"]
+    oldest = iso(now - dt.timedelta(hours=48 if logs else 24))
+    since = max([oldest] + logs)
+    users = {d.id: d.to_dict() for d in db.collection("users").stream()}
+    questions, tests = book_index()
+    count = 0
+    for uid, u in users.items():
+        parent = users.get(u.get("parent_uid") or "")
+        if u.get("type") != "child" or not is_approved(u) or not parent or not is_approved(parent) or not parent.get("email") or not wants_kitap(parent):
+            continue
+        col = db.collection("users").document(uid).collection("attempts")
+        # Compared as text by Firestore; the site writes the same UTC format (…Z)
+        if not any(a.to_dict().get("module") in BOOK_MODULES and a.to_dict()["finished_at"] > since for a in where_gte(col, "finished_at", since).stream()):
+            continue
+        everything = [a for a in (d.to_dict() for d in where_gte(col, "finished_at", "2026-12-28").stream()) if a.get("module") in BOOK_MODULES]
+        new = [a for a in everything if a["finished_at"] > since]
+        name = first_name(u) if u.get("name") else "Çocuğun"
+        send_simple(sender, parent["email"], f"NL Oefenbank: {name} kitap çalışması yaptı", f"{name} kitap çalışması yaptı",
+                    f"Merhaba {first_name(parent)},\n\n{kitap_text(new, everything, questions, tests, today)}", NOTE_KITAP,
+                    link=f"{SITE}kids/kitaplar.html", link_label="Bütün sonuçları gör")
+        count += 1
+    print(f"kitap: {count} mails, rounds since {since}")
+    if not dry_run:
+        log_ref.set({"job": "kitap", "date": today.isoformat(), "sent_at": iso(now), "mails": count})
+
+
 # ---------- test: preview mails to one address ----------
 
 def run_test(db, sender, now, to):
@@ -1014,6 +1127,10 @@ def run_scheduled(db, sender, now, dry_run=False):
     if is_due(sched["daily"], now, daily_dates) and now - last_slot(sched["daily"], now) <= DAILY_WINDOW:
         sender.job = "daily"
         run_daily(db, sender, now, dry_run=dry_run)
+    kitap_dates = [x.get("date", "") for x in mail_log if x.get("job") == "kitap"]
+    if is_due(sched["kitap"], now, kitap_dates) and now - last_slot(sched["kitap"], now) <= dt.timedelta(hours=2):
+        sender.job = "kitap"
+        run_kitap(db, sender, now, dry_run=dry_run)
     sender.job = "groep"
     run_groep_up(db, sender, now, dry_run=dry_run)  # does nothing outside August
 
@@ -1030,7 +1147,7 @@ def env_or_stop(names):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["hourly", "news", "weekly", "brief", "talep", "daily", "test", "groep"], required=True,
+    ap.add_argument("--mode", choices=["hourly", "news", "weekly", "brief", "talep", "daily", "kitap", "test", "groep"], required=True,
                     help="hourly = scheduled run; news/weekly/brief = send that job now, ignoring the schedule; test = previews to one address; "
                          "groep = move children up one groep now (use with --dry-run to only see what would change)")
     ap.add_argument("--dry-run", action="store_true")
@@ -1066,6 +1183,8 @@ def main():
         run_brief(db, sender, now, dry_run=args.dry_run, force=True)
     elif args.mode == "daily":
         run_daily(db, sender, now, dry_run=args.dry_run, force=True)
+    elif args.mode == "kitap":
+        run_kitap(db, sender, now, dry_run=args.dry_run, force=True)
     elif args.mode == "groep":
         run_groep_up(db, sender, now, dry_run=args.dry_run, force=True)
     else:
