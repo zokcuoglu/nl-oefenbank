@@ -28,7 +28,6 @@ Son güncelleme: 2026-12-28
 |---|---|---|
 | Düşük | Haberlerin altındaki 999 kelimeden 509'unun kelime sayfası yok, onlar linksiz | Kaynağa (`woorden.csv`) eklenince link kendiliğinden gelir (`build_gloss.py` sayıyor). |
 | Düşük | 64 hazır cümle ve 26 dilbilgisi yapısında Hollandaca açıklama yok | Cümlelerde pek gerekmiyor. |
-| Düşük | Vreemde talen: kısa cümleler | 11 konu hazır. |
 | Düşük | Kelime sayfasına Van Dale linki | Ücretsiz sayfanın adresi doğrulanamadı; doğrulanmadan eklenmeyecek. |
 
 ## Site özellikleri
@@ -44,6 +43,7 @@ Son güncelleme: 2026-12-28
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-12-28 | Vreemde talen: SVG bayraklar (`icons/vlaggen/`), dil başına renk, 20 kısa cümle, testte üç soru tipi (anlam, çeviri, dinleme), “Land en cultuur” (50 soru, `data/talen-cultuur.json`) | #95 |
 | 2026-12-24 | Profil: üç sekme, hemen kayıt, “Biraz daha çalış”; Yönetim: kutular ilgili yere götürüyor, tekrar eden bölümler kalktı | #93 |
 | 2026-12-24 | 654 Hollandaca açıklama; Taalpuzzel’e 25 Aralık’tan itibaren yaklaşık 180 yeni kelime | #93 |
 | 2026-12-24 | Haber sözlük satırları kelime sayfalarına bağlı; öğrenci başka groep’un sayfasını linkle açamıyor; perşembe maili 8 hafta uzadı; Vreemde talen 4 yeni konu | #93 |

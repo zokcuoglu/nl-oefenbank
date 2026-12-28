@@ -328,11 +328,13 @@
       ],
       "vak": "talen",
       "title": "English",
-      "desc": "İngilizce A0–A1: konu konu kelimeler (selamlaşma, sayılar, renkler, hayvanlar, aile, okul, yiyecekler), sesli kartlar, eşleştirme ve test.",
-      "kort": "İngilizce kelimeler, sesli.",
+      "desc": "İngilizce A0–A1: konu konu kelimeler (selamlaşma, sayılar, renkler, hayvanlar, aile, okul, yiyecekler), kısa cümleler, sesli kartlar, eşleştirme ve test; İngiltere ve Amerika kültürü.",
+      "kort": "Kelimeler, cümleler ve ülke soruları.",
       "href": "talen/?taal=en",
       "status": "ready",
-      "icon": "🇬🇧"
+      "icon": "🇬🇧",
+      "vlag": "gb",
+      "kleur": "#24408E"
     },
     {
       "id": "talen-es",
@@ -345,11 +347,13 @@
       ],
       "vak": "talen",
       "title": "Español",
-      "desc": "İspanyolca A0–A1: konu konu kelimeler, sesli kartlar, eşleştirme ve test.",
-      "kort": "İspanyolca kelimeler, sesli.",
+      "desc": "İspanyolca A0–A1: konu konu kelimeler ve kısa cümleler, sesli kartlar, eşleştirme ve test; İspanya, Meksika ve Arjantin kültürü.",
+      "kort": "Kelimeler, cümleler ve ülke soruları.",
       "href": "talen/?taal=es",
       "status": "ready",
-      "icon": "🇪🇸"
+      "icon": "🇪🇸",
+      "vlag": "es",
+      "kleur": "#B3141B"
     },
     {
       "id": "talen-de",
@@ -362,11 +366,13 @@
       ],
       "vak": "talen",
       "title": "Deutsch",
-      "desc": "Almanca A0–A1: konu konu kelimeler, sesli kartlar, eşleştirme ve test.",
-      "kort": "Almanca kelimeler, sesli.",
+      "desc": "Almanca A0–A1: konu konu kelimeler ve kısa cümleler, sesli kartlar, eşleştirme ve test; Almanya, Avusturya ve İsviçre kültürü.",
+      "kort": "Kelimeler, cümleler ve ülke soruları.",
       "href": "talen/?taal=de",
       "status": "ready",
-      "icon": "🇩🇪"
+      "icon": "🇩🇪",
+      "vlag": "de",
+      "kleur": "#8A6100"
     },
     {
       "id": "g5-rekenen",

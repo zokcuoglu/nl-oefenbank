@@ -1,5 +1,5 @@
 {
- "_about": "Foreign languages for students (talen/index.html): A0-A1 words per theme. Each word: nl (Dutch meaning), tr (Turkish), e (emoji), and the word in en / es / de (Spanish and German with their article, because the article belongs to the word). id = <theme>-<number>, the same for every language; saved answers use <lang>-<id>.",
+ "_about": "Foreign languages for students (talen/index.html): A0-A1 words per theme. Each word: nl (Dutch meaning), tr (Turkish), e (emoji), and the word in en / es / de (Spanish and German with their article, because the article belongs to the word). id = <theme>-<number>, the same for every language; saved answers use <lang>-<id>. vlag = icons/vlaggen/<code>.svg (Windows shows no flag emoji), kleur = page colour, donker + band = background and flag stripe of the culture tile, landen = countries in the culture quiz (data/talen-cultuur.json). Themes with zinnen: true hold short sentences.",
  "talen": [
   {
    "id": "en",
@@ -7,7 +7,15 @@
    "tr": "İngilizce",
    "eigen": "English",
    "flag": "🇬🇧",
-   "voice": "en-GB"
+   "voice": "en-GB",
+   "vlag": "gb",
+   "kleur": "#24408E",
+   "landen": [
+    "gb",
+    "us"
+   ],
+   "donker": "#24408E",
+   "band": "linear-gradient(90deg,#C8102E 0 33.3%,#fff 0 66.6%,#C8102E 0)"
   },
   {
    "id": "es",
@@ -15,7 +23,16 @@
    "tr": "İspanyolca",
    "eigen": "Español",
    "flag": "🇪🇸",
-   "voice": "es-ES"
+   "voice": "es-ES",
+   "vlag": "es",
+   "kleur": "#B3141B",
+   "landen": [
+    "es",
+    "mx",
+    "ar"
+   ],
+   "donker": "#B3141B",
+   "band": "linear-gradient(90deg,#F1BF00,#F1BF00)"
   },
   {
    "id": "de",
@@ -23,7 +40,16 @@
    "tr": "Almanca",
    "eigen": "Deutsch",
    "flag": "🇩🇪",
-   "voice": "de-DE"
+   "voice": "de-DE",
+   "vlag": "de",
+   "kleur": "#8A6100",
+   "landen": [
+    "de",
+    "at",
+    "ch"
+   ],
+   "donker": "#1f1f1f",
+   "band": "linear-gradient(90deg,#D00 0 50%,#FFCE00 0)"
   }
  ],
  "themas": [
@@ -704,9 +730,595 @@
     }
    ]
   },
-    {"id": "lichaam", "icon": "🧍", "nl": "Lichaam", "tr": "Vücut", "woorden": [{"id": "lichaam-1", "nl": "het hoofd", "tr": "baş", "e": "🙂", "en": "head", "es": "la cabeza", "de": "der Kopf"}, {"id": "lichaam-2", "nl": "de hand", "tr": "el", "e": "✋", "en": "hand", "es": "la mano", "de": "die Hand"}, {"id": "lichaam-3", "nl": "de arm", "tr": "kol", "e": "💪", "en": "arm", "es": "el brazo", "de": "der Arm"}, {"id": "lichaam-4", "nl": "het been", "tr": "bacak", "e": "🦵", "en": "leg", "es": "la pierna", "de": "das Bein"}, {"id": "lichaam-5", "nl": "de voet", "tr": "ayak", "e": "🦶", "en": "foot", "es": "el pie", "de": "der Fuß"}, {"id": "lichaam-6", "nl": "het oog", "tr": "göz", "e": "👁️", "en": "eye", "es": "el ojo", "de": "das Auge"}, {"id": "lichaam-7", "nl": "het oor", "tr": "kulak", "e": "👂", "en": "ear", "es": "la oreja", "de": "das Ohr"}, {"id": "lichaam-8", "nl": "de neus", "tr": "burun", "e": "👃", "en": "nose", "es": "la nariz", "de": "die Nase"}, {"id": "lichaam-9", "nl": "de mond", "tr": "ağız", "e": "👄", "en": "mouth", "es": "la boca", "de": "der Mund"}, {"id": "lichaam-10", "nl": "de tand", "tr": "diş", "e": "🦷", "en": "tooth", "es": "el diente", "de": "der Zahn"}]},
-    {"id": "kleren", "icon": "👕", "nl": "Kleren", "tr": "Giysiler", "woorden": [{"id": "kleren-1", "nl": "de broek", "tr": "pantolon", "e": "👖", "en": "trousers", "es": "los pantalones", "de": "die Hose"}, {"id": "kleren-2", "nl": "de jas", "tr": "mont", "e": "🧥", "en": "coat", "es": "el abrigo", "de": "die Jacke"}, {"id": "kleren-3", "nl": "de schoen", "tr": "ayakkabı", "e": "👟", "en": "shoe", "es": "el zapato", "de": "der Schuh"}, {"id": "kleren-4", "nl": "de sok", "tr": "çorap", "e": "🧦", "en": "sock", "es": "el calcetín", "de": "die Socke"}, {"id": "kleren-5", "nl": "de jurk", "tr": "elbise", "e": "👗", "en": "dress", "es": "el vestido", "de": "das Kleid"}, {"id": "kleren-6", "nl": "het T-shirt", "tr": "tişört", "e": "👕", "en": "T-shirt", "es": "la camiseta", "de": "das T-Shirt"}, {"id": "kleren-7", "nl": "de muts", "tr": "bere", "e": "🎿", "en": "hat", "es": "el gorro", "de": "die Mütze"}, {"id": "kleren-8", "nl": "de sjaal", "tr": "atkı", "e": "🧣", "en": "scarf", "es": "la bufanda", "de": "der Schal"}, {"id": "kleren-9", "nl": "de bril", "tr": "gözlük", "e": "👓", "en": "glasses", "es": "las gafas", "de": "die Brille"}, {"id": "kleren-10", "nl": "de handschoen", "tr": "eldiven", "e": "🧤", "en": "glove", "es": "el guante", "de": "der Handschuh"}]},
-    {"id": "weer", "icon": "🌦️", "nl": "Weer", "tr": "Hava", "woorden": [{"id": "weer-1", "nl": "de zon", "tr": "güneş", "e": "☀️", "en": "sun", "es": "el sol", "de": "die Sonne"}, {"id": "weer-2", "nl": "de regen", "tr": "yağmur", "e": "🌧️", "en": "rain", "es": "la lluvia", "de": "der Regen"}, {"id": "weer-3", "nl": "de sneeuw", "tr": "kar", "e": "❄️", "en": "snow", "es": "la nieve", "de": "der Schnee"}, {"id": "weer-4", "nl": "de wind", "tr": "rüzgâr", "e": "💨", "en": "wind", "es": "el viento", "de": "der Wind"}, {"id": "weer-5", "nl": "de wolk", "tr": "bulut", "e": "☁️", "en": "cloud", "es": "la nube", "de": "die Wolke"}, {"id": "weer-6", "nl": "de storm", "tr": "fırtına", "e": "🌪️", "en": "storm", "es": "la tormenta", "de": "der Sturm"}, {"id": "weer-7", "nl": "de regenboog", "tr": "gökkuşağı", "e": "🌈", "en": "rainbow", "es": "el arcoíris", "de": "der Regenbogen"}, {"id": "weer-8", "nl": "warm", "tr": "sıcak", "e": "🥵", "en": "warm", "es": "caliente", "de": "warm"}, {"id": "weer-9", "nl": "koud", "tr": "soğuk", "e": "🥶", "en": "cold", "es": "frío", "de": "kalt"}, {"id": "weer-10", "nl": "de paraplu", "tr": "şemsiye", "e": "☂️", "en": "umbrella", "es": "el paraguas", "de": "der Regenschirm"}]},
-    {"id": "dagen", "icon": "📅", "nl": "Dagen en tijd", "tr": "Günler ve zaman", "woorden": [{"id": "dagen-1", "nl": "maandag", "tr": "pazartesi", "e": "1️⃣", "en": "Monday", "es": "lunes", "de": "Montag"}, {"id": "dagen-2", "nl": "dinsdag", "tr": "salı", "e": "2️⃣", "en": "Tuesday", "es": "martes", "de": "Dienstag"}, {"id": "dagen-3", "nl": "woensdag", "tr": "çarşamba", "e": "3️⃣", "en": "Wednesday", "es": "miércoles", "de": "Mittwoch"}, {"id": "dagen-4", "nl": "donderdag", "tr": "perşembe", "e": "4️⃣", "en": "Thursday", "es": "jueves", "de": "Donnerstag"}, {"id": "dagen-5", "nl": "vrijdag", "tr": "cuma", "e": "5️⃣", "en": "Friday", "es": "viernes", "de": "Freitag"}, {"id": "dagen-6", "nl": "zaterdag", "tr": "cumartesi", "e": "6️⃣", "en": "Saturday", "es": "sábado", "de": "Samstag"}, {"id": "dagen-7", "nl": "zondag", "tr": "pazar", "e": "7️⃣", "en": "Sunday", "es": "domingo", "de": "Sonntag"}, {"id": "dagen-8", "nl": "vandaag", "tr": "bugün", "e": "📍", "en": "today", "es": "hoy", "de": "heute"}, {"id": "dagen-9", "nl": "morgen", "tr": "yarın", "e": "➡️", "en": "tomorrow", "es": "mañana", "de": "morgen"}, {"id": "dagen-10", "nl": "gisteren", "tr": "dün", "e": "⬅️", "en": "yesterday", "es": "ayer", "de": "gestern"}]}
-  ]
+  {
+   "id": "lichaam",
+   "icon": "🧍",
+   "nl": "Lichaam",
+   "tr": "Vücut",
+   "woorden": [
+    {
+     "id": "lichaam-1",
+     "nl": "het hoofd",
+     "tr": "baş",
+     "e": "🙂",
+     "en": "head",
+     "es": "la cabeza",
+     "de": "der Kopf"
+    },
+    {
+     "id": "lichaam-2",
+     "nl": "de hand",
+     "tr": "el",
+     "e": "✋",
+     "en": "hand",
+     "es": "la mano",
+     "de": "die Hand"
+    },
+    {
+     "id": "lichaam-3",
+     "nl": "de arm",
+     "tr": "kol",
+     "e": "💪",
+     "en": "arm",
+     "es": "el brazo",
+     "de": "der Arm"
+    },
+    {
+     "id": "lichaam-4",
+     "nl": "het been",
+     "tr": "bacak",
+     "e": "🦵",
+     "en": "leg",
+     "es": "la pierna",
+     "de": "das Bein"
+    },
+    {
+     "id": "lichaam-5",
+     "nl": "de voet",
+     "tr": "ayak",
+     "e": "🦶",
+     "en": "foot",
+     "es": "el pie",
+     "de": "der Fuß"
+    },
+    {
+     "id": "lichaam-6",
+     "nl": "het oog",
+     "tr": "göz",
+     "e": "👁️",
+     "en": "eye",
+     "es": "el ojo",
+     "de": "das Auge"
+    },
+    {
+     "id": "lichaam-7",
+     "nl": "het oor",
+     "tr": "kulak",
+     "e": "👂",
+     "en": "ear",
+     "es": "la oreja",
+     "de": "das Ohr"
+    },
+    {
+     "id": "lichaam-8",
+     "nl": "de neus",
+     "tr": "burun",
+     "e": "👃",
+     "en": "nose",
+     "es": "la nariz",
+     "de": "die Nase"
+    },
+    {
+     "id": "lichaam-9",
+     "nl": "de mond",
+     "tr": "ağız",
+     "e": "👄",
+     "en": "mouth",
+     "es": "la boca",
+     "de": "der Mund"
+    },
+    {
+     "id": "lichaam-10",
+     "nl": "de tand",
+     "tr": "diş",
+     "e": "🦷",
+     "en": "tooth",
+     "es": "el diente",
+     "de": "der Zahn"
+    }
+   ]
+  },
+  {
+   "id": "kleren",
+   "icon": "👕",
+   "nl": "Kleren",
+   "tr": "Giysiler",
+   "woorden": [
+    {
+     "id": "kleren-1",
+     "nl": "de broek",
+     "tr": "pantolon",
+     "e": "👖",
+     "en": "trousers",
+     "es": "los pantalones",
+     "de": "die Hose"
+    },
+    {
+     "id": "kleren-2",
+     "nl": "de jas",
+     "tr": "mont",
+     "e": "🧥",
+     "en": "coat",
+     "es": "el abrigo",
+     "de": "die Jacke"
+    },
+    {
+     "id": "kleren-3",
+     "nl": "de schoen",
+     "tr": "ayakkabı",
+     "e": "👟",
+     "en": "shoe",
+     "es": "el zapato",
+     "de": "der Schuh"
+    },
+    {
+     "id": "kleren-4",
+     "nl": "de sok",
+     "tr": "çorap",
+     "e": "🧦",
+     "en": "sock",
+     "es": "el calcetín",
+     "de": "die Socke"
+    },
+    {
+     "id": "kleren-5",
+     "nl": "de jurk",
+     "tr": "elbise",
+     "e": "👗",
+     "en": "dress",
+     "es": "el vestido",
+     "de": "das Kleid"
+    },
+    {
+     "id": "kleren-6",
+     "nl": "het T-shirt",
+     "tr": "tişört",
+     "e": "👕",
+     "en": "T-shirt",
+     "es": "la camiseta",
+     "de": "das T-Shirt"
+    },
+    {
+     "id": "kleren-7",
+     "nl": "de muts",
+     "tr": "bere",
+     "e": "🎿",
+     "en": "hat",
+     "es": "el gorro",
+     "de": "die Mütze"
+    },
+    {
+     "id": "kleren-8",
+     "nl": "de sjaal",
+     "tr": "atkı",
+     "e": "🧣",
+     "en": "scarf",
+     "es": "la bufanda",
+     "de": "der Schal"
+    },
+    {
+     "id": "kleren-9",
+     "nl": "de bril",
+     "tr": "gözlük",
+     "e": "👓",
+     "en": "glasses",
+     "es": "las gafas",
+     "de": "die Brille"
+    },
+    {
+     "id": "kleren-10",
+     "nl": "de handschoen",
+     "tr": "eldiven",
+     "e": "🧤",
+     "en": "glove",
+     "es": "el guante",
+     "de": "der Handschuh"
+    }
+   ]
+  },
+  {
+   "id": "weer",
+   "icon": "🌦️",
+   "nl": "Weer",
+   "tr": "Hava",
+   "woorden": [
+    {
+     "id": "weer-1",
+     "nl": "de zon",
+     "tr": "güneş",
+     "e": "☀️",
+     "en": "sun",
+     "es": "el sol",
+     "de": "die Sonne"
+    },
+    {
+     "id": "weer-2",
+     "nl": "de regen",
+     "tr": "yağmur",
+     "e": "🌧️",
+     "en": "rain",
+     "es": "la lluvia",
+     "de": "der Regen"
+    },
+    {
+     "id": "weer-3",
+     "nl": "de sneeuw",
+     "tr": "kar",
+     "e": "❄️",
+     "en": "snow",
+     "es": "la nieve",
+     "de": "der Schnee"
+    },
+    {
+     "id": "weer-4",
+     "nl": "de wind",
+     "tr": "rüzgâr",
+     "e": "💨",
+     "en": "wind",
+     "es": "el viento",
+     "de": "der Wind"
+    },
+    {
+     "id": "weer-5",
+     "nl": "de wolk",
+     "tr": "bulut",
+     "e": "☁️",
+     "en": "cloud",
+     "es": "la nube",
+     "de": "die Wolke"
+    },
+    {
+     "id": "weer-6",
+     "nl": "de storm",
+     "tr": "fırtına",
+     "e": "🌪️",
+     "en": "storm",
+     "es": "la tormenta",
+     "de": "der Sturm"
+    },
+    {
+     "id": "weer-7",
+     "nl": "de regenboog",
+     "tr": "gökkuşağı",
+     "e": "🌈",
+     "en": "rainbow",
+     "es": "el arcoíris",
+     "de": "der Regenbogen"
+    },
+    {
+     "id": "weer-8",
+     "nl": "warm",
+     "tr": "sıcak",
+     "e": "🥵",
+     "en": "warm",
+     "es": "caliente",
+     "de": "warm"
+    },
+    {
+     "id": "weer-9",
+     "nl": "koud",
+     "tr": "soğuk",
+     "e": "🥶",
+     "en": "cold",
+     "es": "frío",
+     "de": "kalt"
+    },
+    {
+     "id": "weer-10",
+     "nl": "de paraplu",
+     "tr": "şemsiye",
+     "e": "☂️",
+     "en": "umbrella",
+     "es": "el paraguas",
+     "de": "der Regenschirm"
+    }
+   ]
+  },
+  {
+   "id": "dagen",
+   "icon": "📅",
+   "nl": "Dagen en tijd",
+   "tr": "Günler ve zaman",
+   "woorden": [
+    {
+     "id": "dagen-1",
+     "nl": "maandag",
+     "tr": "pazartesi",
+     "e": "1️⃣",
+     "en": "Monday",
+     "es": "lunes",
+     "de": "Montag"
+    },
+    {
+     "id": "dagen-2",
+     "nl": "dinsdag",
+     "tr": "salı",
+     "e": "2️⃣",
+     "en": "Tuesday",
+     "es": "martes",
+     "de": "Dienstag"
+    },
+    {
+     "id": "dagen-3",
+     "nl": "woensdag",
+     "tr": "çarşamba",
+     "e": "3️⃣",
+     "en": "Wednesday",
+     "es": "miércoles",
+     "de": "Mittwoch"
+    },
+    {
+     "id": "dagen-4",
+     "nl": "donderdag",
+     "tr": "perşembe",
+     "e": "4️⃣",
+     "en": "Thursday",
+     "es": "jueves",
+     "de": "Donnerstag"
+    },
+    {
+     "id": "dagen-5",
+     "nl": "vrijdag",
+     "tr": "cuma",
+     "e": "5️⃣",
+     "en": "Friday",
+     "es": "viernes",
+     "de": "Freitag"
+    },
+    {
+     "id": "dagen-6",
+     "nl": "zaterdag",
+     "tr": "cumartesi",
+     "e": "6️⃣",
+     "en": "Saturday",
+     "es": "sábado",
+     "de": "Samstag"
+    },
+    {
+     "id": "dagen-7",
+     "nl": "zondag",
+     "tr": "pazar",
+     "e": "7️⃣",
+     "en": "Sunday",
+     "es": "domingo",
+     "de": "Sonntag"
+    },
+    {
+     "id": "dagen-8",
+     "nl": "vandaag",
+     "tr": "bugün",
+     "e": "📍",
+     "en": "today",
+     "es": "hoy",
+     "de": "heute"
+    },
+    {
+     "id": "dagen-9",
+     "nl": "morgen",
+     "tr": "yarın",
+     "e": "➡️",
+     "en": "tomorrow",
+     "es": "mañana",
+     "de": "morgen"
+    },
+    {
+     "id": "dagen-10",
+     "nl": "gisteren",
+     "tr": "dün",
+     "e": "⬅️",
+     "en": "yesterday",
+     "es": "ayer",
+     "de": "gestern"
+    }
+   ]
+  },
+  {
+   "id": "zinnen",
+   "icon": "💬",
+   "nl": "Zinnen: over mij",
+   "tr": "Cümleler: ben",
+   "zinnen": true,
+   "woorden": [
+    {
+     "id": "zinnen-1",
+     "nl": "Ik ben tien jaar.",
+     "tr": "On yaşındayım.",
+     "e": "🎂",
+     "en": "I am ten years old.",
+     "es": "Tengo diez años.",
+     "de": "Ich bin zehn Jahre alt."
+    },
+    {
+     "id": "zinnen-2",
+     "nl": "Ik woon in Nederland.",
+     "tr": "Hollanda'da yaşıyorum.",
+     "e": "🏠",
+     "en": "I live in the Netherlands.",
+     "es": "Vivo en los Países Bajos.",
+     "de": "Ich wohne in den Niederlanden."
+    },
+    {
+     "id": "zinnen-3",
+     "nl": "Ik hou van voetbal.",
+     "tr": "Futbolu severim.",
+     "e": "⚽",
+     "en": "I like football.",
+     "es": "Me gusta el fútbol.",
+     "de": "Ich mag Fußball."
+    },
+    {
+     "id": "zinnen-4",
+     "nl": "Ik heb een broer.",
+     "tr": "Bir erkek kardeşim var.",
+     "e": "👦",
+     "en": "I have a brother.",
+     "es": "Tengo un hermano.",
+     "de": "Ich habe einen Bruder."
+    },
+    {
+     "id": "zinnen-5",
+     "nl": "Ik ga naar school.",
+     "tr": "Okula gidiyorum.",
+     "e": "🏫",
+     "en": "I go to school.",
+     "es": "Voy a la escuela.",
+     "de": "Ich gehe zur Schule."
+    },
+    {
+     "id": "zinnen-6",
+     "nl": "Ik lees een boek.",
+     "tr": "Kitap okuyorum.",
+     "e": "📖",
+     "en": "I am reading a book.",
+     "es": "Leo un libro.",
+     "de": "Ich lese ein Buch."
+    },
+    {
+     "id": "zinnen-7",
+     "nl": "Ik heb honger.",
+     "tr": "Acıktım.",
+     "e": "🍽️",
+     "en": "I am hungry.",
+     "es": "Tengo hambre.",
+     "de": "Ich habe Hunger."
+    },
+    {
+     "id": "zinnen-8",
+     "nl": "Ik heb dorst.",
+     "tr": "Susadım.",
+     "e": "🥤",
+     "en": "I am thirsty.",
+     "es": "Tengo sed.",
+     "de": "Ich habe Durst."
+    },
+    {
+     "id": "zinnen-9",
+     "nl": "Ik ben blij.",
+     "tr": "Mutluyum.",
+     "e": "😊",
+     "en": "I am happy.",
+     "es": "Estoy feliz.",
+     "de": "Ich bin glücklich."
+    },
+    {
+     "id": "zinnen-10",
+     "nl": "Mijn lievelingskleur is blauw.",
+     "tr": "En sevdiğim renk mavi.",
+     "e": "🔵",
+     "en": "My favourite colour is blue.",
+     "es": "Mi color favorito es el azul.",
+     "de": "Meine Lieblingsfarbe ist Blau."
+    }
+   ]
+  },
+  {
+   "id": "praten",
+   "icon": "🗣️",
+   "nl": "Zinnen: praten met anderen",
+   "tr": "Cümleler: konuşma",
+   "zinnen": true,
+   "woorden": [
+    {
+     "id": "praten-1",
+     "nl": "Hoe heet je?",
+     "tr": "Adın ne?",
+     "e": "🙋",
+     "en": "What is your name?",
+     "es": "¿Cómo te llamas?",
+     "de": "Wie heißt du?"
+    },
+    {
+     "id": "praten-2",
+     "nl": "Waar kom je vandaan?",
+     "tr": "Nerelisin?",
+     "e": "🌍",
+     "en": "Where are you from?",
+     "es": "¿De dónde eres?",
+     "de": "Woher kommst du?"
+    },
+    {
+     "id": "praten-3",
+     "nl": "Hoe oud ben je?",
+     "tr": "Kaç yaşındasın?",
+     "e": "🎈",
+     "en": "How old are you?",
+     "es": "¿Cuántos años tienes?",
+     "de": "Wie alt bist du?"
+    },
+    {
+     "id": "praten-4",
+     "nl": "Ik begrijp het niet.",
+     "tr": "Anlamıyorum.",
+     "e": "🤔",
+     "en": "I don't understand.",
+     "es": "No entiendo.",
+     "de": "Ich verstehe das nicht."
+    },
+    {
+     "id": "praten-5",
+     "nl": "Kun je me helpen?",
+     "tr": "Bana yardım edebilir misin?",
+     "e": "🤝",
+     "en": "Can you help me?",
+     "es": "¿Puedes ayudarme?",
+     "de": "Kannst du mir helfen?"
+    },
+    {
+     "id": "praten-6",
+     "nl": "Waar is het toilet?",
+     "tr": "Tuvalet nerede?",
+     "e": "🚻",
+     "en": "Where is the toilet?",
+     "es": "¿Dónde está el baño?",
+     "de": "Wo ist die Toilette?"
+    },
+    {
+     "id": "praten-7",
+     "nl": "Hoeveel kost het?",
+     "tr": "Kaç para?",
+     "e": "💶",
+     "en": "How much is it?",
+     "es": "¿Cuánto cuesta?",
+     "de": "Wie viel kostet das?"
+    },
+    {
+     "id": "praten-8",
+     "nl": "Mag ik water, alsjeblieft?",
+     "tr": "Su alabilir miyim, lütfen?",
+     "e": "💧",
+     "en": "Can I have some water, please?",
+     "es": "¿Me das agua, por favor?",
+     "de": "Kann ich bitte Wasser haben?"
+    },
+    {
+     "id": "praten-9",
+     "nl": "Zullen we voetballen?",
+     "tr": "Futbol oynayalım mı?",
+     "e": "🥅",
+     "en": "Shall we play football?",
+     "es": "¿Jugamos al fútbol?",
+     "de": "Wollen wir Fußball spielen?"
+    },
+    {
+     "id": "praten-10",
+     "nl": "Tot morgen!",
+     "tr": "Yarın görüşürüz!",
+     "e": "👋",
+     "en": "See you tomorrow!",
+     "es": "¡Hasta mañana!",
+     "de": "Bis morgen!"
+    }
+   ]
+  }
+ ]
 }

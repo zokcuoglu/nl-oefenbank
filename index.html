@@ -96,6 +96,8 @@ a.kcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-he
   background:color-mix(in srgb,var(--c) 13%,var(--surface));border:2px solid color-mix(in srgb,var(--c) 30%,var(--surface));transition:transform .12s,border-color .12s}
 a.kcard:hover,a.kcard:focus-visible{border-color:var(--c);transform:translateY(-2px)}
 a.kcard .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:30px;background:var(--c);margin-bottom:4px}
+/* Language cards: a drawn flag instead of the emoji (Windows shows flag emoji as letters) */
+a.kcard img.vlag{height:44px;width:auto;border-radius:6px;box-shadow:0 0 0 1px #0003;margin:4px 0 8px}
 a.kcard b{font-size:17px;line-height:1.2}a.kcard>span.sub{color:var(--muted);font-size:14px;line-height:1.35}
 a.kcard .chip{margin-top:auto;background:var(--surface)}
 #app:has(.hallo){gap:26px}
@@ -254,7 +256,8 @@ const VAKKEN = [
 ];
 function kidCard(m, color) {
   const last = lastBy[m.id];
-  return `<a class="kcard" style="--c:${color}" href="${ROOT}${m.href}"><span class="ic" aria-hidden="true">${m.icon || "⭐"}</span><b>${esc(m.title)}</b><span class="sub">${esc(m.kort || "")}</span>${last ? `<span class="chip num">son: ${last.score}/${last.total}</span>` : ""}</a>`;
+  const ic = m.vlag ? `<img class="vlag" src="${ROOT}icons/vlaggen/${m.vlag}.svg" alt="">` : `<span class="ic" aria-hidden="true">${m.icon || "⭐"}</span>`;
+  return `<a class="kcard" style="--c:${m.kleur || color}" href="${ROOT}${m.href}">${ic}<b>${esc(m.title)}</b><span class="sub">${esc(m.kort || "")}</span>${last ? `<span class="chip num">son: ${last.score}/${last.total}</span>` : ""}</a>`;
 }
 // Themes (for the current school theme on the student home); only loaded for children
 const temas = isChild ? await fetch(`${ROOT}data/temalar.json`, { cache: "no-cache" }).then(r => r.json()).catch(() => null) : null;
