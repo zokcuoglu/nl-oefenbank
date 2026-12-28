@@ -114,6 +114,7 @@ a.kcard .chip{margin-top:auto;background:var(--surface)}
 <script type="module">
 // Home page: shows the exercise catalog filtered by account type.
 // Adults see NT2 + kids; child accounts see only the kids area.
+import { onlyList, cardAllowed, SECTIONS as PARTS } from "./js/toegang.js";
 import { gate, userBox, esc, loadAllAttempts, ROOT, saveAttempt, loadAttempts, db } from "./js/core.js";
 // New functions go in their own file, not in core.js (an older core.js may still be cached; see woordle-api.js)
 import { saveWoordlePlay, loadWoordlePlays } from "./js/woordle-api.js";
@@ -159,6 +160,9 @@ const realAdmin = profile.role === "admin" && !profile._view;
 const gameOn = m => realAdmin || topicOpen["game:" + m.id] !== false;
 // max_groep in the catalog: children above that groep do not get the game (Zana: not educational enough from groep 5 on)
 const groepOk = m => profile.type !== "child" || !m.max_groep || Number((profile.groep || "").replace("groep", "") || 9) <= m.max_groep;
+// A student for whom the admin opened only some sections (js/toegang.js)
+const only = profile.type === "child" ? onlyList(topicOpen, user.uid) : [];
+const inOnly = m => !only.length || cardAllowed(m, topicOpen, user.uid, ROOT);
 const cardShown = m => !m.open_any || (profile.role === "admin" && !profile._view) || m.open_any.some(id => topicOpen[id] === true);
 
 function kidsSection() {
@@ -212,7 +216,7 @@ const byId = Object.fromEntries(cat.modules.map(m => [m.id, m]));
 const recent = [];
 for (const a of attempts) {
   const m = byId[a.module];
-  const allowed = m && m.status === "ready" && groepOk(m) && !m.href.startsWith("#") && !(isChild && ["nt2", "media", "dersler"].includes(m.area));
+  const allowed = m && m.status === "ready" && groepOk(m) && (!isChild || (inOnly(m) && gameOn(m))) && !m.href.startsWith("#") && !(isChild && ["nt2", "media", "dersler"].includes(m.area));
   if (allowed && !recent.includes(m)) recent.push(m);
   if (recent.length === 3) break;
 }
@@ -266,24 +270,24 @@ const temas = isChild ? await fetch(`${ROOT}data/temalar.json`, { cache: "no-cac
 function studentHome() {
   const g = profile.groep;
   if (!g) return `<div class="notice">Grubun henüz ayarlanmamış. Yöneticiden profiline grubunu eklemesini iste.</div>`;
-  const mine = cat.modules.filter(m => m.status === "ready" && m.home !== false && m.vak && (
+  const mine = cat.modules.filter(m => m.status === "ready" && m.home !== false && m.vak && inOnly(m) && (
     m.area === "kids" ? [].concat(m.group).includes(g) && cardShown(m) : m.area === "slimspel" && gameOn(m) && groepOk(m)));
   const blocks = VAKKEN.map(v => { const ms = mine.filter(m => m.vak === v.id); return ms.length ? `<section class="vak${ms.length > 2 ? " wide" : ""}" style="--c:${v.c}">
     <h2><span class="vi" aria-hidden="true">${v.i}</span>${esc(v.nl)} <span class="muted">· ${esc(v.tr)}</span></h2><div class="kcards">${ms.map(m => kidCard(m, v.c)).join("")}</div></section>` : ""; }).join("");
   const verder = recent.length ? `<section class="verder"><h2><span class="vi" aria-hidden="true">⏯️</span>Verder <span class="muted">· kaldığın yerden devam et</span></h2><div class="kcards">${recent.map(m => kidCard(m, (VAKKEN.find(v => v.id === m.vak) || {}).c || "#5D6577")).join("")}</div></section>` : "";
   // The current school theme of this groep, big on top
   const th = (temas?.themas || []).find(t => t.current && t.groups.includes(g));
-  const spot = th ? `<a class="spot" style="background:${th.band}" href="${ROOT}temalar/#t-${esc(th.id)}"><span class="ic">${th.icon}</span>
+  const spot = th && (!only.length || only.includes("temalar")) ? `<a class="spot" style="background:${th.band}" href="${ROOT}temalar/#t-${esc(th.id)}"><span class="ic">${th.icon}</span>
     <span><b>Thema ${esc(th.nl)}</b><span>Güncel okul teması · ${esc(th.tr)}</span></span><span class="go">Oefenen →</span></a>` : "";
   const datum = new Date().toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "long" });
   return `<section class="hallo"><span class="wave" aria-hidden="true">👋</span><div><h1>Hallo ${esc((profile.name || user.displayName || "").split(" ")[0])}!</h1>
-    <p>${esc(cat.groups[g] || g)} · ${esc(datum)} · Wat ga je vandaag doen? <span>Bugün ne yapacaksın?</span></p></div></section>${spot}${liveBand}${verder}<div class="vakken">${blocks}</div>`;
+    <p>${esc(cat.groups[g] || g)} · ${esc(datum)} · Wat ga je vandaag doen? <span>Bugün ne yapacaksın?</span></p></div></section>${only.length ? `<div class="notice">Şu an senin için açık: <b>${only.map(s => esc(PARTS[s])).join(", ")}</b></div>` : ""}${spot}${liveBand}${verder}<div class="vakken">${blocks}</div>`;
 }
 
 // Live quiz with a big screen and phones: a band on top, because people look for it when they are already sitting together.
 // In every tab for adults (also above the daily games); for students under the welcome, unless the admin switched the game off.
 const live = byId["goster-kendini"];
-const liveBand = live && (!isChild || gameOn(live)) ? `<a class="spot" style="background:linear-gradient(120deg,#25122f,#6b3a78)" href="${ROOT}${live.href}"><span class="ic" aria-hidden="true">${live.icon}</span>
+const liveBand = live && (!isChild || (gameOn(live) && inOnly(live))) ? `<a class="spot" style="background:linear-gradient(120deg,#25122f,#6b3a78)" href="${ROOT}${live.href}"><span class="ic" aria-hidden="true">${live.icon}</span>
   <span><b>${esc(live.title)}</b><span>${esc(isChild ? live.kort : live.desc)}</span></span><span class="go">${isChild ? "Katıl" : "Oyna"} →</span></a>` : "";
 if (!isChild) document.getElementById("games").insertAdjacentHTML("afterbegin", liveBand);
 
