@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<meta name="theme-color" content="#9A4A12">
+<title>Türkçe kitaplar · NL Oefenbank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+/* Turkish books: book -> chapter -> questions, put the events in order, own summary, open questions.
+   All content comes from data/kitaplar.json; a new book or chapter needs no code. */
+:root{
+  --paper:#fbf3ea;--card:#ffffff;--ink:#33231a;--muted:#75614f;--line:#ead9c6;--c:#9A4A12;--on-c:#ffffff;
+  --good:#1f7a44;--good-bg:#e1f5e8;--bad:#b5352b;--bad-bg:#fde6e3;
+  --f-display:"Fredoka","Trebuchet MS",system-ui,sans-serif;--f-body:"Andika","Verdana",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root{--paper:#1c1511;--card:#2a201a;--ink:#f5e9de;--muted:#c3ac98;--line:#4a392d;--c:#f0a267;--on-c:#2a1608;--good:#7fd6a0;--good-bg:#173a28;--bad:#f2a199;--bad-bg:#45201d;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:14px 16px 48px}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.2}
+h1{font-size:30px}h2{font-size:22px;margin:26px 0 10px}h3{font-size:19px}
+a{color:inherit}
+.sitebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-size:15px}
+.back{background:none;border:none;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;padding:8px 0}
+.lead{color:var(--muted);margin:6px 0 16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:14px;text-align:left;cursor:pointer;font:inherit;color:inherit;
+  background:color-mix(in srgb,var(--c) 9%,var(--card));border:2px solid color-mix(in srgb,var(--c) 28%,var(--card))}
+.tile:hover{border-color:var(--c)}
+.tile .ic{font-size:36px;line-height:1.1}
+.tile b{font-family:var(--f-display);font-size:19px;line-height:1.25}
+.tile span:not(.ic){color:var(--muted);font-size:15px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:var(--muted)}
+.q{font-size:21px;font-weight:700;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:12px 14px;min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:inherit;font-size:18px;color:inherit;cursor:pointer}
+.opt:not(:disabled):hover{border-color:var(--c)}
+.opt.ok{background:var(--good-bg);border-color:var(--good)}.opt.no{background:var(--bad-bg);border-color:var(--bad)}
+.opt .n{display:inline-block;min-width:26px;font-family:var(--f-display);font-weight:700}
+.fb{margin:14px 0;min-height:27px;font-weight:700}.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.btn{padding:11px 20px;min-height:46px;border-radius:12px;border:2px solid var(--c);background:var(--c);color:var(--on-c);font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border-color:var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.score{font-family:var(--f-display);font-size:44px;font-weight:700;line-height:1.1}
+label.f{display:block;font-weight:700;margin:0 0 14px}
+textarea{display:block;width:100%;margin-top:6px;min-height:76px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;resize:vertical}
+button:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+details.box>summary{cursor:pointer;font-family:var(--f-display);font-size:19px;font-weight:600}
+ol.qa{padding-left:24px}ol.qa li{margin-bottom:8px}ol.qa b{color:var(--good)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0 10px}
+.small{color:var(--muted);font-size:15px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sitebar"><a href="../">← Ana sayfa</a><span id="ub"></span></div>
+  <main id="app"><p class="lead">Yükleniyor…</p></main>
+</div>
+<script type="module">
+import { gate, userBox, saveAttempt, loadAttempts, isAdmin, isPreview, attemptsCol, db, esc } from "../js/core.js";
+import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+
+// Two module ids: scores ("kitaplar") and texts without a score ("kitaplar-yazi"), so texts never change the percentages
+const SCORE = "kitaplar", TEXT = "kitaplar-yazi";
+const app = document.getElementById("app");
+const { user, profile } = await gate({ area: "kids", title: "Türkçe kitaplar", seen: SCORE });
+document.getElementById("ub").innerHTML = userBox(user, profile);
+const isChild = profile.type === "child";
+
+let DATA;
+try { DATA = await (await fetch("../data/kitaplar.json", { cache: "no-cache" })).json(); }
+catch (e) { app.innerHTML = `<p>Kitaplar yüklenemedi: ${esc(e.message)}</p>`; throw e; }
+let scores = await loadAttempts(user.uid, SCORE).catch(() => []);
+let texts = await loadAttempts(user.uid, TEXT).catch(() => []);
+
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const day = iso => new Date(iso).toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+const $ = s => app.querySelector(s);
+const on = (sel, f) => app.querySelectorAll(sel).forEach(b => b.onclick = () => f(b));
+function page(html) { app.innerHTML = html; scrollTo(0, 0); }
+
+// Attempts arrive newest first, so the first try is the last one of the list
+const triesOf = (list, test) => list.filter(a => a.test === test);
+const firstTry = (list, test) => triesOf(list, test).at(-1);
+
+// Save one round; the screen goes on when it fails, with a message
+function save(module, test, title, started, score, total, answers) {
+  const now = new Date(), ms = now - started;
+  const a = { kind: "full", test, title, started_at: new Date(started).toISOString(), finished_at: now.toISOString(),
+    duration_s: Math.round(ms / 1000), duration_ms: ms, score, total, answers };
+  (module === SCORE ? scores : texts).unshift(a);
+  return saveAttempt(user.uid, module, a).then(() => "", e => `Kaydedilemedi (${e.code || "hata"}). İnternetini kontrol et.`);
+}
+const showSaved = (p, okText = "") => p.then(err => { const el = $("#saved"); if (el) { el.textContent = err || okText; el.className = "fb " + (err ? "no" : "ok"); } });
+
+// ---------- Books and one book ----------
+function books() {
+  history.replaceState(null, "", location.pathname);
+  page(`<h1>Türkçe kitaplar</h1><p class="lead">Okuduğun kitabı seç.</p>
+    <div class="tiles">${DATA.kitaplar.map(k => `<button class="tile" data-k="${k.id}"><span class="ic" aria-hidden="true">${k.icon}</span><b>${esc(k.baslik)}</b><span>${esc(k.yazar)}</span><span>${esc(k.kisa)}</span></button>`).join("")}</div>`);
+  on("[data-k]", b => book(DATA.kitaplar.find(k => k.id === b.dataset.k)));
+}
+const lastText = test => { const t = triesOf(scores, test)[0]; return t ? `Son sonucun: ${t.score}/${t.total}` : "Henüz çözmedin"; };
+function book(k) {
+  history.replaceState(null, "", "?kitap=" + k.id);
+  page(`<button class="back" data-home>← Kitaplar</button><h1>${esc(k.baslik)}</h1><p class="lead">${esc(k.yazar)} · ${esc(k.yayin)}</p>
+    ${isChild ? "" : adultHtml(k)}
+    <h2>Bölümler</h2><div class="tiles">${k.bolumler.map(b => `<button class="tile" data-b="${b.id}"><b>${b.no}. ${esc(b.baslik)}</b><span>Sayfa ${b.sayfalar}</span><span>${lastText(k.id + "-" + b.id)}</span></button>`).join("")}</div>
+    <h2>Kitaptan öğrendiklerimiz</h2><div class="tiles">${k.ekler.map(x => `<button class="tile" data-x="${x.id}"><span class="ic" aria-hidden="true">${x.icon}</span><b>${esc(x.baslik)}</b><span>${esc(x.kisa)}</span><span>${lastText(k.id + "-" + x.id)}</span></button>`).join("")}</div>`);
+  on("[data-home]", books);
+  on("[data-b]", el => chapter(k, k.bolumler.find(b => b.id === el.dataset.b)));
+  on("[data-x]", el => quiz(k, k.ekler.find(x => x.id === el.dataset.x), () => book(k)));
+  if (!isChild) childResults(k);
+}
+function chapter(k, b) {
+  const t = k.id + "-" + b.id;
+  page(`<button class="back" data-up>← ${esc(k.baslik)}</button><h1>${b.no}. ${esc(b.baslik)}</h1><p class="lead">Sayfa ${b.sayfalar}. Önce bölümü oku, sonra buraya gel.</p>
+    <div class="tiles">
+      <button class="tile" data-m="quiz"><span class="ic" aria-hidden="true">❓</span><b>Sorular</b><span>Her seferinde ${DATA.tur} soru, hep değişir.</span><span>${lastText(t)}</span></button>
+      <button class="tile" data-m="order"><span class="ic" aria-hidden="true">🔢</span><b>Olayları sırala</b><span>Önce ne oldu, sonra ne oldu?</span><span>${lastText(t + "-sira")}</span></button>
+      <button class="tile" data-m="ozet"><span class="ic" aria-hidden="true">✏️</span><b>Özetim</b><span>5 kısa cevapla bölümü anlat.</span></button>
+      <button class="tile" data-m="dusun"><span class="ic" aria-hidden="true">💭</span><b>Düşün ve konuş</b><span>Tek doğru cevap yok, puan da yok.</span></button>
+    </div>`);
+  on("[data-up]", () => book(k));
+  on("[data-m]", el => ({
+    quiz: () => quiz(k, b, () => chapter(k, b)),
+    order: () => order(k, b),
+    ozet: () => write(k, b, "ozet", "Özetim", "Her soruya bir ya da iki cümle yaz. “Çünkü” ve “bu yüzden” kullanmayı dene.", DATA.ozetim),
+    dusun: () => write(k, b, "dusun", "Düşün ve konuş", "Kendi fikrini yaz, sonra evde birlikte konuşun.", b.dusun)
+  })[el.dataset.m]());
+}
+
+// ---------- Questions: a few from the pool, the least seen ones first ----------
+// Why: with a fixed list a child learns the answers by heart. A wrong answer shows the page to read again, not the right answer.
+function pick(pool, test) {
+  const seen = {};
+  triesOf(scores, test).forEach(a => a.answers.forEach(x => seen[x.qid] = (seen[x.qid] || 0) + 1));
+  return shuffle(pool).sort((x, y) => (seen[x.id] || 0) - (seen[y.id] || 0)).slice(0, DATA.tur);
+}
+const again = q => q.sayfa ? `Sayfa ${q.sayfa}: oraya tekrar bak.` : `İpucu: ${q.ipucu}`;
+function quiz(k, part, up) {
+  const test = k.id + "-" + part.id, qs = shuffle(pick(part.sorular, test)), log = [], started = Date.now();
+  const draw = () => {
+    const q = qs[log.length], opts = shuffle([q.dogru, ...q.yanlis]);
+    page(`<div class="bar"><button class="back" data-up>← Bırak</button><span>${log.length + 1} / ${qs.length}</span></div>
+      <p class="q">${esc(q.soru)}</p><div class="opts">${opts.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>
+      <div class="fb" id="fb" role="status"></div><button class="btn" id="next" hidden></button>`);
+    on("[data-up]", up);
+    on(".opt", el => {
+      const chosen = opts[+el.dataset.i], ok = chosen === q.dogru;
+      log.push({ q, chosen, ok });
+      app.querySelectorAll(".opt").forEach(x => x.disabled = true);
+      el.classList.add(ok ? "ok" : "no");
+      $("#fb").textContent = ok ? "Doğru!" : "Bu değil. " + again(q);
+      $("#fb").className = "fb " + (ok ? "ok" : "no");
+      const n = $("#next"); n.hidden = false; n.textContent = log.length < qs.length ? "Sonraki soru" : "Sonucu gör";
+      n.onclick = () => log.length < qs.length ? draw() : done(); n.focus();
+    });
+  };
+  const done = () => {
+    const good = log.filter(l => l.ok).length, wrong = log.filter(l => !l.ok);
+    const p = save(SCORE, test, `${k.baslik} · ${part.baslik}`, started, good, qs.length, log.map(l => ({ qid: l.q.id, chosen: l.chosen, correct: l.ok })));
+    page(`<h1>${esc(part.baslik)}</h1><p class="score">${good} / ${qs.length}</p>
+      <p class="lead">${wrong.length ? "Şu sorulara bir daha bak:" : "Hepsi doğru, tebrikler!"}</p>
+      ${wrong.map(l => `<div class="box"><b>${esc(l.q.soru)}</b><br><span class="small">${esc(again(l.q))}</span></div>`).join("")}
+      <div id="saved" role="status"></div><div class="acts"><button class="btn" id="re">Yeni sorular</button><button class="btn ghost" id="up">Bitir</button></div>`);
+    showSaved(p); $("#re").onclick = () => quiz(k, part, up); $("#up").onclick = up;
+  };
+  draw();
+}
+
+// ---------- Put the events in order: tap them from first to last; only the first check is saved ----------
+function order(k, b) {
+  const right = b.sira, started = Date.now();
+  let items = shuffle(right); while (items.every((x, i) => x === right[i])) items = shuffle(right);
+  let chosen = [], saved = false;
+  const draw = () => {
+    page(`<div class="bar"><button class="back" data-up>← Bırak</button><span>${chosen.length} / ${right.length}</span></div>
+      <h1>Olayları sırala</h1><p class="lead">İlk olaydan başla, sırayla dokun. Yanlış dokunursan bir daha dokun, geri alınır.</p>
+      <div class="opts">${items.map((x, i) => { const n = chosen.indexOf(x); return `<button class="opt" data-i="${i}" aria-pressed="${n >= 0}"><span class="n">${n >= 0 ? n + 1 : "·"}</span> ${esc(x)}</button>`; }).join("")}</div>
+      <div class="fb" id="fb" role="status"></div><div id="saved" role="status"></div>
+      <div class="acts"><button class="btn" id="check" ${chosen.length < right.length ? "disabled" : ""}>Kontrol et</button></div>`);
+    on("[data-up]", () => chapter(k, b));
+    on(".opt", el => { const x = items[+el.dataset.i], y = scrollY; chosen = chosen.includes(x) ? chosen.filter(c => c !== x) : [...chosen, x]; draw(); scrollTo(0, y); app.querySelectorAll(".opt")[+el.dataset.i].focus({ preventScroll: true }); });
+    $("#check").onclick = check;
+  };
+  const check = () => {
+    const good = right.filter((x, i) => chosen[i] === x).length, all = good === right.length;
+    app.querySelectorAll(".opt").forEach((el, i) => { el.disabled = true; const x = items[i]; el.classList.add(chosen.indexOf(x) === right.indexOf(x) ? "ok" : "no"); });
+    $("#fb").textContent = all ? "Hepsi doğru sırada!" : `${good} olay doğru yerde. Yeşillere bak, sonra baştan sırala.`;
+    $("#fb").className = "fb " + (all ? "ok" : "no");
+    if (!saved) { saved = true; showSaved(save(SCORE, `${k.id}-${b.id}-sira`, `${k.baslik} · ${b.baslik} · Sıralama`, started, good, right.length, right.map((x, i) => ({ qid: `${b.id}-s${i + 1}`, chosen: chosen[i], correct: chosen[i] === x })))); }
+    const btn = $("#check"); btn.textContent = all ? "Bitir" : "Tekrar dene";
+    btn.onclick = all ? () => chapter(k, b) : () => { chosen = []; draw(); };
+    btn.focus();
+  };
+  draw();
+}
+
+// ---------- Writing: own summary and open questions; read by the parent, no score ----------
+function write(k, b, kind, title, lead, questions) {
+  const test = `${k.id}-${b.id}-${kind}`, prev = triesOf(texts, test)[0], started = Date.now();
+  page(`<button class="back" data-up>← ${b.no}. ${esc(b.baslik)}</button><h1>${title}</h1><p class="lead">${lead}</p>
+    ${questions.map((q, i) => `<label class="f">${esc(q)}<textarea maxlength="600" data-n="${i}">${esc(prev?.answers[i]?.chosen || "")}</textarea></label>`).join("")}
+    <div id="saved" role="status"></div><button class="btn" id="send">Kaydet</button>`);
+  on("[data-up]", () => chapter(k, b));
+  $("#send").onclick = async () => {
+    const vals = [...app.querySelectorAll("textarea")].map(t => t.value.trim()), btn = $("#send");
+    if (!vals.some(Boolean)) { showSaved(Promise.resolve("Önce en az bir cevap yaz.")); return; }
+    btn.disabled = true;
+    await showSaved(save(TEXT, test, `${k.baslik} · ${b.baslik} · ${title}`, started, 0, 0, vals.map((v, i) => ({ qid: `${b.id}-${kind}${i + 1}`, chosen: v }))),
+      isPreview() ? "Görünüm modunda kaydedilmez." : "Kaydedildi.");
+    btn.disabled = false;
+  };
+}
+
+// ---------- Adults only: summaries, all questions with answers, and the results of the linked children ----------
+function adultHtml(k) {
+  const qa = qs => `<ol class="qa">${qs.map(q => `<li>${esc(q.soru)}<br><b>${esc(q.dogru)}</b>${q.sayfa ? ` <span class="small">(s. ${q.sayfa})</span>` : ""}</li>`).join("")}</ol>`;
+  return `<h2>Veliler için</h2><div id="kids"></div>
+    ${k.bolumler.map(b => `<details class="box"><summary>${b.no}. bölümün özeti ve cevapları</summary><p>${esc(b.ozet)}</p><h3>Sorular</h3>${qa(b.sorular)}<h3>Birlikte konuşun</h3><ul>${b.dusun.map(d => `<li>${esc(d)}</li>`).join("")}</ul></details>`).join("")}
+    ${k.ekler.map(x => `<details class="box"><summary>${esc(x.baslik)}: sorular ve cevaplar</summary>${qa(x.sorular)}</details>`).join("")}
+    <p class="small">Çocuk hesabı bu özetleri ve cevapları görmez.</p>`;
+}
+async function childResults(k) {
+  const box = $("#kids");
+  try {
+    // A parent sees the children linked to this account; the admin sees every student
+    const all = isAdmin(profile);
+    const kids = (await getDocs(query(collection(db, "users"), all ? where("type", "==", "child") : where("parent_uid", "==", user.uid)))).docs.map(d => ({ uid: d.id, ...d.data() }));
+    const read = async (uid, m) => (await getDocs(query(attemptsCol(uid), where("module", "==", m)))).docs.map(d => d.data()).filter(a => (a.test || "").startsWith(k.id + "-")).sort((x, y) => (y.finished_at || "").localeCompare(x.finished_at || ""));
+    const res = await Promise.all(kids.map(async c => ({ c, s: await read(c.uid, SCORE), t: await read(c.uid, TEXT) })));
+    if (!box.isConnected) return;
+    const tests = [...k.bolumler.flatMap(b => [[`${k.id}-${b.id}`, `${b.no}. bölüm · sorular`], [`${k.id}-${b.id}-sira`, `${b.no}. bölüm · sıralama`]]), ...k.ekler.map(x => [`${k.id}-${x.id}`, x.baslik])];
+    const written = k.bolumler.flatMap(b => [[`${k.id}-${b.id}-ozet`, `${b.no}. bölüm · Özetim`, DATA.ozetim], [`${k.id}-${b.id}-dusun`, `${b.no}. bölüm · Düşün ve konuş`, b.dusun]]);
+    box.innerHTML = res.filter(r => !all || r.s.length || r.t.length).map(({ c, s, t }) => {
+      const rows = tests.filter(([id]) => triesOf(s, id).length).map(([id, label]) => {
+        const l = triesOf(s, id), f = firstTry(s, id), best = l.reduce((m, a) => a.score / a.total > m.score / m.total ? a : m);
+        return `<tr><td>${esc(label)}</td><td><b>${f.score}/${f.total}</b> · ${day(f.finished_at)}</td><td>${best.score}/${best.total}</td><td>${l.length}</td></tr>`; }).join("");
+      const txt = written.filter(([id]) => triesOf(t, id).length).map(([id, label, qs]) => { const a = triesOf(t, id)[0];
+        return `<details><summary>${esc(label)} · ${day(a.finished_at)}</summary>${qs.map((q, i) => a.answers[i]?.chosen ? `<div class="small">${esc(q)}</div><p class="text">${esc(a.answers[i].chosen)}</p>` : "").join("")}</details>`; }).join("");
+      return `<div class="box"><h3>${esc(c.name || c.email || "Öğrenci")}</h3>${rows ? `<div class="tw"><table><thead><tr><th>Alıştırma</th><th>İlk deneme</th><th>En iyi</th><th>Kaç kez</th></tr></thead><tbody>${rows}</tbody></table></div><p class="small">Okuyup okumadığını en iyi ilk deneme gösterir.</p>` : `<p class="small">Bu kitaptan henüz soru çözmedi.</p>`}${txt}</div>`;
+    }).join("");
+  } catch (e) {
+    // Until the new firestore.rules are published, a parent may not read these results
+    if (box.isConnected) box.innerHTML = `<div class="box small">Çocuğunun sonuçları okunamadı (${esc(e.code || e.message)}).</div>`;
+  }
+}
+
+const start = DATA.kitaplar.find(k => k.id === new URLSearchParams(location.search).get("kitap"));
+start ? book(start) : books();
+</script>
+</body>
+</html>

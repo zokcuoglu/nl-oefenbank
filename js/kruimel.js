@@ -20,7 +20,7 @@ export const PAGES = {
   "luisteren/": ["Luisteren", "nt2"], "luisteren/?set=a2": ["Luisteren A2", "nt2"], "luisteren/?set=b1": ["Luisteren B1", "nt2"], "luisteren-a2/": ["Luisteren A2", "nt2"], "schrijven/": ["Schrijven B1", "nt2"], "schrijven-a2/": ["Schrijven A2", "nt2"],
   "spreken/": ["Spreken B1", "nt2"], "spreken-a2/": ["Spreken A2", "nt2"], "knm/": ["KNM", "nt2"],
   "kids/rekenen.html": ["Rekenen & meetkunde", "okul"], "kids/rekenen.html?vak=natuur": ["Natuur & techniek", "okul"],
-  "kids/g5/eer-oor-eur.html": ["eer · oor · eur", "okul"], "kids/g5/nacht.html": ["Nacht", "temalar/"], "talen/": ["Vreemde talen", "okul"],
+  "kids/g5/eer-oor-eur.html": ["eer · oor · eur", "okul"], "kids/g5/nacht.html": ["Nacht", "temalar/"], "talen/": ["Vreemde talen", "okul"], "kids/kitaplar.html": ["Türkçe kitaplar", "okul"],
   "slimspel/": ["Slimspel", "okul"],
   "slimspel/sudoku/": ["Sudoku", "slimspel/"], "slimspel/kruiswoord/": ["Kruiswoord", "slimspel/"],
   "slimspel/kruiswoord/?thema=school": ["Taalpuzzel", "slimspel/"], "slimspel/kruiswoord/?thema=voetbal": ["Kruiswoord", "voetbal/"],

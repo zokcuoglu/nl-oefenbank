@@ -1,0 +1,166 @@
+{
+ "_about": "Turkish children's books (kids/kitaplar.html). Our own questions and summaries, never the text of the book. Question: soru, dogru (right answer), yanlis (2 wrong ones), sayfa (page to look at again after a mistake) or ipucu (hint, for questions without a page). ids are stored in results: never reuse or change them. sira = events in the right order. dusun = open questions, no score. ozet = shown to adults only. To add a chapter or a book: add an entry here, no code needed.",
+ "tur": 5,
+ "ozetim": [
+  "Bu bölümde kim vardı?",
+  "Önce ne oldu?",
+  "Ama hangi sorun çıktı?",
+  "Bu yüzden ne yaptı?",
+  "Sonunda ne oldu?"
+ ],
+ "kitaplar": [
+  {
+   "id": "cerez",
+   "baslik": "Sokak Kedisi Çerez",
+   "yazar": "Suat Çağlayan",
+   "yayin": "İş Bankası Kültür Yayınları",
+   "icon": "🐈‍⬛",
+   "kisa": "Bir sokak kedisi maceralarını kendisi anlatıyor.",
+   "sayfa": 104,
+   "bolumler": [
+    {
+     "id": "b1",
+     "no": 1,
+     "baslik": "Ben Bir Sokak Kedisiyim",
+     "sayfalar": "1-7",
+     "ozet": "Çerez kendini tanıtır. Sokakta doğmuştur, bugün on yaşındadır ve anılarını yazmaya karar vermiştir. Bu kadar yaşamasını annesinin öğütlerine borçludur; en önemlisi insanlara güvenmemektir. Ev kedilerinin rahatına özenmez, çünkü özgürlük onun için daha değerlidir. Yazarın bir adı olmalı diye düşünür ve “Çerez”i seçer.",
+     "sorular": [
+      {"id": "c1-01", "soru": "Çerez “Hırsız kedi!” sözünü ilk duyduğunda ne sanmış?", "dogru": "Adının “Hırsız” olduğunu", "yanlis": ["Ona yemek verileceğini", "Oyun oynandığını"], "sayfa": "4"},
+      {"id": "c1-02", "soru": "Çerez neden bir adı olsun istemiş?", "dogru": "Yazar olmaya karar verdiği için", "yanlis": ["Kız ona seslensin diye", "Ev kedisi olmak istediği için"], "sayfa": "5"},
+      {"id": "c1-03", "soru": "Çerez en son hangi iki isim arasında kalmış?", "dogru": "Çaput ve Çerez", "yanlis": ["Kömür ve Çerez", "Çaput ve Yumak"], "sayfa": "6"},
+      {"id": "c1-04", "soru": "Ev kedisinin boynundaki tasma Çerez’e neyi düşündürüyor?", "dogru": "Kedinin özgür olmadığını", "yanlis": ["Kedinin çok sevildiğini", "Kedinin çok zengin olduğunu"], "sayfa": "6"},
+      {"id": "c1-05", "soru": "Annesi yavrularına kızınca nasıl bir ses çıkarırmış?", "dogru": "Dişlerini gösterip tıslarmış", "yanlis": ["Yavaşça mırıldanırmış", "Hiç ses çıkarmazmış"], "sayfa": "2"},
+      {"id": "c1-06", "soru": "Kediler birbirine duygularını anlatmak isterse hangi ses yeterliymiş?", "dogru": "Mırıltı", "yanlis": ["Tıslama", "Çığlık"], "sayfa": "2"},
+      {"id": "c1-07", "soru": "Annesi insanlar hakkında hep ne dermiş?", "dogru": "Uzak durun, güvenmeyin", "yanlis": ["Yanlarına gidin, sevdirin", "Onlardan yemek isteyin"], "sayfa": "3"},
+      {"id": "c1-08", "soru": "Izgaraya yaklaşan kedilere bazı insanlar ne yapıyormuş?", "dogru": "Taş atıp kötü söz söylüyorlarmış", "yanlis": ["Kapıyı açıp içeri alıyorlarmış", "İsim takıp fotoğraf çekiyorlarmış"], "sayfa": "3-4"},
+      {"id": "c1-09", "soru": "Çerez kitabı yazarken kaç yaşında?", "dogru": "On", "yanlis": ["Üç", "On beş"], "sayfa": "4"},
+      {"id": "c1-10", "soru": "Sokak kedileri genellikle kaç yaşına kadar yaşayabiliyormuş?", "dogru": "İki üç yaşına kadar", "yanlis": ["Sekiz dokuz yaşına kadar", "On beş yaşına kadar"], "sayfa": "4"},
+      {"id": "c1-11", "soru": "Ev kedilerinin tırnakları neden kesiliyormuş?", "dogru": "Eşyalara zarar vermesinler diye", "yanlis": ["Daha hızlı koşsunlar diye", "Tırnakları güzel görünsün diye"], "sayfa": "5"},
+      {"id": "c1-12", "soru": "Sokak kedileri için ağaca tırmanmak neden çok önemli?", "dogru": "Düşmanlarından kaçabilmek için", "yanlis": ["Yukarıda meyve yiyebilmek için", "Evlerin içini görebilmek için"], "sayfa": "5"}
+     ],
+     "sira": [
+      "Çerez sokakta doğar.",
+      "Genç bir kediyken “Hırsız kedi!” sözünü adı sanır.",
+      "Anılarını yazmaya, yani yazar olmaya karar verir.",
+      "Kendine bir ad bulmak için günlerce düşünür.",
+      "Seçenekleri ikiye indirir: Çaput ve Çerez.",
+      "Sonunda “Çerez” adını seçer."
+     ],
+     "dusun": [
+      "Çerez ev kedilerine “tutsak” diyor. Sence haklı mı? Neden?",
+      "Sen kedi olsaydın sokak kedisi mi, ev kedisi mi olurdun? Neden?"
+     ]
+    },
+    {
+     "id": "b2",
+     "no": 2,
+     "baslik": "Küçük Farenin İyilikleri",
+     "sayfalar": "8-24",
+     "ozet": "Yavrular dört aylık olunca anneleri artık kendi başlarına yaşamalarını ister. Çerez bir ızgara kokusunun peşine düşer, sopalı bir adamdan kaçarken bir depoya düşüp yaralanır. Küçük bir fare ona bakar ve çerez taşır; su torbasını da fare arkadaşlarıyla birlikte getirir. Bir haftada iyileşir ve dost olurlar. Adı da bu dostluğun hatırasıdır.",
+     "sorular": [
+      {"id": "c2-01", "soru": "Çerez depoya nasıl düşmüş?", "dogru": "Sopalı adamdan kaçarken", "yanlis": ["Fareyi kovalarken", "Ağaçtan inerken"], "sayfa": "13"},
+      {"id": "c2-02", "soru": "Fare, Çerez’in ateşini nasıl ölçmüş?", "dogru": "Kuyruğunu koltuk altına koyarak", "yanlis": ["Patisini alnına koyarak", "Evden termometre getirerek"], "sayfa": "17"},
+      {"id": "c2-03", "soru": "Su, Çerez’e nasıl ulaşmış?", "dogru": "Fareler su torbasını delikten atmış", "yanlis": ["Ev sahibi bir kap su bırakmış", "Yağmur delikten içeri akmış"], "sayfa": "19"},
+      {"id": "c2-04", "soru": "Çerez bu adı neden seçmiş?", "dogru": "Çerez getiren fareyi hep hatırlamak için", "yanlis": ["En sevdiği yemek çerez olduğu için", "Annesi ona hep böyle seslendiği için"], "sayfa": "24"},
+      {"id": "c2-05", "soru": "Farenin getirdiği çerezin içinde neler varmış?", "dogru": "Fındık, fıstık ve leblebi", "yanlis": ["Ceviz, badem ve üzüm", "Çekirdek, mısır ve fındık"], "sayfa": "20"},
+      {"id": "c2-06", "soru": "Ev sahibi su torbalarını aslında ne için kullanıyormuş?", "dogru": "Çiçekleri sulamak için", "yanlis": ["Yerleri silmek için", "Kedisine su vermek için"], "sayfa": "20"},
+      {"id": "c2-07", "soru": "Kediler çerez sevmezmiş. Çerez yine de neden yemiş?", "dogru": "Çok açmış, fareyi de kırmak istememiş", "yanlis": ["Tadını çok merak etmiş, hemen denemiş", "Fare onu zorlamış, başka çaresi kalmamış"], "sayfa": "21"},
+      {"id": "c2-08", "soru": "Fare o kadar çerezi nasıl taşımış?", "dogru": "Tek tek, belki yüz kez gidip gelerek", "yanlis": ["Bir torbaya koyup sürükleyerek", "Evin kedisinden yardım alarak"], "sayfa": "21"},
+      {"id": "c2-09", "soru": "Fare evin kedisiyle karşılaşınca ne olmuş?", "dogru": "Fare üstüne yürümüş, kedi kaçmış", "yanlis": ["Kedi üstüne atlamış, fare kaçmış", "İkisi birlikte çerez yemişler"], "sayfa": "21"},
+      {"id": "c2-10", "soru": "Anneleri “Artık büyüdünüz” dediğinde yavrular kaç aylıkmış?", "dogru": "Dört", "yanlis": ["İki", "On"], "sayfa": "10"},
+      {"id": "c2-11", "soru": "Annesi önemli bir şey söyleyeceği zaman kuyruğunu ne yaparmış?", "dogru": "Dik tutup sağa sola sallarmış", "yanlis": ["Bacaklarının arasına alırmış", "Yavruların üstüne koyarmış"], "sayfa": "11"},
+      {"id": "c2-12", "soru": "Çerez’in kaç kardeşi varmış?", "dogru": "Dört", "yanlis": ["İki", "Yedi"], "sayfa": "12"}
+     ],
+     "sira": [
+      "Anneleri yavrulara artık tek başlarına yaşamalarını söyler.",
+      "Çerez ızgara kokusunun peşinden bir bahçeye girer.",
+      "Sopalı adamdan kaçarken depoya düşer.",
+      "Yanında onu izleyen küçük bir fare görür.",
+      "Fareler delikten bir torba su atar.",
+      "Fare fındık, fıstık ve leblebi taşır.",
+      "Çerez iyileşir ve delikten dışarı zıplar."
+     ],
+     "dusun": [
+      "Fare, kendisini yiyebilecek bir kediye neden yardım etti? Sen olsan ne yapardın?",
+      "Hiç beklemediğin biri sana yardım etti mi? Anlat."
+     ]
+    },
+    {
+     "id": "b3",
+     "no": 3,
+     "baslik": "Yaptığım Yanlış mıydı?",
+     "sayfalar": "25-35",
+     "ozet": "Çerez bir zeytin ağacının kovuğuna yerleşir. Bahçenin sahibinin kızı onu çok sever, annesi ise istemez. Çerez önce hep kaçar, sonra kendini okşatır ama kucağa çıkmaz. Yaz bitince kız okula döner. Çerez üzülür, ama insanlara biraz daha hoşgörülü bakar.",
+     "sorular": [
+      {"id": "c3-01", "soru": "Çerez yuvasını nereye yapmış?", "dogru": "Zeytin ağacının kovuğuna", "yanlis": ["Evin çatısının altına", "Bahçedeki kulübenin içine"], "sayfa": "27"},
+      {"id": "c3-02", "soru": "Kızın annesi neden Çerez’i eve almak istememiş?", "dogru": "Kirli bulmuş, kara kedi uğursuzluk getirir demiş", "yanlis": ["Çok ses çıkarır, geceleri uyutmaz demiş", "Evde bir kedileri var, kavga ederler demiş"], "sayfa": "28"},
+      {"id": "c3-03", "soru": "Karnı çok açken küçük kız Çerez’e ne getirmiş?", "dogru": "Bir tas tavuk kemiği", "yanlis": ["Bir kap süt", "Bir parça balık"], "sayfa": "31"},
+      {"id": "c3-04", "soru": "Çerez, kızın neyi yapmasına asla izin vermemiş?", "dogru": "Onu kucağına almasına", "yanlis": ["Onun başını okşamasına", "Ona yemek vermesine"], "sayfa": "34"},
+      {"id": "c3-05", "soru": "Kız ve Çerez neden ayrılmışlar?", "dogru": "Kızın okul zamanı geldiği için", "yanlis": ["Kızın annesi Çerez’i kovduğu için", "Çerez başka bir bahçe bulduğu için"], "sayfa": "34"},
+      {"id": "c3-06", "soru": "Çerez yuvasına ne sermiş?", "dogru": "Bir bez parçası", "yanlis": ["Kuru yapraklar", "Eski gazeteler"], "sayfa": "27"},
+      {"id": "c3-07", "soru": "Kız, Çerez’i en çok neden sevmiş?", "dogru": "Siyah olduğu için", "yanlis": ["Küçük olduğu için", "Uslu olduğu için"], "sayfa": "28"},
+      {"id": "c3-08", "soru": "Kız, Çerez’e nasıl seslenirmiş?", "dogru": "Kömürüm", "yanlis": ["Yumağım", "Pamuğum"], "sayfa": "30"},
+      {"id": "c3-09", "soru": "Kız ile Çerez genellikle nerede buluşurlarmış?", "dogru": "Bahçede, annenin görmediği yerlerde", "yanlis": ["Sokakta, okulun kapısının önünde", "Evde, kızın kendi odasında"], "sayfa": "30"},
+      {"id": "c3-10", "soru": "Çerez okşanmayı o kadar sevmiş ki neyi unutmuş?", "dogru": "Önündeki kemikleri", "yanlis": ["Yuvasının yolunu", "Annesinin sesini"], "sayfa": "32"},
+      {"id": "c3-11", "soru": "Kız ile Çerez’in dostluğu ne zamana kadar sürmüş?", "dogru": "Yaz bitene kadar", "yanlis": ["İlk kar yağana kadar", "Kız taşınana kadar"], "sayfa": "34"},
+      {"id": "c3-12", "soru": "Kızı tanıdıktan sonra Çerez’in insanlara bakışı nasıl değişmiş?", "dogru": "Bazen daha hoşgörülü olmuş", "yanlis": ["Onlardan daha çok korkmuş", "Artık herkese güvenmiş"], "sayfa": "35"}
+     ],
+     "sira": [
+      "Çerez zeytin ağacının kovuğuna yuva yapar.",
+      "Küçük kız Çerez’i duvarın üstünde görür ve beğenir.",
+      "Çerez kızdan uzak durmaya karar verir.",
+      "Dayanamaz, kızın evine doğru koşar.",
+      "Kız bir tasın içinde tavuk kemikleri getirir.",
+      "Çerez ilk kez bir insanın onu okşamasına izin verir.",
+      "Kızın okul zamanı gelir ve ayrılırlar."
+     ],
+     "dusun": [
+      "Çerez kıza neden hemen değil de yavaş yavaş güvendi? Sen birine nasıl güvenirsin?",
+      "Kızın annesi Çerez’i tanımadan karar verdi. Sana da böyle yapıldı mı?",
+      "Çerez Leiderdorp’ta yaşasaydı hayatı nasıl olurdu?"
+     ]
+    }
+   ],
+   "ekler": [
+    {
+     "id": "kavram",
+     "baslik": "Kediler ve biz",
+     "kisa": "Sokak kedisi, ev kedisi, Türkiye ve Hollanda, kedi dili.",
+     "icon": "🐾",
+     "sorular": [
+      {"id": "k-01", "soru": "Kitaba göre hangisi sokak kedisinin hayatını anlatır?", "dogru": "Yemeğini kendisi arar", "yanlis": ["Yemeği hep hazır gelir", "Tırnakları kesilir"], "ipucu": "Çerez her gün ne yapmak zorunda?"},
+      {"id": "k-02", "soru": "Kitaba göre hangisi ev kedisinin hayatını anlatır?", "dogru": "Tırnakları kısa kesilir", "yanlis": ["Ağaç kovuğunda uyur", "Çöpten yemek bulur"], "ipucu": "Koltukları kim tırmalamasın istenir?"},
+      {"id": "k-03", "soru": "Sokak kedileri neden genellikle ev kedilerinden daha kısa yaşar?", "dogru": "Hayatları daha zor ve tehlikeli olduğu için", "yanlis": ["Daha az uyudukları için", "Renkleri daha koyu olduğu için"], "ipucu": "Sokakta neler zor ve tehlikeli?"},
+      {"id": "k-04", "soru": "Hollanda’da sokakta tasmalı bir kedi gördün. En doğru düşünce hangisi?", "dogru": "Büyük ihtimalle bir sahibi var", "yanlis": ["Kesin kaybolmuş, eve götüreyim", "Sahibi yok, benim olabilir"], "ipucu": "Tasmayı kediye kim takmış olabilir?"},
+      {"id": "k-05", "soru": "Tanımadığın bir kediyi sevmek istiyorsun. İlk olarak ne yaparsın?", "dogru": "Durur, onun bana gelmesini beklerim", "yanlis": ["Koşup hemen kucağıma alırım", "Kuyruğundan tutup durdururum"], "ipucu": "Çerez üstüne gelinince ne yapıyordu?"},
+      {"id": "k-06", "soru": "Komşunun kedisine yemek vermek istiyorsun. Ne yapmalısın?", "dogru": "Önce sahibine sorarım", "yanlis": ["Evde ne varsa veririm", "Gizlice çikolata veririm"], "ipucu": "Kedi hasta olabilir ya da özel mama yiyor olabilir."},
+      {"id": "k-07", "soru": "Bir kedi sana tıslıyor. Ne demek istiyor?", "dogru": "Benden uzak dur", "yanlis": ["Gel, beni sev", "Karnım çok tok"], "ipucu": "Çerez’in annesi ne zaman tıslıyordu?"},
+      {"id": "k-08", "soru": "Bir kedi gelip bacağına sürtünüyor. Bu çoğu zaman ne demektir?", "dogru": "Seni sevdi, dostça davranıyor", "yanlis": ["Sana kızdı, kavga istiyor", "Senden korktu, kaçmak istiyor"], "ipucu": "Çerez de kızın eline ve bacaklarına sürtünüyordu."},
+      {"id": "k-09", "soru": "Türkiye’de birçok mahallede sokak kedilerine kim bakar?", "dogru": "Mahalledeki insanlar yemek ve su verir", "yanlis": ["Hiç kimse, onlara bakmak yasaktır", "Sadece kedileri satan dükkânlar"], "ipucu": "Kapı önündeki mama ve su kaplarını düşün."},
+      {"id": "k-10", "soru": "“Kara kedi uğursuzluk getirir” sözü için hangisi doğru?", "dogru": "Bir batıl inançtır, gerçek değildir", "yanlis": ["Bilim insanları bunu kanıtlamıştır", "Sadece geceleri doğrudur"], "ipucu": "Bir kedinin rengi senin gününü değiştirebilir mi?"},
+      {"id": "k-11", "soru": "Kızın annesi, Çerez’i tanımadan “hastalıklı olmalı” diyor. Buna ne denir?", "dogru": "Önyargı", "yanlis": ["Hoşgörü", "Dostluk"], "ipucu": "Tanımadan, önceden karar vermek…"},
+      {"id": "k-12", "soru": "Bir kedi seni tırmaladı. Ne yapmalısın?", "dogru": "Yarayı yıkar, bir büyüğüme söylerim", "yanlis": ["Kimseye söylemem, geçmesini beklerim", "Kediyi kovalar, ben de ona vururum"], "ipucu": "Küçük bir çizik bile mikrop kapabilir."}
+     ]
+    },
+    {
+     "id": "deyim",
+     "baslik": "Deyimler",
+     "kisa": "Kitaptaki sözler aslında ne demek?",
+     "icon": "💬",
+     "sorular": [
+      {"id": "d-01", "soru": "“Bir sevgi yumağı oluşturduk.” Bu ne demek?", "dogru": "Sevgiyle birbirimize sarıldık", "yanlis": ["İp yumağıyla oynadık", "Yünden bir yatak yaptık"], "ipucu": "Burada gerçek bir ip yumağı yok."},
+      {"id": "d-02", "soru": "“Annemin sözü kulağıma küpe oldu.” Bu ne demek?", "dogru": "Sözünü hiç unutmadım", "yanlis": ["Bana bir küpe aldı", "Sözünü duyamadım"], "ipucu": "Küpe hep kulakta durur; söz nerede durur?"},
+      {"id": "d-03", "soru": "“Bir eli yağda, bir eli balda.” Bu kişi nasıl yaşıyor?", "dogru": "Çok rahat, her şeyi var", "yanlis": ["Çok yorgun, hep çalışıyor", "Çok kirli, hiç yıkanmıyor"], "ipucu": "Çerez bunu ev kedileri için, “pati” diyerek söylüyor."},
+      {"id": "d-04", "soru": "“Ekmek elden, su gölden.” Bu ne demek?", "dogru": "Hiç çalışmadan rahat yaşamak", "yanlis": ["Göl kenarında piknik yapmak", "Sadece ekmek ve su bulmak"], "ipucu": "Yavrular annelerinin yanındayken böyle yaşıyordu."},
+      {"id": "d-05", "soru": "“Ödüm koptu!” Bu ne demek?", "dogru": "Çok korktum", "yanlis": ["Çok güldüm", "Çok acıktım"], "ipucu": "Çerez yukarıdan düşünce fare böyle hissetti."},
+      {"id": "d-06", "soru": "“Kafam allak bullak oldu.” Bu ne demek?", "dogru": "Aklım çok karıştı", "yanlis": ["Başımı çarptım", "Saçım dağıldı"], "ipucu": "Bir fare bir kediye yardım ediyor. Çerez ne düşünsün?"},
+      {"id": "d-07", "soru": "“Keyiften dört köşe oldum.” Bu ne demek?", "dogru": "Çok mutlu oldum", "yanlis": ["Çok kilo aldım", "Çok canım sıkıldı"], "ipucu": "Çerez okşanırken böyle hissetti."},
+      {"id": "d-08", "soru": "“Dünyalar başıma yıkıldı.” Bu ne demek?", "dogru": "Çok üzüldüm", "yanlis": ["Çok şaşırıp güldüm", "Üstüme taş düştü"], "ipucu": "Kız “ayrılmak zorundayım” deyince Çerez böyle hissetti."},
+      {"id": "d-09", "soru": "“O gün pelte gibi yattım.” Bu ne demek?", "dogru": "Hiç gücüm yoktu", "yanlis": ["Tatlı yiyip uyudum", "Yatağım çok yumuşaktı"], "ipucu": "Pelte, jöle gibi yumuşak bir tatlıdır."},
+      {"id": "d-10", "soru": "“Kırk yıllık dost gibi.” Bu ne demek?", "dogru": "Sanki çok eskiden beri arkadaş", "yanlis": ["Tam kırk yaşında bir arkadaş", "Kırk yıl önce küsmüş arkadaş"], "ipucu": "Çerez kızı daha yeni tanıyordu."}
+     ]
+    }
+   ]
+  }
+ ]
+}

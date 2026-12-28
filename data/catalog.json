@@ -386,6 +386,40 @@
       "icon": "➗"
     },
     {
+      "id": "kitaplar",
+      "area": "kids",
+      "group": [
+        "groep4",
+        "groep5",
+        "groep6",
+        "groep7",
+        "groep8"
+      ],
+      "title": "Türkçe kitaplar",
+      "desc": "Okunan Türkçe kitaplardan sorular, olayları sıralama, kendi özetini yazma ve deyimler. Veliler bölüm özetlerini, cevapları ve çocuğunun ilk deneme sonucunu görür.",
+      "href": "kids/kitaplar.html",
+      "status": "ready",
+      "vak": "taal",
+      "kort": "Okuduğun kitaptan sorular.",
+      "icon": "📕"
+    },
+    {
+      "id": "kitaplar-yazi",
+      "area": "kids",
+      "group": [
+        "groep4",
+        "groep5",
+        "groep6",
+        "groep7",
+        "groep8"
+      ],
+      "title": "Türkçe kitaplar · yazılar",
+      "desc": "Çocuğun kendi özeti ve düşünceleri (puansız).",
+      "href": "kids/kitaplar.html",
+      "status": "soon",
+      "home": false
+    },
+    {
       "id": "g5-natuur",
       "area": "kids",
       "group": [
