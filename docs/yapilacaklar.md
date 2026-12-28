@@ -43,7 +43,7 @@ Son güncelleme: 2026-12-28
 | Tarih | İş | PR |
 |---|---|---|
 | 2026-12-28 | Göster Kendini (canlı yarışma): kurallar yayınlandı ve gerçek telefonlarla denendi; ara sıralama; konular: Coğrafya, Hollanda bilgisi, Osmanlıca kelimeler, KNM, Sokak Kedisi Çerez | #102 ve sonraki PR |
-| 2026-12-28 | Kapatılan oyunlar eski linkle de açılmıyor; admin bir çocuğa sadece seçtiği bölümleri açabiliyor (Yönetim → İçerik → Çocuğa özel; `js/toegang.js`) | #104 |
+| 2026-12-28 | Kapatılan oyunlar eski linkle de açılmıyor; admin bir çocuğa sadece seçtiği bölümleri açabiliyor (Yönetim → İçerik → Çocuğa özel; `js/toegang.js`) | #105 |
 | 2026-12-28 | Türkçe kitaplar bölümü (Sokak Kedisi Çerez, 1-3. bölüm); `firestore.rules` Firebase’de yayınlandı | #94 |
 | 2026-12-28 | Vreemde talen: SVG bayraklar (`icons/vlaggen/`), dil başına renk, 20 kısa cümle, testte üç soru tipi (anlam, çeviri, dinleme), “Land en cultuur” (50 soru, `data/talen-cultuur.json`) | #95 |
 | 2026-12-24 | Profil: üç sekme, hemen kayıt, “Biraz daha çalış”; Yönetim: kutular ilgili yere götürüyor, tekrar eden bölümler kalktı | #93 |
