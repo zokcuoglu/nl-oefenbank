@@ -84,7 +84,7 @@ catch (e) { app.innerHTML = `<p>Kitaplar yüklenemedi: ${esc(e.message)}</p>`; t
 let opened = {};
 try { const sn = await getDoc(doc(db, "settings", "rekenen")); if (sn.exists()) opened = sn.data().open || {}; } catch (e) {}
 const isOpen = (k, b) => typeof opened[`kitap:${k.id}-${b.id}`] === "boolean" ? opened[`kitap:${k.id}-${b.id}`] : !b.gizli;
-if (isChild) DATA.kitaplar.forEach(k => { k.bolumler = k.bolumler.filter(b => isOpen(k, b)); k.ekler = k.ekler.filter(x => isOpen(k, x)); });
+if (isChild) DATA.kitaplar.forEach(k => { k.bolumler = k.bolumler.filter(b => isOpen(k, b)); k.ekler = k.ekler.filter(x => isOpen(k, x)); if (k.konular) k.konular = k.konular.filter(t => isOpen(k, t)); });
 let scores = await loadAttempts(user.uid, SCORE).catch(() => []);
 let texts = await loadAttempts(user.uid, TEXT).catch(() => []);
 
@@ -121,7 +121,7 @@ function book(k) {
   page(`<button class="back" data-home>← Kitaplar</button><h1>${esc(k.baslik)}</h1><p class="lead">${esc(k.yazar)} · ${esc(k.yayin)}</p>
     ${isChild ? "" : adultHtml(k)}
     <h2>Bölümler</h2><div class="tiles">${k.bolumler.map(b => `<button class="tile" data-b="${b.id}"><b>${b.no}. ${esc(b.baslik)}</b><span>Sayfa ${b.sayfalar}</span><span>${isOpen(k, b) ? lastText(k.id + "-" + b.id) : "🔒 Öğrencilere henüz kapalı"}</span></button>`).join("")}</div>
-    ${k.konular ? `<h2>Kedi dünyası</h2><p class="lead">Kısa kartlar: oku, gül, evde anlat.</p><div class="tiles">${k.konular.map(t => `<button class="tile" data-t="${t.id}"><span class="ic" aria-hidden="true">${t.icon}</span><b>${esc(t.baslik)}</b></button>`).join("")}</div>` : ""}
+    ${k.konular ? `<h2>Deyimler ve kedi dünyası</h2><p class="lead">Kısa kartlar: oku, gül, evde anlat.</p><div class="tiles">${k.konular.map(t => `<button class="tile" data-t="${t.id}"><span class="ic" aria-hidden="true">${t.icon}</span><b>${esc(t.baslik)}</b>${isOpen(k, t) ? "" : "<span>🔒 Öğrencilere henüz kapalı</span>"}</button>`).join("")}</div>` : ""}
     <h2>Kitaptan öğrendiklerimiz</h2><div class="tiles">${k.ekler.map(x => `<button class="tile" data-x="${x.id}"><span class="ic" aria-hidden="true">${x.icon}</span><b>${esc(x.baslik)}</b><span>${esc(x.kisa)}</span><span>${isOpen(k, x) ? lastText(k.id + "-" + x.id) : "🔒 Öğrencilere henüz kapalı"}</span></button>`).join("")}</div>
     ${k.degerlendirme ? `<h2>Kitabı bitirince</h2><div class="tiles"><button class="tile" data-d><span class="ic" aria-hidden="true">📝</span><b>${esc(k.degerlendirme.baslik)}</b><span>${esc(k.degerlendirme.kisa)}</span></button></div>` : ""}`);
   on("[data-home]", books);
@@ -151,10 +151,13 @@ function chapter(k, b) {
 
 // ---------- Reading cards about the theme (cat language, breeds, trade, ...) with our own cartoons ----------
 function topic(k, i) {
-  const t = k.konular[i], next = k.konular[i + 1], test = k.ekler.find(x => x.id === "dunya");
+  const t = k.konular[i], next = k.konular[i + 1], test = k.ekler.find(x => x.id === (t.test || "dunya")); // each card names its own test, cat facts by default
+  // Cards with their own headings (idioms) are all Turkish; the cat family table is Turkish, Dutch, Latin
+  const row = ([a, b, c]) => t.basliklar ? `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`
+    : `<tr><td>${esc(a)}</td><td lang="nl">${esc(b)}</td><td lang="la"><i>${esc(c)}</i></td></tr>`;
   page(`<button class="back" data-up>← ${esc(k.baslik)}</button><h1>${esc(t.baslik)}</h1><div style="height:12px"></div>
     ${t.cizim && CIZIM[t.cizim] ? CIZIM[t.cizim]() : ""}${t.metin.map(m => `<p>${esc(m)}</p>`).join("")}
-    ${t.tablo ? `<div class="box tw"><table><thead><tr><th>Türkçe</th><th>Hollandaca</th><th>Latince</th></tr></thead><tbody>${t.tablo.map(([tr, nl, la]) => `<tr><td>${esc(tr)}</td><td lang="nl">${esc(nl)}</td><td lang="la"><i>${esc(la)}</i></td></tr>`).join("")}</tbody></table></div>` : ""}
+    ${t.tablo ? `<div class="box tw"><table><thead><tr>${(t.basliklar || ["Türkçe", "Hollandaca", "Latince"]).map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.tablo.map(row).join("")}</tbody></table></div>` : ""}
     ${t.haber ? `<p>📰 <a href="${esc(t.haber[1])}" target="_blank" rel="noopener">${esc(t.haber[0])}</a></p>` : ""}
     <div class="box"><b>Hollandacası</b>${t.nl.map(([nl, tr]) => `<div><span lang="nl"><b>${esc(nl)}</b></span> · ${esc(tr)}</div>`).join("")}</div>
     <div class="acts">${next ? `<button class="btn" id="nx">Sonraki: ${esc(next.baslik)}</button>` : ""}${test ? `<button class="btn ghost" id="tt">${esc(test.baslik)}</button>` : ""}</div>`);
