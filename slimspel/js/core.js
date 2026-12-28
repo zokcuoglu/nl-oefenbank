@@ -8,7 +8,7 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, onSnapshot, setDoc, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 // Public web config, identical to nl-oefenbank (not a secret: firestore.rules control access)
 const firebaseConfig = {
@@ -193,6 +193,11 @@ export function gate({ seen = "" } = {}) {
         if (statusOf(profile) !== "approved") {
           updateProfile(user.uid, fresh).catch(() => {});
           showWaiting(user, profile); return;
+        }
+        // A student only gets the games that are open, also when he opens an old link (js/toegang.js of the main site)
+        if (profile.type === "child") {
+          const { guard } = await import("../../js/toegang.js"), site = new URL("../", ROOT).href;
+          await guard({ root: site, uid: user.uid, groep: profile.groep, watch: (cb, err) => onSnapshot(doc(db, "settings", "rekenen"), cb, err), closed: () => location.replace(site) });
         }
         updateProfile(user.uid, { ...fresh, ...(seen ? { seen: { [seen]: fresh.last_active } } : {}) }).catch(() => {});
         closeOverlay();

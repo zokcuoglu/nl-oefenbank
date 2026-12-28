@@ -37,7 +37,7 @@ details.fold summary h3{margin:0} details.fold summary h3::before{content:"▸ "
 @media (max-width:560px){.nm small{display:block;margin:0}.quick{flex-direction:column}}
 @media (max-width:560px){.modrow{grid-template-columns:1fr;gap:4px} .minibar{display:none}}
 /* Content tab: list chooser, filters, one row per item with a switch */
-.csecs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.csecs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .csecs button{font:inherit;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
 .csecs button.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)} .csecs span{font-size:13px;color:var(--muted)}
 @media (max-width:640px){.csecs{grid-template-columns:1fr 1fr}}
@@ -70,6 +70,7 @@ setTimeout(function () {
 <script type="module">
 // Admin screen: accounts (status, type, role, parent), statistics, mail schedule and announcements.
 // The page is hidden from non-admins, and firestore.rules also refuse their reads and writes.
+import { SECTIONS, onlyList } from "./js/toegang.js";
 import { LIMIT_S as PLAY_LIMIT_S, extraTime, playButtons, toggled } from "./slimspel/js/speelregels.js";
 import { VAKANTIES, feestdagen, vakantieOp, isVrij } from "./slimspel/js/vakanties.js";
 import { gate, userBox, esc, db, TYPES, ROLES, STATUSES, roleOf, statusOf, loadAllAttempts } from "./js/core.js";
@@ -652,7 +653,7 @@ const rekenIsOpen = t => typeof rekenOpen[t.id] === "boolean" ? rekenOpen[t.id] 
 let kitaplar = [];
 fetch("data/kitaplar.json", { cache: "no-cache" }).then(r => r.json()).then(d => { kitaplar = d.kitaplar; }).catch(() => {});
 let cSec = "games", cBand = "", cState = "", cText = "";
-const CSECS = { games: "Oyunlar", rekenen: "Rekenen", natuur: "Natuur & techniek", kitap: "Türkçe kitaplar", tijd: "Oyun saatleri" };
+const CSECS = { games: "Oyunlar", rekenen: "Rekenen", natuur: "Natuur & techniek", kitap: "Türkçe kitaplar", kisi: "Çocuğa özel", tijd: "Oyun saatleri" };
 function contentItems(sec) {
   if (sec === "games") return (cat?.modules || []).filter(m => m.area === "slimspel" && m.home !== false)
     .map(m => ({ key: "game:" + m.id, on: rekenOpen["game:" + m.id] !== false, nl: m.title, tr: m.kort || "", sub: m.desc, href: m.href,
@@ -677,12 +678,32 @@ function contentRows() {
       <a class="btn" style="text-decoration:none;color:inherit" href="${esc(x.href)}">Dene</a></div>`).join("") : `<p class="muted">Bu filtreye uyan bir şey yok.</p>`;
 }
 const cChips = (name, items, cur) => `<div class="seg" role="group">${items.map(([v, t]) => `<button data-c="${name}" data-v="${v}" class="${v === cur ? "on" : ""}" aria-pressed="${v === cur}">${t}</button>`).join("")}</div>`;
+// Per child: open only some sections. No section chosen = everything open. Saved at once; a page the child has open
+// closes by itself when it is no longer allowed (js/toegang.js).
+function onlyHtml() {
+  const kids = users.filter(u => u.type === "child" && statusOf(u) === "approved");
+  if (!kids.length) return `<section class="panel"><p class="muted">Henüz onaylı öğrenci yok.</p></section>`;
+  return `<section class="panel"><p class="muted" style="margin:0 0 6px">Bir bölüm seçersen çocuk <b>sadece onu</b> görür, diğer her şey kapanır (eski linkler de). Sen değiştirene kadar böyle kalır.</p>
+    ${kids.map(u => { const on = onlyList(rekenOpen, u.uid), b = (v, t, cur) => `<button class="btn${cur ? " primary" : ""}" data-only="${v}" data-only-uid="${esc(u.uid)}" aria-pressed="${cur}">${cur ? "✓ " : ""}${esc(t)}</button>`;
+      return `<div style="border-top:1px solid var(--line);padding:14px 0"><b>${esc(u.name || u.email || u.uid)}</b> <span class="muted">· ${on.length ? "sadece: " + on.map(s => esc(SECTIONS[s])).join(", ") : "her şey açık"}</span> <span id="o-${esc(u.uid)}" role="status"></span>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">${b("", "Her şey açık", !on.length)}${Object.entries(SECTIONS).map(([k, t]) => b(k, t, on.includes(k))).join("")}</div></div>`; }).join("")}</section>`;
+}
+async function saveOnly(btn) {
+  const uid = btn.dataset.onlyUid, s = btn.dataset.only, now = onlyList(rekenOpen, uid);
+  const list = !s ? [] : now.includes(s) ? now.filter(x => x !== s) : [...now, s];
+  btn.disabled = true;
+  try {
+    await setDoc(doc(db, "settings", "rekenen"), { open: { ["only:" + uid]: list }, updated_at: new Date().toISOString(), updated_by: user.uid }, { merge: true });
+    rekenOpen["only:" + uid] = list; render();
+    document.getElementById("o-" + uid).innerHTML = `<span class="ok-msg">Kaydedildi.</span>`;
+  } catch (e) { btn.disabled = false; document.getElementById("o-" + uid).innerHTML = `<span class="err-msg">Kaydedilemedi: ${esc(e.code || e.message)}</span>`; }
+}
 function contentTab() {
-  const bands = [...new Set(contentItems(cSec === "tijd" ? "games" : cSec).map(x => x.band).filter(Boolean))].sort();
+  const bands = [...new Set(contentItems(["tijd", "kisi"].includes(cSec) ? "games" : cSec).map(x => x.band).filter(Boolean))].sort();
   return `${rekenErr ? `<div class="notice">Ayar okunamadı: <b>${esc(rekenErr)}</b>.</div>` : ""}
     <div class="csecs" role="group">${Object.entries(CSECS).map(([k, t]) => `<button data-c="sec" data-v="${k}" class="${k === cSec ? "on" : ""}" aria-pressed="${k === cSec}">
-      <b>${esc(t)}</b><span data-n="${k}">${k === "tijd" ? "bugün erken / geç aç" : openCount(k) + " açık"}</span></button>`).join("")}</div>
-    ${cSec === "tijd" ? playHtml() || `<section class="panel"><p class="muted">Henüz onaylı öğrenci yok.</p></section>` : `<section class="panel">
+      <b>${esc(t)}</b><span data-n="${k}">${k === "tijd" ? "bugün erken / geç aç" : k === "kisi" ? "sadece seçtiklerin açık" : openCount(k) + " açık"}</span></button>`).join("")}</div>
+    ${cSec === "kisi" ? onlyHtml() : cSec === "tijd" ? playHtml() || `<section class="panel"><p class="muted">Henüz onaylı öğrenci yok.</p></section>` : `<section class="panel">
       <div class="cbar"><input class="input" id="c-q" type="search" placeholder="Ara" value="${esc(cText)}" autocomplete="off" aria-label="Ara">
         ${bands.length > 1 ? cChips("band", [["", "Tüm groepler"], ...bands.map(b => [b, "groep " + b])], cBand) : ""}
         ${cChips("state", [["", "Hepsi"], ["on", "Açık"], ["off", "Kapalı"]], cState)}</div>
@@ -739,6 +760,8 @@ app.addEventListener("click", async e => {
     tab = t; if (f) filter = f; history.replaceState(null, "", "#" + tab); render(); scrollTo(0, 0); return; }
   const oa = e.target.closest("[data-open-acc]");
   if (oa) { tab = "hesaplar"; filter = "all"; search = ""; openUid = oa.dataset.openAcc; history.replaceState(null, "", "#hesaplar"); render(); document.querySelector(`[data-uid="${openUid}"]`)?.scrollIntoView({ block: "center" }); return; }
+  const onlyBtn = e.target.closest("[data-only]");
+  if (onlyBtn) return saveOnly(onlyBtn);
   const cb = e.target.closest("[data-c]");
   if (cb) { const v = cb.dataset.v;
     if (cb.dataset.c === "sec") { cSec = v; cBand = cState = cText = ""; } else if (cb.dataset.c === "band") cBand = v; else cState = v;
