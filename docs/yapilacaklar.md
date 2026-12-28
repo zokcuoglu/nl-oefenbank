@@ -11,6 +11,7 @@ Son güncelleme: 2026-12-28
 |---|---|---|
 | Yüksek | Resmî sınav rehberini gerçek hesapla bir kez dene: metin metin çöz, not görünüyor mu, "Raporu kopyala" çalışıyor mu | Sayfa sadece sahte girişle denendi. |
 | Orta | Admin → İçerik: "Het zonnestelsel" ve yeni "Dag, nacht en seizoenen" konularını öğrencilere aç | İkisi de gizli başlar; yönetici olarak sen zaten görürsün. Güneş sistemi artık groep 5-6 ek konularında. |
+| Orta | Admin → İçerik → Türkçe kitaplar: Erdem okudukça 4-10. bölümleri, bitince “Bütün kitap” testini öğrencilere aç | Hepsi kapalı başlar; yetişkinler özetleri ve cevapları zaten görür. |
 | Düşük | GitHub'daki eski dalları sil (şu an 63 dal) | Zararsız; Claude buradan silemiyor. |
 
 ## E-posta
@@ -35,7 +36,6 @@ Son güncelleme: 2026-12-28
 |---|---|---|
 | Orta | Sınıflar: öğretmen sınıf açar, sınıftakiler birbirinin özetini görür | Profilde ve yönetimde "yakında" yazıyor. |
 | Düşük | Voetbalwoorden: futbol deyimleri için sitede örnek metin (haber/lezen) | Deyimlerin çoğu şimdilik sadece kendi sayfasında geçiyor. |
-| Orta | Türkçe kitaplar: Sokak Kedisi Çerez, 8. bölümden sonrası (s. 73-104) | 1-7. bölüm hazır; 4-7 öğrencilere kapalı başlar, Yönetim → İçerik → Türkçe kitaplar’dan açılır. Yeni bölüm sadece `data/kitaplar.json` dosyasına eklenir. Kitap bitince “Simgeler ve ana fikir” soruları ve veli rehberi (`degerlendirme.veli`) bütün kitaba göre yenilenecek. |
 | Düşük | Spreken konu anlatımı (dil eylemleri, kalıp cümleler, tuzaklar) | Spreken şimdilik duraklatıldı; ne kadarının yapıldığı kontrol edilecek. |
 
 ## Bitenler
