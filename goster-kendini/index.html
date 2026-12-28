@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<meta name="theme-color" content="#25122f">
+<title>Göster Kendini · NL Oefenbank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+/* Live quiz. One dark "stage" look in light and dark mode: it is meant for a projector or TV.
+   Sizes grow with the window (vw), so the same page is readable from the couch and fits a phone. */
+:root{--paper:#25122f;--ground:#25122f;--surface:#351d42;--card:#351d42;--sunk:#351d42;--line:#5d3f6e;--ink:#fff6e6;--muted:#cdb6d6;
+  --spot:#ffd35c;--on-spot:#2b1500;--a:#0b776c;--b:#bb2c69;--c:#ab5208;--d:#4659c8;--good:#7fe0a3;--bad:#ff9d92;
+  --f-display:"Fredoka","Trebuchet MS",system-ui,sans-serif;--f-body:"Andika","Verdana",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.5;
+  background:radial-gradient(ellipse 60vw 70vh at 50% 0,#6b3a78 0,transparent 70%) no-repeat,var(--paper)}
+.wrap{max-width:1200px;margin:0 auto;padding:14px 16px 40px}
+.sitebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-size:15px}
+a{color:inherit}
+h1,h2{font-family:var(--f-display);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,8vw,84px);font-weight:700;color:var(--spot)}
+h2{font-size:clamp(22px,3vw,34px);font-weight:600}
+p{margin:8px 0}.muted{color:var(--muted)}
+.start{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:24px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+label{display:block;margin-top:14px;font-weight:700}
+input,select{display:block;width:100%;margin-top:6px;min-height:50px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:#25122f;color:inherit;font:inherit}
+input.code{font:700 34px/1.2 var(--f-display);letter-spacing:.18em;font-variant-numeric:tabular-nums}
+.btn{min-height:52px;margin-top:18px;padding:12px 26px;border:0;border-radius:14px;background:var(--spot);color:var(--on-spot);font:700 20px/1.2 var(--f-display);cursor:pointer}
+.btn.quiet{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--spot);outline-offset:3px}
+.err{color:var(--bad);font-weight:700;min-height:1.5em}
+/* While a game runs, the site's own bars disappear */
+body.play .sitebar,body.play .kruimel,body.play #viewbar{display:none}
+body.play .wrap{min-height:100dvh;display:flex;flex-direction:column;padding-bottom:16px}
+body.play #app{flex:1;display:flex;flex-direction:column}
+/* Big screen: waiting room */
+.lobby{display:grid;grid-template-columns:minmax(200px,340px) 1fr;gap:clamp(20px,4vw,56px);align-items:center;margin:3vh 0}
+.lobby svg{display:block;width:100%;border-radius:16px}
+.pin{font:700 clamp(54px,11vw,150px)/1 var(--f-display);letter-spacing:.06em;color:var(--spot);font-variant-numeric:tabular-nums}
+.names{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0;padding:0;list-style:none}
+.names li{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:999px;padding:8px 20px;font:600 clamp(20px,2.6vw,34px)/1.3 var(--f-display)}
+.names button{border:0;background:none;color:var(--muted);font:inherit;font-size:20px;cursor:pointer;min-width:32px;min-height:32px}
+/* Question */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;font:600 clamp(18px,2vw,26px)/1.2 var(--f-display);color:var(--muted)}
+.clock{font:700 clamp(34px,5vw,68px)/1 var(--f-display);color:var(--spot);font-variant-numeric:tabular-nums}
+.time{height:10px;border-radius:9px;background:var(--surface);overflow:hidden;margin:8px 0}
+.time i{display:block;height:100%;background:var(--spot);transform-origin:left}
+.q{flex:1;display:grid;place-items:center;text-align:center;font:600 clamp(26px,4.6vw,64px)/1.2 var(--f-display);margin:2vh 0;text-wrap:balance}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,16px)}
+.opt{display:flex;align-items:center;gap:14px;min-height:clamp(72px,13vh,140px);padding:12px 18px;border:4px solid transparent;border-radius:18px;color:#fff;text-align:left;font:600 clamp(18px,2.5vw,36px)/1.2 var(--f-display);overflow-wrap:anywhere}
+button.opt{cursor:pointer}button.opt:active{transform:scale(.98)}button.opt:disabled{cursor:default}
+.opt b{flex:none;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:#0004}
+.opt em{margin-left:auto;font-style:normal;white-space:nowrap}
+.o0{background:var(--a)}.o1{background:var(--b)}.o2{background:var(--c)}.o3{background:var(--d)}
+.opt.dim{opacity:.35}.opt.right,.opt.mine{border-color:var(--spot)}
+/* Ranking */
+.reveal{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(16px,3vw,40px);margin:2vh 0;flex:1}
+.fact{font-size:clamp(18px,1.9vw,26px)}
+ol.rank{list-style:none;margin:10px 0 0;padding:0}
+ol.rank li{display:grid;grid-template-columns:1.6em 1fr auto auto;gap:12px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font:600 clamp(18px,2.1vw,30px)/1.3 var(--f-display);font-variant-numeric:tabular-nums}
+ol.rank li>:first-child{color:var(--spot)}ol.rank .plus{color:var(--good);font-size:.75em}
+ol.rank.many li{font-size:clamp(16px,2.5vh,26px);padding:3px 0}
+ol.rank .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Podium: the winner stands in the light */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,220px));justify-content:center;align-items:end;gap:12px;margin-top:3vh}
+.podium div{border-radius:16px 16px 0 0;background:var(--surface);padding:16px 10px;text-align:center;font:600 clamp(18px,2.4vw,32px)/1.25 var(--f-display);overflow-wrap:anywhere}
+.podium .p1{order:2;min-height:36vh;background:linear-gradient(var(--spot),#e89a2c);color:var(--on-spot)}
+.podium .p2{order:1;min-height:26vh}.podium .p3{order:3;min-height:19vh}
+.podium span{display:block;font-size:1.7em}.podium small{display:block;font-size:.7em}
+/* Phone messages */
+.msg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.msg .big{font:700 clamp(40px,12vw,72px)/1.1 var(--f-display);color:var(--spot)}
+.msg.ok .big{color:var(--good)}.msg.no .big{color:var(--bad)}
+@media (max-width:640px){.lobby,.reveal{grid-template-columns:1fr}.lobby svg{max-width:220px}.phone .opts{grid-template-columns:1fr}.phone .q{flex:none;margin:12px 0}.phone .opts{flex:1}.phone .opt{font-size:24px}}
+@media (prefers-reduced-motion:no-preference){.podium div{animation:rise .7s both cubic-bezier(.2,.9,.3,1.1)}.podium .p2{animation-delay:.5s}.podium .p1{animation-delay:1s}@keyframes rise{from{transform:translateY(40%);opacity:0}}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sitebar"><a href="../">← Ana sayfa</a><span id="ub"></span></div>
+  <main id="app"><p class="muted">Yükleniyor…</p></main>
+</div>
+<script type="module">
+// Göster Kendini: a live quiz. One big screen (?ekran=CODE, the host) and a phone per player (?kod=CODE).
+// The game is one Firestore document, canli/{code}; every device listens to it and draws what it says.
+//   status: lobi (waiting room) -> soru (question open) -> cevap (answer and ranking) -> ... -> bitti (podium)
+// Only the big screen changes that document and counts the points; phones write only their own name and answers.
+import { gate, userBox, isAdmin, isPreview, attemptsCol, db, esc } from "../js/core.js";
+import { qrSvg } from "../js/qr.js";
+import { collection, deleteDoc, doc, getDoc, onSnapshot, query, serverTimestamp, setDoc, updateDoc, where } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+
+const MODULE = "goster-kendini";
+const REVEAL_S = 10;         // seconds the answer stays on screen before the next question comes by itself
+const app = document.getElementById("app"), $ = s => app.querySelector(s);
+const { user, profile } = await gate({ area: "any", title: "Göster Kendini", seen: MODULE });
+document.getElementById("ub").innerHTML = userBox(user, profile);
+const me = user.uid, params = new URL(location.href).searchParams;
+const gameRef = code => doc(db, "canli", code);
+const playersCol = code => collection(db, "canli", code, "oyuncular");
+const answersCol = code => collection(db, "canli", code, "cevaplar");
+const L = "ABCD";
+const canHost = profile.type !== "child" || isAdmin(profile);
+
+// localStorage can be blocked (private window): the game must work without it
+const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const why = e => e?.code === "permission-denied" ? "Veritabanı izin vermedi. Zana’ya haber ver: yeni kurallar Firebase’de yayınlanmamış olabilir." : `Bağlantı hatası (${e?.code || e?.message || "?"}). İnterneti kontrol et.`;
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let stops = [];              // running listeners and timers of the current game
+function leave() { stops.forEach(f => f()); stops = []; }
+function address(q) { history.replaceState(null, "", location.pathname + q); }
+// Keep the screen on during a game (not every browser can do this)
+async function stayAwake() { try { await navigator.wakeLock?.request("screen"); } catch {} }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && stops.length) stayAwake(); });
+
+// Ranking from the points the big screen saved: [{ uid, n: name, p: points, d: right answers, s: points of the last question, r: place }]
+function ranking(g) {
+  const l = Object.entries(g.skor || {}).map(([uid, x]) => ({ uid, ...x })).sort((a, b) => b.p - a.p || a.n.localeCompare(b.n, "tr"));
+  l.forEach((x, i) => { x.r = i && l[i - 1].p === x.p ? l[i - 1].r : i + 1; });   // same points = same place
+  return l;
+}
+const rankHtml = (l, plus) => `<ol class="rank${l.length > 7 ? " many" : ""}">${l.map(x => `<li><span>${x.r}</span><span class="nm">${esc(x.n)}</span><span class="plus">${plus && x.s ? "+" + x.s : ""}</span><span>${x.p}</span></li>`).join("")}</ol>`;
+
+// Countdown that is the same on every device: starts when the question arrives here, so a wrong clock does no harm.
+// After a reload it uses the start time from the server, but never gives more than the full time.
+function countdown(g, fresh, onTick) {
+  const t = performance.now(), gone = fresh ? 0 : Math.max(0, Math.min(g.sn * 1000, Date.now() - g.started_at.toMillis()));
+  const f = () => onTick(Math.max(0, g.sn * 1000 - gone - (performance.now() - t)));
+  const id = setInterval(f, 100); f();
+  return () => clearInterval(id);
+}
+function drawTime(g, left) {
+  const c = $(".clock"), b = $(".time i");
+  if (c) c.textContent = Math.ceil(left / 1000);
+  if (b) b.style.transform = `scaleX(${left / (g.sn * 1000)})`;
+}
+
+// ---------- start page ----------
+async function home(msg = "") {
+  leave(); address(""); document.body.className = "";
+  app.innerHTML = `<h1>Göster Kendini</h1><p class="muted">Soru büyük ekranda, cevap senin telefonunda. En iyi bilen ışığın altında!</p>
+    <p class="err" role="alert">${esc(msg)}</p>
+    <div class="start"><form class="box" id="join"><h2>Oyuna katıl</h2>
+      <label>Ekrandaki kod<input class="code" id="code" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000000"></label>
+      <button class="btn">Katıl</button></form>
+    ${canHost ? `<form class="box" id="new"><h2>Yeni oyun başlat</h2><p class="muted">Bunu televizyona ya da projektöre bağlı cihazda aç.</p><div id="opts">Konular yükleniyor…</div></form>` : ""}</div>`;
+  $("#join").onsubmit = e => { e.preventDefault(); const c = $("#code").value.replace(/\D/g, ""); if (c.length === 6) join(c); else $(".err").textContent = "Kod 6 rakamdan oluşur."; };
+  if (!canHost) return;
+  let topics;
+  try { topics = await loadTopics(); } catch { if ($("#opts")) $("#opts").textContent = "Sorular yüklenemedi. Sayfayı yenile."; return; }
+  if (!$("#opts")) return;   // already joined a game in the meantime
+  const sel = (id, label, l, cur) => `<label>${label}<select id="${id}">${l.map(([v, t]) => `<option value="${v}"${v === cur ? " selected" : ""}>${t}</option>`).join("")}</select></label>`;
+  $("#opts").innerHTML = sel("konu", "Konu", topics.map(t => [t.id, `${esc(t.baslik)} (${t.sorular.length} soru)`])) + sel("adet", "Soru sayısı", [5, 10, 15, 20].map(n => [n, n]), 10)
+    + sel("sn", "Her soru için süre", [15, 20, 30, 45].map(n => [n, `${n} saniye`]), 20)
+    + sel("hiz", "Puan", [["1", "Doğru ve hızlı olan daha çok alır"], ["0", "Her doğru cevap eşit"]], "1") + `<button class="btn">Oyunu aç</button>`;
+  $("#new").onsubmit = async e => {
+    e.preventDefault();
+    if (isPreview()) { $(".err").textContent = "Başka biri gibi bakarken oyun açılamaz. Üstteki çubuktan yönetici görünümüne dön."; return; }
+    const b = e.submitter || $("#new .btn"); b.disabled = true;
+    try { host(await create({ konu: $("#konu").value, adet: +$("#adet").value, sn: +$("#sn").value, hiz: $("#hiz").value === "1" })); }
+    catch (x) { b.disabled = false; $(".err").textContent = why(x); }
+  };
+}
+
+// ---------- big screen ----------
+let topicsP;
+const loadTopics = () => topicsP ||= fetch("../data/canli.json?v=1").then(r => r.json()).then(d => d.konular).catch(e => { topicsP = null; throw e; });
+
+// Questions this screen used longest ago (or never) come first; inside a game the easy ones come first
+function pick(topic, n) {
+  const key = "gk:used:" + topic.id, used = store.get(key) || [];
+  const l = shuffle(topic.sorular).sort((a, b) => used.indexOf(a.id) - used.indexOf(b.id)).slice(0, n);
+  store.set(key, [...used.filter(id => !l.some(q => q.id === id)), ...l.map(q => q.id)]);
+  return l.sort((a, b) => a.zor - b.zor).map(q => q.id);
+}
+async function create({ konu, adet, sn, hiz }) {
+  const topic = (await loadTopics()).find(t => t.id === konu);
+  for (let i = 0; i < 5; i++) {
+    const code = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
+    if ((await getDoc(gameRef(code))).exists()) continue;   // codes are never used twice
+    await setDoc(gameRef(code), { host: me, konu, baslik: topic.baslik, status: "lobi", idx: -1, sn, hiz, sira: pick(topic, adet), log: [], skor: {}, created_at: serverTimestamp() });
+    return code;
+  }
+  throw new Error("kod bulunamadı");
+}
+
+async function host(code) {
+  leave(); address("?ekran=" + code); document.body.className = "play"; stayAwake();
+  let topics; try { topics = await loadTopics(); } catch { return home("Sorular yüklenemedi. İnterneti kontrol et."); }
+  let g = null, players = [], answers = [], drawn = "", stopClock = () => {}, auto = true, busy = false, live = true;
+  const question = i => topics.find(t => t.id === g.konu)?.sorular.find(q => q.id === g.sira[i]);
+  const link = `${location.origin}${location.pathname}?kod=${code}`;
+  const change = async data => { if (busy) return; busy = true; try { await updateDoc(gameRef(code), data); } catch (e) { const x = $(".err"); if (x) x.textContent = why(e); } busy = false; };
+
+  const next = () => {
+    const i = g.idx + 1, q = question(i);
+    if (!q) return change({ status: "bitti" });
+    return change({ status: "soru", idx: i, soru: q.soru, secenek: shuffle([q.dogru, ...q.yanlis]), started_at: serverTimestamp(), dogru: null, bilgi: "", dagilim: [] });
+  };
+  // Close the question: count all points again from the first question on, so a reload in between changes nothing
+  const reveal = () => {
+    if (g.status !== "soru") return;
+    const q = question(g.idx), right = g.secenek.indexOf(q.dogru);
+    const log = [...g.log.slice(0, g.idx), { id: q.id, c: right, t0: g.started_at }], skor = {};
+    for (const p of players) {
+      const x = { n: p.name, p: 0, d: 0, s: 0 };
+      log.forEach((l, i) => {
+        const a = answers.find(a => a.uid === p.uid && a.i === i);
+        const sec = a ? Math.max(0, (a.at.toMillis() - l.t0.toMillis()) / 1000) : 0;
+        x.s = a && a.c === l.c ? (g.hiz ? 500 + Math.round(500 * Math.max(0, 1 - sec / g.sn)) : 1000) : 0;
+        x.p += x.s; if (x.s) x.d++;
+      });
+      skor[p.uid] = x;
+    }
+    const now = answers.filter(a => a.i === g.idx);
+    return change({ status: "cevap", dogru: right, bilgi: q.bilgi || "", dagilim: g.secenek.map((_, c) => now.filter(a => a.c === c).length), log, skor });
+  };
+  const again = async () => {   // same settings, new questions; the phones follow by themselves
+    try { const c = await create({ konu: g.konu, adet: g.sira.length, sn: g.sn, hiz: g.hiz }); await updateDoc(gameRef(code), { sonraki: c }); host(c); }
+    catch (e) { $(".err").textContent = why(e); }
+  };
+
+  function draw() {
+    if (!g || !live) return;
+    const key = g.status + g.idx;
+    if (key !== drawn) {
+      const first = drawn === ""; drawn = key; stopClock(); stopClock = () => {};
+      if (g.status === "lobi") {
+        app.innerHTML = `<div class="bar"><span>Göster Kendini · ${esc(g.baslik)}</span><button class="btn quiet" id="full" style="margin:0">Tam ekran</button></div>
+          <div class="lobby">${qrSvg(link, "Oyuna katılma kodu")}<div><h2>Telefonunla karekodu okut</h2><p class="muted">ya da sitede “Göster Kendini”yi aç ve kodu yaz:</p><div class="pin">${code.slice(0, 3)} ${code.slice(3)}</div></div></div>
+          <h2 id="cnt" aria-live="polite"></h2><ul class="names"></ul><p class="err"></p><div class="acts"><button class="btn" id="go">Başlat</button><button class="btn quiet" id="quit">Vazgeç</button></div>`;
+        $("#full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {});
+        $("#go").onclick = next; $("#quit").onclick = () => home();
+      } else if (g.status === "soru") {
+        app.innerHTML = `<div class="bar"><span>Soru ${g.idx + 1} / ${g.sira.length}</span><span class="clock"></span><span id="got"></span></div><div class="time"><i></i></div>
+          <div class="q">${esc(g.soru)}</div><div class="opts">${g.secenek.map((o, i) => `<div class="opt o${i}"><b>${L[i]}</b>${esc(o)}</div>`).join("")}</div><p class="err"></p>`;
+        const run = () => { stopClock = countdown(g, !first, left => { drawTime(g, left); if (!left) { stopClock(); stopClock = () => {}; const t = setTimeout(reveal, 1500); stops.push(() => clearTimeout(t)); } }); };
+        run();
+      } else if (g.status === "cevap") {
+        const last = g.idx + 1 >= g.sira.length;
+        app.innerHTML = `<div class="bar"><span>Soru ${g.idx + 1} / ${g.sira.length}</span></div><h2>${esc(g.soru)}</h2>
+          <div class="reveal"><div><div class="opts" style="grid-template-columns:1fr">${g.secenek.map((o, i) => `<div class="opt o${i} ${i === g.dogru ? "right" : "dim"}" style="min-height:0"><b>${i === g.dogru ? "✓" : L[i]}</b>${esc(o)}<em>${g.dagilim[i]} kişi</em></div>`).join("")}</div>
+          <p class="fact">${esc(g.bilgi)}</p></div><div><h2>Sıralama</h2>${rankHtml(ranking(g), true)}</div></div>
+          <p class="err"></p><div class="acts"><button class="btn" id="go">${last ? "Sonucu göster" : "Sıradaki soru"}</button><button class="btn quiet" id="hold"></button></div>`;
+        let s = REVEAL_S;
+        const show = () => { $("#hold").textContent = auto ? `Bekle (${s})` : "Kendiliğinden geç"; };
+        const id = setInterval(() => { if (!auto) return; if (--s <= 0) { clearInterval(id); next(); } else show(); }, 1000);
+        stopClock = () => clearInterval(id);
+        $("#go").onclick = next; $("#hold").onclick = () => { auto = !auto; s = REVEAL_S; show(); }; show();
+      } else {
+        const l = ranking(g), top = l.slice(0, 3);
+        app.innerHTML = `<h1 style="text-align:center">${l.length ? "Işık sende!" : "Oyun bitti"}</h1>
+          <div class="podium">${top.map((x, i) => `<div class="p${i + 1}"><span>${["🥇", "🥈", "🥉"][x.r - 1]}</span>${esc(x.n)}<small>${x.p} puan · ${x.d}/${g.log.length} doğru</small></div>`).join("")}</div>
+          ${l.length > 3 ? rankHtml(l.slice(3)) : ""}<p class="err"></p><div class="acts" style="justify-content:center"><button class="btn" id="again">Aynı ekiple yeniden</button><button class="btn quiet" id="quit">Bitir</button></div>`;
+        $("#again").onclick = e => { e.target.disabled = true; again(); }; $("#quit").onclick = () => home();
+      }
+    }
+    if (g.status === "lobi") {
+      $("#cnt").textContent = players.length ? `${players.length} kişi hazır` : "Oyuncular bekleniyor…"; $("#go").disabled = !players.length;
+      $(".names").innerHTML = players.map(p => `<li>${esc(p.name)}<button data-x="${esc(p.uid)}" aria-label="${esc(p.name)} oyundan çıkar">×</button></li>`).join("");
+      app.querySelectorAll("[data-x]").forEach(b => b.onclick = () => deleteDoc(doc(playersCol(code), b.dataset.x)).catch(e => { $(".err").textContent = why(e); }));
+    }
+    if (g.status === "soru") {
+      const n = players.filter(p => answers.some(a => a.uid === p.uid && a.i === g.idx)).length;
+      $("#got").textContent = `${n} / ${players.length} cevap`;
+      if (players.length && n === players.length) reveal();   // everyone answered: no need to wait
+    }
+  }
+  const bad = e => home(why(e));
+  const list = s => s.docs.map(d => ({ uid: d.id, ...d.data() }));
+  stops.push(() => { live = false; stopClock(); },
+    onSnapshot(gameRef(code), s => {
+      if (!s.exists()) return home("Bu oyun bulunamadı.");
+      const d = s.data(); if (d.host !== me) return home("Bu oyunun ekranı başka bir hesapta açıldı.");
+      if (d.status === "soru" && !d.started_at) return;       // the server has not set the start time yet
+      g = d; draw();
+    }, bad),
+    onSnapshot(playersCol(code), s => { players = list(s).sort((a, b) => (a.at?.toMillis() || Infinity) - (b.at?.toMillis() || Infinity)); draw(); }, bad),
+    onSnapshot(answersCol(code), s => { answers = s.docs.map(d => d.data()).filter(a => a.at); draw(); }, bad));
+}
+
+// ---------- phone ----------
+async function join(code, name = "") {
+  leave(); address("?kod=" + code); document.body.className = "";
+  if (isPreview()) return home("Başka biri gibi bakarken oyuna katılamazsın. Üstteki çubuktan yönetici görünümüne dön.");
+  let g, mine;
+  try {
+    const [a, b] = await Promise.all([getDoc(gameRef(code)), getDoc(doc(playersCol(code), me))]);
+    if (!a.exists()) return home("Bu kodla bir oyun yok. Kodu kontrol et.");
+    g = a.data(); mine = b.exists();
+  } catch (e) { return home(why(e)); }
+  if (mine) return play(code);
+  if (g.status === "bitti") return home("Bu oyun bitti. Ekrandaki yeni kodu yaz.");
+  const enter = async n => { await setDoc(doc(playersCol(code), me), { name: n, at: serverTimestamp() }); store.set("gk:name", n); play(code); };
+  if (name) { try { return await enter(name); } catch {} }
+  app.innerHTML = `<h1>Göster Kendini</h1><form class="box" id="nm" style="max-width:460px;margin-top:20px"><h2>${esc(g.baslik)}</h2>
+    <label>Ekranda görünecek adın<input id="ad" maxlength="20" autocomplete="off"></label><p class="err" role="alert"></p><button class="btn">Oyuna gir</button></form>`;
+  $("#ad").value = store.get("gk:name") || (profile.name || user.displayName || "").trim().split(/\s+/)[0].slice(0, 20);
+  $("#nm").onsubmit = async e => {
+    e.preventDefault(); const n = $("#ad").value.trim(); if (!n) { $(".err").textContent = "Bir ad yaz."; return; }
+    const b = $(".btn"); b.disabled = true;
+    try { await enter(n); } catch (x) { b.disabled = false; $(".err").textContent = why(x); }
+  };
+}
+
+function play(code) {
+  leave(); document.body.className = "play phone"; stayAwake();
+  let g = null, answers = {}, name = "", drawn = "", stopClock = () => {}, sending = null, ready = false, saved = false, inside = true;
+  const msg = (cls, big, text, extra = "") => { app.innerHTML = `<div class="msg ${cls}" role="status"><div class="big">${big}</div>${text.map(t => `<p>${t}</p>`).join("")}${extra}</div>`; };
+  const answerOf = i => answers[i] ?? (sending?.i === i ? sending.c : null);
+
+  async function send(c) {
+    const i = g.idx; if (answerOf(i) !== null) return;
+    sending = { i, c }; draw();
+    try { await setDoc(doc(answersCol(code), `${i}-${me}`), { uid: me, i, c, at: serverTimestamp() }); }
+    catch (e) { if (sending?.i === i && answers[i] === undefined) { sending = null; if (g.idx === i && g.status === "soru") { drawn = ""; draw(); const x = $(".err"); if (x) x.textContent = "Cevap gitmedi. Tekrar dene."; } } }
+  }
+  // The score goes into the player's own account, once per game (fixed id, so a reload cannot add it twice)
+  async function save() {
+    if (saved) return; saved = true;
+    const box = t => { const x = $("#sv"); if (x) x.textContent = t; };
+    try {
+      const ref = doc(attemptsCol(me), "gk-" + code);
+      if (!(await getDoc(ref)).exists()) {
+        const list = g.log.map((l, i) => ({ qid: l.id, correct: answers[i] === l.c, test: g.konu }));
+        const l = ranking(g), x = l.find(x => x.uid === me), t0 = g.log[0].t0.toMillis(), now = Date.now();
+        await setDoc(ref, { module: MODULE, test: g.konu, score: list.filter(a => a.correct).length, total: list.length, answers: list, punten: x?.p || 0, plaats: x?.r || 0, spelers: l.length,
+          started_at: new Date(t0).toISOString(), finished_at: new Date(now).toISOString(), duration_s: Math.max(0, Math.round((now - t0) / 1000)) });
+      }
+      box("Skorun hesabına kaydedildi.");
+    } catch (e) { saved = false; box("Skor kaydedilemedi. Sayfayı yenilersen tekrar denenir."); }
+  }
+
+  function draw() {
+    if (!g || !ready || !inside) return;
+    const a = answerOf(g.idx), key = `${g.status}${g.idx}|${g.status === "soru" ? a : ""}|${name}`;
+    if (key === drawn) return;
+    const first = drawn === "", sameQ = drawn.startsWith(`soru${g.idx}|`); drawn = key;
+    if (!(sameQ && g.status === "soru")) { stopClock(); stopClock = () => {}; }
+    const l = ranking(g), x = l.find(x => x.uid === me);
+    if (g.status === "lobi") msg("", esc(name), ["İçeridesin!", "Adını büyük ekranda görüyor musun? Oyun birazdan başlıyor."]);
+    else if (g.status === "soru") {
+      app.innerHTML = `<div class="bar"><span>Soru ${g.idx + 1} / ${g.sira.length}</span><span class="clock"></span></div><div class="time"><i></i></div><div class="q">${esc(g.soru)}</div>
+        <div class="opts">${g.secenek.map((o, i) => `<button class="opt o${i} ${a === i ? "mine" : a !== null ? "dim" : ""}" data-c="${i}"${a !== null ? " disabled" : ""}><b>${L[i]}</b>${esc(o)}</button>`).join("")}</div><p class="err" role="status">${a !== null ? "Cevabın gitti. Diğerlerini bekliyoruz…" : ""}</p>`;
+      if (a !== null) $(".err").style.color = "var(--good)";
+      app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => send(+b.dataset.c));
+      if (!sameQ) stopClock = countdown(g, !first, left => { drawTime(g, left); if (!left && answerOf(g.idx) === null) { app.querySelectorAll("[data-c]").forEach(b => b.disabled = true); $(".err").textContent = "Süre bitti."; } });
+    } else if (g.status === "cevap") {
+      const right = `Doğru cevap: <b>${esc(g.secenek[g.dogru])}</b>`, place = x ? `${x.r}. sıradasın · ${x.p} puan` : "";
+      if (x?.s) msg("ok", "Doğru!", [`+${x.s} puan`, place]);
+      else msg("no", a === null ? "Cevap yok" : "Bu sefer olmadı", [right, place]);
+    } else {
+      msg(x?.r === 1 ? "ok" : "", x ? (x.r === 1 ? "Kazandın! 🥇" : `${x.r}. oldun`) : "Oyun bitti", x ? [`${x.p} puan · ${x.d}/${g.log.length} doğru`, `<span id="sv">Kaydediliyor…</span>`] : [], `<button class="btn quiet" id="quit">Çık</button>`);
+      $("#quit").onclick = () => home();
+      if (x) save();
+    }
+  }
+  const bad = e => home(why(e));
+  stops.push(() => { inside = false; stopClock(); },
+    onSnapshot(gameRef(code), s => {
+      if (!s.exists()) return home("Bu oyun bulunamadı.");
+      const d = s.data(); if (d.status === "soru" && !d.started_at) return;
+      if (d.sonraki) return join(d.sonraki, name);            // "Aynı ekiple yeniden": go along to the new game
+      g = d; draw();
+    }, bad),
+    onSnapshot(doc(playersCol(code), me), s => { if (!s.exists()) return home("Oyundan çıkarıldın. İstersen başka bir adla yeniden katıl."); name = s.data().name; draw(); }, bad),
+    onSnapshot(query(answersCol(code), where("uid", "==", me)), s => { answers = Object.fromEntries(s.docs.map(d => [d.data().i, d.data().c])); ready = true; draw(); }, bad));
+}
+
+// ---------- which part to show ----------
+const ok = c => /^\d{6}$/.test(c || "");
+if (ok(params.get("ekran")) && canHost && !isPreview()) host(params.get("ekran"));
+else if (ok(params.get("kod"))) join(params.get("kod"));
+else home();
+</script>
+</body>
+</html>

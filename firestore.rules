@@ -23,6 +23,7 @@ rules_version = '2';
 // dagspel_plays/{game-level-day-uid} : result of one person for one daily game of the "Günün oyunları" tab
 //                    (de/het, werkwoorden, kruiswoord NT2, verbanden, voorzetsels, erop); written once by that person, read by approved accounts
 //                    optional field wrong = ids of the questions answered wrong (voorzetsels, erop)
+// canli/{code}      : one live quiz game (goster-kendini/); subcollections oyuncular (players) and cevaplar (answers)
 // The very first admin is set by hand in the Firebase Console (role = "admin").
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -257,6 +258,55 @@ service cloud.firestore {
         && request.resource.data.n == resource.data.n + 1
         && request.resource.data.at is string;
       allow delete: if isAdmin();
+    }
+
+    // Live quiz "Göster Kendini" (goster-kendini/). canli/{6-digit code} = one game, made and changed only by its host (an adult).
+    // Players write their own name and their own answers; nobody but the host sees another player's answer.
+    // Time is the server's time (request.time), so a phone with a wrong clock has no advantage. Codes are never used twice.
+    match /canli/{code} {
+      function oyun() { return get(/databases/$(database)/documents/canli/$(code)).data; }
+      function hostUser() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+
+      allow get: if signedIn() && isApproved(request.auth.uid);
+      allow create: if signedIn() && isApproved(request.auth.uid)
+        && (isAdmin() || hostUser().get('type', '') == 'adult')
+        && code.matches('^[0-9]{6}$')
+        && request.resource.data.keys().hasOnly(['host', 'konu', 'baslik', 'status', 'idx', 'sn', 'hiz', 'sira', 'log', 'skor', 'created_at'])
+        && request.resource.data.host == request.auth.uid
+        && request.resource.data.status == 'lobi'
+        && request.resource.data.sn is int && request.resource.data.sn >= 5 && request.resource.data.sn <= 60
+        && request.resource.data.sira is list && request.resource.data.sira.size() <= 30
+        && request.resource.data.created_at == request.time;
+      allow update: if signedIn() && resource.data.host == request.auth.uid
+        && !changed().hasAny(['host', 'konu', 'sn', 'hiz', 'sira', 'created_at'])
+        && request.resource.data.status in ['lobi', 'soru', 'cevap', 'bitti'];
+      allow delete: if isAdmin();
+
+      match /oyuncular/{uid} {
+        allow read: if signedIn() && isApproved(request.auth.uid);
+        allow create, update: if isOwner(uid) && isApproved(uid)
+          && oyun().status != 'bitti'
+          && request.resource.data.keys().hasOnly(['name', 'at'])
+          && request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 20
+          && request.resource.data.at == request.time;
+        allow delete: if isOwner(uid) || (signedIn() && oyun().host == request.auth.uid);
+      }
+
+      // id = "<question number>-<uid>": one answer per question, never changed, only while the question is open (+2 s for a slow connection)
+      match /cevaplar/{id} {
+        allow read: if signedIn() && (oyun().host == request.auth.uid || resource.data.uid == request.auth.uid);
+        allow create: if signedIn() && isApproved(request.auth.uid)
+          && request.resource.data.keys().hasOnly(['uid', 'i', 'c', 'at'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.i is int
+          && id == string(request.resource.data.i) + '-' + request.auth.uid
+          && request.resource.data.c is int && request.resource.data.c >= 0 && request.resource.data.c <= 3
+          && request.resource.data.at == request.time
+          && exists(/databases/$(database)/documents/canli/$(code)/oyuncular/$(request.auth.uid))
+          && oyun().status == 'soru' && oyun().idx == request.resource.data.i
+          && request.time < oyun().started_at + duration.value(oyun().sn + 2, 's');
+        allow update, delete: if false;
+      }
     }
 
     // Everything else is closed
