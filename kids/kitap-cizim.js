@@ -25,7 +25,14 @@ function say(x, y, w, lines, px) {
 }
 const wrap = (alt, bg, inner) => `<svg viewBox="0 0 340 210" role="img" aria-label="${alt}" style="width:100%;max-width:460px;display:block;margin:0 auto 12px;border-radius:14px;font-family:Fredoka,Andika,sans-serif"><rect width="340" height="210" fill="${bg}"/><rect y="178" width="340" height="32" fill="#00000012"/>${inner}</svg>`;
 
+// Fluffy long-haired cat: fur drawn as a ring of tufts behind the ordinary cat
+const tufts = (x, y, r, n, color) => `<path d="${Array.from({ length: n * 2 }, (_, i) => { const a = Math.PI * i / n, q = i % 2 ? r * .8 : r; return `${i ? "L" : "M"}${(x + q * Math.cos(a)).toFixed(1)} ${(y + q * Math.sin(a)).toFixed(1)}`; }).join("")}z" fill="${color}"/>`;
+
 export const CIZIM = {
+  iran: () => wrap("Kabarık tüylü bir kedi koltuk minderinde: Tombul değilim, tüylüyüm! Küçük kedi: Tabii tabii.", "#eae4f4",
+    `<rect x="28" y="168" width="150" height="22" rx="11" fill="#b06a8c"/>${tufts(102, 142, 58, 18, "#efe2cd")}${tufts(102, 96, 44, 16, "#f7eedf")}${cat(102, 138, { fur: "#f7eedf", dark: "#dcc7a4", eyes: "shut", mouth: "smile", tail: "down" })}${say(4, 4, 186, ["Tombul değilim, tüylüyüm!"], 102)}${cat(268, 146, { s: .85, flip: true })}${say(208, 34, 120, ["Tabii tabii…"], 268)}`),
+  aile: () => wrap("Yeleli aslan: Hoş geldin kuzen! Sokak kedisi: Yelen var, benim niye yok?", "#fdf0d2",
+    `${tufts(84, 102, 46, 16, "#a8622a")}${cat(84, 144, { fur: "#e2ab55", dark: "#b67a2e", mouth: "smile", tail: "up" })}${say(8, 8, 154, ["Hoş geldin kuzen!"], 84)}${cat(262, 156, { s: .72, eyes: "wide", mouth: "flat", flip: true })}${say(190, 40, 142, ["Yelen var,", "benim niye yok?"], 262)}`),
   kutu: () => wrap("Kapalı kutudan ses geliyor: Uyuyorum. Uyumuyorum da. Kutuyu açma! Yanındaki kedi: Ben sadece yatağımı istiyordum.", "#dfe7f5",
     `<path d="M40 118h110v66h-110z" fill="#c99a62"/><path d="M40 118l14 -14h110l-14 14z" fill="#e0b680"/><path d="M150 118l14 -14v66l-14 14z" fill="#a97b46"/><path d="M84 118h22v66h-22z" fill="#e8cfa6"/><text x="95" y="160" text-anchor="middle" font-size="30" font-weight="700" fill="${INK}">?</text>
     ${say(12, 22, 172, ["Hem uyuyorum hem", "uyanığım. Kutuyu açma!"], 95)}${cat(262, 144, { fur: "#d8b48c", dark: "#a67c52", eyes: "wide", mouth: "flat" })}${say(200, 8, 130, ["Ama o benim", "yatağım!"], 262)}`),

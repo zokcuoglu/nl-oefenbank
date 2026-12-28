@@ -132,6 +132,6 @@
     { "datum": "2026-12-24", "tekst": "Vreemde talen'de 4 yeni konu: vücut, giysiler, hava, günler ve zaman (İngilizce, İspanyolca, Almanca).", "href": "talen/" },
     { "datum": "2026-12-28", "tekst": "Yeni bölüm (groep 4 ve üstü): Türkçe kitaplar. İlk kitap Sokak Kedisi Çerez: her seferinde değişen sorular, olayları sıralama, özet yazma ve deyimler. Veliler bölüm özetlerini ve cevapları da görür.", "href": "kids/kitaplar.html" },
     { "datum": "2026-12-28", "tekst": "Vreemde talen yenilendi: gerçek bayraklar ve renkler, 20 kısa cümle, dinleme ve çeviri soruları ve \"Land en cultuur\": İngiltere'den Meksika'ya 8 ülke hakkında 50 soru.", "href": "talen/" },
-    { "datum": "2026-12-28", "tekst": "Türkçe kitaplar büyüdü: karikatürlü “Kedi dünyası” kartları (kedi dili, türler, ünlü kediler, kutudaki kuantum kedisi), kahramanlar ve simgeler testleri, kitap değerlendirmesi. Çocuk soru çözdüğü akşam velisine kısa bir sonuç e-postası gider.", "href": "kids/kitaplar.html?kitap=cerez" }
+    { "datum": "2026-12-28", "tekst": "Türkçe kitaplar büyüdü: karikatürlü “Kedi dünyası” kartları (kedi dili, ırklar, kedi ailesi ve Latince isimler, ünlü kediler, kutudaki kuantum kedisi), kahramanlar ve simgeler testleri, kitap değerlendirmesi. Çocuk soru çözdüğü akşam velisine kısa bir sonuç e-postası gider.", "href": "kids/kitaplar.html?kitap=cerez" }
   ]
 }
