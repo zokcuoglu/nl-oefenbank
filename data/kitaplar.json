@@ -1,5 +1,5 @@
 {
- "_about": "Turkish children's books (kids/kitaplar.html). Our own questions and summaries, never the text of the book. Question: soru, dogru (right answer), yanlis (2 wrong ones), sayfa (page to look at again after a mistake) or ipucu (hint, for questions without a page). ids are stored in results: never reuse or change them. sira = events in the right order. dusun = open questions, no score (add new ones at the end, answers are stored by position). ozet (paragraphs) and ana (main idea) = shown to adults only. konular = reading cards about the theme (haber = [title, link] shown on the card, tablo = rows [Turkish, Dutch, Latin], cizim = cartoon in kids/kitap-cizim.js), kaynaklar = their sources. degerlendirme = the review of the whole book (sorular = [question, help], veli = guide for adults). To add a chapter or a book: add an entry here, no code needed.",
+ "_about": "Turkish children's books (kids/kitaplar.html). Our own questions and summaries, never the text of the book. Question: soru, dogru (right answer), yanlis (2 wrong ones), sayfa (page to look at again after a mistake) or ipucu (hint, for questions without a page). gizli: true = chapter closed for students until the admin opens it (admin page, İçerik, Türkçe kitaplar); adults always see it. ids are stored in results: never reuse or change them. sira = events in the right order. dusun = open questions, no score (add new ones at the end, answers are stored by position). ozet (paragraphs) and ana (main idea) = shown to adults only. konular = reading cards about the theme (haber = [title, link] shown on the card, tablo = rows [Turkish, Dutch, Latin], cizim = cartoon in kids/kitap-cizim.js), kaynaklar = their sources. degerlendirme = the review of the whole book (sorular = [question, help], veli = guide for adults). To add a chapter or a book: add an entry here, no code needed.",
  "tur": 5,
  "ozetim": [
   "Bu bölümde kim vardı?",
@@ -135,6 +135,170 @@
       "Kızın annesi Çerez’i tanımadan karar verdi. Sana da böyle yapıldı mı?",
       "Çerez Leiderdorp’ta yaşasaydı hayatı nasıl olurdu?",
       "Sonunda ayrılacağını bilseydin, yine de o arkadaşınla güzel vakit geçirmek ister miydin? Neden?"
+     ]
+    },
+    {
+     "id": "b4",
+     "no": 4,
+     "baslik": "Kırık Kulaklı Kedi",
+     "sayfalar": "36-43",
+     "gizli": true,
+     "ozet": [
+      "Çerez acı bir miyavlama duyup koşuyor. Sarı bir sokak kedisi, kendisinden kat kat büyük, tasmalı bir ev köpeğiyle kavga ediyor. Çerez bir ağaca çıkıp ona sesleniyor. Sarı kedi bunu anlıyor, köpekten kurtulup ağaca tırmanıyor. Köpek ve sahibi sonunda pes edip gidiyor.",
+      "Sarı kedinin sağ kulağı fena yaralanmış. Çerez onu ağaç kovuğundaki yuvasına götürüyor, kulağını temizliyor ve çöplükten bulduğu bifteği onunla paylaşıyor. Bir zamanlar farenin ona yaptığını, şimdi o başkasına yapıyor.",
+      "Kedi iyileşiyor ama kulağı kırık kalıyor. Birlikte ava çıktıklarında çocuklar “Kırık kulaklı kedi!” diye bağırıp eğleniyor. Koca köpekten korkmayan kedi bu sözlerle donup kalıyor. Bir süre sonra eski yerine dönüyor ve Çerez’den mutluluğu, yardımlaşmayı ve dostluğu öğrendiğini söylüyor."
+     ],
+     "ana": "Birinin görünüşüyle alay etmek, yaradan daha çok acıtabilir. Gördüğün iyiliği sen de başkasına yap.",
+     "sorular": [
+      {"id": "c4-01", "soru": "Sarı kedi kiminle kavga ediyormuş?", "dogru": "Tasmalı, büyük bir ev köpeğiyle", "yanlis": ["İki erkek sokak kedisiyle", "Yuvasına giren bir kargayla"], "sayfa": "36"},
+      {"id": "c4-02", "soru": "Kavgada sarı kedinin neresi yaralanmış?", "dogru": "Sağ kulağı", "yanlis": ["Sol arka patisi", "Kuyruğu"], "sayfa": "36"},
+      {"id": "c4-03", "soru": "Çerez kavga sırasında nereye çıkmış?", "dogru": "Kavga yerinin üstündeki ağaca", "yanlis": ["Yakındaki evin çatısına", "Bahçeyi çeviren yüksek duvarın üstüne"], "sayfa": "37"},
+      {"id": "c4-04", "soru": "Sarı kedi köpekten nasıl kurtulmuş?", "dogru": "Çerez’in sesini duyup ağaca tırmanmış", "yanlis": ["Köpeği ısırıp evine kovalamış", "Köpeğin sahibinin kucağına atlayıp saklanmış"], "sayfa": "37"},
+      {"id": "c4-05", "soru": "Sarı kedi köpeği neden kolayca kaçırabileceğini sanmış?", "dogru": "Ev köpeği olduğu için", "yanlis": ["Çok yaşlı olduğu için", "Küçük bir köpek olduğu için"], "sayfa": "39"},
+      {"id": "c4-06", "soru": "Çerez yaralı kediyi nereye götürmüş?", "dogru": "Zeytin ağacındaki yuvasına", "yanlis": ["Düştüğü eski depoya", "Küçük kızın evinin bahçesine"], "sayfa": "39"},
+      {"id": "c4-07", "soru": "Çerez yaralı kedi için ilk ne yapmış?", "dogru": "Canını yakmadan kulağını temizlemiş", "yanlis": ["Onu yalnız bırakıp ava çıkmış", "Köpeğin peşinden koşup kavga etmiş"], "sayfa": "39"},
+      {"id": "c4-08", "soru": "Çerez çöplükte arkadaşı için ne bulmuş?", "dogru": "Kocaman bir biftek parçası", "yanlis": ["Kapağı açılmış bir kutu ton balığı", "Biraz fındık ve fıstık"], "sayfa": "41"},
+      {"id": "c4-09", "soru": "Çerez üstü kapalı çöplüğe nasıl giriyormuş?", "dogru": "Kendi keşfettiği bir delikten", "yanlis": ["Açık bırakılan kapıdan", "Ağaçtan çatısına atlayarak"], "sayfa": "41"},
+      {"id": "c4-10", "soru": "Sarı kedi avını neden kaçırmış?", "dogru": "Çocuklar koşup ses çıkardığı için", "yanlis": ["Çerez yüksek sesle miyavladığı için", "Kulağı duymadığı için"], "sayfa": "42"},
+      {"id": "c4-11", "soru": "Çocuklar “Kırık kulaklı kedi” diye bağırınca sarı kedi ne yapmış?", "dogru": "Çok üzülüp bir süre kıpırdamadan kalmış", "yanlis": ["Hiç aldırmadan avını kovalamaya devam etmiş", "Gülerek çocukların yanına gitmiş"], "sayfa": "42"},
+      {"id": "c4-12", "soru": "Sarı kedi giderken Çerez’den ne öğrendiğini söylemiş?", "dogru": "Mutluluğu, yardımlaşmayı ve dostluğu", "yanlis": ["Köpeklerle kavga edip onları kaçırmayı", "Çöplükte yemek bulmayı"], "sayfa": "43"}
+     ],
+     "sira": [
+      "Çerez acı bir miyavlama duyup sesin geldiği yere koşar.",
+      "Sarı kedi köpekten kurtulup ağaca tırmanır.",
+      "Adam köpeğini alıp gider.",
+      "Çerez onu yuvasına götürüp kulağını temizler.",
+      "İkisi birlikte biftek yer.",
+      "Çocuklar sarı kedinin kulağıyla dalga geçer.",
+      "Sarı kedi iyileşir ve eski yerine döner."
+     ],
+     "dusun": [
+      "Sarı kedi köpekten korkmadı ama çocukların sözlerine çok üzüldü. Neden sözler bazen daha çok acıtır?",
+      "O çocukların yanında olsaydın ne yapardın, ne derdin?",
+      "2. bölümde fare Çerez’e, burada Çerez sarı kediye yardım ediyor. Sen gördüğün bir iyiliği başkasına yaptın mı?"
+     ]
+    },
+    {
+     "id": "b5",
+     "no": 5,
+     "baslik": "Yavrularım, Her Şeyim!",
+     "sayfalar": "44-49",
+     "gizli": true,
+     "ozet": [
+      "Çerez anne oluyor. Hamileliğinde sık sık annesiyle görüşüp onun öğütlerini dinliyor. Beş yavrusu doğuyor. İki erkek kedi yuvayı bulup tehdit edince yavruları eski bir koltuğun altına taşıyor, tehlike geçince geri getiriyor.",
+      "Yavrular büyüyünce onlara annesinden öğrendiklerini öğretiyor: tırmanmak, tırnak sivriltmek, avlanmak, kaçmak. Bir gün hep birlikte kırlara çıkıyorlar, oynuyorlar, doyuyorlar.",
+      "Çerez bir an gözlerini kapatınca bir karga yavrulardan birini kapıp uçuyor. Çerez çığlıklarla arkasından koşuyor. Yavru karganın gagasından kurtulup düşüyor, neyse ki karga alçaktan uçuyor ve birkaç günde iyileşiyor. Çerez kendi dikkatsizliğine kızıyor ve tehlikenin hiç beklenmeyen yerden de gelebileceğini anlıyor."
+     ],
+     "ana": "Sevmek, korumak ve öğretmektir. Tehlike hiç beklemediğin yerden de gelebilir.",
+     "sorular": [
+      {"id": "c5-01", "soru": "Çerez’in kaç yavrusu doğmuş?", "dogru": "Beş", "yanlis": ["Üç", "Yedi"], "sayfa": "46"},
+      {"id": "c5-02", "soru": "Çerez hamileyken kimin öğütlerini dinlemiş?", "dogru": "Annesinin", "yanlis": ["Fareciğin", "Küçük kızın"], "sayfa": "44"},
+      {"id": "c5-03", "soru": "Çerez’in hamileyken en büyük keyfi neymiş?", "dogru": "Karnını yalayıp yavrularına sevgi sözleri söylemek", "yanlis": ["Bütün gün ağaçlara tırmanıp kuşları ve sinekleri kovalamak", "Çöplüklerde yeni yemekler aramak"], "sayfa": "44"},
+      {"id": "c5-04", "soru": "Yavrular yeni doğduğunda gözleri nasılmış?", "dogru": "Kapalıymış", "yanlis": ["Masmaviymiş", "İki ayrı renkteymiş"], "sayfa": "46"},
+      {"id": "c5-05", "soru": "Çerez yemek aramaktan neden hemen geri dönüyormuş?", "dogru": "Dış dünya yavrular için tehlikelerle dolu olduğu için", "yanlis": ["Yağmurdan ve soğuktan çok korktuğu için", "Yemeğini başka kediler çaldığı için"], "sayfa": "46"},
+      {"id": "c5-06", "soru": "Yuvayı kimler bulup yavruları tehdit etmiş?", "dogru": "İki erkek sokak kedisi", "yanlis": ["Bir adam ve köpeği", "Mahallenin çocukları"], "sayfa": "46"},
+      {"id": "c5-07", "soru": "Çerez yavrularını nereye saklamış?", "dogru": "Eski bir koltuğun altına", "yanlis": ["Karton bir kutunun içine", "Bir evin çatısına"], "sayfa": "46"},
+      {"id": "c5-08", "soru": "Çerez yavrularına neler öğretmiş?", "dogru": "Tırmanmayı, avlanmayı ve kaçmayı", "yanlis": ["İnsanlara yaklaşıp yemek istemeyi", "Tasmayla yürümeyi"], "sayfa": "47"},
+      {"id": "c5-09", "soru": "Çerez yavrularını neden kırlara götürmüş?", "dogru": "Gezdirmek ve böcek avını göstermek için", "yanlis": ["Yeni bir yuva bulmak için", "Annesiyle tanıştırmak için"], "sayfa": "47"},
+      {"id": "c5-10", "soru": "Yavrulardan birini kim kapmış?", "dogru": "Bir karga", "yanlis": ["Bir köpek", "Bir tilki"], "sayfa": "47"},
+      {"id": "c5-11", "soru": "Karga geldiğinde Çerez ne yapıyormuş?", "dogru": "Gözlerini kapamış, biraz kestiriyormuş", "yanlis": ["Yavrularına yemek arıyormuş", "Bir ağacın tepesinden bakıyormuş"], "sayfa": "47"},
+      {"id": "c5-12", "soru": "Bu olaydan Çerez ne ders almış?", "dogru": "Bildiklerinden başka tehlikeler de olabilir", "yanlis": ["Yavrular hiç dışarı çıkmamalı", "Kargalar kedilerden çok korkar"], "sayfa": "49"}
+     ],
+     "sira": [
+      "Çerez hamileyken annesinin öğütlerini dinler.",
+      "Beş yavrusu doğar.",
+      "İki erkek kedi gelince yavruları koltuğun altına taşır.",
+      "Yavrularına tırmanmayı ve kaçmayı öğretir.",
+      "Hep birlikte kırlara giderler.",
+      "Bir karga yavrulardan birini kapar.",
+      "Yavru düşer, Çerez onu yalayıp sakinleştirir."
+     ],
+     "dusun": [
+      "Çerez olanlar için kendini suçluyor. Sence suçlu muydu? Neden?",
+      "Çerez annesinden öğrendiklerini yavrularına öğretiyor. Sana büyüklerinin öğrettiği en önemli şey ne?",
+      "Büyüklerin seni korumak için bazen “hayır” diyor. Hangi “hayır”ın nedenini şimdi anlıyorsun?"
+     ]
+    },
+    {
+     "id": "b6",
+     "no": 6,
+     "baslik": "Sokaklarda Yaşayan Ev Kedisi",
+     "sayfalar": "50-63",
+     "gizli": true,
+     "ozet": [
+      "Çerez çöplükte tertemiz tüylü, beceriksiz bir kedi görüyor. Çöpleri başını uzak tutarak karıştırıyor, Çerez’e “siz” diyor, kemik yemeyi bilmiyor. Belli ki bir ev kedisi. Çerez onunla yemeğini paylaşıyor ve hikâyesini dinliyor.",
+      "Kedi büyük, zengin bir evde büyümüş. Onu en çok evin anneannesi severmiş. Zamanla ilgi azalmış, mamasını veren kalmamış. Bir gün evin hanımı onu azarlayınca gururu kırılıp evden çıkmış. İki gece evin duvarının dibinde geri çağrılmayı beklemiş, ama kimse çağırmamış. Sonra soğuk, hastalık ve açlık.",
+      "Çerez önce “Elbette dönmemeliydin!” diyor, sonra onun yerine kendini koymadığını fark edip özür diliyor. Ev kedisinin sokakta yaşayamayacağını anlayınca bir plan yapıyor: Yakındaki bir çocuğun kedisi Zeytin kaybolmuş. Ev kedisi çocuğa en tatlı sesiyle miyavlıyor ve çocuk annesine “Evimize alalım” diyor."
+     ],
+     "ana": "Farklı yaşayan birini yargılamadan önce onu dinle. Hayvan sahiplenmek bir heves değil, sorumluluktur.",
+     "sorular": [
+      {"id": "c6-01", "soru": "Çerez bu kedinin ev kedisi olduğunu nereden anlamış?", "dogru": "Temiz tüylerinden ve beceriksizliğinden", "yanlis": ["Boynundaki kırmızı tasmadan", "Ona adını söylemesinden"], "sayfa": "51"},
+      {"id": "c6-02", "soru": "Ev kedisi Çerez’le nasıl konuşuyormuş?", "dogru": "Ona “siz” diye hitap ediyormuş", "yanlis": ["Ona “hırsız” diye bağırıyormuş", "Hiç konuşmayıp hep tıslıyormuş"], "sayfa": "52"},
+      {"id": "c6-03", "soru": "Ev kedisi tavuk kemiğini ne yapmış?", "dogru": "Etini yalamış, kemiği Çerez’e bırakmış", "yanlis": ["Çıtır çıtır hepsini yemiş", "Toprağa gömüp saklamış"], "sayfa": "53"},
+      {"id": "c6-04", "soru": "İnsan gelince Çerez kaçmış, ev kedisi ise yavaşça yürümüş. Neden?", "dogru": "İnsanlara güvendiği için", "yanlis": ["Patisi ağrıdığı için", "İnsanı hiç görmediği için"], "sayfa": "54"},
+      {"id": "c6-05", "soru": "Evde onu en çok kim severmiş?", "dogru": "Yaşlı anneanne", "yanlis": ["Evde çalışan iki kadın", "Evin küçük oğlu"], "sayfa": "55"},
+      {"id": "c6-06", "soru": "Ev kedisi evden neden ayrılmış?", "dogru": "Azarlanınca gururu kırıldığı için", "yanlis": ["Sokakta yaşamayı merak ettiği için", "Bir köpek onu kovaladığı için"], "sayfa": "55"},
+      {"id": "c6-07", "soru": "İlk geceyi nerede geçirmiş?", "dogru": "Evin duvarının dışındaki sarmaşıklarda", "yanlis": ["Çöplükte bulduğu karton bir kutunun içinde", "Çerez’in ağaç kovuğunda"], "sayfa": "57"},
+      {"id": "c6-08", "soru": "Evden neden hemen uzaklaşmamış?", "dogru": "Geri çağrılacağını umduğu için", "yanlis": ["Yolu karanlıkta göremediği için", "Bahçede yemek bulduğu için"], "sayfa": "57"},
+      {"id": "c6-09", "soru": "Çerez neden ondan özür dilemiş?", "dogru": "Kendini onun yerine koyamadığı için", "yanlis": ["Onun yemeğini yediği için", "Onu yanlışlıkla tırmaladığı için"], "sayfa": "56"},
+      {"id": "c6-10", "soru": "Çöplükteki kocaman erkek kedi ona ne demiş?", "dogru": "Bu çöplük benim, buradan git", "yanlis": ["Hoş geldin, birlikte yiyelim", "Sen bizim eve geri dön"], "sayfa": "58"},
+      {"id": "c6-11", "soru": "Çerez’in planı neymiş?", "dogru": "Onu, kedisi kaybolan bir çocukla tanıştırmak", "yanlis": ["Onu eski evine gizlice geri götürmek", "Ona fare avlamayı öğretmek"], "sayfa": "60"},
+      {"id": "c6-12", "soru": "Çocuğun kaybolan kedisinin adı neymiş?", "dogru": "Zeytin", "yanlis": ["Çaput", "Kömür"], "sayfa": "61"}
+     ],
+     "sira": [
+      "Çerez çöplükte temiz tüylü bir kedi görür.",
+      "Tavuk kemiğini onunla paylaşır.",
+      "Kedi, evinden neden ayrıldığını anlatır.",
+      "Çerez ona kovuğunda kalmasını önerir.",
+      "Kedi, çocuğa en tatlı sesiyle miyavlar.",
+      "Çocuğun annesi gelir ve kediye bakar.",
+      "Çocuk “Evimize alalım” der."
+     ],
+     "dusun": [
+      "Çerez ev kedilerini pek sevmiyordu, yine de yardım etti. Neden?",
+      "Bir hayvanı eve alıp sonra onunla ilgilenmemek neden yanlış? Kedin olsaydı her gün neler yapman gerekirdi?",
+      "Çerez “kendimi senin yerine koyamadım” diyor. Sen en son kimin yerine kendini koymaya çalıştın?"
+     ]
+    },
+    {
+     "id": "b7",
+     "no": 7,
+     "baslik": "Evsiz ile Kurulan Dostluk",
+     "sayfalar": "64-72",
+     "gizli": true,
+     "ozet": [
+      "Çerez, dört aylık ürkek bir kediyle karşılaşıyor. Yavru önce tüylerini kabartıp tıslıyor, sonra Çerez’in yumuşak konuşmasına güveniyor. Annesiyle birlikte evsiz bir adamın yanında yaşadığını anlatıyor. Annesi bir ev kedisi olmak istememiş, ama yalnız adama can yoldaşı olmuş.",
+      "Adam yiyeceğini onlarla paylaşıyor. Bir de köpeği var, geceleri hepsini o koruyor. Çerez köpeği duyunca korkuyor, küçük kedi de ona önyargılı olduğunu söylüyor: Anne kedi ile köpek bebekken birlikte büyüdüğü için dostlar.",
+      "Ama yavrunun kafası karışık: Bir yanı özgür bir sokak kedisi olmak istiyor, bir yanı adamı yalnız bırakmak istemiyor. Çerez onu kızdırıp gerçek düşüncesini öğreniyor, savunmasını beğeniyor. Sonra sokağın zorluklarını anlatıp geri dönmesini öneriyor. Yavru teşekkür edip annesinin yanına gidiyor."
+     ],
+     "ana": "Paylaşmak için zengin olmak gerekmez. Birlikte büyüyenler, farklı da olsa dost olur.",
+     "sorular": [
+      {"id": "c7-01", "soru": "Küçük kedi Çerez’i görünce ilk ne yapmış?", "dogru": "Yükseğe sıçrayıp tüylerini kabartmış", "yanlis": ["Koşup ona sevgiyle sürtünmüş", "Çöplüğün içine saklanıp uyumuş"], "sayfa": "64"},
+      {"id": "c7-02", "soru": "Küçük kedi yaklaşık kaç aylıkmış?", "dogru": "Dört", "yanlis": ["Bir", "On iki"], "sayfa": "65"},
+      {"id": "c7-03", "soru": "Küçük kedi ve annesi kiminle yaşıyormuş?", "dogru": "Evsiz bir adamla", "yanlis": ["Zengin bir aileyle", "Yaşlı bir anneanneyle"], "sayfa": "66"},
+      {"id": "c7-04", "soru": "Küçük kedinin annesine göre bir sokak kedisi nasıl olmalıymış?", "dogru": "Bencil olmamalı, yardım etmeli", "yanlis": ["Güçlü olmalı, hep kavga etmeli", "Yalnız olmalı, kimseye karışmamalı"], "sayfa": "66"},
+      {"id": "c7-05", "soru": "Anne kedi evsiz adama nasıl yardım ediyormuş?", "dogru": "Yanında durup can yoldaşı oluyormuş", "yanlis": ["Ona her gün balık tutuyormuş", "Bütün eşyalarını hırsızlardan saklıyormuş"], "sayfa": "67"},
+      {"id": "c7-06", "soru": "Küçük kedinin iki kardeşine ne olmuş?", "dogru": "Adam onları ailelere vermiş", "yanlis": ["Ormana kaçıp kaybolmuşlar", "Çerez’in yuvasına taşınmışlar"], "sayfa": "67"},
+      {"id": "c7-07", "soru": "Geceleri onları en çok kim koruyormuş?", "dogru": "Adamın köpeği", "yanlis": ["Mahallenin bekçisi", "Kocaman bir erkek kedi"], "sayfa": "69"},
+      {"id": "c7-08", "soru": "Anne kedi ile köpek nasıl dost olmuş?", "dogru": "Bebekken birlikte büyümüşler", "yanlis": ["Aynı kemiği paylaşmışlar", "Adam onlara her gün ders vermiş"], "sayfa": "69"},
+      {"id": "c7-09", "soru": "Çerez köpeği duyunca küçük kedi ona ne demiş?", "dogru": "Sen de önyargılısın", "yanlis": ["Sen çok cesursun", "Sen köpeği tanıyorsun"], "sayfa": "69"},
+      {"id": "c7-10", "soru": "Küçük kedi hangi iki istek arasında kalmış?", "dogru": "Özgür olmak ve evsiz adamın yanında kalmak", "yanlis": ["Ev kedisi olmak ve köpekle kavga etmek", "Balık yemek ve fare avlamak"], "sayfa": "70"},
+      {"id": "c7-11", "soru": "Küçük kedi yol kenarında neyin üstüne uzanıyormuş?", "dogru": "Bir çuval parçasının", "yanlis": ["Yumuşak bir yastığın", "Eski bir koltuğun"], "sayfa": "71"},
+      {"id": "c7-12", "soru": "Çerez sonunda ona ne önermiş?", "dogru": "Annesinin yanına dönüp yardıma devam etmesini", "yanlis": ["Kendi yuvasına taşınıp orada kalmasını", "Uzak bir mahallede yeni bir hayat kurmasını"], "sayfa": "72"}
+     ],
+     "sira": [
+      "Küçük kedi tüylerini kabartıp Çerez’e tıslar.",
+      "Çerez yumuşak konuşur, küçük kedi onu dinlemeye başlar.",
+      "Küçük kedi, annesinin evsiz adamla nasıl dost olduğunu anlatır.",
+      "Köpeği duyunca Çerez korkar.",
+      "Çerez onu kızdırır, küçük kedi kendini savunur.",
+      "Çerez geri dönmesini önerir.",
+      "Küçük kedi teşekkür edip gider."
+     ],
+     "dusun": [
+      "Evsiz adamın çok az şeyi var ama paylaşıyor. Sence neden?",
+      "Çerez köpekten hemen korktu. Senin de tanımadan korktuğun ya da sevmediğin bir şey oldu mu?",
+      "Küçük kedinin yerinde olsaydın kalır mıydın, gider miydin? Neden?"
      ]
     }
    ],

@@ -35,7 +35,7 @@ Son güncelleme: 2026-12-28
 |---|---|---|
 | Orta | Sınıflar: öğretmen sınıf açar, sınıftakiler birbirinin özetini görür | Profilde ve yönetimde "yakında" yazıyor. |
 | Düşük | Voetbalwoorden: futbol deyimleri için sitede örnek metin (haber/lezen) | Deyimlerin çoğu şimdilik sadece kendi sayfasında geçiyor. |
-| Düşük | Türkçe kitaplar: Sokak Kedisi Çerez, 4. bölümden sonrası | İlk 3 bölüm (s. 1-35) hazır. Yeni bölüm sadece `data/kitaplar.json` dosyasına eklenir. Kitap bitince “Simgeler ve ana fikir” soruları ve veli rehberi (`degerlendirme.veli`) bütün kitaba göre yenilenecek. |
+| Orta | Türkçe kitaplar: Sokak Kedisi Çerez, 8. bölümden sonrası (s. 73-104) | 1-7. bölüm hazır; 4-7 öğrencilere kapalı başlar, Yönetim → İçerik → Türkçe kitaplar’dan açılır. Yeni bölüm sadece `data/kitaplar.json` dosyasına eklenir. Kitap bitince “Simgeler ve ana fikir” soruları ve veli rehberi (`degerlendirme.veli`) bütün kitaba göre yenilenecek. |
 | Düşük | Spreken konu anlatımı (dil eylemleri, kalıp cümleler, tuzaklar) | Spreken şimdilik duraklatıldı; ne kadarının yapıldığı kontrol edilecek. |
 
 ## Bitenler
