@@ -149,6 +149,7 @@ function topic(k, i) {
   page(`<button class="back" data-up>← ${esc(k.baslik)}</button><h1>${esc(t.baslik)}</h1><div style="height:12px"></div>
     ${t.cizim && CIZIM[t.cizim] ? CIZIM[t.cizim]() : ""}${t.metin.map(m => `<p>${esc(m)}</p>`).join("")}
     ${t.tablo ? `<div class="box tw"><table><thead><tr><th>Türkçe</th><th>Hollandaca</th><th>Latince</th></tr></thead><tbody>${t.tablo.map(([tr, nl, la]) => `<tr><td>${esc(tr)}</td><td lang="nl">${esc(nl)}</td><td lang="la"><i>${esc(la)}</i></td></tr>`).join("")}</tbody></table></div>` : ""}
+    ${t.haber ? `<p>📰 <a href="${esc(t.haber[1])}" target="_blank" rel="noopener">${esc(t.haber[0])}</a></p>` : ""}
     <div class="box"><b>Hollandacası</b>${t.nl.map(([nl, tr]) => `<div><span lang="nl"><b>${esc(nl)}</b></span> · ${esc(tr)}</div>`).join("")}</div>
     <div class="acts">${next ? `<button class="btn" id="nx">Sonraki: ${esc(next.baslik)}</button>` : ""}${test ? `<button class="btn ghost" id="tt">${esc(test.baslik)}</button>` : ""}</div>`);
   on("[data-up]", () => book(k));
