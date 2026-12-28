@@ -1,5 +1,5 @@
 {
- "_about": "Turkish children's books (kids/kitaplar.html). Our own questions and summaries, never the text of the book. Question: soru, dogru (right answer), yanlis (2 wrong ones), sayfa (page to look at again after a mistake) or ipucu (hint, for questions without a page). ids are stored in results: never reuse or change them. sira = events in the right order. dusun = open questions, no score (add new ones at the end, answers are stored by position). ozet (paragraphs) and ana (main idea) = shown to adults only. konular = reading cards about the theme (cizim = cartoon in kids/kitap-cizim.js), kaynaklar = their sources. degerlendirme = the review of the whole book (sorular = [question, help], veli = guide for adults). To add a chapter or a book: add an entry here, no code needed.",
+ "_about": "Turkish children's books (kids/kitaplar.html). Our own questions and summaries, never the text of the book. Question: soru, dogru (right answer), yanlis (2 wrong ones), sayfa (page to look at again after a mistake) or ipucu (hint, for questions without a page). ids are stored in results: never reuse or change them. sira = events in the right order. dusun = open questions, no score (add new ones at the end, answers are stored by position). ozet (paragraphs) and ana (main idea) = shown to adults only. konular = reading cards about the theme (tablo = rows [Turkish, Dutch, Latin], cizim = cartoon in kids/kitap-cizim.js), kaynaklar = their sources. degerlendirme = the review of the whole book (sorular = [question, help], veli = guide for adults). To add a chapter or a book: add an entry here, no code needed.",
  "tur": 5,
  "ozetim": [
   "Bu bölümde kim vardı?",
@@ -234,7 +234,13 @@
       {"id": "w-13", "soru": "Schrödinger’in kedisi fikri hangi konuyu anlatmak için kullanılır?", "dogru": "Kuantum fiziği", "yanlis": ["Hava durumu", "Kedi maması"], "ipucu": "Çok çok küçük parçacıkların dünyası."},
       {"id": "w-14", "soru": "Garfield lazanyaya bayılır. Gerçek bir kedi neden yememeli?", "dogru": "Soğan ve sarımsak kediler için zehirlidir", "yanlis": ["Makarna kedilerin tüylerini boyar", "Lazanya kediler için çok küçüktür"], "ipucu": "Lazanyanın içinde ne var?"},
       {"id": "w-15", "soru": "Çizgi filmlerde kedi hep fareyi kovalar. Bizim kitapta ne farklı?", "dogru": "Kedi ile fare arkadaş oluyor", "yanlis": ["Fare kediyi yiyor", "Hiç fare yok"], "ipucu": "2. bölümü hatırla."},
-      {"id": "w-16", "soru": "“Spinnen” Hollandacada kediler için ne demek?", "dogru": "Mırlamak", "yanlis": ["Tırmalamak", "Uyumak"], "ipucu": "Çerez’in annesi en çok bunu yapıyordu."}
+      {"id": "w-16", "soru": "“Spinnen” Hollandacada kediler için ne demek?", "dogru": "Mırlamak", "yanlis": ["Tırmalamak", "Uyumak"], "ipucu": "Çerez’in annesi en çok bunu yapıyordu."},
+      {"id": "w-17", "soru": "Kedinin Latince adı ne?", "dogru": "Felis catus", "yanlis": ["Panthera leo", "Mus musculus"], "ipucu": "Kedi ailesi kartındaki tablonun ilk satırına bak."},
+      {"id": "w-18", "soru": "Aslan, kaplan ve kedi hangi ailede?", "dogru": "Kedigiller", "yanlis": ["Köpekgiller", "Ayıgiller"], "ipucu": "Latincesi Felidae."},
+      {"id": "w-19", "soru": "Van kedisi ile İran kedisinin Latince adı için hangisi doğru?", "dogru": "İkisi de aynı: Felis catus", "yanlis": ["Her ırkın adı başka", "Cins kedilerin Latince adı yok"], "ipucu": "Irkları başka, ama ikisi de kedi."},
+      {"id": "w-20", "soru": "Bilim insanları neden Latince isim kullanır?", "dogru": "Herkes aynı canlıyı anlasın diye", "yanlis": ["Hayvanlar Latince anladığı için", "İsimler daha kısa olsun diye"], "ipucu": "Türk, Hollandalı ve Japon bir hayvanı konuşuyor…"},
+      {"id": "w-21", "soru": "Kediler insanlarla ilk nasıl yakınlaştı?", "dogru": "Çiftçilerin tahılına gelen fareler sayesinde", "yanlis": ["Kralların onları kafese koymasıyla", "Gemilerle Amerika’dan gelerek"], "ipucu": "Tahıl, fare, kedi…"},
+      {"id": "w-22", "soru": "İran kedisi neden olduğundan daha tombul görünür?", "dogru": "Kabarık, uzun tüyleri yüzünden", "yanlis": ["Hep ayakta durduğu için", "Çok küçük olduğu için"], "ipucu": "Karikatürde ne diyor?"}
      ]
     }
    ],
@@ -278,18 +284,95 @@
     {
      "id": "tur",
      "icon": "🐈",
-     "baslik": "Kedi türleri",
+     "baslik": "Kedi ırkları",
+     "cizim": "iran",
      "metin": [
       "Van kedisi: Beyazdır. Bazılarının bir gözü mavi, bir gözü kehribar rengidir.",
       "Ankara kedisi: Uzun, ipek gibi tüyleri vardır. Adı Türkiye’nin başkentinden gelir.",
       "Maine Coon: En büyük ev kedilerinden biridir, Amerika’dan gelir.",
       "Siyam kedisi: Yüzü, kulakları ve patileri koyudur, çok “konuşur”.",
-      "Sokak kedilerinin çoğu tek bir türden değildir, karışıktır. Çerez de öyle olabilir!"
+      "İran kedisi: Yuvarlak yüzlü, bol tüylü ve sakindir, uzanmayı çok sever. Kabarık tüyleri onu olduğundan tombul gösterir. Yüzü çok yassı olanlar zor nefes alabilir.",
+      "“İran kedisi gibi yayıldın!” Koltukta keyif yapanlara şaka yollu böyle denir.",
+      "Sokak kedilerinin çoğu tek bir ırktan değildir, karışıktır. Çerez de öyle olabilir!"
      ],
      "nl": [
-      ["het kattenras", "kedi türü"],
+      ["het kattenras", "kedi ırkı"],
       ["langharig", "uzun tüylü"],
       ["kortharig", "kısa tüylü"]
+     ]
+    },
+    {
+     "id": "aile",
+     "icon": "🦁",
+     "baslik": "Kedi ailesi ve Latince isimler",
+     "cizim": "aile",
+     "metin": [
+      "Çerez’in uzaktan akrabaları kim? Aslan, kaplan ve leopar! Hepsi aynı aileden: kedigiller, Latincesi Felidae.",
+      "Bilim insanları her canlıya iki kelimelik Latince bir isim verir. İlki soyadı gibidir, ikincisi kendi adı gibi. Böylece Türk de Hollandalı da Japon da aynı hayvandan söz ettiğini bilir.",
+      "Van, İran, Siyam ya da sokak kedisi: Hepsinin Latince adı aynı, Felis catus. Yani Çerez ile en pahalı cins kedi aynı türdür!",
+      "DNA araştırmasına göre bütün ev kedileri Yakın Doğu’daki yaban kedilerinden geliyor. İlk çiftçiler tahıl biriktirdi, tahıla fareler geldi, farelere de kediler. Dostluk böyle başladı.",
+      "Hollanda’da da gerçek yaban kedisi var: Yüzyıllar sonra Zuid-Limburg ormanlarına geri döndü. Ev kedisine benzer ama çok utangaçtır."
+     ],
+     "tablo": [
+      [
+       "Ev ve sokak kedisi",
+       "de kat",
+       "Felis catus"
+      ],
+      [
+       "Yaban kedisi (Avrupa)",
+       "de wilde kat",
+       "Felis silvestris"
+      ],
+      [
+       "Yaban kedisi (Afrika ve Yakın Doğu)",
+       "de Afrikaanse wilde kat",
+       "Felis lybica"
+      ],
+      [
+       "Aslan",
+       "de leeuw",
+       "Panthera leo"
+      ],
+      [
+       "Kaplan",
+       "de tijger",
+       "Panthera tigris"
+      ],
+      [
+       "Leopar",
+       "het luipaard",
+       "Panthera pardus"
+      ],
+      [
+       "Çita",
+       "het jachtluipaard",
+       "Acinonyx jubatus"
+      ],
+      [
+       "Vaşak",
+       "de lynx",
+       "Lynx lynx"
+      ],
+      [
+       "Farecik (ev faresi)",
+       "de huismuis",
+       "Mus musculus"
+      ]
+     ],
+     "nl": [
+      [
+       "de familie",
+       "aile"
+      ],
+      [
+       "de soort",
+       "tür"
+      ],
+      [
+       "de voorouder",
+       "ata"
+      ]
      ]
     },
     {
@@ -398,6 +481,9 @@
     ["Rijksoverheid: tüysüz ve kıvrık kulaklı kedi yasağı", "https://www.rijksoverheid.nl/onderwerpen/dierenwelzijn/dierenwelzijn-huisdieren/campagne-kies-bewust-voor-een-dier"],
     ["PDSA: soğan ve sarımsak zehirlenmesi", "https://pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/onion-and-garlic-poisoning-in-cats"],
     ["Chewy: kediler kaç yıl yaşar", "https://www.chewy.com/education/cat/health-and-wellness/how-long-do-cats-live"],
+    ["Oxford: kedinin evcilleşmesi (DNA araştırması)", "https://www.neuroscience.ox.ac.uk/publications/210959"],
+    ["Vroege Vogels: wilde kat in Zuid-Limburg", "https://www.bnnvara.nl/vroegevogels/artikelen/wilde-kat-heeft-een-gevarieerd-menu"],
+    ["LICG: Perzisch Langhaar (PDF)", "https://www.licg.nl/media/6383/perzisch_langhaar6_02t.pdf"],
     ["APS News: Schrödinger’in kedisi", "https://www.aps.org/apsnews/2002/03/march-1935-schroedingers-paradoxical-cat"],
     ["Edinburgh Üniversitesi: kedi beden dili (PDF)", "https://vet.ed.ac.uk/sites/default/files/2024-09/Feline%20body%20language.pdf"]
    ]

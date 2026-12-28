@@ -66,7 +66,7 @@ th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)
 </div>
 <script type="module">
 import { gate, userBox, saveAttempt, loadAttempts, isAdmin, isPreview, attemptsCol, db, esc } from "../js/core.js";
-import { CIZIM } from "./kitap-cizim.js";
+import { CIZIM } from "./kitap-cizim.js?v=2";
 import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 // Two module ids: scores ("kitaplar") and texts without a score ("kitaplar-yazi"), so texts never change the percentages
@@ -148,6 +148,7 @@ function topic(k, i) {
   const t = k.konular[i], next = k.konular[i + 1], test = k.ekler.find(x => x.id === "dunya");
   page(`<button class="back" data-up>← ${esc(k.baslik)}</button><h1>${esc(t.baslik)}</h1><div style="height:12px"></div>
     ${t.cizim && CIZIM[t.cizim] ? CIZIM[t.cizim]() : ""}${t.metin.map(m => `<p>${esc(m)}</p>`).join("")}
+    ${t.tablo ? `<div class="box tw"><table><thead><tr><th>Türkçe</th><th>Hollandaca</th><th>Latince</th></tr></thead><tbody>${t.tablo.map(([tr, nl, la]) => `<tr><td>${esc(tr)}</td><td lang="nl">${esc(nl)}</td><td lang="la"><i>${esc(la)}</i></td></tr>`).join("")}</tbody></table></div>` : ""}
     <div class="box"><b>Hollandacası</b>${t.nl.map(([nl, tr]) => `<div><span lang="nl"><b>${esc(nl)}</b></span> · ${esc(tr)}</div>`).join("")}</div>
     <div class="acts">${next ? `<button class="btn" id="nx">Sonraki: ${esc(next.baslik)}</button>` : ""}${test ? `<button class="btn ghost" id="tt">${esc(test.baslik)}</button>` : ""}</div>`);
   on("[data-up]", () => book(k));
