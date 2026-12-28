@@ -228,6 +228,8 @@
   },
   { "id": "knm", "baslik": "KNM (Hollandaca)", "bron": "knm" },
   { "id": "cerez-1-3", "baslik": "Sokak Kedisi Çerez · 1-3. bölümler", "bron": "kitap", "boeken": ["b1", "b2", "b3", "deyim"] },
-  { "id": "cerez", "baslik": "Sokak Kedisi Çerez · bütün kitap", "bron": "kitap", "boeken": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "butun"] }
+  { "id": "cerez-4-7", "baslik": "Sokak Kedisi Çerez · 4-7. bölümler", "bron": "kitap", "boeken": ["b4", "b5", "b6", "b7"] },
+  { "id": "cerez-8-10", "baslik": "Sokak Kedisi Çerez · 8-10. bölümler", "bron": "kitap", "boeken": ["b8", "b9", "b10"] },
+  { "id": "cerez", "baslik": "Sokak Kedisi Çerez · bütün kitap", "bron": "kitap", "boeken": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "deyim", "deyim2", "butun"] }
  ]
 }
