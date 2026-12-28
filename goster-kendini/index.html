@@ -68,6 +68,19 @@ ol.rank li{display:grid;grid-template-columns:1.6em 1fr auto auto;gap:12px;align
 ol.rank li>:first-child{color:var(--spot)}ol.rank .plus{color:var(--good);font-size:.75em}
 ol.rank.many li{font-size:clamp(16px,2.5vh,26px);padding:3px 0}
 ol.rank .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Place changes: arrow, number and colour, so it also works without seeing colour */
+.mv{font-size:.75em;color:var(--muted);white-space:nowrap}.mv.up{color:var(--good)}.mv.down{color:var(--bad)}
+/* Halfway: the ranking alone, big. Rows start at their old place and slide to the new one */
+ol.board{list-style:none;margin:2vh 0;padding:0;flex:1;display:flex;flex-direction:column;gap:calc(6vh/var(--n))}
+ol.board li{position:relative;display:grid;grid-template-columns:1.6em 1fr auto 5em;gap:16px;align-items:center;padding:min(1.4vh,calc(5vh/var(--n))) 20px;border-radius:14px;background:var(--surface);overflow:hidden;
+  font:600 clamp(14px,min(4vw,calc(32vh/var(--n))),44px)/1.2 var(--f-display);font-variant-numeric:tabular-nums;transition:transform 1.1s cubic-bezier(.3,.8,.3,1)}
+ol.board li>*{position:relative}ol.board li>i{position:absolute;inset:0 auto 0 0;background:#6b3a78;z-index:0}
+ol.board li>:nth-child(5){text-align:right}ol.board .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ol.board li.lead{outline:3px solid var(--spot)}
+.sub{font:500 max(15px,.5em)/1.3 var(--f-body);color:var(--muted);margin-top:.4em}
+.q>div{max-width:100%}
+/* Three options (KNM, books): the last one takes the full row */
+.opts>.opt:last-child:nth-child(odd){grid-column:1/-1}
 /* Podium: the winner stands in the light */
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,220px));justify-content:center;align-items:end;gap:12px;margin-top:3vh}
 .podium div{border-radius:16px 16px 0 0;background:var(--surface);padding:16px 10px;text-align:center;font:600 clamp(18px,2.4vw,32px)/1.25 var(--f-display);overflow-wrap:anywhere}
@@ -79,6 +92,7 @@ ol.rank .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .msg .big{font:700 clamp(40px,12vw,72px)/1.1 var(--f-display);color:var(--spot)}
 .msg.ok .big{color:var(--good)}.msg.no .big{color:var(--bad)}
 @media (max-width:640px){.lobby,.reveal{grid-template-columns:1fr}.lobby svg{max-width:220px}.phone .opts{grid-template-columns:1fr}.phone .q{flex:none;margin:12px 0}.phone .opts{flex:1}.phone .opt{font-size:24px}}
+@media (prefers-reduced-motion:reduce){ol.board li{transition:none}}
 @media (prefers-reduced-motion:no-preference){.podium div{animation:rise .7s both cubic-bezier(.2,.9,.3,1.1)}.podium .p2{animation-delay:.5s}.podium .p1{animation-delay:1s}@keyframes rise{from{transform:translateY(40%);opacity:0}}}
 [hidden]{display:none!important}
 </style>
@@ -121,13 +135,15 @@ function address(q) { history.replaceState(null, "", location.pathname + q); }
 async function stayAwake() { try { await navigator.wakeLock?.request("screen"); } catch {} }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && stops.length) stayAwake(); });
 
-// Ranking from the points the big screen saved: [{ uid, n: name, p: points, d: right answers, s: points of the last question, r: place }]
+// Ranking from the points the big screen saved: [{ uid, n: name, p: points, d: right answers, s: points of the last question, r: place, e: earlier place }]
 function ranking(g) {
   const l = Object.entries(g.skor || {}).map(([uid, x]) => ({ uid, ...x })).sort((a, b) => b.p - a.p || a.n.localeCompare(b.n, "tr"));
   l.forEach((x, i) => { x.r = i && l[i - 1].p === x.p ? l[i - 1].r : i + 1; });   // same points = same place
   return l;
 }
-const rankHtml = (l, plus) => `<ol class="rank${l.length > 7 ? " many" : ""}">${l.map(x => `<li><span>${x.r}</span><span class="nm">${esc(x.n)}</span><span class="plus">${plus && x.s ? "+" + x.s : ""}</span><span>${x.p}</span></li>`).join("")}</ol>`;
+// "▲2" = two places up since the earlier moment (x.e); nothing when there is no earlier moment
+const move = x => !x.e ? "" : x.e > x.r ? `<span class="mv up">▲${x.e - x.r}</span>` : x.e < x.r ? `<span class="mv down">▼${x.r - x.e}</span>` : `<span class="mv">=</span>`;
+const rankHtml = (l, plus) => `<ol class="rank${l.length > 7 ? " many" : ""}">${l.map(x => `<li><span>${x.r}</span><span class="nm">${esc(x.n)} ${move(x)}</span><span class="plus">${plus && x.s ? "+" + x.s : ""}</span><span>${x.p}</span></li>`).join("")}</ol>`;
 
 // Countdown that is the same on every device: starts when the question arrives here, so a wrong clock does no harm.
 // After a reload it uses the start time from the server, but never gives more than the full time.
@@ -158,7 +174,7 @@ async function home(msg = "") {
   try { topics = await loadTopics(); } catch { if ($("#opts")) $("#opts").textContent = "Sorular yüklenemedi. Sayfayı yenile."; return; }
   if (!$("#opts")) return;   // already joined a game in the meantime
   const sel = (id, label, l, cur) => `<label>${label}<select id="${id}">${l.map(([v, t]) => `<option value="${v}"${v === cur ? " selected" : ""}>${t}</option>`).join("")}</select></label>`;
-  $("#opts").innerHTML = sel("konu", "Konu", topics.map(t => [t.id, `${esc(t.baslik)} (${t.sorular.length} soru)`])) + sel("adet", "Soru sayısı", [5, 10, 15, 20].map(n => [n, n]), 10)
+  $("#opts").innerHTML = sel("konu", "Konu", topics.map(t => [t.id, esc(t.baslik)])) + sel("adet", "Soru sayısı", [5, 10, 15, 20].map(n => [n, n]), 10)
     + sel("sn", "Her soru için süre", [15, 20, 30, 45].map(n => [n, `${n} saniye`]), 20)
     + sel("hiz", "Puan", [["1", "Doğru ve hızlı olan daha çok alır"], ["0", "Her doğru cevap eşit"]], "1") + `<button class="btn">Oyunu aç</button>`;
   $("#new").onsubmit = async e => {
@@ -171,8 +187,27 @@ async function home(msg = "") {
 }
 
 // ---------- big screen ----------
-let topicsP;
-const loadTopics = () => topicsP ||= fetch("../data/canli.json?v=1").then(r => r.json()).then(d => d.konular).catch(e => { topicsP = null; throw e; });
+const files = {};             // each question file is downloaded once
+const load = f => files[f] ||= fetch(`../data/${f}.json?v=2`).then(r => { if (!r.ok) throw new Error(f); return r.json(); }).catch(e => { delete files[f]; throw e; });
+const loadTopics = () => load("canli").then(d => d.konular);
+// Children play too: these KNM exam subjects are left out of the game (they stay on the KNM page)
+const NOT_HERE = /eerwraak|bloedwraak|abortus|seks|verkracht|besnijd|prostitu|mishandel|huiselijk geweld|zelfmoord|euthanasie|soa\b|drugs|condoom|anticonceptie/i;
+const plain = t => String(t || "").replace(/\*\*/g, "");
+// One topic with its questions, all in the same form: { id, zor, soru, alt?, dogru, yanlis[], bilgi }
+async function loadTopic(id) {
+  const t = (await loadTopics()).find(t => t.id === id);
+  if (!t) throw new Error("konu bulunamadı");
+  if (t.sorular) return t;
+  if (t.bron === "knm") {
+    const all = Object.values((await load("knm")).qbank).flatMap(b => b.items);
+    // Only checked questions with three short options and one right answer (some have key "BC"): they must be readable from the couch
+    return { ...t, sorular: all.filter(q => q.status === "ok" && q.opts[q.key] && Object.keys(q.opts).length === 3 && q.q.length <= 110 && Object.values(q.opts).every(o => o.length <= 60)
+      && (q.why_tr || "").length <= 200 && !NOT_HERE.test([q.q, q.q_tr, q.why_tr, ...Object.values(q.opts)].join(" ")))
+      .map(q => ({ id: q.id, zor: 1, soru: plain(q.q), alt: plain(q.q_tr), dogru: plain(q.opts[q.key]), yanlis: Object.keys(q.opts).filter(k => k !== q.key).map(k => plain(q.opts[k])), bilgi: plain(q.why_tr) })) };
+  }
+  const k = (await load("kitaplar")).kitaplar.find(k => k.id === "cerez"), parts = [...k.bolumler, ...k.ekler].filter(p => t.boeken.includes(p.id));
+  return { ...t, sorular: parts.flatMap(p => p.sorular.map(q => ({ id: q.id, zor: 1, soru: q.soru, dogru: q.dogru, yanlis: q.yanlis, bilgi: q.sayfa ? `Kitapta: ${p.no}. bölüm, sayfa ${q.sayfa}.` : "" }))) };
+}
 
 // Questions this screen used longest ago (or never) come first; inside a game the easy ones come first
 function pick(topic, n) {
@@ -182,7 +217,7 @@ function pick(topic, n) {
   return l.sort((a, b) => a.zor - b.zor).map(q => q.id);
 }
 async function create({ konu, adet, sn, hiz }) {
-  const topic = (await loadTopics()).find(t => t.id === konu);
+  const topic = await loadTopic(konu);
   for (let i = 0; i < 5; i++) {
     const code = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
     if ((await getDoc(gameRef(code))).exists()) continue;   // codes are never used twice
@@ -194,22 +229,25 @@ async function create({ konu, adet, sn, hiz }) {
 
 async function host(code) {
   leave(); address("?ekran=" + code); document.body.className = "play"; stayAwake();
-  let topics; try { topics = await loadTopics(); } catch { return home("Sorular yüklenemedi. İnterneti kontrol et."); }
+  let topic;
+  try { const s = await getDoc(gameRef(code)); if (!s.exists()) return home("Bu oyun bulunamadı."); topic = await loadTopic(s.data().konu); }
+  catch (e) { return home(e?.code ? why(e) : "Sorular yüklenemedi. İnterneti kontrol et."); }
   let g = null, players = [], answers = [], drawn = "", stopClock = () => {}, auto = true, busy = false, live = true;
-  const question = i => topics.find(t => t.id === g.konu)?.sorular.find(q => q.id === g.sira[i]);
+  const question = i => topic.sorular.find(q => q.id === g.sira[i]);
   const link = `${location.origin}${location.pathname}?kod=${code}`;
   const change = async data => { if (busy) return; busy = true; try { await updateDoc(gameRef(code), data); } catch (e) { const x = $(".err"); if (x) x.textContent = why(e); } busy = false; };
 
   const next = () => {
     const i = g.idx + 1, q = question(i);
-    if (!q) return change({ status: "bitti" });
-    return change({ status: "soru", idx: i, soru: q.soru, secenek: shuffle([q.dogru, ...q.yanlis]), started_at: serverTimestamp(), dogru: null, bilgi: "", dagilim: [] });
+    if (!q) return change({ status: "bitti", ara: false, skor: tally(g.log, half()) });
+    return change({ status: "soru", idx: i, ara: false, soru: q.soru, alt: q.alt || "", secenek: shuffle([q.dogru, ...q.yanlis]), started_at: serverTimestamp(), dogru: null, bilgi: "", dagilim: [] });
   };
-  // Close the question: count all points again from the first question on, so a reload in between changes nothing
-  const reveal = () => {
-    if (g.status !== "soru") return;
-    const q = question(g.idx), right = g.secenek.indexOf(q.dogru);
-    const log = [...g.log.slice(0, g.idx), { id: q.id, c: right, t0: g.started_at }], skor = {};
+  const half = () => Math.ceil(g.sira.length / 2);       // after this many questions the halfway ranking comes
+  const quarter = () => Math.max(1, Math.floor(half() / 2));
+  // Count all points again from the first question on, so a reload in between changes nothing.
+  // since: also give everyone's place after that many questions (e), to show who went up or down
+  const tally = (log, since = 0) => {
+    const skor = {};
     for (const p of players) {
       const x = { n: p.name, p: 0, d: 0, s: 0 };
       log.forEach((l, i) => {
@@ -220,17 +258,36 @@ async function host(code) {
       });
       skor[p.uid] = x;
     }
+    if (since > 0 && since < log.length) for (const x of ranking({ skor: tally(log.slice(0, since)) })) skor[x.uid].e = x.r;
+    return skor;
+  };
+  const reveal = () => {
+    if (g.status !== "soru") return;
+    const q = question(g.idx), right = g.secenek.indexOf(q.dogru);
+    const log = [...g.log.slice(0, g.idx), { id: q.id, c: right, t0: g.started_at }], skor = tally(log, log.length - 1);
     const now = answers.filter(a => a.i === g.idx);
     return change({ status: "cevap", dogru: right, bilgi: q.bilgi || "", dagilim: g.secenek.map((_, c) => now.filter(a => a.c === c).length), log, skor });
   };
+  // After the answer: halfway first the big ranking, otherwise the next question.
+  // The halfway ranking is the same status "cevap" with ara = true, so the database rules stay as they are.
+  const forward = () => !g.ara && g.idx + 1 === half() ? change({ ara: true, skor: tally(g.log, quarter()) }) : next();
   const again = async () => {   // same settings, new questions; the phones follow by themselves
     try { const c = await create({ konu: g.konu, adet: g.sira.length, sn: g.sn, hiz: g.hiz }); await updateDoc(gameRef(code), { sonraki: c }); host(c); }
     catch (e) { $(".err").textContent = why(e); }
   };
 
+  // "Next" button plus the countdown that presses it by itself, unless the host chose to wait
+  function autoNext() {
+    let s = REVEAL_S;
+    const show = () => { $("#hold").textContent = auto ? `Bekle (${s})` : "Kendiliğinden geç"; };
+    const id = setInterval(() => { if (!auto) return; if (--s <= 0) { clearInterval(id); forward(); } else show(); }, 1000);
+    stopClock = () => clearInterval(id);
+    $("#go").onclick = forward; $("#hold").onclick = () => { auto = !auto; s = REVEAL_S; show(); }; show();
+  }
+
   function draw() {
     if (!g || !live) return;
-    const key = g.status + g.idx;
+    const key = g.status + g.idx + (g.ara ? "ara" : "");
     if (key !== drawn) {
       const first = drawn === ""; drawn = key; stopClock(); stopClock = () => {};
       if (g.status === "lobi") {
@@ -241,24 +298,32 @@ async function host(code) {
         $("#go").onclick = next; $("#quit").onclick = () => home();
       } else if (g.status === "soru") {
         app.innerHTML = `<div class="bar"><span>Soru ${g.idx + 1} / ${g.sira.length}</span><span class="clock"></span><span id="got"></span></div><div class="time"><i></i></div>
-          <div class="q">${esc(g.soru)}</div><div class="opts">${g.secenek.map((o, i) => `<div class="opt o${i}"><b>${L[i]}</b>${esc(o)}</div>`).join("")}</div><p class="err"></p>`;
+          <div class="q"><div>${esc(g.soru)}${g.alt ? `<div class="sub">${esc(g.alt)}</div>` : ""}</div></div><div class="opts">${g.secenek.map((o, i) => `<div class="opt o${i}"><b>${L[i]}</b>${esc(o)}</div>`).join("")}</div><p class="err"></p>`;
         const run = () => { stopClock = countdown(g, !first, left => { drawTime(g, left); if (!left) { stopClock(); stopClock = () => {}; const t = setTimeout(reveal, 1500); stops.push(() => clearTimeout(t)); } }); };
         run();
+      } else if (g.status === "cevap" && g.ara) {
+        const l = ranking(g), n = half() - quarter(), up = [...l].sort((a, b) => (b.e - b.r) - (a.e - a.r))[0], max = Math.max(1, l[0]?.p || 1);
+        app.innerHTML = `<div class="bar"><span>Soru ${g.idx + 1} / ${g.sira.length}</span><span>Oklar: son ${n} soruda kim yükseldi, kim düştü</span></div>
+          <h1 style="font-size:clamp(34px,5vw,64px)">Yarı yol!</h1><p class="fact">${l.length > 1 && l[0].p ? `Lider <b>${esc(l.filter(x => x.r === 1).map(x => x.n).join(", "))}</b>${up.e > up.r ? ` · En çok yükselen <b>${esc(up.n)}</b> ▲${up.e - up.r}` : ""}` : ""}</p>
+          <ol class="board" style="--n:${Math.max(4, l.length)}">${l.map(x => `<li class="${x.r === 1 && x.p ? "lead" : ""}"><i style="width:${x.p / max * 100}%"></i><span>${x.r}</span><span class="nm">${esc(x.n)}</span>${move(x) || "<span></span>"}<span>${x.p}</span></li>`).join("")}</ol>
+          <p class="err"></p><div class="acts"><button class="btn" id="go">Devam</button><button class="btn quiet" id="hold"></button></div>`;
+        // Slide: put every row at its old place first, then let go
+        const old = [...l].sort((a, b) => (a.e || a.r) - (b.e || b.r) || a.r - b.r), li = [...app.querySelectorAll(".board li")];
+        const step = li[1] ? li[1].offsetTop - li[0].offsetTop : 0;
+        li.forEach((x, i) => { x.style.transition = "none"; x.style.transform = `translateY(${(old.indexOf(l[i]) - i) * step}px)`; });
+        const t = setTimeout(() => li.forEach(x => { x.style.transition = ""; x.style.transform = ""; }), 900); stops.push(() => clearTimeout(t));
+        autoNext();
       } else if (g.status === "cevap") {
         const last = g.idx + 1 >= g.sira.length;
         app.innerHTML = `<div class="bar"><span>Soru ${g.idx + 1} / ${g.sira.length}</span></div><h2>${esc(g.soru)}</h2>
           <div class="reveal"><div><div class="opts" style="grid-template-columns:1fr">${g.secenek.map((o, i) => `<div class="opt o${i} ${i === g.dogru ? "right" : "dim"}" style="min-height:0"><b>${i === g.dogru ? "✓" : L[i]}</b>${esc(o)}<em>${g.dagilim[i]} kişi</em></div>`).join("")}</div>
           <p class="fact">${esc(g.bilgi)}</p></div><div><h2>Sıralama</h2>${rankHtml(ranking(g), true)}</div></div>
           <p class="err"></p><div class="acts"><button class="btn" id="go">${last ? "Sonucu göster" : "Sıradaki soru"}</button><button class="btn quiet" id="hold"></button></div>`;
-        let s = REVEAL_S;
-        const show = () => { $("#hold").textContent = auto ? `Bekle (${s})` : "Kendiliğinden geç"; };
-        const id = setInterval(() => { if (!auto) return; if (--s <= 0) { clearInterval(id); next(); } else show(); }, 1000);
-        stopClock = () => clearInterval(id);
-        $("#go").onclick = next; $("#hold").onclick = () => { auto = !auto; s = REVEAL_S; show(); }; show();
+        autoNext();
       } else {
         const l = ranking(g), top = l.slice(0, 3);
         app.innerHTML = `<h1 style="text-align:center">${l.length ? "Işık sende!" : "Oyun bitti"}</h1>
-          <div class="podium">${top.map((x, i) => `<div class="p${i + 1}"><span>${["🥇", "🥈", "🥉"][x.r - 1]}</span>${esc(x.n)}<small>${x.p} puan · ${x.d}/${g.log.length} doğru</small></div>`).join("")}</div>
+          <div class="podium">${top.map((x, i) => `<div class="p${i + 1}"><span>${["🥇", "🥈", "🥉"][x.r - 1]}</span>${esc(x.n)} ${i ? move(x) : ""}<small>${x.p} puan · ${x.d}/${g.log.length} doğru</small></div>`).join("")}</div>
           ${l.length > 3 ? rankHtml(l.slice(3)) : ""}<p class="err"></p><div class="acts" style="justify-content:center"><button class="btn" id="again">Aynı ekiple yeniden</button><button class="btn quiet" id="quit">Bitir</button></div>`;
         $("#again").onclick = e => { e.target.disabled = true; again(); }; $("#quit").onclick = () => home();
       }
@@ -341,18 +406,21 @@ function play(code) {
 
   function draw() {
     if (!g || !ready || !inside) return;
-    const a = answerOf(g.idx), key = `${g.status}${g.idx}|${g.status === "soru" ? a : ""}|${name}`;
+    const a = answerOf(g.idx), key = `${g.status}${g.idx}${g.ara ? "ara" : ""}|${g.status === "soru" ? a : ""}|${name}`;
     if (key === drawn) return;
     const first = drawn === "", sameQ = drawn.startsWith(`soru${g.idx}|`); drawn = key;
     if (!(sameQ && g.status === "soru")) { stopClock(); stopClock = () => {}; }
     const l = ranking(g), x = l.find(x => x.uid === me);
     if (g.status === "lobi") msg("", esc(name), ["İçeridesin!", "Adını büyük ekranda görüyor musun? Oyun birazdan başlıyor."]);
     else if (g.status === "soru") {
-      app.innerHTML = `<div class="bar"><span>Soru ${g.idx + 1} / ${g.sira.length}</span><span class="clock"></span></div><div class="time"><i></i></div><div class="q">${esc(g.soru)}</div>
+      app.innerHTML = `<div class="bar"><span>Soru ${g.idx + 1} / ${g.sira.length}</span><span class="clock"></span></div><div class="time"><i></i></div><div class="q"><div>${esc(g.soru)}${g.alt ? `<div class="sub">${esc(g.alt)}</div>` : ""}</div></div>
         <div class="opts">${g.secenek.map((o, i) => `<button class="opt o${i} ${a === i ? "mine" : a !== null ? "dim" : ""}" data-c="${i}"${a !== null ? " disabled" : ""}><b>${L[i]}</b>${esc(o)}</button>`).join("")}</div><p class="err" role="status">${a !== null ? "Cevabın gitti. Diğerlerini bekliyoruz…" : ""}</p>`;
       if (a !== null) $(".err").style.color = "var(--good)";
       app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => send(+b.dataset.c));
       if (!sameQ) stopClock = countdown(g, !first, left => { drawTime(g, left); if (!left && answerOf(g.idx) === null) { app.querySelectorAll("[data-c]").forEach(b => b.disabled = true); $(".err").textContent = "Süre bitti."; } });
+    } else if (g.status === "cevap" && g.ara) {
+      const up = x?.e ? x.e - x.r : 0;
+      msg(up > 0 ? "ok" : "", x ? `${x.r}. sıradasın` : "Yarı yol!", [up > 0 ? `▲ ${up} sıra yükseldin!` : up < 0 ? `▼ ${-up} sıra düştün. Daha yarısı var!` : "Yarı yol! Yerini koruyorsun.", x ? `${x.p} puan` : ""]);
     } else if (g.status === "cevap") {
       const right = `Doğru cevap: <b>${esc(g.secenek[g.dogru])}</b>`, place = x ? `${x.r}. sıradasın · ${x.p} puan` : "";
       if (x?.s) msg("ok", "Doğru!", [`+${x.s} puan`, place]);

@@ -83,6 +83,8 @@ details.sec>summary h2{margin:0}
 /* Welcome band: a coloured strip with the name, the groep and today's date */
 .hallo{background:linear-gradient(120deg,#2F6FDE,#7B4FC4);color:#fff;border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:16px}
 .hallo .wave{font-size:44px;line-height:1}.hallo h1{margin:0;font-size:30px;color:#fff}.hallo p{margin:4px 0 0;color:#fff;opacity:.92}
+a.spot:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:560px){a.spot{flex-wrap:wrap}a.spot>span:nth-child(2){flex:1;min-width:0}a.spot .go{margin-left:0}}
 /* Current school theme, shown big on top (data/temalar.json, current: true) */
 a.spot{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;color:#fff;text-decoration:none}
 a.spot .ic{font-size:46px;line-height:1}a.spot b{display:block;font-size:22px}a.spot span{opacity:.92}
@@ -275,10 +277,18 @@ function studentHome() {
     <span><b>Thema ${esc(th.nl)}</b><span>Güncel okul teması · ${esc(th.tr)}</span></span><span class="go">Oefenen →</span></a>` : "";
   const datum = new Date().toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "long" });
   return `<section class="hallo"><span class="wave" aria-hidden="true">👋</span><div><h1>Hallo ${esc((profile.name || user.displayName || "").split(" ")[0])}!</h1>
-    <p>${esc(cat.groups[g] || g)} · ${esc(datum)} · Wat ga je vandaag doen? <span>Bugün ne yapacaksın?</span></p></div></section>${spot}${verder}<div class="vakken">${blocks}</div>`;
+    <p>${esc(cat.groups[g] || g)} · ${esc(datum)} · Wat ga je vandaag doen? <span>Bugün ne yapacaksın?</span></p></div></section>${spot}${liveBand}${verder}<div class="vakken">${blocks}</div>`;
 }
 
+// Live quiz with a big screen and phones: a band on top, because people look for it when they are already sitting together.
+// In every tab for adults (also above the daily games); for students under the welcome, unless the admin switched the game off.
+const live = byId["goster-kendini"];
+const liveBand = live && (!isChild || gameOn(live)) ? `<a class="spot" style="background:linear-gradient(120deg,#25122f,#6b3a78)" href="${ROOT}${live.href}"><span class="ic" aria-hidden="true">${live.icon}</span>
+  <span><b>${esc(live.title)}</b><span>${esc(isChild ? live.kort : live.desc)}</span></span><span class="go">${isChild ? "Katıl" : "Oyna"} →</span></a>` : "";
+if (!isChild) document.getElementById("games").insertAdjacentHTML("afterbegin", liveBand);
+
 app.innerHTML = isChild ? studentHome() : `
+  ${liveBand}
   ${reviewRow}
   ${recentRow}
   <div class="pane" data-pane="calisma">${generalHtml}</div>
