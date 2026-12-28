@@ -1,0 +1,815 @@
+{
+ "_about": "Culture quiz of talen/index.html. Per language: questions about countries where it is spoken. land = flag code in icons/vlaggen, e = emoji (empty: only the flag), q / tr = question in Dutch and Turkish, a = right answer, o = three wrong answers, w / wtr = 'Wist je dat?' fact, kaart: true = the fact is also shown as an info card. Only facts that do not change. id never changes: saved answers use it.",
+ "landen": {
+  "gb": [
+   "Verenigd Koninkrijk",
+   "Birleşik Krallık"
+  ],
+  "us": [
+   "Amerika",
+   "Amerika"
+  ],
+  "es": [
+   "Spanje",
+   "İspanya"
+  ],
+  "mx": [
+   "Mexico",
+   "Meksika"
+  ],
+  "ar": [
+   "Argentinië",
+   "Arjantin"
+  ],
+  "de": [
+   "Duitsland",
+   "Almanya"
+  ],
+  "at": [
+   "Oostenrijk",
+   "Avusturya"
+  ],
+  "ch": [
+   "Zwitserland",
+   "İsviçre"
+  ]
+ },
+ "vragen": {
+  "en": [
+   {
+    "id": "cultuur-1",
+    "land": "gb",
+    "e": "🚗",
+    "q": "Aan welke kant van de weg rijden auto's in Engeland?",
+    "tr": "İngiltere'de arabalar yolun hangi tarafından gider?",
+    "a": "links",
+    "o": [
+     "rechts",
+     "in het midden",
+     "elke dag anders"
+    ],
+    "w": "In Engeland rijden auto's links. Het stuur zit daar rechts in de auto!",
+    "wtr": "İngiltere'de trafik soldan akar. Direksiyon da arabanın sağındadır!",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-2",
+    "land": "gb",
+    "e": "🔔",
+    "q": "Wat is Big Ben eigenlijk?",
+    "tr": "Big Ben aslında nedir?",
+    "a": "een heel grote bel",
+    "o": [
+     "een koning",
+     "een rivier",
+     "een voetbalclub"
+    ],
+    "w": "Big Ben is de naam van de grote bel ín de toren. De toren zelf heet Elizabeth Tower.",
+    "wtr": "Big Ben, kulenin içindeki büyük çanın adıdır. Kulenin adı Elizabeth Tower'dır.",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-3",
+    "land": "gb",
+    "e": "🚌",
+    "q": "Welke kleur hebben de beroemde dubbeldekkers in Londen?",
+    "tr": "Londra'nın ünlü çift katlı otobüsleri ne renk?",
+    "a": "rood",
+    "o": [
+     "geel",
+     "groen",
+     "paars"
+    ],
+    "w": "Een dubbeldekker is een bus met twee verdiepingen. Bovenin kun je de stad goed zien.",
+    "wtr": "Çift katlı otobüsün üst katından şehir çok güzel görünür."
+   },
+   {
+    "id": "cultuur-4",
+    "land": "gb",
+    "e": "🌉",
+    "q": "Welke rivier stroomt door Londen?",
+    "tr": "Londra'dan hangi nehir geçer?",
+    "a": "de Theems",
+    "o": [
+     "de Rijn",
+     "de Seine",
+     "de Donau"
+    ],
+    "w": "In het Engels heet deze rivier 'Thames'. Je zegt: 'tems'.",
+    "wtr": "Bu nehrin İngilizcesi \"Thames\"tir, \"tems\" diye okunur."
+   },
+   {
+    "id": "cultuur-5",
+    "land": "gb",
+    "e": "🐟",
+    "q": "Wat krijg je als je 'fish and chips' bestelt?",
+    "tr": "\"Fish and chips\" istersen ne gelir?",
+    "a": "vis met friet",
+    "o": [
+     "vis met chips uit een zak",
+     "vis met rijst",
+     "kip met friet"
+    ],
+    "w": "In Engeland zijn 'chips' frieten. Onze chips uit een zak heten daar 'crisps'.",
+    "wtr": "İngiltere'de \"chips\" patates kızartmasıdır. Paketteki cipse \"crisps\" derler.",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-6",
+    "land": "gb",
+    "e": "⚽",
+    "q": "In welk land schreven ze in 1863 de voetbalregels op?",
+    "tr": "Futbol kuralları 1863'te hangi ülkede yazıldı?",
+    "a": "Engeland",
+    "o": [
+     "Spanje",
+     "Brazilië",
+     "Duitsland"
+    ],
+    "w": "Dat gebeurde in Londen. Daarvoor had bijna elke school zijn eigen regels!",
+    "wtr": "Londra'da oldu. Ondan önce hemen her okulun kendi kuralları vardı!",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-7",
+    "land": "gb",
+    "e": "👔",
+    "q": "Wat dragen veel kinderen in Engeland op school?",
+    "tr": "İngiltere'de birçok çocuk okulda ne giyer?",
+    "a": "een schooluniform",
+    "o": [
+     "een pyjama",
+     "een voetbalshirt",
+     "een kroon"
+    ],
+    "w": "Een uniform betekent: iedereen draagt dezelfde kleren.",
+    "wtr": "Üniforma, herkesin aynı kıyafeti giymesi demektir."
+   },
+   {
+    "id": "cultuur-8",
+    "land": "gb",
+    "e": "💷",
+    "q": "Hoe heet het geld in Engeland?",
+    "tr": "İngiltere'nin parasının adı ne?",
+    "a": "pond",
+    "o": [
+     "euro",
+     "dollar",
+     "kroon"
+    ],
+    "w": "Het teken van het pond is £.",
+    "wtr": "Sterlinin işareti £'dir."
+   },
+   {
+    "id": "cultuur-9",
+    "land": "gb",
+    "e": "🦕",
+    "q": "Welk dier zou er volgens een oud verhaal in het meer Loch Ness wonen?",
+    "tr": "Eski bir hikâyeye göre Loch Ness gölünde ne yaşar?",
+    "a": "het monster Nessie",
+    "o": [
+     "een witte haai",
+     "een roze dolfijn",
+     "een draak die Rex heet"
+    ],
+    "w": "Loch Ness ligt in Schotland. Niemand heeft ooit bewezen dat Nessie bestaat.",
+    "wtr": "Loch Ness İskoçya'dadır. Nessie'nin var olduğunu kimse kanıtlayamadı."
+   },
+   {
+    "id": "cultuur-10",
+    "land": "gb",
+    "e": "🎾",
+    "q": "Welke sport speel je op Wimbledon?",
+    "tr": "Wimbledon'da hangi spor oynanır?",
+    "a": "tennis",
+    "o": [
+     "voetbal",
+     "rugby",
+     "zwemmen"
+    ],
+    "w": "Op Wimbledon spelen ze op gras. Het publiek eet er graag aardbeien met room.",
+    "wtr": "Wimbledon'da çim kortta oynanır. Seyirciler kremalı çilek yer."
+   },
+   {
+    "id": "cultuur-11",
+    "land": "gb",
+    "e": "🗺️",
+    "q": "Uit hoeveel landen bestaat het Verenigd Koninkrijk?",
+    "tr": "Birleşik Krallık kaç ülkeden oluşur?",
+    "a": "vier",
+    "o": [
+     "één",
+     "twee",
+     "tien"
+    ],
+    "w": "Dat zijn Engeland, Schotland, Wales en Noord-Ierland.",
+    "wtr": "İngiltere, İskoçya, Galler ve Kuzey İrlanda."
+   },
+   {
+    "id": "cultuur-12",
+    "land": "us",
+    "e": "",
+    "q": "Hoeveel sterren staan er op de vlag van Amerika?",
+    "tr": "Amerika bayrağında kaç yıldız var?",
+    "a": "50",
+    "o": [
+     "13",
+     "25",
+     "100"
+    ],
+    "w": "Voor elke staat is er één ster. De 13 strepen zijn voor de eerste 13 staten.",
+    "wtr": "Her eyalet için bir yıldız var. 13 çizgi ilk 13 eyaleti gösterir.",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-13",
+    "land": "us",
+    "e": "🗽",
+    "q": "In welke stad staat het Vrijheidsbeeld?",
+    "tr": "Özgürlük Heykeli hangi şehirde?",
+    "a": "New York",
+    "o": [
+     "Londen",
+     "Los Angeles",
+     "Washington"
+    ],
+    "w": "Het beeld was een cadeau van Frankrijk.",
+    "wtr": "Heykel Fransa'nın hediyesiydi."
+   },
+   {
+    "id": "cultuur-14",
+    "land": "us",
+    "e": "🎆",
+    "q": "Wat vieren Amerikanen op 4 juli?",
+    "tr": "Amerikalılar 4 Temmuz'da neyi kutlar?",
+    "a": "de verjaardag van hun land",
+    "o": [
+     "Sinterklaas",
+     "het begin van de winter",
+     "de laatste schooldag"
+    ],
+    "w": "Op 4 juli 1776 zei Amerika: wij horen niet meer bij Engeland. Nu is er elk jaar vuurwerk.",
+    "wtr": "4 Temmuz 1776'da Amerika bağımsızlığını ilan etti. Her yıl havai fişek atılır."
+   },
+   {
+    "id": "cultuur-15",
+    "land": "us",
+    "e": "🏈",
+    "q": "Hoe noemen Amerikanen ons voetbal?",
+    "tr": "Amerikalılar bizim futbola ne der?",
+    "a": "soccer",
+    "o": [
+     "football",
+     "handball",
+     "kickball"
+    ],
+    "w": "'Football' is in Amerika een andere sport, met een bal in de vorm van een ei.",
+    "wtr": "Amerika'da \"football\" başka bir spordur, topu yumurta biçimindedir.",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-16",
+    "land": "us",
+    "e": "🦃",
+    "q": "Welk dier eten veel Amerikanen met Thanksgiving?",
+    "tr": "Şükran Günü'nde birçok Amerikalı hangi hayvanı yer?",
+    "a": "kalkoen",
+    "o": [
+     "vis",
+     "konijn",
+     "eend"
+    ],
+    "w": "Thanksgiving is in november. Families eten dan samen en zeggen waar ze dankbaar voor zijn.",
+    "wtr": "Şükran Günü kasımdadır. Aileler birlikte yemek yer ve şükreder."
+   }
+  ],
+  "es": [
+   {
+    "id": "cultuur-1",
+    "land": "es",
+    "e": "🍇",
+    "q": "Hoeveel druiven eten veel Spanjaarden om middernacht met oud en nieuw?",
+    "tr": "Birçok İspanyol yılbaşı gecesi saat 12'de kaç üzüm yer?",
+    "a": "12",
+    "o": [
+     "3",
+     "7",
+     "100"
+    ],
+    "w": "Bij elke klokslag eten ze één druif. Dat brengt geluk voor elke maand van het jaar!",
+    "wtr": "Saatin her vuruşunda bir üzüm yerler. Yılın her ayına şans getirsin diye!",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-2",
+    "land": "es",
+    "e": "🍅",
+    "q": "Waarmee gooien mensen in het dorp Buñol elk jaar naar elkaar?",
+    "tr": "Buñol kasabasında insanlar her yıl birbirine ne atar?",
+    "a": "tomaten",
+    "o": [
+     "sneeuwballen",
+     "eieren",
+     "bananen"
+    ],
+    "w": "Dit feest heet La Tomatina en is eind augustus. Daarna zijn alle straten rood.",
+    "wtr": "Bu festivalin adı La Tomatina, ağustos sonunda olur. Sonra bütün sokaklar kırmızıdır.",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-3",
+    "land": "es",
+    "e": "⛪",
+    "q": "In welke stad staat de beroemde kerk Sagrada Família?",
+    "tr": "Ünlü Sagrada Família kilisesi hangi şehirde?",
+    "a": "Barcelona",
+    "o": [
+     "Madrid",
+     "Sevilla",
+     "Valencia"
+    ],
+    "w": "De bouw begon al in 1882. Architect Gaudí werkte er meer dan 40 jaar aan!",
+    "wtr": "Yapımı 1882'de başladı. Mimar Gaudí 40 yıldan fazla üzerinde çalıştı!"
+   },
+   {
+    "id": "cultuur-4",
+    "land": "es",
+    "e": "🥘",
+    "q": "Wat zit er altijd in paella?",
+    "tr": "Paellanın içinde her zaman ne olur?",
+    "a": "rijst",
+    "o": [
+     "spaghetti",
+     "aardappel",
+     "brood"
+    ],
+    "w": "Paella komt uit Valencia. Je maakt het in een grote, platte pan.",
+    "wtr": "Paella Valencia'dan gelir. Büyük, yassı bir tavada pişer."
+   },
+   {
+    "id": "cultuur-5",
+    "land": "es",
+    "e": "👑",
+    "q": "Wie brengen in Spanje cadeautjes in de nacht van 5 op 6 januari?",
+    "tr": "İspanya'da 5 Ocak'ı 6'sına bağlayan gece hediyeleri kim getirir?",
+    "a": "de Drie Koningen",
+    "o": [
+     "Sinterklaas",
+     "de paashaas",
+     "drie voetballers"
+    ],
+    "w": "Spaanse kinderen zetten dan hun schoenen klaar, net als jij bij Sinterklaas!",
+    "wtr": "İspanyol çocuklar o gece ayakkabılarını hazırlar, tıpkı Sinterklaas'taki gibi!",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-6",
+    "land": "es",
+    "e": "💃",
+    "q": "Hoe heet de Spaanse dans met gitaar en klappende handen?",
+    "tr": "Gitar ve el çırpmayla yapılan İspanyol dansının adı ne?",
+    "a": "flamenco",
+    "o": [
+     "ballet",
+     "breakdance",
+     "polka"
+    ],
+    "w": "Flamenco komt uit het zuiden van Spanje, uit Andalusië.",
+    "wtr": "Flamenko İspanya'nın güneyinden, Endülüs'ten gelir."
+   },
+   {
+    "id": "cultuur-7",
+    "land": "es",
+    "e": "❓",
+    "q": "Wat is bijzonder aan een vraag in het Spaans?",
+    "tr": "İspanyolca bir sorunun özelliği ne?",
+    "a": "er staat ook vooraan een vraagteken (¿)",
+    "o": [
+     "er staat nooit een vraagteken",
+     "je schrijft alles in hoofdletters",
+     "je schrijft van rechts naar links"
+    ],
+    "w": "Zo zie je meteen: dit wordt een vraag. Bijvoorbeeld: ¿Cómo te llamas?",
+    "wtr": "Böylece soru olduğunu baştan anlarsın. Örneğin: ¿Cómo te llamas?",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-8",
+    "land": "es",
+    "e": "😴",
+    "q": "Wat is een siesta?",
+    "tr": "Siesta nedir?",
+    "a": "een dutje in de middag",
+    "o": [
+     "een zomerjurk",
+     "een soort soep",
+     "een zwemwedstrijd"
+    ],
+    "w": "In de zomer is het 's middags heel heet. Dan is even rusten fijn.",
+    "wtr": "Yazın öğleden sonra çok sıcaktır. O saatte biraz dinlenmek iyi gelir."
+   },
+   {
+    "id": "cultuur-9",
+    "land": "es",
+    "e": "🍫",
+    "q": "Waarin dippen Spanjaarden vaak hun churros?",
+    "tr": "İspanyollar churros'u genelde neye batırır?",
+    "a": "warme chocolade",
+    "o": [
+     "ketchup",
+     "soep",
+     "limonade"
+    ],
+    "w": "Churros zijn lange, gebakken deegstaafjes met suiker.",
+    "wtr": "Churros, şekerli, uzun hamur kızartmasıdır."
+   },
+   {
+    "id": "cultuur-10",
+    "land": "es",
+    "e": "🍳",
+    "q": "Wat zit er in een Spaanse tortilla?",
+    "tr": "İspanyol tortillasının içinde ne var?",
+    "a": "ei en aardappel",
+    "o": [
+     "rijst en vis",
+     "appel en kaneel",
+     "chocolade en melk"
+    ],
+    "w": "Let op: in Mexico is een tortilla iets anders, namelijk een plat, rond brood.",
+    "wtr": "Dikkat: Meksika'da tortilla başka bir şeydir, yassı ve yuvarlak bir ekmektir."
+   },
+   {
+    "id": "cultuur-11",
+    "land": "es",
+    "e": "⚽",
+    "q": "Welke clubs spelen tegen elkaar in El Clásico?",
+    "tr": "El Clásico'da hangi takımlar karşılaşır?",
+    "a": "Barcelona en Real Madrid",
+    "o": [
+     "Ajax en Feyenoord",
+     "Sevilla en Valencia",
+     "Barcelona en Liverpool"
+    ],
+    "w": "'El Clásico' betekent gewoon: de klassieker.",
+    "wtr": "\"El Clásico\" klasik maç demektir.",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-12",
+    "land": "mx",
+    "e": "🪅",
+    "q": "Wat zit er in een Mexicaanse piñata?",
+    "tr": "Meksika piñatasının içinde ne var?",
+    "a": "snoep",
+    "o": [
+     "water",
+     "zand",
+     "een hamster"
+    ],
+    "w": "Kinderen slaan met een blinddoek om en een stok tegen de piñata, tot het snoep eruit valt.",
+    "wtr": "Çocuklar gözleri bağlı, sopayla vurur; sonunda şekerler dökülür.",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-13",
+    "land": "mx",
+    "e": "🦅",
+    "q": "Welk dier staat op de vlag van Mexico?",
+    "tr": "Meksika bayrağında hangi hayvan var?",
+    "a": "een adelaar",
+    "o": [
+     "een leeuw",
+     "een paard",
+     "een papegaai"
+    ],
+    "w": "De adelaar zit op een cactus en heeft een slang vast.",
+    "wtr": "Kartal bir kaktüsün üstünde durur ve bir yılan tutar."
+   },
+   {
+    "id": "cultuur-14",
+    "land": "mx",
+    "e": "☕",
+    "q": "Wat maakten de Azteken in Mexico lang geleden van cacaobonen?",
+    "tr": "Aztekler uzun zaman önce kakaodan ne yapardı?",
+    "a": "een drankje",
+    "o": [
+     "een voetbal",
+     "verf voor huizen",
+     "schoenen"
+    ],
+    "w": "Hun chocoladedrank was niet zoet, maar bitter.",
+    "wtr": "Çikolatalı içecekleri tatlı değil, acıydı."
+   },
+   {
+    "id": "cultuur-15",
+    "land": "ar",
+    "e": "🕺",
+    "q": "Welke dans komt uit Buenos Aires in Argentinië?",
+    "tr": "Arjantin'in Buenos Aires şehrinden hangi dans gelir?",
+    "a": "de tango",
+    "o": [
+     "de wals",
+     "de zumba",
+     "de klompendans"
+    ],
+    "w": "Ook in het buurland Uruguay dansen ze al heel lang de tango.",
+    "wtr": "Komşu ülke Uruguay'da da çok eskiden beri tango yapılır."
+   },
+   {
+    "id": "cultuur-16",
+    "land": "ar",
+    "e": "🐧",
+    "q": "Welk dier kun je in het zuiden van Argentinië op het strand zien?",
+    "tr": "Arjantin'in güneyinde sahilde hangi hayvanı görebilirsin?",
+    "a": "een pinguïn",
+    "o": [
+     "een ijsbeer",
+     "een kameel",
+     "een kangoeroe"
+    ],
+    "w": "Het zuiden van Argentinië ligt dicht bij Antarctica. Daar is het koud.",
+    "wtr": "Arjantin'in güneyi Antarktika'ya yakındır, orası soğuktur."
+   },
+   {
+    "id": "cultuur-17",
+    "land": "ar",
+    "e": "☀️",
+    "q": "Wat staat er midden op de vlag van Argentinië?",
+    "tr": "Arjantin bayrağının ortasında ne var?",
+    "a": "een zon met een gezicht",
+    "o": [
+     "een voetbal",
+     "een maan",
+     "een ster"
+    ],
+    "w": "De vlag is lichtblauw en wit. De zon heet 'Sol de Mayo'.",
+    "wtr": "Bayrak açık mavi ve beyazdır. Güneşin adı \"Sol de Mayo\"."
+   }
+  ],
+  "de": [
+   {
+    "id": "cultuur-1",
+    "land": "de",
+    "e": "🎒",
+    "q": "Wat krijgen kinderen in Duitsland op hun eerste schooldag?",
+    "tr": "Almanya'da çocuklar okulun ilk günü ne alır?",
+    "a": "een grote puntzak met cadeautjes",
+    "o": [
+     "een hond",
+     "een fiets",
+     "een week vakantie"
+    ],
+    "w": "Zo'n puntzak heet een Schultüte. Er zitten snoep en kleine cadeautjes in.",
+    "wtr": "Bu külahın adı Schultüte. İçinde şeker ve küçük hediyeler olur.",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-2",
+    "land": "de",
+    "e": "🏛️",
+    "q": "In welke stad staat de Brandenburger Tor?",
+    "tr": "Brandenburg Kapısı hangi şehirde?",
+    "a": "Berlijn",
+    "o": [
+     "München",
+     "Hamburg",
+     "Keulen"
+    ],
+    "w": "Berlijn is de hoofdstad van Duitsland. Boven op de poort staat een wagen met vier paarden.",
+    "wtr": "Berlin, Almanya'nın başkentidir. Kapının üstünde dört atlı bir araba var."
+   },
+   {
+    "id": "cultuur-3",
+    "land": "de",
+    "e": "🥨",
+    "q": "Hoe heet dit gedraaide, zoute broodje in het Duits?",
+    "tr": "Bu kıvrık, tuzlu ekmeğin Almancası ne?",
+    "a": "Brezel",
+    "o": [
+     "Schultüte",
+     "Eszett",
+     "Laterne"
+    ],
+    "w": "Een Brezel heeft de vorm van een knoop.",
+    "wtr": "Brezel düğüm biçimindedir.",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-4",
+    "land": "de",
+    "e": "🏰",
+    "q": "Welk Duits kasteel lijkt op het kasteel uit een sprookje?",
+    "tr": "Masal şatosuna benzeyen Alman şatosu hangisi?",
+    "a": "Neuschwanstein",
+    "o": [
+     "Buckingham Palace",
+     "het Muiderslot",
+     "de Eiffeltoren"
+    ],
+    "w": "Het staat op een berg in Beieren. Walt Disney keek ernaar voor zijn eigen kasteel.",
+    "wtr": "Bavyera'da bir tepededir. Walt Disney kendi şatosu için ondan esinlendi.",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-5",
+    "land": "de",
+    "e": "🐓",
+    "q": "Welk dier staat bovenop bij de Bremer stadsmuzikanten?",
+    "tr": "Bremen Mızıkacıları'nda en üstte hangi hayvan var?",
+    "a": "de haan",
+    "o": [
+     "de ezel",
+     "de hond",
+     "de kat"
+    ],
+    "w": "Van onder naar boven: ezel, hond, kat, haan. In Bremen staat er een beeld van.",
+    "wtr": "Alttan üste: eşek, köpek, kedi, horoz. Bremen'de heykelleri var."
+   },
+   {
+    "id": "cultuur-6",
+    "land": "de",
+    "e": "📖",
+    "q": "Wie schreven de sprookjes van Roodkapje en Sneeuwwitje op in Duitsland?",
+    "tr": "Almanya'da Kırmızı Başlıklı Kız ve Pamuk Prenses masallarını kim yazıya geçirdi?",
+    "a": "de broers Grimm",
+    "o": [
+     "de broers Wright",
+     "twee koningen",
+     "de familie Haribo"
+    ],
+    "w": "Jacob en Wilhelm Grimm verzamelden verhalen die mensen aan elkaar vertelden.",
+    "wtr": "Jacob ve Wilhelm Grimm, insanların birbirine anlattığı masalları topladı.",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-7",
+    "land": "de",
+    "e": "🔠",
+    "q": "Welke Duitse woorden krijgen altijd een hoofdletter?",
+    "tr": "Almancada hangi kelimeler hep büyük harfle başlar?",
+    "a": "namen van dingen, zoals der Hund",
+    "o": [
+     "alleen korte woorden",
+     "alle kleuren",
+     "alleen woorden met een e"
+    ],
+    "w": "Alle zelfstandige naamwoorden: der Hund, das Buch, die Schule.",
+    "wtr": "Bütün isimler büyük harfle başlar: der Hund, das Buch, die Schule.",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-8",
+    "land": "de",
+    "e": "🔤",
+    "q": "Welke letter bestaat wel in het Duits, maar niet in het Nederlands?",
+    "tr": "Hangi harf Almancada var, Hollandacada yok?",
+    "a": "ß",
+    "o": [
+     "w",
+     "z",
+     "q"
+    ],
+    "w": "De ß klinkt als een s, zoals in Fußball.",
+    "wtr": "ß harfi \"s\" gibi okunur, Fußball'daki gibi."
+   },
+   {
+    "id": "cultuur-9",
+    "land": "de",
+    "e": "🏞️",
+    "q": "Welke rivier stroomt van Duitsland naar Nederland?",
+    "tr": "Hangi nehir Almanya'dan Hollanda'ya akar?",
+    "a": "de Rijn",
+    "o": [
+     "de Theems",
+     "de Nijl",
+     "de Amazone"
+    ],
+    "w": "De Rijn begint hoog in de bergen van Zwitserland.",
+    "wtr": "Ren nehri İsviçre'nin yüksek dağlarında başlar."
+   },
+   {
+    "id": "cultuur-10",
+    "land": "de",
+    "e": "🐻",
+    "q": "Welk snoepje is rond 1922 in Duitsland bedacht?",
+    "tr": "1922 civarında Almanya'da hangi şeker icat edildi?",
+    "a": "het gummibeertje",
+    "o": [
+     "de drop",
+     "de stroopwafel",
+     "de suikerspin"
+    ],
+    "w": "De bedenker heette Hans Riegel en kwam uit Bonn. Zo kreeg Haribo zijn naam: HAns RIegel BOnn.",
+    "wtr": "Bulan kişi Bonnlu Hans Riegel'di. Haribo adı da buradan gelir: HAns RIegel BOnn.",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-11",
+    "land": "de",
+    "e": "🏮",
+    "q": "Waarmee lopen Duitse kinderen rond 11 november door de straat?",
+    "tr": "Alman çocuklar 11 Kasım civarında sokakta neyle yürür?",
+    "a": "een lampion",
+    "o": [
+     "een vlieger",
+     "een slee",
+     "een paraplu"
+    ],
+    "w": "Dat is Sint-Maarten. In sommige delen van Nederland doen kinderen dit ook.",
+    "wtr": "Bu Sint-Maarten bayramıdır. Hollanda'nın bazı yerlerinde de yapılır."
+   },
+   {
+    "id": "cultuur-12",
+    "land": "de",
+    "e": "🧱",
+    "q": "Wat stond er tot 1989 dwars door Berlijn?",
+    "tr": "1989'a kadar Berlin'in ortasından ne geçiyordu?",
+    "a": "een lange muur",
+    "o": [
+     "een achtbaan",
+     "een berg",
+     "een dijk"
+    ],
+    "w": "Families konden elkaar jarenlang bijna niet zien. Nu kun je er stukken van bekijken.",
+    "wtr": "Aileler yıllarca birbirini neredeyse göremedi. Bugün duvarın parçaları gezilebilir."
+   },
+   {
+    "id": "cultuur-13",
+    "land": "at",
+    "e": "🎻",
+    "q": "Welke beroemde componist is geboren in Salzburg?",
+    "tr": "Hangi ünlü besteci Salzburg'da doğdu?",
+    "a": "Mozart",
+    "o": [
+     "Beethoven",
+     "Bach",
+     "Vivaldi"
+    ],
+    "w": "Mozart maakte zijn eerste muziek toen hij pas vijf jaar was!",
+    "wtr": "Mozart ilk bestelerini daha beş yaşındayken yaptı!",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-14",
+    "land": "at",
+    "e": "🏙️",
+    "q": "Wat is de hoofdstad van Oostenrijk?",
+    "tr": "Avusturya'nın başkenti neresi?",
+    "a": "Wenen",
+    "o": [
+     "Berlijn",
+     "Salzburg",
+     "Zürich"
+    ],
+    "w": "In het Duits heet de stad Wien. Ook daar spreken ze Duits.",
+    "wtr": "Almancası Wien'dir. Orada da Almanca konuşulur."
+   },
+   {
+    "id": "cultuur-15",
+    "land": "at",
+    "e": "🎂",
+    "q": "Wat is een Sachertorte uit Wenen?",
+    "tr": "Viyana'dan gelen Sachertorte nedir?",
+    "a": "een chocoladetaart",
+    "o": [
+     "een hoed",
+     "een worst",
+     "een dans"
+    ],
+    "w": "In de taart zit ook een laagje abrikozenjam.",
+    "wtr": "Pastanın içinde bir kat kayısı reçeli de vardır."
+   },
+   {
+    "id": "cultuur-16",
+    "land": "ch",
+    "e": "",
+    "q": "Wat is bijzonder aan de vlag van Zwitserland?",
+    "tr": "İsviçre bayrağının özelliği ne?",
+    "a": "hij is vierkant",
+    "o": [
+     "hij is rond",
+     "hij heeft geen kleur",
+     "er staat een koe op"
+    ],
+    "w": "Alleen Vaticaanstad heeft ook een vierkante vlag. Alle andere landen niet.",
+    "wtr": "Kare bayrağı olan tek diğer ülke Vatikan'dır.",
+    "kaart": true
+   },
+   {
+    "id": "cultuur-17",
+    "land": "ch",
+    "e": "🗣️",
+    "q": "Hoeveel landstalen heeft Zwitserland?",
+    "tr": "İsviçre'nin kaç ulusal dili var?",
+    "a": "vier",
+    "o": [
+     "één",
+     "twee",
+     "tien"
+    ],
+    "w": "Dat zijn Duits, Frans, Italiaans en Reto-Romaans.",
+    "wtr": "Almanca, Fransızca, İtalyanca ve Romanşça."
+   }
+  ]
+ }
+}

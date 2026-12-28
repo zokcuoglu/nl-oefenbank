@@ -10,15 +10,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
 <style>
-/* Foreign languages for students (English, Spanish, German, A0-A1): language -> theme -> cards, matching or a short test.
+/* Foreign languages for students (English, Spanish, German, A0-A1): language -> theme -> cards, matching or a short test,
+   plus "Land en cultuur" per language: info cards and a quiz about the countries (data/talen-cultuur.json).
    The cards and the matching game are the shared ones (js/oefen.js); the voice speaks the foreign language. */
 :root{
-  --paper:#eaf6f6;--card:#ffffff;--ink:#1d2a4d;--muted:#5b6788;--line:#c6e0e0;--c:#0E8A8A;
+  --base:#ffffff;--card:#ffffff;--ink:#1d2a4d;--muted:#5b6788;--line:#d3d9e6;--c:#0E8A8A;
   --accent:#ffd84d;--accent-ink:#1d2a4d;--good:#1f8a4c;--good-bg:#e1f5e8;--bad:#c4372e;--bad-bg:#fde6e3;
   --f-display:"Fredoka","Trebuchet MS",system-ui,sans-serif;--f-body:"Andika","Verdana",system-ui,sans-serif}
-@media (prefers-color-scheme: dark){:root{--paper:#10201f;--card:#182a2a;--ink:#e6ecfa;--muted:#9fb5b5;--line:#2b4545;--good-bg:#173a28;--bad-bg:#45201d;color-scheme:dark}}
+@media (prefers-color-scheme: dark){:root{--base:#10151f;--card:#182230;--ink:#e6ecfa;--muted:#a9b6cc;--line:#33415a;--good-bg:#173a28;--bad-bg:#45201d;color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5}
+/* Every language has its own colour (--c, set in setColor) and the page background takes a little of it */
+body{margin:0;background:color-mix(in srgb,var(--c) 7%,var(--base));color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5}
 .wrap{max-width:760px;margin:0 auto;padding:14px 16px 48px}
 h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.15}
 a{color:inherit}
@@ -32,6 +34,17 @@ a{color:inherit}
 .tile .ic{font-size:40px;line-height:1}
 .tile b{font-family:var(--f-display);font-size:19px}
 .tile span{color:var(--muted);font-size:14px}
+/* Drawn flags: Windows shows flag emoji as two letters */
+.vl{height:1em;width:auto;border-radius:3px;box-shadow:0 0 0 1px #0003;vertical-align:-.12em}
+.tile .vl{height:52px;border-radius:6px;margin-bottom:4px}
+.tile.cul{grid-column:1/-1;min-height:0;position:relative;overflow:hidden;padding-bottom:22px;background:var(--dk);color:#fff;border-color:var(--dk)}
+.tile.cul::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--band)}
+.tile.cul span{color:#fff}.tile.cul .vls{display:flex;gap:8px}.tile.cul .vl{height:34px;margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:18px}
+.fact{background:var(--card);border:2px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:14px}
+.fact .top{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted)}.fact .top .e{font-size:30px;line-height:1;margin-left:auto}
+.fact p{margin:8px 0 0}.fact .fq{color:var(--muted);font-size:15px;line-height:1.35}.fact b{display:block;font-size:19px;color:color-mix(in srgb,var(--c) 75%,var(--ink));margin-top:2px}.fact b::first-letter{text-transform:uppercase}.fact small{display:block;margin-top:6px;line-height:1.4}.fact small,.q small{color:var(--muted);font-size:14px}
+.weetje{margin-top:14px;padding:12px 14px;border-radius:12px;text-align:left;background:color-mix(in srgb,var(--c) 10%,var(--card))}.weetje p{margin:4px 0}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0 20px}
 .mode{padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);text-align:left;font:inherit;color:inherit;cursor:pointer}
 .mode:hover{border-color:var(--c)}
@@ -61,9 +74,11 @@ a{color:inherit}
     <div class="modes">
       <button class="mode" id="goCards"><h3>🃏 Kaartjes</h3><p>Draai de kaart om. Kartı çevir.</p></button>
       <button class="mode" id="goMatch"><h3>🧩 Koppelen</h3><p>Zoek de paren. Eşleri bul.</p></button>
-      <button class="mode" id="goToets"><h3>✏️ Toets</h3><p>Wat betekent het? Ne demek?</p></button>
+      <button class="mode" id="goToets"><h3>✏️ Toets</h3><p>Lezen, luisteren en vertalen. Oku, dinle, çevir.</p></button>
     </div>
     <h2 style="font-size:20px;margin-bottom:8px">Woorden · Kelimeler</h2><div class="list" id="wList"></div></section>
+  <section id="cultuur" hidden><button class="back" data-go="themes">← Thema's</button><h1 id="cTitle" style="margin-top:8px"></h1><p class="lead">Lees de kaartjes en doe dan de quiz. · Kartları oku, sonra soruları çöz.</p>
+    <button class="btn" id="goQuiz">🌍 Start de quiz · 10 vragen</button><div class="facts" id="facts"></div></section>
   <section id="play" hidden></section>
   <section id="result" hidden><h1 id="rTitle"></h1><div class="stats" id="rStats"></div><div class="list" id="rList"></div>
     <p style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="rAgain">Nog een keer</button><button class="back" data-go="theme">← Thema</button></p></section>
@@ -73,18 +88,21 @@ import { gate, userBox, saveAttempt, loadAllAttempts, esc } from "../js/core.js"
 import { mountCards, mountMatch, wordStatus, statusOf, STATUS, shuffle, fmtTime as fmt, speak } from "../js/oefen.js";
 
 const $ = id => document.getElementById(id);
-const VIEWS = ["langs", "themes", "theme", "play", "result"];
+const VIEWS = ["langs", "themes", "theme", "cultuur", "play", "result"];
 const show = v => VIEWS.forEach(x => $(x).hidden = x !== v);
 const QS = new URLSearchParams(location.search);
-let DATA, ALL = [], USER, L = null, TH = null, game = null;
+let DATA, CUL, ALL = [], USER, L = null, TH = null, game = null;
 
 const { user, profile } = await gate({ area: "kids", title: "Vreemde talen", seen: "talen" });
 USER = user;
 $("ub").innerHTML = userBox(user, profile);
 DATA = await fetch("../data/talen.json", { cache: "no-cache" }).then(r => r.json());
+CUL = await fetch("../data/talen-cultuur.json", { cache: "no-cache" }).then(r => r.json());
 ALL = await loadAllAttempts(user.uid).catch(() => []);
 
 const lang = () => DATA.talen.find(t => t.id === L);
+const flag = code => `<img class="vl" src="../icons/vlaggen/${code}.svg" alt="">`;
+const setColor = c => document.documentElement.style.setProperty("--c", c || "#0E8A8A");
 const MODULE = () => "talen-" + L;                  // one module per language (card in data/catalog.json)
 // A theme's words in the chosen language, in the shape the shared cards / matching expect:
 // nl = the foreign word (front), tr = emoji + Dutch + Turkish meaning (back); ids are per language
@@ -94,8 +112,8 @@ const say = t => speak(t, lang().voice);
 
 // ---------- Language and theme choice ----------
 function drawLangs() {
-  L = null; TH = null; history.replaceState(null, "", location.pathname);
-  $("langTiles").innerHTML = DATA.talen.map(t => `<button class="tile" data-l="${t.id}"><span class="ic">${t.flag}</span><b>${esc(t.eigen)}</b><span>${esc(t.nl)} · ${esc(t.tr)}</span></button>`).join("");
+  L = null; TH = null; setColor(); history.replaceState(null, "", location.pathname);
+  $("langTiles").innerHTML = DATA.talen.map(t => `<button class="tile" style="--c:${t.kleur}" data-l="${t.id}">${flag(t.vlag)}<b>${esc(t.eigen)}</b><span>${esc(t.nl)} · ${esc(t.tr)}</span></button>`).join("");
   $("langTiles").querySelectorAll("[data-l]").forEach(b => b.onclick = () => openLang(b.dataset.l));
   show("langs");
 }
@@ -103,18 +121,21 @@ function openLang(id) {
   game?.stop(); game = null; L = id; TH = null;
   history.replaceState(null, "", `?taal=${L}`);
   const t = lang();
-  $("tTitle").textContent = `${t.flag} ${t.eigen} · ${t.tr}`;
-  $("themeTiles").innerHTML = DATA.themas.map(th => `<button class="tile" data-t="${th.id}"><span class="ic">${th.icon}</span><b>${esc(th.nl)}</b>
+  setColor(t.kleur);
+  $("tTitle").innerHTML = `${flag(t.vlag)} ${esc(t.eigen)} · ${esc(t.tr)}`;
+  $("themeTiles").innerHTML = `<button class="tile cul" style="--dk:${t.donker};--band:${t.band}" data-t="cultuur"><span class="vls">${t.landen.map(flag).join("")}</span><b>Land en cultuur</b>
+    <span>Ülke ve kültür · ${t.landen.map(c => esc(CUL.landen[c][0])).join(", ")}</span></button>` + DATA.themas.map(th => `<button class="tile" data-t="${th.id}"><span class="ic">${th.icon}</span><b>${esc(th.nl)}</b>
     <span>${esc(th.tr)} · ${known(th)}/${th.woorden.length} 🟢</span></button>`).join("");
   $("themeTiles").querySelectorAll("[data-t]").forEach(b => b.onclick = () => openTheme(b.dataset.t));
   show("themes");
 }
 function openTheme(id) {
+  if (id === "cultuur") return openCulture();
   game?.stop(); game = null; TH = DATA.themas.find(t => t.id === id);
   history.replaceState(null, "", `?taal=${L}&thema=${TH.id}`);
   const st = wordStatus(ALL);
-  $("thTitle").textContent = `${lang().flag} ${TH.icon} ${TH.nl} · ${TH.tr}`;
-  $("thSub").textContent = `${TH.woorden.length} woorden · ${["kent", "bezig", "zwak", "nieuw"].map(k => `${STATUS[k].icon} ${wordsOf(TH).filter(w => statusOf(st, w.id) === k).length}`).join(" · ")}`;
+  $("thTitle").innerHTML = `${flag(lang().vlag)} ${TH.icon} ${esc(TH.nl)} · ${esc(TH.tr)}`;
+  $("thSub").textContent = `${TH.woorden.length} ${TH.zinnen ? "zinnen" : "woorden"} · ${["kent", "bezig", "zwak", "nieuw"].map(k => `${STATUS[k].icon} ${wordsOf(TH).filter(w => statusOf(st, w.id) === k).length}`).join(" · ")}`;
   $("wList").innerHTML = wordsOf(TH).map(w => `<div class="row"><span class="e">${w.e}</span><span><b lang="${L}">${esc(w.nl)}</b><small>${esc(w.plain)}</small></span>
     <button class="say" data-say="${esc(w.nl)}" aria-label="Voorlezen">🔊</button></div>`).join("");
   $("wList").querySelectorAll("[data-say]").forEach(b => b.onclick = () => say(b.dataset.say));
@@ -141,29 +162,82 @@ $("goMatch").onclick = () => {
   } });
 };
 
-// ---------- Short test: the foreign word (with voice), pick the meaning out of 3 ----------
+// ---------- Short test: every word once, in one of three ways ----------
+// lees: the foreign word -> its meaning · vertaal: the meaning -> the foreign word · luister: only the voice -> the foreign word
+// "luister" is only used when this computer has a voice for the language; otherwise the question could not be answered.
+const hasVoice = () => "speechSynthesis" in window && speechSynthesis.getVoices().some(v => v.lang.toLowerCase().startsWith(L));
+if ("speechSynthesis" in window) speechSynthesis.getVoices();   // starts loading the list, so it is ready at the first test
 $("goToets").onclick = () => {
-  const ws = wordsOf(TH), qs = shuffle(ws).map(w => ({ w, opts: shuffle([w, ...shuffle(ws.filter(x => x.id !== w.id)).slice(0, 2)]) }));
+  const ws = wordsOf(TH), kinds = hasVoice() ? ["lees", "vertaal", "luister"] : ["lees", "vertaal"];
+  const qs = shuffle(ws).map((w, i) => ({ w, kind: kinds[i % kinds.length], opts: shuffle([w, ...shuffle(ws.filter(x => x.id !== w.id)).slice(0, 2)]) }));
   const S = { i: 0, ok: 0, answers: [], t0: Date.now(), wrong: [] };
   show("play");
   const draw = () => {
-    const q = qs[S.i];
+    const q = qs[S.i], lees = q.kind === "lees";
+    const head = lees ? `<button class="say" id="qSay" aria-label="Voorlezen">🔊</button><div class="big" lang="${L}">${esc(q.w.nl)}</div><p class="lead" style="margin:0">Wat betekent het? · Ne demek?</p>`
+      : q.kind === "luister" ? `<button class="say" id="qSay" style="font-size:64px" aria-label="Nog een keer luisteren">🔊</button><p class="lead" style="margin:0">Wat hoor je? · Ne duyuyorsun?</p>`
+      : `<div style="font-size:40px">${q.w.e}</div><div class="big" style="font-size:28px">${esc(q.w.plain)}</div><p class="lead" style="margin:0">Hoe zeg je dit in het ${esc(lang().nl)}? · ${esc(lang().tr)} nasıl denir?</p>`;
     $("play").innerHTML = `<div class="bar"><button class="back" id="qStop">← Stoppen</button><span>${S.i + 1} / ${qs.length}</span></div>
-      <div class="q"><button class="say" id="qSay" aria-label="Voorlezen">🔊</button><div class="big" lang="${L}">${esc(q.w.nl)}</div><p class="lead" style="margin:0">Wat betekent het? · Ne demek?</p>
-      <div class="opts">${q.opts.map((o, k) => `<button class="opt" data-k="${k}">${esc(o.plain)}</button>`).join("")}</div></div>`;
+      <div class="q">${head}
+      <div class="opts">${q.opts.map((o, k) => `<button class="opt" data-k="${k}"${lees ? "" : ` lang="${L}"`}>${esc(lees ? o.plain : o.nl)}</button>`).join("")}</div></div>`;
     $("qStop").onclick = () => openTheme(TH.id);
-    $("qSay").onclick = () => say(q.w.nl);
-    say(q.w.nl);
+    if ($("qSay")) { $("qSay").onclick = () => say(q.w.nl); say(q.w.nl); }
     $("play").querySelectorAll(".opt").forEach(b => b.onclick = () => {
       const pick = q.opts[+b.dataset.k], right = pick.id === q.w.id;
       $("play").querySelectorAll(".opt").forEach(x => { x.disabled = true; if (q.opts[+x.dataset.k].id === q.w.id) x.classList.add("ok"); });
       if (!right) { b.classList.add("no"); S.wrong.push(q.w); } else S.ok++;
-      S.answers.push({ qid: q.w.id, w: q.w.id, chosen: pick.plain, correct: right });
-      setTimeout(() => { if (++S.i < qs.length) draw(); else {
+      if (q.kind === "vertaal") say(q.w.nl);   // hear the right answer after choosing
+      S.answers.push({ qid: q.w.id, w: q.w.id, chosen: lees ? pick.plain : pick.nl, correct: right, soort: q.kind });
+      setTimeout(() => { if (game !== S) return; if (++S.i < qs.length) draw(); else {
         const ms = Date.now() - S.t0;
         save("toets", "Toets", ms, S.ok, qs.length, S.answers);
         result(S.ok === qs.length ? "Alles goed! 🎉" : "Klaar!", [[`${S.ok}/${qs.length}`, "Goed"], [fmt(ms), "Tijd"]], S.wrong, $("goToets").onclick);
-      } }, right ? 700 : 1500);
+      } }, right ? 900 : 1800);
+    });
+  };
+  S.stop = () => {}; game = S;   // so leaving the test also cancels the timer above
+  draw();
+};
+
+// ---------- Land en cultuur: info cards and a quiz of 10 questions ----------
+const CULTUUR = { id: "cultuur", nl: "Land en cultuur", tr: "Ülke ve kültür", woorden: [] };
+function openCulture() {
+  game?.stop(); game = null; TH = CULTUUR;
+  history.replaceState(null, "", `?taal=${L}&thema=cultuur`);
+  $("cTitle").innerHTML = `${lang().landen.map(flag).join(" ")} Land en cultuur · Ülke ve kültür`;
+  $("facts").innerHTML = CUL.vragen[L].filter(q => q.kaart).map(q => `<div class="fact"><div class="top">${flag(q.land)} ${esc(CUL.landen[q.land][0])}<span class="e">${q.e}</span></div>
+    <p class="fq">${esc(q.q)}</p><b>${esc(q.a)}</b><p>${esc(q.w)}</p><small lang="tr">${esc(q.wtr)}</small></div>`).join("");
+  show("cultuur");
+}
+// Questions answered wrong last time come first, then new ones, then the ones already known
+function pickCulture() {
+  const last = {};
+  [...ALL].sort((a, b) => (a.finished_at || "").localeCompare(b.finished_at || "")).forEach(a => { if (a.test === "cultuur" && a.taal === L) (a.answers || []).forEach(x => last[x.qid] = x.correct); });
+  const rank = q => { const r = last[`${L}-${q.id}`]; return r === false ? 0 : r === undefined ? 1 : 2; };
+  return shuffle(shuffle(CUL.vragen[L]).sort((a, b) => rank(a) - rank(b)).slice(0, 10));
+}
+$("goQuiz").onclick = () => {
+  const qs = pickCulture(), S = { i: 0, ok: 0, answers: [], t0: Date.now(), wrong: [], stop() {} };
+  game = S; show("play");
+  const draw = () => {
+    const q = qs[S.i], opts = shuffle([q.a, ...q.o]);
+    $("play").innerHTML = `<div class="bar"><button class="back" id="qStop">← Stoppen</button><span>${S.i + 1} / ${qs.length}</span></div>
+      <div class="q"><div style="font-size:44px;line-height:1.2">${flag(q.land)} ${q.e}</div><div class="big" style="font-size:25px">${esc(q.q)}</div><small lang="tr">${esc(q.tr)}</small>
+      <div class="opts">${opts.map((o, k) => `<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><div id="after"></div></div>`;
+    $("qStop").onclick = () => openCulture();
+    $("play").querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      const pick = opts[+b.dataset.k], right = pick === q.a;
+      $("play").querySelectorAll(".opt").forEach(x => { x.disabled = true; if (opts[+x.dataset.k] === q.a) x.classList.add("ok"); });
+      if (right) S.ok++; else { b.classList.add("no"); S.wrong.push(q); }
+      S.answers.push({ qid: `${L}-${q.id}`, chosen: pick, correct: right });
+      // No timer here: the fact is the part to learn from, so the child goes on when it is read
+      $("after").innerHTML = `<div class="weetje"><b>${right ? "Goed! 🎉" : "Net niet."} Wist je dat?</b><p>${esc(q.w)}</p><small lang="tr">${esc(q.wtr)}</small></div>
+        <button class="btn" id="qNext" style="margin-top:14px">${S.i + 1 < qs.length ? "Volgende →" : "Klaar →"}</button>`;
+      $("qNext").onclick = () => { if (++S.i < qs.length) return draw();
+        const ms = Date.now() - S.t0;
+        save("cultuur", "Quiz", ms, S.ok, qs.length, S.answers);
+        result(S.ok === qs.length ? "Alles goed! 🎉" : "Klaar!", [[`${S.ok}/${qs.length}`, "Goed"], [fmt(ms), "Tijd"]], S.wrong.map(x => ({ e: x.e || flag(x.land), nl: x.a, plain: x.q, nosay: true })), $("goQuiz").onclick); };
+      $("qNext").focus();
     });
   };
   draw();
@@ -174,7 +248,7 @@ function result(title, stats, hard, again) {
   game?.stop(); game = null;
   $("rTitle").textContent = title;
   $("rStats").innerHTML = stats.map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
-  $("rList").innerHTML = hard.length ? `<h2 style="font-size:19px">Nog oefenen · Tekrar et</h2>` + hard.map(w => `<div class="row"><span class="e">${w.e}</span><span><b lang="${L}">${esc(w.nl)}</b><small>${esc(w.plain)}</small></span><button class="say" data-say="${esc(w.nl)}">🔊</button></div>`).join("") : "";
+  $("rList").innerHTML = hard.length ? `<h2 style="font-size:19px">Nog oefenen · Tekrar et</h2>` + hard.map(w => `<div class="row"><span class="e">${w.e}</span><span><b${w.nosay ? "" : ` lang="${L}"`}>${esc(w.nl)}</b><small>${esc(w.plain)}</small></span>${w.nosay ? "" : `<button class="say" data-say="${esc(w.nl)}">🔊</button>`}</div>`).join("") : "";
   $("rList").querySelectorAll("[data-say]").forEach(b => b.onclick = () => say(b.dataset.say));
   $("rAgain").onclick = again;
   show("result");
@@ -189,7 +263,7 @@ function save(test, title, ms, score, total, answers) {
 
 // Start where the link points: ?taal=en&thema=dieren
 const qL = QS.get("taal"), qT = QS.get("thema");
-if (DATA.talen.some(t => t.id === qL)) { openLang(qL); if (DATA.themas.some(t => t.id === qT)) openTheme(qT); } else drawLangs();
+if (DATA.talen.some(t => t.id === qL)) { openLang(qL); if (qT === "cultuur" || DATA.themas.some(t => t.id === qT)) openTheme(qT); } else drawLangs();
 </script>
 </body>
 </html>
