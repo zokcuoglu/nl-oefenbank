@@ -3,12 +3,13 @@
 Açık işlerin tek listesi. Yeni bir iş çıkınca buraya eklenir, bitince "Bitenler" bölümüne taşınır (tarih ve PR ile).
 Önem: **Yüksek** = yakında bir şeyi bozuyor ya da sınavdan / bir tarihten önce lazım · **Orta** = sitenin tutarlılığı veya kullanışlılığı için gerekli · **Düşük** = olsa iyi olur.
 
-Son güncelleme: 2026-12-24
+Son güncelleme: 2026-12-28
 
 ## Senin yapacakların (sitede ya da Firebase'de elle)
 
 | Önem | İş | Not |
 |---|---|---|
+| Yüksek | Firebase Console → Firestore → Rules: yeni `firestore.rules` dosyasını yapıştır, Publish | Veli, çocuğunun Türkçe kitaplar sonuçlarını ancak bundan sonra görür. Çocuk ve yönetici için gerekmiyor. |
 | Yüksek | Resmî sınav rehberini gerçek hesapla bir kez dene: metin metin çöz, not görünüyor mu, "Raporu kopyala" çalışıyor mu | Sayfa sadece sahte girişle denendi. |
 | Orta | Admin → İçerik: "Het zonnestelsel" ve yeni "Dag, nacht en seizoenen" konularını öğrencilere aç | İkisi de gizli başlar; yönetici olarak sen zaten görürsün. Güneş sistemi artık groep 5-6 ek konularında. |
 | Düşük | GitHub'daki eski dalları sil (şu an 63 dal) | Zararsız; Claude buradan silemiyor. |
@@ -36,6 +37,7 @@ Son güncelleme: 2026-12-24
 |---|---|---|
 | Orta | Sınıflar: öğretmen sınıf açar, sınıftakiler birbirinin özetini görür | Profilde ve yönetimde "yakında" yazıyor. |
 | Düşük | Voetbalwoorden: futbol deyimleri için sitede örnek metin (haber/lezen) | Deyimlerin çoğu şimdilik sadece kendi sayfasında geçiyor. |
+| Düşük | Türkçe kitaplar: Sokak Kedisi Çerez, 4. bölümden sonrası | İlk 3 bölüm (s. 1-35) hazır. Yeni bölüm sadece `data/kitaplar.json` dosyasına eklenir. |
 | Düşük | Spreken konu anlatımı (dil eylemleri, kalıp cümleler, tuzaklar) | Spreken şimdilik duraklatıldı; ne kadarının yapıldığı kontrol edilecek. |
 
 ## Bitenler

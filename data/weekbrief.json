@@ -129,6 +129,7 @@
     { "datum": "2026-12-24", "tekst": "Slimspel kelime oyunları: takılınca bitirip cevapları görebilirsin; oyundan sonra bütün kelimeler Hollandaca açıklamasıyla çıkar.", "href": "slimspel/" },
     { "datum": "2026-12-24", "tekst": "Profil sayfası yenilendi: İlerlemem, Çocuklarım ve Ayarlar sekmeleri; hangi alıştırmayı tekrar etmen gerektiğini gösterir, ayarlar hemen kaydedilir.", "href": "profile.html" },
     { "datum": "2026-12-24", "tekst": "654 kelime ve deyimin daha sayfasında Hollandaca açıklama var; haberlerin altındaki kelimelere tıklayınca kelime sayfası açılır.", "href": "nieuws/" },
-    { "datum": "2026-12-24", "tekst": "Vreemde talen'de 4 yeni konu: vücut, giysiler, hava, günler ve zaman (İngilizce, İspanyolca, Almanca).", "href": "talen/" }
+    { "datum": "2026-12-24", "tekst": "Vreemde talen'de 4 yeni konu: vücut, giysiler, hava, günler ve zaman (İngilizce, İspanyolca, Almanca).", "href": "talen/" },
+    { "datum": "2026-12-28", "tekst": "Yeni bölüm (groep 4 ve üstü): Türkçe kitaplar. İlk kitap Sokak Kedisi Çerez: her seferinde değişen sorular, olayları sıralama, özet yazma ve deyimler. Veliler bölüm özetlerini ve cevapları da görür.", "href": "kids/kitaplar.html" }
   ]
 }
