@@ -3,7 +3,7 @@
  "words": [
   {
    "w": "AANMOEDIGEN",
-   "c": "Iemand moed geven om iets te doen.",
+   "c": "Roepen en klappen voor je team.",
    "id": "k705",
    "k": false
   },
@@ -27,7 +27,7 @@
   },
   {
    "w": "ACHTERBAL",
-   "c": "De bal gaat over de achterlijn en de verdedigende ploeg mag beginnen.",
+   "c": "Een aanvaller schiet naast het doel; nu mag de keeper het spel weer beginnen.",
    "id": "v005",
    "k": true
   },
@@ -45,7 +45,7 @@
   },
   {
    "w": "AFTRAP",
-   "c": "De eerste trap aan het begin van de wedstrijd of na een doelpunt.",
+   "c": "Zo begint een wedstrijd, vanaf de middenstip.",
    "id": "v001",
    "k": true
   },
@@ -63,7 +63,7 @@
   },
   {
    "w": "BEKER",
-   "c": "Een prijs voor de winnaar; ook: een drinkbeker.",
+   "c": "Prijs voor de winnaar; ook: hieruit kun je thee of melk drinken.",
    "id": "v050",
    "k": true
   },
@@ -81,7 +81,7 @@
   },
   {
    "w": "BRILSTAND",
-   "c": "De stand 0-0.",
+   "c": "Niemand heeft gescoord: 0-0.",
    "id": "v080",
    "k": true
   },
@@ -105,19 +105,19 @@
   },
   {
    "w": "DOELMAN",
-   "c": "De speler die het doel verdedigt; keeper.",
+   "c": "Ander woord voor keeper.",
    "id": "v135",
    "k": true
   },
   {
    "w": "DOELPUNT",
-   "c": "De bal gaat in het doel.",
+   "c": "Als dit lukt, juicht het hele team: 1-0!",
    "id": "v016",
    "k": true
   },
   {
    "w": "DOELTRAP",
-   "c": "Een trap vanaf het doelgebied als de bal over de achterlijn is.",
+   "c": "Zo brengt de keeper het spel weer op gang na een achterbal.",
    "id": "v006",
    "k": true
   },
@@ -135,7 +135,7 @@
   },
   {
    "w": "FLUITEN",
-   "c": "Met een fluitje of je mond een hoog geluid maken.",
+   "c": "Dat doet de scheidsrechter bij een overtreding.",
    "id": "v070",
    "k": true
   },
@@ -153,7 +153,7 @@
   },
   {
    "w": "HOEKSCHOP",
-   "c": "Een trap vanuit de hoek van het veld.",
+   "c": "Ander woord voor corner.",
    "id": "v007",
    "k": true
   },
@@ -171,13 +171,13 @@
   },
   {
    "w": "INGREEP",
-   "c": "Het moment dat iemand ingrijpt.",
+   "c": "Een actie van een verdediger of keeper om gevaar te stoppen.",
    "id": "v189",
    "k": false
   },
   {
    "w": "INPASSEN",
-   "c": "De bal met een pass weer in het spel brengen.",
+   "c": "Het spel hervatten door naar een medespeler te spelen, zonder te gooien.",
    "id": "v004",
    "k": true
   },
@@ -219,7 +219,7 @@
   },
   {
    "w": "KOPBAL",
-   "c": "Een bal die je met je hoofd speelt.",
+   "c": "Zo speel je met je hoofd.",
    "id": "v071",
    "k": true
   },
@@ -249,7 +249,7 @@
   },
   {
    "w": "MIDDENVELD",
-   "c": "Het deel van het veld tussen de verdediging en de aanval.",
+   "c": "Het gebied tussen de verdediging en de aanval.",
    "id": "v136",
    "k": true
   },
@@ -291,7 +291,7 @@
   },
   {
    "w": "RAAKELINGS",
-   "c": "Zo dichtbij dat het bijna raakt.",
+   "c": "Er heel dichtbij langs, maar net niet ertegenaan.",
    "id": "v186",
    "k": false
   },
@@ -303,7 +303,7 @@
   },
   {
    "w": "RESERVEBANK",
-   "c": "De bank langs het veld voor spelers die niet meespelen.",
+   "c": "Hier zitten de wisselspelers.",
    "id": "v039",
    "k": true
   },
@@ -351,13 +351,13 @@
   },
   {
    "w": "SPEELRONDE",
-   "c": "Alle wedstrijden die in dezelfde week gespeeld worden.",
+   "c": "Alle wedstrijden van één week in de competitie.",
    "id": "v142",
    "k": true
   },
   {
    "w": "SPELER",
-   "c": "Iemand die meedoet aan een spel of wedstrijd.",
+   "c": "Iemand die in het team meedoet aan de wedstrijd.",
    "id": "v031",
    "k": true
   },
@@ -381,7 +381,7 @@
   },
   {
    "w": "STRAFSCHOP",
-   "c": "Een vrije trap op het doel van dichtbij, na een overtreding in het strafschopgebied.",
+   "c": "Ander woord voor penalty.",
    "id": "v008",
    "k": true
   },
@@ -399,7 +399,7 @@
   },
   {
    "w": "TEGENGOAL",
-   "c": "Een doelpunt van de tegenstander.",
+   "c": "Die wil je als keeper niet krijgen.",
    "id": "v076",
    "k": true
   },
@@ -417,7 +417,7 @@
   },
   {
    "w": "TRAINER",
-   "c": "Iemand die sporters traint.",
+   "c": "Hij of zij geeft de oefeningen en kiest de opstelling.",
    "id": "k412",
    "k": true
   },
@@ -435,7 +435,7 @@
   },
   {
    "w": "UITBAL",
-   "c": "De bal gaat over de zijlijn het veld uit.",
+   "c": "Hierna mag de andere ploeg inpassen of ingooien.",
    "id": "v002",
    "k": true
   },
@@ -489,7 +489,7 @@
   },
   {
    "w": "VOETBAL",
-   "c": "Sport met twee teams en een bal.",
+   "c": "Sport met elf spelers per team; alleen de keeper mag zijn handen gebruiken.",
    "id": "k524",
    "k": true
   },

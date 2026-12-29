@@ -120,7 +120,8 @@ export async function mountKruiswoord(root, { user, profile, api, shareUrl = loc
   // Example sentences live in the snapshot next to each word (z, zt); the puzzle engine only passes w and c on
   const SENT = new Map(bank.words.map(x => [x.w + "|" + x.c, x]));
   const sentenceOf = x => SENT.get(x.w + "|" + x.c);
-  const puzzleOf = (day, lv) => makePuzzle(LEVELS[lv].cfg, { words: bank.words.filter(x => LEVELS[lv].niv.includes(x.n)) },
+  // noLeak (from 30 December 2026, so a puzzle that is already being played does not change): see engine.js
+  const puzzleOf = (day, lv) => makePuzzle({ ...LEVELS[lv].cfg, noLeak: day >= "2026-12-30" }, { words: bank.words.filter(x => LEVELS[lv].niv.includes(x.n)) },
     seededRandom(`${day}|kruiswoord-nt2|${lv}`));
 
   // Share: one square per word, 🟩 = typed himself, 🟨 = with a hint letter
@@ -222,7 +223,7 @@ export async function mountKruiswoord(root, { user, profile, api, shareUrl = loc
     $("cw").querySelectorAll(".sq.on").forEach(el => el.onclick = () => pickCell(Number(el.dataset.i)));
     // Clue = Turkish meaning + a Dutch example sentence with the answer blanked (and its Turkish), when the word list has one
     const li = (x, k) => { const ex = sentenceOf(x);
-      return `<li data-k="${k}"><span class="num">${x.num}</span><span class="txt">${esc(x.c)}${ex?.z ? `<span class="zin" lang="nl">${esc(ex.z)}${ex.zf ? ` <span class="zt">(cümlede çekimli hâli)</span>` : ""}</span>${ex.zt ? `<span class="zt">${esc(ex.zt)}</span>` : ""}` : ""}</span><span class="len">(${x.w.length})</span></li>`; };
+      return `<li data-k="${k}"><span class="num">${x.num}</span><span class="txt">${esc(ex?.h || x.c)}${ex?.z ? `<span class="zin" lang="nl">${esc(ex.z)}${ex.zf ? ` <span class="zt">(cümlede çekimli hâli)</span>` : ""}</span>${ex.zh || ex.zt ? `<span class="zt">${esc(ex.zh || ex.zt)}</span>` : ""}` : ""}</span><span class="len">(${x.w.length})</span></li>`; };
     $("cluesH").innerHTML = P.words.map((x, k) => x.dir === "H" ? li(x, k) : "").join("");
     $("cluesV").innerHTML = P.words.map((x, k) => x.dir === "V" ? li(x, k) : "").join("");
     root.querySelectorAll(".clues li").forEach(el => el.onclick = () => { S.word = Number(el.dataset.k); S.cell = firstOpen(S.word); draw(); focusKbd(); });
@@ -291,7 +292,7 @@ export async function mountKruiswoord(root, { user, profile, api, shareUrl = loc
     const x = S.P.words[S.word], ex = sentenceOf(x);
     $("cur").style.setProperty("--w", S.P.w);
     $("cur").innerHTML = `<button class="nav" data-r="prevW" aria-label="önceki kelime">‹</button>
-      <span class="ct"><b>${x.num} ${x.dir === "H" ? "→" : "↓"} ${esc(x.c)} <span class="len">(${x.w.length})</span></b>${ex?.z ? `<span class="zin" lang="nl"><i>${esc(ex.z)}</i></span>` : ""}${ex?.zt ? `<span class="zt">${esc(ex.zt)}</span>` : ""}</span>
+      <span class="ct"><b>${x.num} ${x.dir === "H" ? "→" : "↓"} ${esc(ex?.h || x.c)} <span class="len">(${x.w.length})</span></b>${ex?.z ? `<span class="zin" lang="nl"><i>${esc(ex.z)}</i></span>` : ""}${ex?.zt ? `<span class="zt">${esc(ex.zh || ex.zt)}</span>` : ""}</span>
       <span class="navs"><button class="nav" data-r="nextW" aria-label="sonraki kelime">›</button><button class="nav hint2" data-r="hint2" aria-label="ipucu harf"></button></span>`;
     $("prevW").onclick = () => stepWord(-1); $("nextW").onclick = () => stepWord(1); $("hint2").onclick = () => $("hint").click();
     hintLabel();

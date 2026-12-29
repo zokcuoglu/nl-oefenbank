@@ -1,0 +1,103 @@
+# Own clues for the crosswords (Taalpuzzel and football). Used by build_taalpuzzel.py and build_voetbal_puzzel.py.
+# Why: a dictionary definition may repeat (a part of) the word, but in a crossword that gives the answer away
+# ("zwembad: bad om in te zwemmen"). The definition itself stays as it is; only the puzzle shows the clue from here.
+# word | clue                      own clue
+# word | clue | full sentence      own clue and own sentence (the word exactly once); clue "-" = keep the definition
+# word | =                         looked at: the overlap is only by chance or does not help, keep the definition
+achteruit | De andere kant op dan vooruit, zonder om te draaien.
+afmaken | Doorgaan met iets tot het klaar is.
+allemaal | Iedereen samen, niemand blijft over.
+buurman | Hij woont in het huis naast jou.
+buurvrouw | Zij woont in het huis naast jou.
+doelpunt | Als dit lukt, juicht het hele team: 1-0!
+handdoek | Hiermee maak je je droog na het douchen.
+huisdier | Een hond, kat of konijn die bij je woont.
+kleinkind | Zoon of dochter van je eigen zoon of dochter.
+mevrouw | Zo spreek je een dame beleefd aan.
+opnieuw | - | De toren viel om, dus we bouwen hem opnieuw.
+regenjas | Die trek je aan als het buiten nat is, zodat je droog blijft.
+slagroom | Wit, zoet en luchtig; lekker op taart of warme chocolademelk.
+tandarts | Die controleert je gebit en vult gaatjes.
+thuis | Op de plek waar je woont.
+vanavond | Vandaag, na het eten en voor de nacht.
+voetbal | Sport met elf spelers per team; alleen de keeper mag zijn handen gebruiken. | Mijn broer zit op voetbal en traint elke woensdag.
+voordeur | Hier bel je aan als je op bezoek komt. | De postbode belt aan, doe jij de voordeur open?
+voorlezen | Hardop een verhaal vertellen uit een boek. | Mama gaat mij een verhaaltje voorlezen in bed.
+vragen | Iets zeggen omdat je een antwoord wilt; ook: iets willen krijgen.
+werkboek | Hierin maak je op school je oefeningen.
+zaklamp | Klein ding met een batterij, handig in het donker.
+zeehond | Grijs dier met vinnen; ligt graag op het strand of op een zandbank.
+zwembad | Hier leer je je A-diploma halen; er is veel water en soms een glijbaan.
+middag | Tijd tussen ongeveer twaalf en zes uur.
+sparen | =
+licht | =
+haar | =
+uur | =
+maandag | =
+dinsdag | =
+woensdag | =
+donderdag | =
+vrijdag | =
+zaterdag | =
+zondag | =
+aanmaken | Iets nieuws laten beginnen, bijvoorbeeld een account of een vuur.
+achterbal | Een aanvaller schiet naast het doel; nu mag de keeper het spel weer beginnen. | De spits schoot naast, dus het is een achterbal.
+afronden | Iets helemaal klaar krijgen; bij rekenen: van 298 bijvoorbeeld 300 maken.
+aftrap | Zo begint een wedstrijd, vanaf de middenstip.
+doelman | Ander woord voor keeper.
+doeltrap | Zo brengt de keeper het spel weer op gang na een achterbal.
+doorgeven | Iets aan de volgende persoon reiken, of een bericht aan iemand anders vertellen. | Kun je het zout aan mij doorgeven?
+eindigen | Ophouden, klaar zijn; het tegenovergestelde van beginnen.
+eiwit | Stof in vlees, vis en bonen die je spieren nodig hebben.
+gevoel | Blijdschap, angst of verdriet, bijvoorbeeld; ook: idee.
+hardlopen | Rennen als sport.
+hoekschop | Ander woord voor corner.
+inpassen | Het spel hervatten door naar een medespeler te spelen, zonder te gooien.
+koelcel | Koude ruimte in een winkel of restaurant waar men voedsel bewaart.
+kopbal | Zo speel je met je hoofd.
+leeglopen | Alle lucht of al het water verliezen, zoals een band met een gat.
+motregen | Heel kleine druppels uit de lucht; je wordt er langzaam nat van.
+ontstaan | Er voor het eerst zijn, zoals een nieuw eiland na een vulkaan.
+ophalen | Naar een plek gaan en iemand of iets daarvandaan meenemen.
+oppassen | Voorzichtig zijn; ook: op kinderen letten als hun ouders weg zijn.
+opwarmen | Minder koud maken, bijvoorbeeld eten van gisteren; ook: je spieren klaarmaken voor sport.
+overdag | Als het buiten licht is, niet in de nacht.
+roofdier | Een leeuw, wolf of haai bijvoorbeeld: hij jaagt en eet vlees.
+spekglad | Zo is de stoep als er ijs op ligt.
+stand | - | Het is rust en de stand is 2-1.
+start | - | De renners wachten bij de start van de race.
+uitbal | Hierna mag de andere ploeg inpassen of ingooien. | De scheidsrechter fluit: uitbal voor de andere ploeg.
+uitlachen | Grappen over iemand maken omdat je hem dom of raar vindt.
+uitrekken | Langer maken, zoals een elastiek.
+verlicht | Niet donker, omdat er lampen aan zijn.
+verzorgen | Goed voor een dier of een ziek mens zijn: eten geven, wassen, helpen.
+waterdamp | Dit komt uit een pan die kookt en maakt het raam nat.
+wegwerker | Iemand die asfalt legt en gaten in de straat repareert.
+woordgrap | Hierom lach je omdat iets twee betekenissen heeft.
+benieuwd | =
+twinkelen | =
+vooruit | =
+blaasbalg | Zak die je in- en uitduwt om lucht op een vuur te laten komen.
+brilstand | Niemand heeft gescoord: 0-0.
+buitmaken | Stelen of veroveren en meenemen.
+kennis | Alles wat je weet; ook: iemand die je een beetje van vroeger of van je werk ziet.
+nepnieuws | Een verhaal op internet dat niet waar is en vaak met opzet is gemaakt.
+omarmen | Iemand stevig tegen je aan houden; ook: een idee met plezier accepteren.
+onrust | Als mensen zenuwachtig zijn en het nergens kalm is.
+tegengoal | Die wil je als keeper niet krijgen.
+urenlang | De hele ochtend of middag achter elkaar.
+verdelen | Iedereen een stuk geven.
+voorstel | Een idee waarover de anderen nog ja of nee moeten zeggen.
+behouden | =
+voornemen | =
+aanmoedigen | Roepen en klappen voor je team.
+beker | Prijs voor de winnaar; ook: hieruit kun je thee of melk drinken.
+fluiten | Dat doet de scheidsrechter bij een overtreding.
+ingreep | Een actie van een verdediger of keeper om gevaar te stoppen.
+middenveld | Het gebied tussen de verdediging en de aanval.
+raakelings | Er heel dichtbij langs, maar net niet ertegenaan.
+reservebank | Hier zitten de wisselspelers.
+speelronde | Alle wedstrijden van één week in de competitie.
+speler | Iemand die in het team meedoet aan de wedstrijd.
+strafschop | Ander woord voor penalty.
+trainer | Hij of zij geeft de oefeningen en kiest de opstelling.

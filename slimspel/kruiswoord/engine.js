@@ -18,6 +18,12 @@ function shuffled(list, rnd) {
   return a;
 }
 
+// Do these two words give each other away? True when the answer of one is in the clue of the other
+// (AUTO in the clue of BUS). Such a pair never comes in the same puzzle (setting noLeak).
+const tokens = x => (x.tok ||= `${x.h || x.c || ""} ${x.z || ""}`.toUpperCase().match(/\p{L}+/gu) || []);
+const inClue = (a, b) => tokens(b).some(t => t === a.w || (a.w.length >= 4 && t.startsWith(a.w)));
+export const giveAway = (a, b) => inClue(a, b) || inClue(b, a);
+
 // Try to build one crossword from a shuffled list. Returns the placed words or null.
 function build(pool, cfg, rnd) {
   const N = cfg.size;
@@ -65,6 +71,7 @@ function build(pool, cfg, rnd) {
 
   for (const entry of pool.slice(1)) {
     if (placed.length === cfg.count) break;
+    if (cfg.noLeak && placed.some(p => giveAway(p, entry))) continue;
     // All spots where this word crosses a letter that is already there
     let best = [], bestCross = 0;
     for (const p of placed) for (let a = 0; a < p.w.length; a++) for (let b = 0; b < entry.w.length; b++) {
