@@ -57,6 +57,7 @@ th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)
 .text{white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0 10px}
 .small{color:var(--muted);font-size:15px}
 [hidden]{display:none!important}
+.odul{display:flex;gap:12px;align-items:center;margin:12px 0;padding:14px 16px;border-radius:14px;background:#ffe9a8;color:#3d2a00;font-weight:400}.odul>span:first-child{flex:none;font-size:34px;line-height:1}
 </style>
 </head>
 <body>
@@ -134,6 +135,7 @@ function book(k) {
 function chapter(k, b) {
   const t = k.id + "-" + b.id;
   page(`<button class="back" data-up>← ${esc(k.baslik)}</button><h1>${b.no}. ${esc(b.baslik)}</h1><p class="lead">Sayfa ${b.sayfalar}. Önce bölümü oku, sonra buraya gel.</p>
+    ${b.sorular.some(q => q.odul && triesOf(scores, t).some(a => a.answers.some(x => x.qid === q.id && x.correct))) ? `<div class="odul"><span aria-hidden="true">🔎</span><span><b>Dikkatli okur rozeti</b> · Bu bölümdeki gizli ayrıntıyı buldun!</span></div>` : ""}
     <div class="tiles">
       <button class="tile" data-m="quiz"><span class="ic" aria-hidden="true">❓</span><b>Sorular</b><span>Her seferinde ${DATA.tur} soru, hep değişir.</span><span>${lastText(t)}</span></button>
       <button class="tile" data-m="order"><span class="ic" aria-hidden="true">🔢</span><b>Olayları sırala</b><span>Önce ne oldu, sonra ne oldu?</span><span>${lastText(t + "-sira")}</span></button>
@@ -177,7 +179,9 @@ function review(k) {
 function pick(pool, test) {
   const seen = {};
   triesOf(scores, test).forEach(a => a.answers.forEach(x => seen[x.qid] = (seen[x.qid] || 0) + 1));
-  return shuffle(pool).sort((x, y) => (seen[x.id] || 0) - (seen[y.id] || 0)).slice(0, DATA.tur);
+  // A question with a small reward ("odul") comes in the first round, so nobody misses it
+  const rank = q => seen[q.id] ? seen[q.id] : q.odul ? -1 : 0;
+  return shuffle(pool).sort((x, y) => rank(x) - rank(y)).slice(0, DATA.tur);
 }
 const again = q => q.sayfa ? `Sayfa ${q.sayfa}: oraya tekrar bak.` : `İpucu: ${q.ipucu}`;
 function quiz(k, part, up) {
@@ -195,6 +199,7 @@ function quiz(k, part, up) {
       el.classList.add(ok ? "ok" : "no");
       $("#fb").textContent = ok ? "Doğru!" : "Bu değil. " + again(q);
       $("#fb").className = "fb " + (ok ? "ok" : "no");
+      if (ok && q.odul) $("#fb").insertAdjacentHTML("beforeend", `<div class="odul"><span aria-hidden="true">🔎</span><span>${esc(q.odul)}</span></div>`);
       const n = $("#next"); n.hidden = false; n.textContent = log.length < qs.length ? "Sonraki soru" : "Sonucu gör";
       n.onclick = () => log.length < qs.length ? draw() : done(); n.focus();
     });

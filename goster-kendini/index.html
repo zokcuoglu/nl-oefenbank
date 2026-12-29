@@ -206,10 +206,10 @@ async function home(msg = "") {
 
 // ---------- big screen ----------
 const files = {};             // each question file is downloaded once
-const load = f => files[f] ||= fetch(`../data/${f}.json?v=3`).then(r => { if (!r.ok) throw new Error(f); return r.json(); }).catch(e => { delete files[f]; throw e; });
+const load = f => files[f] ||= fetch(`../data/${f}.json?v=4`).then(r => { if (!r.ok) throw new Error(f); return r.json(); }).catch(e => { delete files[f]; throw e; });
 const loadTopics = () => load("canli").then(d => d.konular);
 // Children play too: these KNM exam subjects are left out of the game (they stay on the KNM page)
-const NOT_HERE = /eerwraak|bloedwraak|abortus|seks|verkracht|besnijd|prostitu|mishandel|huiselijk geweld|zelfmoord|euthanasie|soa\b|drugs|condoom|anticonceptie/i;
+const NOT_HERE = /eerwraak|bloedwraak|abortus|seks|verkracht|besnijd|prostitu|mishandel|huiselijk geweld|zelfmoord|euthanasie|soa\b|drugs|condoom|anticonceptie|\bde pil\b|gynaecoloog|zwangerschap|gebombardeerd|bombardeer/i;
 const plain = t => String(t || "").replace(/\*\*/g, "");
 // One topic with its questions, all in the same form: { id, zor, soru, alt?, dogru, yanlis[], bilgi }
 async function loadTopic(id) {

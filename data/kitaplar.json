@@ -192,7 +192,8 @@
      "ozet": [
       "Çerez anne oluyor. Hamileliğinde sık sık annesiyle görüşüp onun öğütlerini dinliyor. Beş yavrusu doğuyor. İki erkek kedi yuvayı bulup tehdit edince yavruları eski bir koltuğun altına taşıyor, tehlike geçince geri getiriyor.",
       "Yavrular büyüyünce onlara annesinden öğrendiklerini öğretiyor: tırmanmak, tırnak sivriltmek, avlanmak, kaçmak. Bir gün hep birlikte kırlara çıkıyorlar, oynuyorlar, doyuyorlar.",
-      "Çerez bir an gözlerini kapatınca bir karga yavrulardan birini kapıp uçuyor. Çerez çığlıklarla arkasından koşuyor. Yavru karganın gagasından kurtulup düşüyor, neyse ki karga alçaktan uçuyor ve birkaç günde iyileşiyor. Çerez kendi dikkatsizliğine kızıyor ve tehlikenin hiç beklenmeyen yerden de gelebileceğini anlıyor."
+      "Çerez bir an gözlerini kapatınca bir karga yavrulardan birini kapıp uçuyor. Çerez çığlıklarla arkasından koşuyor. Yavru karganın gagasından kurtulup düşüyor, neyse ki karga alçaktan uçuyor ve birkaç günde iyileşiyor. Çerez korkan yavrusunu yalıyor, artık güvende olduğunu anlatmak için sevgiyle karnına bastırıyor. Çerez kendi dikkatsizliğine kızıyor ve tehlikenin hiç beklenmeyen yerden de gelebileceğini anlıyor.",
+      "Veliye not: Kitapta yavrulara anne bakıyor, baba hiç geçmiyor. Çocuk sorarsa “Kedilerde yavrulara çoğunlukla anne bakar, insanlarda ise aileler çeşit çeşittir” demek yeterli. “Babası neden yok?” yerine “Yavruya kim bakıyor?” diye sormak, her ailedeki çocuk için daha rahattır."
      ],
      "ana": "Sevmek, korumak ve öğretmektir. Tehlike hiç beklemediğin yerden de gelebilir.",
      "sorular": [
@@ -207,7 +208,12 @@
       {"id": "c5-09", "soru": "Çerez yavrularını neden kırlara götürmüş?", "dogru": "Gezdirmek ve böcek avını göstermek için", "yanlis": ["Yeni bir yuva bulmak için", "Annesiyle tanıştırmak için"], "sayfa": "47"},
       {"id": "c5-10", "soru": "Yavrulardan birini kim kapmış?", "dogru": "Bir karga", "yanlis": ["Bir köpek", "Bir tilki"], "sayfa": "47"},
       {"id": "c5-11", "soru": "Karga geldiğinde Çerez ne yapıyormuş?", "dogru": "Gözlerini kapamış, biraz kestiriyormuş", "yanlis": ["Yavrularına yemek arıyormuş", "Bir ağacın tepesinden bakıyormuş"], "sayfa": "47"},
-      {"id": "c5-12", "soru": "Bu olaydan Çerez ne ders almış?", "dogru": "Bildiklerinden başka tehlikeler de olabilir", "yanlis": ["Yavrular hiç dışarı çıkmamalı", "Kargalar kedilerden çok korkar"], "sayfa": "49"}
+      {"id": "c5-12", "soru": "Bu olaydan Çerez ne ders almış?", "dogru": "Bildiklerinden başka tehlikeler de olabilir", "yanlis": ["Yavrular hiç dışarı çıkmamalı", "Kargalar kedilerden çok korkar"], "sayfa": "49"},
+      {"id": "c5-13", "soru": "Karga olayından sonra Çerez, korkan yavrusunu nasıl sakinleştirmiş?", "dogru": "Onu sevgiyle karnına bastırarak", "yanlis": ["Ona hemen yiyecek bir şeyler getirerek", "Onu kardeşlerinin yanına göndererek"], "sayfa": "49", "odul": "Dikkatli okur! Çerez “güvendesin” demek için yavrusunu karnına bastırıyor. Bu küçük ayrıntıyı ilk, kitabı okuyan bir çocuk fark etti. Sen de buldun!"},
+      {"id": "c5-14", "soru": "Çerez yavrusunu karnına bastırınca ona ne anlatmak istemiş?", "dogru": "Artık güvende olduğunu", "yanlis": ["Oyunun yeniden başladığını", "Uyku saatinin geldiğini"], "sayfa": "49"},
+      {"id": "c5-15", "soru": "Yavrular Çerez’in derslerini nasıl öğrenmiş?", "dogru": "Kendileri deneyerek", "yanlis": ["Uzaktan izleyip hiç denemeyerek", "Büyükannelerinden dinleyerek"], "sayfa": "47"},
+      {"id": "c5-16", "soru": "Çerez yavrularına ders vermeye ne zaman başlamış?", "dogru": "Biraz büyüdüklerinde", "yanlis": ["Doğdukları ilk gün", "Yanından ayrıldıktan sonra"], "sayfa": "47"},
+      {"id": "c5-17", "soru": "Kaçmayı ve kurtulmayı öğrenmek yavrular için neden önemli?", "dogru": "Bir gün kendi başlarına yaşayacakları için", "yanlis": ["Kardeşlerini oyunda her zaman geçmeleri gerektiği için", "Anneleri onlarla oynamak istemediği için"], "sayfa": "47"}
      ],
      "sira": [
       "Çerez hamileyken annesinin öğütlerini dinler.",
@@ -216,12 +222,14 @@
       "Yavrularına tırmanmayı ve kaçmayı öğretir.",
       "Hep birlikte kırlara giderler.",
       "Bir karga yavrulardan birini kapar.",
-      "Yavru düşer, Çerez onu yalayıp sakinleştirir."
+      "Yavru düşer, Çerez onu karnına bastırıp sakinleştirir."
      ],
      "dusun": [
       "Çerez olanlar için kendini suçluyor. Sence suçlu muydu? Neden?",
       "Çerez annesinden öğrendiklerini yavrularına öğretiyor. Sana büyüklerinin öğrettiği en önemli şey ne?",
-      "Büyüklerin seni korumak için bazen “hayır” diyor. Hangi “hayır”ın nedenini şimdi anlıyorsun?"
+      "Büyüklerin seni korumak için bazen “hayır” diyor. Hangi “hayır”ın nedenini şimdi anlıyorsun?",
+      "Yavru, annesinin karnına yaslanınca kendini güvende hissediyor. Seni korktuğunda en çok ne sakinleştirir?",
+      "Kedi yavruları ile insan çocukları nerede birbirine benziyor, nerede ayrılıyor? Birer örnek ver."
      ]
     },
     {
@@ -464,7 +472,7 @@
       {"id": "d-04", "soru": "“Ekmek elden, su gölden.” Bu ne demek?", "dogru": "Hiç çalışmadan rahat yaşamak", "yanlis": ["Göl kenarında piknik yapmak", "Sadece ekmek ve su bulmak"], "ipucu": "Yavrular annelerinin yanındayken böyle yaşıyordu."},
       {"id": "d-05", "soru": "“Ödüm koptu!” Bu ne demek?", "dogru": "Çok korktum", "yanlis": ["Çok güldüm", "Çok acıktım"], "ipucu": "Çerez yukarıdan düşünce fare böyle hissetti."},
       {"id": "d-06", "soru": "“Kafam allak bullak oldu.” Bu ne demek?", "dogru": "Aklım çok karıştı", "yanlis": ["Başımı çarptım", "Saçım dağıldı"], "ipucu": "Bir fare bir kediye yardım ediyor. Çerez ne düşünsün?"},
-      {"id": "d-07", "soru": "“Keyiften dört köşe oldum.” Bu ne demek?", "dogru": "Çok mutlu oldum", "yanlis": ["Çok kilo aldım", "Çok canım sıkıldı"], "ipucu": "Çerez okşanırken böyle hissetti."},
+      {"id": "d-07", "soru": "“Keyiften dört köşe oldum.” Bu ne demek?", "dogru": "Çok mutlu oldum", "yanlis": ["Çok yorgun düştüm", "Çok canım sıkıldı"], "ipucu": "Çerez okşanırken böyle hissetti."},
       {"id": "d-08", "soru": "“Dünyalar başıma yıkıldı.” Bu ne demek?", "dogru": "Çok üzüldüm", "yanlis": ["Çok şaşırıp güldüm", "Üstüme taş düştü"], "ipucu": "Kız “ayrılmak zorundayım” deyince Çerez böyle hissetti."},
       {"id": "d-09", "soru": "“O gün pelte gibi yattım.” Bu ne demek?", "dogru": "Hiç gücüm yoktu", "yanlis": ["Tatlı yiyip uyudum", "Yatağım çok yumuşaktı"], "ipucu": "Pelte, jöle gibi yumuşak bir tatlıdır."},
       {"id": "d-10", "soru": "“Kırk yıllık dost gibi.” Bu ne demek?", "dogru": "Sanki çok eskiden beri arkadaş", "yanlis": ["Tam kırk yaşında bir arkadaş", "Kırk yıl önce küsmüş arkadaş"], "ipucu": "Çerez kızı daha yeni tanıyordu."},
@@ -548,7 +556,10 @@
       {"id": "w-24", "soru": "Batıl inanç nedir?", "dogru": "Kanıtı olmayan, ama bazı insanların inandığı şey", "yanlis": ["Bilim insanlarının deneyle kanıtladığı bir bilgi", "Yalnız çocukların oynadığı eski bir sokak oyunu"], "ipucu": "Kanıt var mı, yok mu?"},
       {"id": "w-25", "soru": "Japonya’da bazı insanlar kara kedi için ne düşünür?", "dogru": "Şans getirir", "yanlis": ["Yağmur getirir", "Uğursuzluk getirir"], "ipucu": "Çerez orada yaşasaydı sevinirdi!"},
       {"id": "w-26", "soru": "Merdivenin altından geçmemek neden yine de akıllıca olabilir?", "dogru": "Üstüne bir şey düşebilir", "yanlis": ["O gün şansın kapanabilir", "Merdiven sana küsebilir"], "ipucu": "Yukarıda çalışan biri varsa?"},
-      {"id": "w-27", "soru": "“13 uğursuz” diyen birine en güzel soru hangisi?", "dogru": "“Bunu nereden biliyoruz?”", "yanlis": ["“Sen hiç okula gitmedin mi?”", "“Peki, 14 daha mı kötü?”"], "ipucu": "Kırmadan sor."}
+      {"id": "w-27", "soru": "“13 uğursuz” diyen birine en güzel soru hangisi?", "dogru": "“Bunu nereden biliyoruz?”", "yanlis": ["“Sen hiç okula gitmedin mi?”", "“Peki, 14 daha mı kötü?”"], "ipucu": "Kırmadan sor."},
+      {"id": "w-28", "soru": "Kedi yavrusu ile insan bebeğinin ortak yanı hangisi?", "dogru": "Sevdiklerine yaslanınca sakinleşirler", "yanlis": ["Dört aylıkken evden ayrılıp tek başlarına yaşarlar", "Doğar doğmaz ağaca tırmanabilirler"], "ipucu": "“Kedi yavrusu, insan yavrusu” kartına bak."},
+      {"id": "w-29", "soru": "Hangisinin büyümesi daha uzun sürer?", "dogru": "İnsan çocuğunun", "yanlis": ["Kedi yavrusunun", "İkisininki aynı sürer"], "ipucu": "Biri aylar, biri yıllar."},
+      {"id": "w-30", "soru": "Anne kedi yavrularına neden avlanmayı ve kaçmayı öğretir?", "dogru": "Kendi başlarına yaşayabilsinler diye", "yanlis": ["Onlardan bir an önce kurtulmak istediği için", "Diğer kedilere gösteriş yapmak için"], "ipucu": "Öğretmek de sevginin bir parçası."}
      ]
     },
     {
@@ -696,6 +707,35 @@
       ["de tijd vliegt", "zaman su gibi akıyor"],
       ["je best doen", "elinden geleni yapmak"],
       ["met lege handen terugkomen", "eli boş dönmek"]
+     ]
+    },
+    {
+     "id": "yavru",
+     "icon": "🐾",
+     "baslik": "Kedi yavrusu, insan yavrusu",
+     "metin": [
+      "5. bölümde Çerez anne oluyor: seviyor, koruyor, öğretiyor. Bu sana tanıdık geldi mi? Bazı yönlerimiz çok benziyor, bazıları ise hiç benzemiyor.",
+      "Benziyoruz: Korkan yavru, annesinin karnına yaslanınca “güvendeyim” diye hisseder. İnsan bebekleri de kucakta, sevdikleri birine yaslanınca sakinleşir. Büyükler de bazen bir sarılma ister!",
+      "Benziyoruz: İkisi de öğrenerek büyür. Çerez tırmanmayı ve kaçmayı öğretiyor. Sana da bisiklete binmeyi, okumayı, karşıdan karşıya geçmeyi biri öğretti.",
+      "Ayrılıyoruz: Kedilerde yavrulara çoğunlukla anne bakar. Bazı kedi gruplarında başka dişi kediler de yardım eder. İnsanlarda aileler çeşit çeşittir: anne, baba, dede, nine, teyze, amca, abla… Önemli olan kaç kişi oldukları değil, sevgiyle bakmaları.",
+      "Ayrılıyoruz: Kedi yavrusu aylar içinde kendi başına yaşamayı öğrenir. Çerez’in annesi de dört aylık olunca “Artık büyüdünüz” dedi (s. 10). İnsan çocuğunun ise acelesi yok: Büyümek uzun yıllar sürer ve bu sürede büyükleri yanındadır.",
+      "Peki Çerez’in annesi onları artık sevmiyor muydu? Seviyordu! “Ben koşar gelirim” dedi (s. 12). Öğretmek ve zamanı gelince güvenip bırakmak da sevginin bir parçasıdır. İnsanlarda büyüyüp başka eve taşınsan bile ailen yine ailendir.",
+      "Konuşalım: Sen küçükken yapamadığın, şimdi kendi başına yaptığın üç şey ne? Sana kim öğretti?"
+     ],
+     "basliklar": ["", "Kedi yavrusu", "İnsan yavrusu"],
+     "tablo": [
+      ["İlk yemeği", "Anne sütü", "Anne sütü ya da biberon"],
+      ["Onu ne sakinleştirir?", "Annesinin sıcaklığı", "Kucak, tanıdık bir ses, sarılma"],
+      ["Neler öğrenir?", "Tırmanmak, avlanmak, kaçmak", "Konuşmak, okumak, paylaşmak"],
+      ["Ne kadar sürer?", "Aylar", "Uzun yıllar"],
+      ["Sonra ne olur?", "Çoğu kendi yoluna gider", "Aile bağı ömür boyu sürebilir"]
+     ],
+     "nl": [
+      ["het jong, de jongen", "yavru, yavrular"],
+      ["opvoeden", "büyütmek, eğitmek"],
+      ["beschermen", "korumak"],
+      ["zelfstandig", "kendi başına yapabilen"],
+      ["zich veilig voelen", "kendini güvende hissetmek"]
      ]
     },
     {
@@ -939,6 +979,8 @@
     ["Cats Protection: kara kedi inançları", "https://www.cats.org.uk/cats-blog/black-cat-superstitions"],
     ["BNNVARA: Zwarte kattendag", "https://www.bnnvara.nl/artikelen/zwarte-kattendag"],
     ["AOL: 13’üne denk gelen cuma neden uğursuz sayılır", "https://www.aol.com/why-friday-13th-unlucky-cultural-074528619.html"],
+    ["MSD Veterinary Manual: kedilerde anne ve yavru", "https://www.msdvetmanual.com/cat-owners/behavior-of-cats/normal-social-behavior-in-cats"],
+    ["Ouders van Nu: bebeklerde ten tene temas", "https://www.oudersvannu.nl/baby/verzorging/huidhonger-en-buidelen-bij-babys"],
     ["RVO: Goede zorg voor uw kat (yavru yaşı)", "https://www.rvo.nl/onderwerpen/dieren-houden-verkopen-verzorgen/goede-zorg-voor-uw-kat"],
     ["Rijksoverheid: tüysüz ve kıvrık kulaklı kedi yasağı", "https://www.rijksoverheid.nl/onderwerpen/dierenwelzijn/dierenwelzijn-huisdieren/campagne-kies-bewust-voor-een-dier"],
     ["PDSA: soğan ve sarımsak zehirlenmesi", "https://pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/onion-and-garlic-poisoning-in-cats"],

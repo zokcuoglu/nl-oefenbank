@@ -154,7 +154,7 @@
     {"id": "hb-23", "zor": 1, "soru": "“Ayçiçekleri” tablosunu hangi Hollandalı ressam yaptı?", "dogru": "Vincent van Gogh", "yanlis": ["Rembrandt", "Vermeer", "Mondriaan"], "bilgi": "Van Gogh yaşarken çok az resim satabildi."},
     {"id": "hb-24", "zor": 2, "soru": "IJsselmeer’i denizden ayıran uzun set hangisi?", "dogru": "Afsluitdijk", "yanlis": ["Erasmusbrug", "Drielandenpunt", "Zeelandbrug"], "bilgi": "32 kilometre uzunluğunda; 1932’de kapandı."},
     {"id": "hb-25", "zor": 2, "soru": "Flevoland ilinin toprağı eskiden neydi?", "dogru": "Suyun dibiydi", "yanlis": ["Ormandı", "Dağdı", "Almanya’nındı"], "bilgi": "Su boşaltıldı, toprak ortaya çıktı. Buna “polder” denir."},
-    {"id": "hb-26", "zor": 2, "soru": "Deltawerken neden yapıldı?", "dogru": "Sel baskınını önlemek için", "yanlis": ["Balık tutmak için", "Elektrik üretmek için", "Turist çekmek için"], "bilgi": "1953’teki büyük selde 1.800’den fazla kişi öldü."},
+    {"id": "hb-26", "zor": 2, "soru": "Deltawerken neden yapıldı?", "dogru": "Sel baskınını önlemek için", "yanlis": ["Balık tutmak için", "Elektrik üretmek için", "Turist çekmek için"], "bilgi": "1953’teki büyük selden sonra yapıldı; bugün hâlâ ülkeyi koruyor."},
     {"id": "hb-27", "zor": 2, "soru": "Hollanda’nın ne kadarı deniz seviyesinin altında?", "dogru": "Yaklaşık dörtte biri", "yanlis": ["Hepsi", "Hiçbiri", "Yaklaşık onda dokuzu"], "bilgi": "Schiphol havaalanı da deniz seviyesinin altındadır."},
     {"id": "hb-28", "zor": 1, "soru": "Hollanda kralının adı ne?", "dogru": "Willem-Alexander", "yanlis": ["Willem van Oranje", "Rembrandt", "Johan"], "bilgi": "2013’te kral oldu; ondan önce annesi Beatrix kraliçeydi."},
     {"id": "hb-29", "zor": 2, "soru": "Hollanda millî marşının adı ne?", "dogru": "Wilhelmus", "yanlis": ["Oranje", "Vaderland", "Bella Ciao"], "bilgi": "Dünyanın en eski millî marşlarından biridir."},
@@ -223,7 +223,7 @@
     {"id": "os-44", "zor": 2, "soru": "“ahali” bugünkü Türkçede ne demek?", "dogru": "halk", "yanlis": ["asker", "akraba", "saray"], "bilgi": "“Ey ahali!” diye bağıran tellalı duydun mu?"},
     {"id": "os-45", "zor": 2, "soru": "“münakaşa” bugünkü Türkçede ne demek?", "dogru": "tartışma", "yanlis": ["barışma", "konuşma", "yarışma"], "bilgi": "Nazik tartışma için “müzakere” de denirdi."},
     {"id": "os-46", "zor": 2, "soru": "“mesut” bugünkü Türkçede ne demek?", "dogru": "mutlu", "yanlis": ["üzgün", "yorgun", "zengin"], "bilgi": "“Mesut” bugün isim olarak da kullanılır."},
-    {"id": "os-47", "zor": 2, "soru": "“leylî mektep” bugünkü Türkçede ne demek?", "dogru": "yatılı okul", "yanlis": ["gece kulübü", "spor okulu", "üniversite"], "bilgi": "“Leyl” gece demek: Öğrenciler gece de okulda kalırdı."}
+    {"id": "os-47", "zor": 2, "soru": "“leylî mektep” bugünkü Türkçede ne demek?", "dogru": "yatılı okul", "yanlis": ["gece bekçisi", "spor okulu", "üniversite"], "bilgi": "“Leyl” gece demek: Öğrenciler gece de okulda kalırdı."}
    ]
   },
   { "id": "knm", "baslik": "KNM (Hollandaca)", "bron": "knm" },

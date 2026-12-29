@@ -24,6 +24,14 @@ small fixes nobody notices, and single news items / word study words (those have
 - Several commits about one feature → one line. Do not change lines of weeks that were already mailed,
   except typos.
 
+## Content for children
+
+Zana's rule: everything children can see (questions, wrong options, facts, cards, live game) must be suitable for primary school.
+- No violence, horror, sex, drugs, alcohol, gambling, insults, or jokes about weight or looks. This also counts for wrong options.
+- Sad book events (accident, loss) only as far as the book tells them, without details, and with a note for the parent.
+- Families differ: ask "who takes care of the young?" and not "why is there no father?".
+- No names of real children in the repo or on the site (both are public).
+
 ## Yapılacaklar (`docs/yapilacaklar.md`)
 
 The single list of open work, with an importance label (Yüksek / Orta / Düşük). When a session leaves something
