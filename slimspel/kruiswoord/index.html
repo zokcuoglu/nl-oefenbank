@@ -196,8 +196,9 @@ try { // forget unfinished puzzles of earlier days
 // Football words have no pictures: there "makkelijk" means short words with a sentence as hint
 function puzzleOf(day, lv) {
   const rnd = seededRandom(`${day}|${KEY}|${lv}`);
-  return SCHOOL ? makePuzzle(SCHOOL_CFG[lv], { words: bank.groepen[lv] }, rnd)
-    : makePuzzle(THEMA ? { ...LEVEL[lv], emoji: false } : lv, bank, rnd);
+  const noLeak = day >= "2026-12-30";   // no answer in the clue of another word; from this day on, so a puzzle in progress does not change
+  return SCHOOL ? makePuzzle({ ...SCHOOL_CFG[lv], noLeak }, { words: bank.groepen[lv] }, rnd)
+    : makePuzzle(THEMA ? { ...LEVEL[lv], emoji: false, noLeak } : { ...LEVEL[lv], noLeak }, bank, rnd);
 }
 // The engine only passes the word and the clue on; the sentences are looked up here
 const SENT = new Map(SCHOOL ? Object.values(bank.groepen).flat().map(x => [x.w, x]) : []);

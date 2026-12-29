@@ -11,6 +11,7 @@ Changing the list changes the daily football puzzles: the build runs on push, so
 """
 import json, re
 from pathlib import Path
+from puzzel_hint import hint, leak
 
 ROOT = Path(__file__).resolve().parents[2]
 pool = json.loads((ROOT / "data/woorden.json").read_text(encoding="utf-8"))["woorden"]
@@ -18,7 +19,7 @@ conf = json.loads((ROOT / "data/voetbal.json").read_text(encoding="utf-8"))
 kids_ids = {i for s in conf["secties"] if s.get("kids") for i in s["ids"]}
 theme_ids = {i for s in conf["secties"] for i in s["ids"]}
 
-words, seen = [], set()
+words, seen, leaking = [], set(), []
 for w in pool:
     if w["id"] not in theme_ids and w.get("thema") != "voetbal":
         continue
@@ -26,7 +27,10 @@ for w in pool:
     if not re.fullmatch(r"[a-z]{3,11}", bare) or "ij" in bare or not w.get("definitie") or bare in seen:
         continue
     seen.add(bare)
-    clue = w["definitie"].strip()
+    clue = hint(bare)["c"] or w["definitie"].strip()   # own clue when the definition gives (a part of) the word away
+    if not hint(bare)["ok"] and leak(bare, clue):
+        leaking.append(f"{bare} ({leak(bare, clue)})")
+        continue
     clue = clue[0].upper() + clue[1:] + ("" if clue.endswith((".", "?", "!")) else ".")
     words.append({"w": bare.upper(), "c": clue, "id": w["id"], "k": w["id"] in kids_ids and w.get("groep") != "vo"})
 
@@ -47,3 +51,4 @@ if not path.exists() or path.read_text(encoding="utf-8") != text:
     path.write_text(text, encoding="utf-8")
     print(f"updated {path.relative_to(ROOT)}")
 print(f"football puzzle words: {len(words)} ({sum(x['k'] for x in words)} for children)")
+print("left out, clue gives the answer away (add a line to puzzel_hints.txt):", ", ".join(leaking) or "none")

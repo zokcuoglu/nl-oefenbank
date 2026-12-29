@@ -42,6 +42,7 @@ Son güncelleme: 2026-12-29
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-12-29 | Bulmacalarda cevabı ele veren ipuçları: 100’den fazla ipucu yeniden yazıldı (`scripts/content/puzzel_hints.txt`), cevap başka bir kelimenin ipucunda geçmiyor (`noLeak`), yeni kelimeler otomatik kontrol ediliyor | #109 |
 | 2026-12-29 | Göster Kendini: soru bütün telefonlarda aynı anda açılıyor (hazır bildirimi, ortak saat, takılan bağlantı için ikinci yol) | esit-baslama PR |
 | 2026-12-28 | Göster Kendini (canlı yarışma): kurallar yayınlandı ve gerçek telefonlarla denendi; ara sıralama; konular: Coğrafya, Hollanda bilgisi, Osmanlıca kelimeler, KNM, Sokak Kedisi Çerez | #102 ve sonraki PR |
 | 2026-12-28 | Kapatılan oyunlar eski linkle de açılmıyor; admin bir çocuğa sadece seçtiği bölümleri açabiliyor (Yönetim → İçerik → Çocuğa özel; `js/toegang.js`) | #105 |

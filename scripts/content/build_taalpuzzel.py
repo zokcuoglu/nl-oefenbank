@@ -12,6 +12,7 @@ our own sentence in taalpuzzel_zinnen.txt. New pool words without one still work
 """
 import json, re
 from pathlib import Path
+from puzzel_hint import hint, leak
 
 ROOT = Path(__file__).resolve().parents[2]
 pool = json.loads((ROOT / "data/woorden.json").read_text(encoding="utf-8"))["woorden"]
@@ -36,7 +37,7 @@ for line in (ROOT / "scripts/content/taalpuzzel_zinnen.txt").read_text(encoding=
         own[word] = sentence.strip()
 
 out = {"g34": [], "g56": [], "g78": []}
-seen = set()
+seen, leaking = set(), []
 for x in pool:
     g = GROUP.get(x["groep"])
     w = re.sub(r"^(de/het|de|het|een|zich) ", "", x["nl"].strip().lower())
@@ -52,10 +53,12 @@ for x in pool:
     stem = w if len(w) <= 4 else w[:-2] if w.endswith("en") else w[:max(4, len(w) - 2)]
     if stem in clue.lower():
         continue
+    own_hint = hint(w)   # own clue / sentence when the definition gives (a part of) the word away
+    clue = own_hint["c"] or clue
     clue = clue[0].upper() + clue[1:] + ("" if clue.endswith((".", "?", "!")) else ".")
     seen.add(w)
     item = {"w": w.upper(), "c": clue}
-    vb = x.get("voorbeeld") or ""
+    vb = own_hint["v"] or x.get("voorbeeld") or ""
     if not re.search(rf"\b{w}\b", vb, flags=re.I):
         vb = own.get(w, vb)
     if vb:
@@ -63,6 +66,9 @@ for x in pool:
         item["v"] = vb
         if n:
             item["z"] = gap
+    if not own_hint["ok"] and (leak(w, item["c"]) or leak(w, item.get("z"))):
+        leaking.append(f"{w} ({leak(w, item['c']) or leak(w, item.get('z'))})")
+        continue
     out[g].append(item)
 
 # A new word changes the daily puzzle, also for a child that is busy with it. The big batch of definitions of
@@ -84,6 +90,7 @@ if not path.exists() or path.read_text(encoding="utf-8") != text:
     print(f"updated {path.relative_to(ROOT)}")
 print("taalpuzzel words:", {g: len(v) for g, v in out.items()})
 missing = [i["w"].lower() for v in out.values() for i in v if "z" not in i]
+print("left out, clue gives the answer away (add a line to puzzel_hints.txt):", ", ".join(leaking) or "none")
 print("without a gap sentence:", ", ".join(missing) or "none")
 unused = set(own) - {i["w"].lower() for v in out.values() for i in v}
 if unused:

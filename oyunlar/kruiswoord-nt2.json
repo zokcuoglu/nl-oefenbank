@@ -1,5 +1,5 @@
 {
-"_about": "Snapshot of NL Oefenbank words (data/woorden.json, niveau A0-B1, single words of 3-9 letters, no IJ) for the daily NT2 crossword. w = answer, c = Turkish clue, n = niveau. A fixed copy so today's puzzle does not change when the word list changes; rebuild it only between days. z = Dutch example sentence with the answer blanked (___), zt = its Turkish translation (added later; the words and their order did not change, so the puzzles stay the same). zf = the full example sentence when the answer appears there in another form (moet, nieuwe, handen); the game shows zf instead of filling the blank with the answer.",
+"_about": "Snapshot of NL Oefenbank words (data/woorden.json, niveau A0-B1, single words of 3-9 letters, no IJ) for the daily NT2 crossword. w = answer, c = Turkish clue, n = niveau. A fixed copy so today's puzzle does not change when the word list changes; rebuild it only between days. z = Dutch example sentence with the answer blanked (___), zt = its Turkish translation (added later; the words and their order did not change, so the puzzles stay the same). zf = the full example sentence when the answer appears there in another form (moet, nieuwe, handen); the game shows zf instead of filling the blank with the answer. h / zh = clue and Turkish sentence shown WHILE playing when c / zt look like the answer (dokter = doktor); after the game c and zt are shown.",
 "words": [
 {
 "w": "HALLO",
@@ -498,7 +498,9 @@
 "c": "lamba (isim, de)",
 "n": "A0",
 "z": "Doe de ___ aan.",
-"zt": "Lambayı aç."
+"zt": "Lambayı aç.",
+"h": "odayı aydınlatan alet (isim, de)",
+"zh": "Işığı aç."
 },
 {
 "w": "SCHOOL",
@@ -1212,14 +1214,18 @@
 "c": "otobüs (isim, de)",
 "n": "A1",
 "z": "We nemen de ___.",
-"zt": "Otobüse biniyoruz."
+"zt": "Otobüse biniyoruz.",
+"h": "birçok yolcu taşıyan, duraklarda duran araç (isim, de)",
+"zh": "Durakta bekleyip ona biniyoruz."
 },
 {
 "w": "TREIN",
 "c": "tren (isim, de)",
 "n": "A1",
 "z": "De ___ is laat.",
-"zt": "Tren gecikti."
+"zt": "Tren gecikti.",
+"h": "raylarda giden araç, istasyondan kalkar (isim, de)",
+"zh": "İstasyonda bekliyoruz, gecikti."
 },
 {
 "w": "STRAAT",
@@ -1308,7 +1314,9 @@
 "c": "doktor (isim, de)",
 "n": "A1",
 "z": "Ik ga naar de ___.",
-"zt": "Doktora gidiyorum."
+"zt": "Doktora gidiyorum.",
+"h": "hasta olunca gittiğin kişi (isim, de)",
+"zh": "Hastayım, muayeneye gidiyorum."
 },
 {
 "w": "ZIEK",
@@ -1358,7 +1366,9 @@
 "c": "polis (isim, de)",
 "n": "A1",
 "z": "Bel de ___!",
-"zt": "Polisi ara!"
+"zt": "Polisi ara!",
+"h": "112’yi arayınca gelen, güvenliği sağlayan ekip (isim, de)",
+"zh": "Hemen ara, hırsız var!"
 },
 {
 "w": "KUNNEN",
@@ -1731,7 +1741,9 @@
 "c": "kasa (ödeme yapılan yer) (isim, de)",
 "n": "A1",
 "z": "U kunt betalen bij de ___.",
-"zt": "Kasada ödeyebilirsiniz."
+"zt": "Kasada ödeyebilirsiniz.",
+"h": "mağazada ödeme yaptığın yer (isim, de)",
+"zh": "Orada ödeyebilirsiniz."
 },
 {
 "w": "BONNETJE",
@@ -2039,8 +2051,8 @@
 "w": "BALLENHOK",
 "c": "top deposu, malzeme kulübesi (isim, het)",
 "n": "B1",
-"z": "De ballen liggen in het ___.",
-"zt": "Toplar malzeme kulübesinde."
+"z": "Na de training leggen we alles terug in het ___.",
+"zt": "Antrenmandan sonra her şeyi malzeme kulübesine geri koyuyoruz."
 },
 {
 "w": "MEZELF",
@@ -2195,7 +2207,8 @@
 "c": "-e rağmen (isimle: ondanks de regen) (küçük kelime)",
 "n": "B1",
 "z": "___ de regen gingen we wandelen.",
-"zt": "Yağmura rağmen yürüyüşe çıktık."
+"zt": "Yağmura rağmen yürüyüşe çıktık.",
+"h": "-e rağmen (arkasından isim gelir) (küçük kelime)"
 },
 {
 "w": "OVERNEMEN",
@@ -2279,7 +2292,9 @@
 "c": "test etmek (fiil)",
 "n": "A2",
 "z": "We moeten de nieuwe app eerst ___.",
-"zt": "Yeni uygulamayı önce test etmemiz lazım."
+"zt": "Yeni uygulamayı önce test etmemiz lazım.",
+"h": "denemek, çalışıyor mu diye bakmak (fiil)",
+"zh": "Yeni uygulamayı önce denememiz lazım."
 },
 {
 "w": "VERZOEK",
@@ -2342,7 +2357,9 @@
 "c": "risk (isim, het)",
 "n": "B1",
 "z": "Bij ijzel is het ___ op vallen groot.",
-"zt": "Buzlanmada düşme riski büyüktür."
+"zt": "Buzlanmada düşme riski büyüktür.",
+"h": "kötü bir şey olma ihtimali, tehlike (isim, het)",
+"zh": "Buzlanmada düşme tehlikesi büyüktür."
 },
 {
 "w": "STORTBUI",
@@ -2356,14 +2373,18 @@
 "c": "kroket (isim, de)",
 "n": "A1",
 "z": "Ik neem een broodje ___.",
-"zt": "Bir kroketli sandviç alıyorum."
+"zt": "Bir kroketli sandviç alıyorum.",
+"h": "dışı çıtır, içi etli kızartma; FEBO’nun meşhur atıştırmalığı (isim, de)",
+"zh": "Ekmek arası, içi etli bir kızartma alıyorum."
 },
 {
 "w": "FABRIEK",
 "c": "fabrika (isim, de)",
 "n": "A1",
 "z": "Mijn oom werkt in een ___.",
-"zt": "Amcam bir fabrikada çalışıyor."
+"zt": "Amcam bir fabrikada çalışıyor.",
+"h": "makinelerle ürün yapılan büyük yer (isim, de)",
+"zh": "Amcam üretim yapılan bir yerde çalışıyor."
 },
 {
 "w": "GEHEIM",
@@ -2392,7 +2413,9 @@
 "c": "ragu (kroketin içi) (isim, de)",
 "n": "A2",
 "z": "In een kroket zit ___.",
-"zt": "Kroketin içinde ragu var."
+"zt": "Kroketin içinde ragu var.",
+"h": "kroketin içindeki koyu, etli karışım (isim, de)",
+"zh": "Kroketin içinde etli bir karışım var."
 },
 {
 "w": "KETEL",
@@ -2499,7 +2522,9 @@
 "c": "glüten (isim, de)",
 "n": "A1",
 "z": "In brood zitten ___.",
-"zt": "Ekmekte glüten var."
+"zt": "Ekmekte glüten var.",
+"h": "buğdayda bulunan, çölyak hastalarının yiyemediği madde (isim, de)",
+"zh": "Ekmekte bu madde var."
 },
 {
 "w": "DEEG",
@@ -2770,7 +2795,9 @@
 "c": "müzik (isim, de)",
 "n": "A1",
 "z": "Ik luister graag naar ___.",
-"zt": "Müzik dinlemeyi severim."
+"zt": "Müzik dinlemeyi severim.",
+"h": "şarkılar, melodiler (isim, de)",
+"zh": "Şarkı dinlemeyi severim."
 },
 {
 "w": "DRAAIEN",
@@ -2785,7 +2812,9 @@
 "c": "dans etmek (fiil)",
 "n": "A1",
 "z": "Op het feest ___ we.",
-"zt": "Partide dans ediyoruz."
+"zt": "Partide dans ediyoruz.",
+"h": "şarkı çalınca ritme uyup hareket etmek (fiil)",
+"zh": "Partide hep birlikte oynuyoruz."
 },
 {
 "w": "GAATJE",
@@ -2813,7 +2842,9 @@
 "c": "popüler (sıfat)",
 "n": "A2",
 "z": "Voetbal is ___ in Nederland.",
-"zt": "Futbol Hollanda'da popüler."
+"zt": "Futbol Hollanda'da popüler.",
+"h": "çok sevilen, herkesin bildiği (sıfat)",
+"zh": "Futbol Hollanda’da çok seviliyor."
 },
 {
 "w": "VIEREN",
@@ -2841,7 +2872,9 @@
 "c": "ritim (isim, het)",
 "n": "A2",
 "z": "Klap mee op het ___.",
-"zt": "Ritme eşlik ederek alkışla."
+"zt": "Ritme eşlik ederek alkışla.",
+"h": "şarkının düzenli vuruşu, temposu (isim, het)",
+"zh": "Tempoya uyarak alkışla."
 },
 {
 "w": "VAK",
@@ -2905,7 +2938,9 @@
 "c": "karton (isim, het)",
 "n": "A1",
 "z": "De doos is van ___.",
-"zt": "Kutu kartondan."
+"zt": "Kutu kartondan.",
+"h": "kutuların yapıldığı kalın kâğıt (isim, het)",
+"zh": "Kutu kalın kâğıttan."
 },
 {
 "w": "PLAT",
@@ -3005,7 +3040,9 @@
 "c": "dijital (sıfat)",
 "n": "B1",
 "z": "Ik betaal mijn rekeningen ___.",
-"zt": "Faturalarımı dijital ödüyorum."
+"zt": "Faturalarımı dijital ödüyorum.",
+"h": "kâğıtla değil, bilgisayar ya da telefonla (sıfat)",
+"zh": "Faturalarımı internetten ödüyorum."
 },
 {
 "w": "VEZEL",
