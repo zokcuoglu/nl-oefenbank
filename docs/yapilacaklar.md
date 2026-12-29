@@ -3,7 +3,7 @@
 Açık işlerin tek listesi. Yeni bir iş çıkınca buraya eklenir, bitince "Bitenler" bölümüne taşınır (tarih ve PR ile).
 Önem: **Yüksek** = yakında bir şeyi bozuyor ya da sınavdan / bir tarihten önce lazım · **Orta** = sitenin tutarlılığı veya kullanışlılığı için gerekli · **Düşük** = olsa iyi olur.
 
-Son güncelleme: 2026-12-28
+Son güncelleme: 2026-12-29
 
 ## Senin yapacakların (sitede ya da Firebase'de elle)
 
@@ -42,6 +42,7 @@ Son güncelleme: 2026-12-28
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-12-29 | Göster Kendini: soru bütün telefonlarda aynı anda açılıyor (hazır bildirimi, ortak saat, takılan bağlantı için ikinci yol) | esit-baslama PR |
 | 2026-12-28 | Göster Kendini (canlı yarışma): kurallar yayınlandı ve gerçek telefonlarla denendi; ara sıralama; konular: Coğrafya, Hollanda bilgisi, Osmanlıca kelimeler, KNM, Sokak Kedisi Çerez | #102 ve sonraki PR |
 | 2026-12-28 | Kapatılan oyunlar eski linkle de açılmıyor; admin bir çocuğa sadece seçtiği bölümleri açabiliyor (Yönetim → İçerik → Çocuğa özel; `js/toegang.js`) | #105 |
 | 2026-12-28 | Türkçe kitaplar bölümü (Sokak Kedisi Çerez, 1-3. bölüm); `firestore.rules` Firebase’de yayınlandı | #94 |

@@ -87,6 +87,7 @@ ol.board li.lead{outline:3px solid var(--spot)}
 .podium .p1{order:2;min-height:36vh;background:linear-gradient(var(--spot),#e89a2c);color:var(--on-spot)}
 .podium .p2{order:1;min-height:26vh}.podium .p3{order:3;min-height:19vh}
 .podium span{display:block;font-size:1.7em}.podium small{display:block;font-size:.7em}
+.n321{font:700 clamp(140px,44vmin,420px)/1 var(--f-display);color:var(--spot);font-variant-numeric:tabular-nums}
 /* Phone messages */
 .msg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
 .msg .big{font:700 clamp(40px,12vw,72px)/1.1 var(--f-display);color:var(--spot)}
@@ -107,12 +108,22 @@ ol.board li.lead{outline:3px solid var(--spot)}
 // The game is one Firestore document, canli/{code}; every device listens to it and draws what it says.
 //   status: lobi (waiting room) -> soru (question open) -> cevap (answer and ranking) -> ... -> bitti (podium)
 // Only the big screen changes that document and counts the points; phones write only their own name and answers.
+//
+// Everybody sees a question at the same moment. Phones get news at different speeds, so sending the question is not enough:
+//   1. the big screen puts the next question in "hazir"; phones store it, show "get ready" and report back (they renew "at" in their player document)
+//   2. when every phone has reported (or after WAIT_S), the big screen sets a start time START_S ahead, in server time
+//   3. all devices count down on the shared server clock (net.js) and open the question at that time
+// Phones also ask for the state themselves (second road in net.js), because the live connection hangs on some phones.
+// "v" goes up with every change; a device ignores news that is older than what it has.
 import { gate, userBox, isAdmin, isPreview, attemptsCol, db, esc } from "../js/core.js";
 import { qrSvg } from "../js/qr.js";
-import { collection, deleteDoc, doc, getDoc, onSnapshot, query, serverTimestamp, setDoc, updateDoc, where } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import { clockKnown, readAnswers, readDoc, readList, sample, serverNow, writeAt } from "./net.js?v=1";
+import { collection, deleteDoc, doc, getDoc, onSnapshot, query, serverTimestamp, setDoc, Timestamp, updateDoc, where } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 const MODULE = "goster-kendini";
 const REVEAL_S = 10;         // seconds the answer stays on screen before the next question comes by itself
+const START_S = 3;           // countdown before a question; long enough for the slowest phone to get the start time
+const WAIT_S = 8;            // longest wait for a phone that does not report back
 const app = document.getElementById("app"), $ = s => app.querySelector(s);
 const { user, profile } = await gate({ area: "any", title: "Göster Kendini", seen: MODULE });
 document.getElementById("ub").innerHTML = userBox(user, profile);
@@ -145,12 +156,19 @@ function ranking(g) {
 const move = x => !x.e ? "" : x.e > x.r ? `<span class="mv up">▲${x.e - x.r}</span>` : x.e < x.r ? `<span class="mv down">▼${x.r - x.e}</span>` : `<span class="mv">=</span>`;
 const rankHtml = (l, plus) => `<ol class="rank${l.length > 7 ? " many" : ""}">${l.map(x => `<li><span>${x.r}</span><span class="nm">${esc(x.n)} ${move(x)}</span><span class="plus">${plus && x.s ? "+" + x.s : ""}</span><span>${x.p}</span></li>`).join("")}</ol>`;
 
-// Countdown that is the same on every device: starts when the question arrives here, so a wrong clock does no harm.
-// After a reload it uses the start time from the server, but never gives more than the full time.
-function countdown(g, fresh, onTick) {
-  const t = performance.now(), gone = fresh ? 0 : Math.max(0, Math.min(g.sn * 1000, Date.now() - g.started_at.toMillis()));
-  const f = () => onTick(Math.max(0, g.sn * 1000 - gone - (performance.now() - t)));
+// Countdown on the shared server clock, so it shows the same number on every device
+const isEarly = g => g.status === "soru" && serverNow() < g.started_at.toMillis();     // start time is set, question not open yet
+function countdown(g, onTick) {
+  const f = () => onTick(Math.max(0, Math.min(g.sn * 1000, g.started_at.toMillis() + g.sn * 1000 - serverNow())));
   const id = setInterval(f, 100); f();
+  return () => clearInterval(id);
+}
+// 3, 2, 1 before a question; done() at the start time. It looks at the clock again and again instead of using one timer,
+// because the shared clock can still become a little more exact during these seconds
+function threeTwoOne(state, done) {
+  let id = 0;
+  const f = () => { const left = (state().started_at?.toMillis() || 0) - serverNow(); if (left <= 0) { clearInterval(id); done(); return; } const x = $("#n321"); if (x) x.textContent = Math.ceil(left / 1000); };
+  id = setInterval(f, 30); f();
   return () => clearInterval(id);
 }
 function drawTime(g, left) {
@@ -232,15 +250,47 @@ async function host(code) {
   let topic;
   try { const s = await getDoc(gameRef(code)); if (!s.exists()) return home("Bu oyun bulunamadı."); topic = await loadTopic(s.data().konu); }
   catch (e) { return home(e?.code ? why(e) : "Sorular yüklenemedi. İnterneti kontrol et."); }
-  let g = null, players = [], answers = [], drawn = "", stopClock = () => {}, auto = true, busy = false, live = true;
+  let g = null, players = [], answers = [], drawn = "", stopClock = () => {}, auto = true, busy = false, live = true, closing = false, opened = -1;
   const question = i => topic.sorular.find(q => q.id === g.sira[i]);
   const link = `${location.origin}${location.pathname}?kod=${code}`;
-  const change = async data => { if (busy) return; busy = true; try { await updateDoc(gameRef(code), data); } catch (e) { const x = $(".err"); if (x) x.textContent = why(e); } busy = false; };
+  let lastV = 0;
+  const change = async data => {
+    if (busy) return false;
+    busy = true; let ok = true; lastV = Math.max(lastV, g?.v || 0) + 1;
+    try { await updateDoc(gameRef(code), { ...data, v: lastV }); } catch (e) { ok = false; const x = $(".err"); if (x) x.textContent = why(e); }
+    busy = false; return ok;
+  };
+  // Put this screen on the shared clock: write the server time and read it back, keep the most exact of three tries
+  const syncClock = async () => {
+    for (let i = 0; i < 3 && live; i++) try {
+      const t0 = Date.now(); await updateDoc(gameRef(code), { saat: serverTimestamp() }); const t1 = Date.now();
+      const x = (await getDoc(gameRef(code))).data().saat; if (x) sample(x.toMillis(), t0, t1);
+    } catch {}
+  };
 
+  // Step 1: hand out the next question, but do not open it yet
+  let since = 0, given = -1, missed = {};                             // missed: questions in a row for which a phone did not report
   const next = () => {
     const i = g.idx + 1, q = question(i);
     if (!q) return change({ status: "bitti", ara: false, skor: tally(g.log, half()) });
-    return change({ status: "soru", idx: i, ara: false, soru: q.soru, alt: q.alt || "", secenek: shuffle([q.dogru, ...q.yanlis]), started_at: serverTimestamp(), dogru: null, bilgi: "", dagilim: [] });
+    since = performance.now();
+    return change({ hazir: { i, soru: q.soru, alt: q.alt || "", secenek: shuffle([q.dogru, ...q.yanlis]) }, hazir_at: serverTimestamp() });
+  };
+  const reported = p => p.at && g.hazir_at && p.at.toMillis() >= g.hazir_at.toMillis();
+  const waitingFor = () => players.filter(p => !reported(p) && (missed[p.uid] || 0) < 2);   // twice no answer: that phone is gone, do not wait for it again
+  // Step 2: everyone has it (or we waited long enough): set the start time
+  const start = async () => {
+    const h = g.hazir; if (!h || busy || !g.hazir_at || given === h.i) return;
+    given = h.i;                                           // give the start time once, also when this screen gets its own news late
+    players.forEach(p => { missed[p.uid] = reported(p) ? 0 : (missed[p.uid] || 0) + 1; });
+    const ok = await change({ status: "soru", idx: h.i, soru: h.soru, alt: h.alt, secenek: h.secenek, started_at: Timestamp.fromMillis(Math.round(serverNow() + START_S * 1000)), hazir: null, ara: false, dogru: null, bilgi: "", dagilim: [] });
+    if (!ok) given = -1;
+  };
+  const checkReady = () => {
+    if (!g?.hazir || !g.hazir_at) return;
+    const w = waitingFor(), x = $("#wait"), long = performance.now() - since > WAIT_S * 1000;
+    if (x) x.textContent = w.length ? `Bekleniyor: ${w.map(p => p.name).join(", ")}` : "Herkes hazır!";
+    if ((players.length && !w.length && clockKnown()) || long) start();
   };
   const half = () => Math.ceil(g.sira.length / 2);       // after this many questions the halfway ranking comes
   const quarter = () => Math.max(1, Math.floor(half() / 2));
@@ -261,8 +311,13 @@ async function host(code) {
     if (since > 0 && since < log.length) for (const x of ranking({ skor: tally(log.slice(0, since)) })) skor[x.uid].e = x.r;
     return skor;
   };
-  const reveal = () => {
-    if (g.status !== "soru") return;
+  const reveal = async () => {
+    if (g.status !== "soru" || closing) return;
+    closing = true;
+    // Ask once more for the answers over the second road, so an answer that this screen has not received yet still counts
+    try { mergeAnswers(await readAnswers(user, "canli/" + code, g.idx)); } catch {}
+    closing = false;
+    if (!live || g.status !== "soru") return;
     const q = question(g.idx), right = g.secenek.indexOf(q.dogru);
     const log = [...g.log.slice(0, g.idx), { id: q.id, c: right, t0: g.started_at }], skor = tally(log, log.length - 1);
     const now = answers.filter(a => a.i === g.idx);
@@ -272,7 +327,7 @@ async function host(code) {
   // The halfway ranking is the same status "cevap" with ara = true, so the database rules stay as they are.
   const forward = () => !g.ara && g.idx + 1 === half() ? change({ ara: true, skor: tally(g.log, quarter()) }) : next();
   const again = async () => {   // same settings, new questions; the phones follow by themselves
-    try { const c = await create({ konu: g.konu, adet: g.sira.length, sn: g.sn, hiz: g.hiz }); await updateDoc(gameRef(code), { sonraki: c }); host(c); }
+    try { const c = await create({ konu: g.konu, adet: g.sira.length, sn: g.sn, hiz: g.hiz }); await updateDoc(gameRef(code), { sonraki: c, v: Math.max(lastV, g.v || 0) + 1 }); host(c); }
     catch (e) { $(".err").textContent = why(e); }
   };
 
@@ -285,11 +340,28 @@ async function host(code) {
     $("#go").onclick = forward; $("#hold").onclick = () => { auto = !auto; s = REVEAL_S; show(); }; show();
   }
 
+  const mergeAnswers = l => l.forEach(a => { if (a.at && !answers.some(b => b.uid === a.uid && b.i === a.i)) answers.push(a); });
+  const mergePlayers = l => l.forEach(p => { const o = players.find(x => x.uid === p.uid); if (o && p.at && (!o.at || p.at.toMillis() > o.at.toMillis())) o.at = p.at; });
+
   function draw() {
     if (!g || !live) return;
-    const key = g.status + g.idx + (g.ara ? "ara" : "");
+    if (g.status === "soru" && !isEarly(g)) opened = g.idx;
+    const early = g.status === "soru" && opened !== g.idx, key = g.hazir ? "hazir" + g.hazir.i : g.status + g.idx + (g.ara ? "ara" : "") + (early ? "321" : "");
     if (key !== drawn) {
       const first = drawn === ""; drawn = key; stopClock(); stopClock = () => {};
+      if (g.hazir) {
+        if (first) { since = performance.now(); }           // this screen was reloaded while waiting
+        app.innerHTML = `<div class="bar"><span>Soru ${g.hazir.i + 1} / ${g.sira.length}</span></div><div class="msg"><div class="big">Hazır olun!</div><p class="fact" id="wait">Telefonlar hazırlanıyor…</p></div>
+          <p class="err"></p><div class="acts"><button class="btn quiet" id="go">Beklemeden başla</button></div>`;
+        $("#go").onclick = start;
+        const a = setInterval(checkReady, 200), b = setInterval(() => readList(user, `canli/${code}/oyuncular`).then(mergePlayers).catch(() => {}), 1200);
+        stopClock = () => { clearInterval(a); clearInterval(b); };
+        return checkReady();
+      }
+      if (early) {
+        app.innerHTML = `<div class="bar"><span>Soru ${g.idx + 1} / ${g.sira.length}</span></div><div class="msg"><div class="n321" id="n321"></div></div>`;
+        stopClock = threeTwoOne(() => g, draw); return;
+      }
       if (g.status === "lobi") {
         app.innerHTML = `<div class="bar"><span>Göster Kendini · ${esc(g.baslik)}</span><button class="btn quiet" id="full" style="margin:0">Tam ekran</button></div>
           <div class="lobby">${qrSvg(link, "Oyuna katılma kodu")}<div><h2>Telefonunla karekodu okut</h2><p class="muted">ya da sitede “Göster Kendini”yi aç ve kodu yaz:</p><div class="pin">${code.slice(0, 3)} ${code.slice(3)}</div></div></div>
@@ -299,8 +371,7 @@ async function host(code) {
       } else if (g.status === "soru") {
         app.innerHTML = `<div class="bar"><span>Soru ${g.idx + 1} / ${g.sira.length}</span><span class="clock"></span><span id="got"></span></div><div class="time"><i></i></div>
           <div class="q"><div>${esc(g.soru)}${g.alt ? `<div class="sub">${esc(g.alt)}</div>` : ""}</div></div><div class="opts">${g.secenek.map((o, i) => `<div class="opt o${i}"><b>${L[i]}</b>${esc(o)}</div>`).join("")}</div><p class="err"></p>`;
-        const run = () => { stopClock = countdown(g, !first, left => { drawTime(g, left); if (!left) { stopClock(); stopClock = () => {}; const t = setTimeout(reveal, 1500); stops.push(() => clearTimeout(t)); } }); };
-        run();
+        stopClock = countdown(g, left => { drawTime(g, left); if (!left) { stopClock(); stopClock = () => {}; const t = setTimeout(reveal, 1500); stops.push(() => clearTimeout(t)); } });
       } else if (g.status === "cevap" && g.ara) {
         const l = ranking(g), n = half() - quarter(), up = [...l].sort((a, b) => (b.e - b.r) - (a.e - a.r))[0], max = Math.max(1, l[0]?.p || 1);
         app.innerHTML = `<div class="bar"><span>Soru ${g.idx + 1} / ${g.sira.length}</span><span>Oklar: son ${n} soruda kim yükseldi, kim düştü</span></div>
@@ -328,15 +399,16 @@ async function host(code) {
         $("#again").onclick = e => { e.target.disabled = true; again(); }; $("#quit").onclick = () => home();
       }
     }
+    if (g.hazir || early) return;
     if (g.status === "lobi") {
       $("#cnt").textContent = players.length ? `${players.length} kişi hazır` : "Oyuncular bekleniyor…"; $("#go").disabled = !players.length;
       $(".names").innerHTML = players.map(p => `<li>${esc(p.name)}<button data-x="${esc(p.uid)}" aria-label="${esc(p.name)} oyundan çıkar">×</button></li>`).join("");
       app.querySelectorAll("[data-x]").forEach(b => b.onclick = () => deleteDoc(doc(playersCol(code), b.dataset.x)).catch(e => { $(".err").textContent = why(e); }));
     }
     if (g.status === "soru") {
-      const n = players.filter(p => answers.some(a => a.uid === p.uid && a.i === g.idx)).length;
-      $("#got").textContent = `${n} / ${players.length} cevap`;
-      if (players.length && n === players.length) reveal();   // everyone answered: no need to wait
+      const has = p => answers.some(a => a.uid === p.uid && a.i === g.idx), on = players.filter(p => has(p) || (missed[p.uid] || 0) < 2), n = on.filter(has).length;
+      $("#got").textContent = `${n} / ${on.length} cevap`;
+      if (on.length && n === on.length) reveal();   // everyone answered: no need to wait
     }
   }
   const bad = e => home(why(e));
@@ -345,26 +417,27 @@ async function host(code) {
     onSnapshot(gameRef(code), s => {
       if (!s.exists()) return home("Bu oyun bulunamadı.");
       const d = s.data(); if (d.host !== me) return home("Bu oyunun ekranı başka bir hesapta açıldı.");
-      if (d.status === "soru" && !d.started_at) return;       // the server has not set the start time yet
-      g = d; draw();
+      if (g && (d.v || 0) < (g.v || 0)) return;
+      g = d; draw(); checkReady();
     }, bad),
-    onSnapshot(playersCol(code), s => { players = list(s).sort((a, b) => (a.at?.toMillis() || Infinity) - (b.at?.toMillis() || Infinity)); draw(); }, bad),
+    onSnapshot(playersCol(code), s => { players = list(s).sort((a, b) => (a.at?.toMillis() || Infinity) - (b.at?.toMillis() || Infinity)); draw(); checkReady(); }, bad),
     onSnapshot(answersCol(code), s => { answers = s.docs.map(d => d.data()).filter(a => a.at); draw(); }, bad));
+  syncClock();
 }
 
 // ---------- phone ----------
 async function join(code, name = "") {
   leave(); address("?kod=" + code); document.body.className = "";
   if (isPreview()) return home("Başka biri gibi bakarken oyuna katılamazsın. Üstteki çubuktan yönetici görünümüne dön.");
-  let g, mine;
+  let g, mine, myName;
   try {
     const [a, b] = await Promise.all([getDoc(gameRef(code)), getDoc(doc(playersCol(code), me))]);
     if (!a.exists()) return home("Bu kodla bir oyun yok. Kodu kontrol et.");
-    g = a.data(); mine = b.exists();
+    g = a.data(); mine = b.exists(); myName = b.data()?.name || "";
   } catch (e) { return home(why(e)); }
-  if (mine) return play(code);
+  if (mine) return play(code, myName);
   if (g.status === "bitti") return home("Bu oyun bitti. Ekrandaki yeni kodu yaz.");
-  const enter = async n => { await setDoc(doc(playersCol(code), me), { name: n, at: serverTimestamp() }); store.set("gk:name", n); play(code); };
+  const enter = async n => { await setDoc(doc(playersCol(code), me), { name: n, at: serverTimestamp() }); store.set("gk:name", n); play(code, n); };
   if (name) { try { return await enter(name); } catch {} }
   app.innerHTML = `<h1>Göster Kendini</h1><form class="box" id="nm" style="max-width:460px;margin-top:20px"><h2>${esc(g.baslik)}</h2>
     <label>Ekranda görünecek adın<input id="ad" maxlength="20" autocomplete="off"></label><p class="err" role="alert"></p><button class="btn">Oyuna gir</button></form>`;
@@ -376,17 +449,37 @@ async function join(code, name = "") {
   };
 }
 
-function play(code) {
+function play(code, name) {
   leave(); document.body.className = "play phone"; stayAwake();
-  let g = null, answers = {}, name = "", drawn = "", stopClock = () => {}, sending = null, ready = false, saved = false, inside = true;
+  let g = null, answers = {}, drawn = "", stopClock = () => {}, sent = {}, ready = false, saved = false, inside = true, told = 0, opened = -1;
   const msg = (cls, big, text, extra = "") => { app.innerHTML = `<div class="msg ${cls}" role="status"><div class="big">${big}</div>${text.map(t => `<p>${t}</p>`).join("")}${extra}</div>`; };
-  const answerOf = i => answers[i] ?? (sending?.i === i ? sending.c : null);
+  const answerOf = i => answers[i] ?? sent[i] ?? null;       // sent: chosen on this phone, maybe not confirmed yet
 
+  // Write over the second road first (fast, also when the live connection hangs); the library is the reserve
+  async function write(path, ref, data, isNew) {
+    try { await writeAt(user, path, data, isNew); }
+    catch (e) {
+      if (isNew && e.status === 409) return;                  // it was already there: the first try did arrive
+      const t0 = Date.now(); await setDoc(ref, { ...data, at: serverTimestamp() }); const t1 = Date.now();
+      if (!isNew) { const x = (await getDoc(ref)).data()?.at; if (x) sample(x.toMillis(), t0, t1); }
+    }
+  }
   async function send(c) {
     const i = g.idx; if (answerOf(i) !== null) return;
-    sending = { i, c }; draw();
-    try { await setDoc(doc(answersCol(code), `${i}-${me}`), { uid: me, i, c, at: serverTimestamp() }); }
-    catch (e) { if (sending?.i === i && answers[i] === undefined) { sending = null; if (g.idx === i && g.status === "soru") { drawn = ""; draw(); const x = $(".err"); if (x) x.textContent = "Cevap gitmedi. Tekrar dene."; } } }
+    sent[i] = c; draw();
+    const ref = doc(answersCol(code), `${i}-${me}`);
+    try { await write(`canli/${code}/cevaplar/${i}-${me}`, ref, { uid: me, i, c }, true); }
+    catch (e) {
+      if (answers[i] !== undefined || (await getDoc(ref).catch(() => null))?.exists()) return;
+      delete sent[i]; if (inside && g.idx === i && g.status === "soru") { drawn = ""; draw(); const x = $(".err"); if (x) x.textContent = "Cevap gitmedi. Tekrar dene."; }
+    }
+  }
+  // Report to the big screen: "I have question i". Try again until it worked or the game moved on
+  async function report(v, i) {
+    if (told === v) return; told = v;
+    for (let n = 0; n < 5 && inside && g.hazir?.i === i && name; n++) {
+      try { await write(`canli/${code}/oyuncular/${me}`, doc(playersCol(code), me), { name }, false); return; } catch { await new Promise(r => setTimeout(r, 400)); }
+    }
   }
   // The score goes into the player's own account, once per game (fixed id, so a reload cannot add it twice)
   async function save() {
@@ -395,7 +488,7 @@ function play(code) {
     try {
       const ref = doc(attemptsCol(me), "gk-" + code);
       if (!(await getDoc(ref)).exists()) {
-        const list = g.log.map((l, i) => ({ qid: l.id, correct: answers[i] === l.c, test: g.konu }));
+        const list = g.log.map((l, i) => ({ qid: l.id, correct: answerOf(i) === l.c, test: g.konu }));
         const l = ranking(g), x = l.find(x => x.uid === me), t0 = g.log[0].t0.toMillis(), now = Date.now();
         await setDoc(ref, { module: MODULE, test: g.konu, score: list.filter(a => a.correct).length, total: list.length, answers: list, punten: x?.p || 0, plaats: x?.r || 0, spelers: l.length,
           started_at: new Date(t0).toISOString(), finished_at: new Date(now).toISOString(), duration_s: Math.max(0, Math.round((now - t0) / 1000)) });
@@ -406,10 +499,14 @@ function play(code) {
 
   function draw() {
     if (!g || !ready || !inside) return;
-    const a = answerOf(g.idx), key = `${g.status}${g.idx}${g.ara ? "ara" : ""}|${g.status === "soru" ? a : ""}|${name}`;
+    if (g.status === "soru" && !isEarly(g)) opened = g.idx;     // an open question never goes back to 3-2-1
+    const early = g.status === "soru" && opened !== g.idx, a = answerOf(g.idx), key = g.hazir ? `hazir${g.hazir.i}|${name}` : `${g.status}${g.idx}${g.ara ? "ara" : ""}${early ? "321" : ""}|${g.status === "soru" ? a : ""}|${name}`;
+    if (g.hazir) report(g.v, g.hazir.i);
     if (key === drawn) return;
-    const first = drawn === "", sameQ = drawn.startsWith(`soru${g.idx}|`); drawn = key;
-    if (!(sameQ && g.status === "soru")) { stopClock(); stopClock = () => {}; }
+    const sameQ = drawn.startsWith(`soru${g.idx}|`); drawn = key;
+    if (!(sameQ && g.status === "soru" && !g.hazir)) { stopClock(); stopClock = () => {}; }
+    if (g.hazir) return msg("", "Hazır ol!", [`Soru ${g.hazir.i + 1} geliyor…`]);
+    if (early) { app.innerHTML = `<div class="msg"><div class="n321" id="n321"></div></div>`; stopClock = threeTwoOne(() => g, draw); return; }
     const l = ranking(g), x = l.find(x => x.uid === me);
     if (g.status === "lobi") msg("", esc(name), ["İçeridesin!", "Adını büyük ekranda görüyor musun? Oyun birazdan başlıyor."]);
     else if (g.status === "soru") {
@@ -417,7 +514,7 @@ function play(code) {
         <div class="opts">${g.secenek.map((o, i) => `<button class="opt o${i} ${a === i ? "mine" : a !== null ? "dim" : ""}" data-c="${i}"${a !== null ? " disabled" : ""}><b>${L[i]}</b>${esc(o)}</button>`).join("")}</div><p class="err" role="status">${a !== null ? "Cevabın gitti. Diğerlerini bekliyoruz…" : ""}</p>`;
       if (a !== null) $(".err").style.color = "var(--good)";
       app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => send(+b.dataset.c));
-      if (!sameQ) stopClock = countdown(g, !first, left => { drawTime(g, left); if (!left && answerOf(g.idx) === null) { app.querySelectorAll("[data-c]").forEach(b => b.disabled = true); $(".err").textContent = "Süre bitti."; } });
+      if (!sameQ) stopClock = countdown(g, left => { drawTime(g, left); if (!left && answerOf(g.idx) === null) { app.querySelectorAll("[data-c]").forEach(b => b.disabled = true); $(".err").textContent = "Süre bitti."; } });
     } else if (g.status === "cevap" && g.ara) {
       const up = x?.e ? x.e - x.r : 0;
       msg(up > 0 ? "ok" : "", x ? `${x.r}. sıradasın` : "Yarı yol!", [up > 0 ? `▲ ${up} sıra yükseldin!` : up < 0 ? `▼ ${-up} sıra düştün. Daha yarısı var!` : "Yarı yol! Yerini koruyorsun.", x ? `${x.p} puan` : ""]);
@@ -432,15 +529,32 @@ function play(code) {
     }
   }
   const bad = e => home(why(e));
-  stops.push(() => { inside = false; stopClock(); },
-    onSnapshot(gameRef(code), s => {
-      if (!s.exists()) return home("Bu oyun bulunamadı.");
-      const d = s.data(); if (d.status === "soru" && !d.started_at) return;
-      if (d.sonraki) return join(d.sonraki, name);            // "Aynı ekiple yeniden": go along to the new game
-      g = d; draw();
-    }, bad),
+  // New state, from the live connection or from the second road: the newest one wins
+  const news = d => {
+    if (!inside || (g && ((d.v || 0) < (g.v || 0) || ((d.v || 0) === (g.v || 0) && g.v)))) return;
+    // No clock yet (this phone never got through)? Then assume the start time arrived without delay
+    if (d.status === "soru" && !clockKnown() && g?.idx !== d.idx) sample(d.started_at.toMillis() - START_S * 1000, Date.now() - 9e5, Date.now() + 9e5);
+    if (d.sonraki) return join(d.sonraki, name);              // "Aynı ekiple yeniden": go along to the new game
+    g = d; draw();
+  };
+  // Second road: ask for the state ourselves. Often when something is about to happen, seldom while a question is open
+  let timer = 0;
+  const ask = async () => {
+    clearTimeout(timer);
+    if (!document.hidden) try { news(await readDoc(user, "canli/" + code)); } catch {}
+    if (!inside) return;
+    const over = g?.status === "soru" && serverNow() > g.started_at.toMillis() + g.sn * 1000;
+    timer = setTimeout(ask, g?.hazir || over ? 800 : g?.status === "cevap" ? 1200 : g?.status === "bitti" ? 5000 : 2500);
+  };
+  const wake = () => { if (!document.hidden) ask(); };        // phone unlocked or back online: catch up at once
+  document.addEventListener("visibilitychange", wake); addEventListener("online", wake);
+  // The first answers normally arrive with the live connection; do not wait for that when it hangs
+  const late = setTimeout(() => { ready = true; draw(); }, 2500);
+  stops.push(() => { inside = false; stopClock(); clearTimeout(timer); clearTimeout(late); document.removeEventListener("visibilitychange", wake); removeEventListener("online", wake); },
+    onSnapshot(gameRef(code), s => { if (!s.exists()) return home("Bu oyun bulunamadı."); news(s.data()); }, bad),
     onSnapshot(doc(playersCol(code), me), s => { if (!s.exists()) return home("Oyundan çıkarıldın. İstersen başka bir adla yeniden katıl."); name = s.data().name; draw(); }, bad),
     onSnapshot(query(answersCol(code), where("uid", "==", me)), s => { answers = Object.fromEntries(s.docs.map(d => [d.data().i, d.data().c])); ready = true; draw(); }, bad));
+  ask();
 }
 
 // ---------- which part to show ----------
