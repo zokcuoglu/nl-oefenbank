@@ -42,6 +42,7 @@ Son güncelleme: 2026-12-30
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-12-30 | Göster Kendini: genel kültür, coğrafya ve Hollanda da %20 kolay, %30 orta, %50 zor (100 yeni soru); KNM sınavdaki konu ağırlığında (`karisim` in `data/canli.json`) | #111 |
 | 2026-12-30 | Göster Kendini: Osmanlıca zorlaştı (74 yeni soru, zor: 3 seviyesi, oyunun yarısı zor; `karisim` in `data/canli.json`) | #110 |
 | 2026-12-29 | Bulmacalarda cevabı ele veren ipuçları: 100’den fazla ipucu yeniden yazıldı (`scripts/content/puzzel_hints.txt`), cevap başka bir kelimenin ipucunda geçmiyor (`noLeak`), yeni kelimeler otomatik kontrol ediliyor | #109 |
 | 2026-12-29 | Göster Kendini: soru bütün telefonlarda aynı anda açılıyor (hazır bildirimi, ortak saat, takılan bağlantı için ikinci yol) | esit-baslama PR |
