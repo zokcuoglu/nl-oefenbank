@@ -206,7 +206,7 @@ async function home(msg = "") {
 
 // ---------- big screen ----------
 const files = {};             // each question file is downloaded once
-const load = f => files[f] ||= fetch(`../data/${f}.json?v=5`).then(r => { if (!r.ok) throw new Error(f); return r.json(); }).catch(e => { delete files[f]; throw e; });
+const load = f => files[f] ||= fetch(`../data/${f}.json?v=6`).then(r => { if (!r.ok) throw new Error(f); return r.json(); }).catch(e => { delete files[f]; throw e; });
 const loadTopics = () => load("canli").then(d => d.konular);
 // Children play too: these KNM exam subjects are left out of the game (they stay on the KNM page)
 const NOT_HERE = /eerwraak|bloedwraak|abortus|seks|verkracht|besnijd|prostitu|mishandel|huiselijk geweld|zelfmoord|euthanasie|soa\b|drugs|condoom|anticonceptie|\bde pil\b|gynaecoloog|zwangerschap|gebombardeerd|bombardeer/i;
@@ -221,7 +221,7 @@ async function loadTopic(id) {
     // Only checked questions with three short options and one right answer (some have key "BC"): they must be readable from the couch
     return { ...t, sorular: all.filter(q => q.status === "ok" && q.opts[q.key] && Object.keys(q.opts).length === 3 && q.q.length <= 110 && Object.values(q.opts).every(o => o.length <= 60)
       && (q.why_tr || "").length <= 200 && !NOT_HERE.test([q.q, q.q_tr, q.why_tr, ...Object.values(q.opts)].join(" ")))
-      .map(q => ({ id: q.id, zor: 1, soru: plain(q.q), alt: plain(q.q_tr), dogru: plain(q.opts[q.key]), yanlis: Object.keys(q.opts).filter(k => k !== q.key).map(k => plain(q.opts[k])), bilgi: plain(q.why_tr) })) };
+      .map(q => ({ id: q.id, zor: 1, tema: q.theme, soru: plain(q.q), alt: plain(q.q_tr), dogru: plain(q.opts[q.key]), yanlis: Object.keys(q.opts).filter(k => k !== q.key).map(k => plain(q.opts[k])), bilgi: plain(q.why_tr) })) };
   }
   const k = (await load("kitaplar")).kitaplar.find(k => k.id === "cerez"), parts = [...k.bolumler, ...k.ekler].filter(p => t.boeken.includes(p.id));
   return { ...t, sorular: parts.flatMap(p => p.sorular.map(q => ({ id: q.id, zor: 1, soru: q.soru, dogru: q.dogru, yanlis: q.yanlis, bilgi: q.sayfa ? `Kitapta: ${p.no}. bölüm, sayfa ${q.sayfa}.` : "" }))) };
@@ -231,12 +231,13 @@ async function loadTopic(id) {
 function pick(topic, n) {
   const key = "gk:used:" + topic.id, used = store.get(key) || [];
   const all = shuffle(topic.sorular).sort((a, b) => used.indexOf(a.id) - used.indexOf(b.id));
-  // karisim (canli.json): fixed share per level, e.g. Osmanlıca 20% easy, 30% harder, 50% hard; by chance alone a game could be all easy
-  const part = Object.entries(topic.karisim || {}).sort((a, b) => a[0] - b[0]).flatMap(([z, p]) => all.filter(q => q.zor === +z).slice(0, Math.floor(p * n)));
-  // Rounding leaves a place open (5 questions): the hardest level fills it
-  const rest = all.filter(q => !part.includes(q));
-  if (topic.karisim) rest.sort((a, b) => b.zor - a.zor);
-  const l = [...part, ...rest].slice(0, n);
+  // karisim (canli.json): fixed share per level (zor) or, for KNM, per exam theme (tema); by chance alone a game could be all easy
+  const mix = topic.karisim || {}, count = Object.fromEntries(Object.entries(mix).map(([k, p]) => [k, Math.floor(p * n + 1e-9)]));
+  // Places left over by rounding go to the largest remainders; the same remainder: the hardest level, for themes by chance
+  shuffle(Object.keys(mix)).sort((a, b) => (mix[b] * n - count[b]) - (mix[a] * n - count[a]) > 1e-9 ? 1 : (mix[a] * n - count[a]) - (mix[b] * n - count[b]) > 1e-9 ? -1 : b - a || 0)
+    .slice(0, n - Object.values(count).reduce((a, b) => a + b, 0)).forEach(k => count[k]++);
+  const part = Object.keys(count).sort().flatMap(k => all.filter(q => String(q.tema || q.zor) === k).slice(0, count[k]));
+  const l = [...part, ...all.filter(q => !part.includes(q))].slice(0, n);
   store.set(key, [...used.filter(id => !l.some(q => q.id === id)), ...l.map(q => q.id)]);
   return l.sort((a, b) => a.zor - b.zor).map(q => q.id);
 }
