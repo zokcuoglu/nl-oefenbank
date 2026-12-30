@@ -3,7 +3,7 @@
 Açık işlerin tek listesi. Yeni bir iş çıkınca buraya eklenir, bitince "Bitenler" bölümüne taşınır (tarih ve PR ile).
 Önem: **Yüksek** = yakında bir şeyi bozuyor ya da sınavdan / bir tarihten önce lazım · **Orta** = sitenin tutarlılığı veya kullanışlılığı için gerekli · **Düşük** = olsa iyi olur.
 
-Son güncelleme: 2026-12-29
+Son güncelleme: 2026-12-30
 
 ## Senin yapacakların (sitede ya da Firebase'de elle)
 
@@ -42,6 +42,7 @@ Son güncelleme: 2026-12-29
 
 | Tarih | İş | PR |
 |---|---|---|
+| 2026-12-30 | Göster Kendini: Osmanlıca zorlaştı (74 yeni soru, zor: 3 seviyesi, oyunun yarısı zor; `karisim` in `data/canli.json`) | #110 |
 | 2026-12-29 | Bulmacalarda cevabı ele veren ipuçları: 100’den fazla ipucu yeniden yazıldı (`scripts/content/puzzel_hints.txt`), cevap başka bir kelimenin ipucunda geçmiyor (`noLeak`), yeni kelimeler otomatik kontrol ediliyor | #109 |
 | 2026-12-29 | Göster Kendini: soru bütün telefonlarda aynı anda açılıyor (hazır bildirimi, ortak saat, takılan bağlantı için ikinci yol) | esit-baslama PR |
 | 2026-12-28 | Göster Kendini (canlı yarışma): kurallar yayınlandı ve gerçek telefonlarla denendi; ara sıralama; konular: Coğrafya, Hollanda bilgisi, Osmanlıca kelimeler, KNM, Sokak Kedisi Çerez | #102 ve sonraki PR |
