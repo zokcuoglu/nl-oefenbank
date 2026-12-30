@@ -137,6 +137,7 @@
     { "datum": "2026-12-28", "tekst": "Sokak Kedisi Çerez’e iki yeni kart geldi: kitaptaki deyimler (örnek cümleler ve sorularla) ve “Kara kedi uğursuz mu?” (batıl inançlar).", "href": "kids/kitaplar.html?kitap=cerez" },
     { "datum": "2026-12-28", "tekst": "Yeni oyun: Göster Kendini. Soru televizyonda, cevap telefonda; aile ya da arkadaşlarla canlı yarışma. Konular: genel kültür, coğrafya, Hollanda bilgisi, Osmanlıca kelimeler, KNM ve Sokak Kedisi Çerez.", "href": "goster-kendini/" },
     { "datum": "2026-12-29", "tekst": "Yeni kart: “Kedi yavrusu, insan yavrusu”. Nerede benziyoruz, nerede ayrılıyoruz? Evde birlikte konuşmak için güzel sorular da var.", "href": "kids/kitaplar.html?kitap=cerez" },
-    { "datum": "2026-12-29", "tekst": "Bulmacalarda ipuçları yenilendi: soru artık cevabı ele vermiyor. NT2 Bulmaca, Taalpuzzel ve kruiswoord’da dene.", "href": "#oyunlar/kruiswoord" }
+    { "datum": "2026-12-29", "tekst": "Bulmacalarda ipuçları yenilendi: soru artık cevabı ele vermiyor. NT2 Bulmaca, Taalpuzzel ve kruiswoord’da dene.", "href": "#oyunlar/kruiswoord" },
+    { "datum": "2026-12-30", "tekst": "Göster Kendini’de Osmanlıca zorlaştı: 74 yeni soru geldi, her oyunun yarısı artık zor sorulardan. Bakalım kaç kelime bileceksin?", "href": "goster-kendini/" }
   ]
 }
